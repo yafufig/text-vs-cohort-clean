@@ -2,11 +2,11 @@
 
 Companion repository for the preprint **“How many people is a language model worth? Exchange rates between pretrained knowledge and survey data, their scaling, and the crossover point.”**
 
-**Version:** Preprint v1.2, 6 December 2026
-**Article:** [Read the 55-page PDF](outputs/topic-search/fresh-fields-and-personality/article-study/manuscript/build/preprint-v3-draft.pdf)
+**Version:** Preprint v1.3, 6 December 2026
+**Article:** [Read the 66-page PDF](outputs/topic-search/fresh-fields-and-personality/article-study/manuscript/build/preprint-v3-draft.pdf)
 **Materials guide:** [MATERIALS.md](MATERIALS.md)
 **Primary data and model sources:** [DATA_SOURCES.md](DATA_SOURCES.md)
-**Visual gallery:** [All 16 figures and renders](GALLERY.md)
+**Visual gallery:** [All 17 figures and renders](GALLERY.md)
 
 ## What the study asks
 
@@ -23,7 +23,7 @@ The paper reports negative and positive results, their exact evidence status, an
 
 ## Visual gallery
 
-All 16 image artifacts included in the repository. The main figures reproduce published aggregate analyses; the remaining images are deterministic synthetic renders and diagnostic sheets. No private respondent image is used.
+All 17 image artifacts included in the repository. The main figures reproduce published aggregate analyses; the remaining images are deterministic synthetic renders and diagnostic sheets. No private respondent image is used.
 
 ### Main results and representation analyses
 
@@ -57,33 +57,39 @@ Descriptive comparison of behavioural pairing, item-kernel alignment and level e
 
 MSE and normalized pairing for real, permuted and repeated fine-tuning runs from 2B to 27B on open IPIP-4. [Results](outputs/topic-search/fresh-fields-and-personality/article-study/adapter-identity-t5-ipip4.json) · [Analysis code](outputs/topic-search/fresh-fields-and-personality/article-study/adapter_identity_t5_analyze.py)
 
+#### 6. Calibrated Gemma against cohort envelopes
+
+![Calibrated Gemma against original and tuned/wide cohort envelopes](outputs/topic-search/fresh-fields-and-personality/article-study/figures/h16g-cohort-envelope.png)
+
+Median ΔMSE and 95% intervals on the IPIP-5 reserve and external 100NP, with the pre-registered tuned/wide comparison at N = 100. [Reserve results](outputs/topic-search/fresh-fields-and-personality/article-study/h16g-reserve.json) · [External results](outputs/topic-search/fresh-fields-and-personality/article-study/h16g-100np.json) · [Figure code](outputs/topic-search/fresh-fields-and-personality/article-study/figures/make_h16g_figure.py)
+
 ### Psychotype and renderer demonstrations
 
-#### 6. Between-image separability demonstration
+#### 7. Between-image separability demonstration
 
 ![Synthetic psychotypes and between-image separability](outputs/topic-search/fresh-fields-and-personality/article-study/prototypes/between-images-demo.png)
 
 Synthetic base types and their rendered variants used to inspect type separation and nuisance sensitivity. [Data](outputs/topic-search/fresh-fields-and-personality/article-study/prototypes/between-images-demo.json) · [Code](outputs/topic-search/fresh-fields-and-personality/article-study/prototypes/between_images_demo.py)
 
-#### 7. Psychotype examples across generation methods
+#### 8. Psychotype examples across generation methods
 
 ![Psychotype examples across generation methods](outputs/topic-search/fresh-fields-and-personality/article-study/prototypes/psychotype-examples.png)
 
 The same synthetic profiles rendered through multiple visual encodings. [Renderer](outputs/topic-search/fresh-fields-and-personality/article-study/prototypes/psychotype_render.py)
 
-#### 8. Generation ladder
+#### 9. Generation ladder
 
 ![Generation ladder from text and charts to procedural scenes](outputs/topic-search/fresh-fields-and-personality/article-study/prototypes/ladder-examples.png)
 
 Examples from the method ladder: text in an image, charts, statistical glyphs, colour fields, shapes, compositions and procedural scenes. [Renderer](outputs/topic-search/fresh-fields-and-personality/article-study/prototypes/ladder_render.py)
 
-#### 9. Procedural scene examples
+#### 10. Procedural scene examples
 
 ![Procedural three-dimensional scene examples](outputs/topic-search/fresh-fields-and-personality/article-study/prototypes/rich-examples.png)
 
 Deterministic supershape scenes with smooth unions, gloss, fur and colour-palette variation. [Renderer](outputs/topic-search/fresh-fields-and-personality/article-study/prototypes/rich_render.py)
 
-#### 10. Procedural scenes under nuisance variation
+#### 11. Procedural scenes under nuisance variation
 
 ![Procedural scenes under nuisance variation](outputs/topic-search/fresh-fields-and-personality/article-study/prototypes/rich-nuisance.png)
 
@@ -91,19 +97,19 @@ Re-renders varying placement, rotation, warp phase and per-object hue while reta
 
 ### Shape-renderer iterations
 
-#### 11. L4 renderer, version 2
+#### 12. L4 renderer, version 2
 
 ![L4 shape renderer version 2 examples](outputs/topic-search/fresh-fields-and-personality/article-study/prototypes/l4v2-examples.png)
 
 Shape-grid diagnostics for the second L4 renderer iteration. [Audit](outputs/topic-search/fresh-fields-and-personality/article-study/prototypes/mapping-audit-l4v2.json) · [Code](outputs/topic-search/fresh-fields-and-personality/article-study/prototypes/l4v2_audit.py)
 
-#### 12. L4 renderer, version 4
+#### 13. L4 renderer, version 4
 
 ![L4 shape renderer version 4 examples](outputs/topic-search/fresh-fields-and-personality/article-study/prototypes/l4v4-examples.png)
 
 Shape-grid diagnostics for the fourth L4 renderer iteration. [Constants](outputs/topic-search/fresh-fields-and-personality/article-study/prototypes/l4v4-constants.json) · [Code](outputs/topic-search/fresh-fields-and-personality/article-study/prototypes/l4v4_audit.py)
 
-#### 13. L4 renderer, version 5
+#### 14. L4 renderer, version 5
 
 ![L4 shape renderer version 5 examples](outputs/topic-search/fresh-fields-and-personality/article-study/prototypes/l4v5-examples.png)
 
@@ -111,19 +117,19 @@ Shape-grid diagnostics for the fifth L4 renderer iteration. [Constants](outputs/
 
 ### Channel visibility and crosstalk
 
-#### 14. Perceptibility matrix
+#### 15. Perceptibility matrix
 
 ![Renderer-channel perceptibility and crosstalk matrix](outputs/topic-search/fresh-fields-and-personality/article-study/prototypes/perception-matrix.png)
 
 Spearman associations between manipulated renderer channels and VLM-rated visual properties; diagonal entries measure visibility and off-diagonal entries measure crosstalk. [Results](outputs/topic-search/fresh-fields-and-personality/article-study/prototypes/perception-pilot.json) · [Analysis code](outputs/topic-search/fresh-fields-and-personality/article-study/prototypes/perception_figure.py)
 
-#### 15. Three-dimensional channel-isolation sheet
+#### 16. Three-dimensional channel-isolation sheet
 
 ![Three-dimensional renderer channel-isolation sheet](outputs/topic-search/fresh-fields-and-personality/article-study/prototypes/perception-sheet-3d.png)
 
 Channel-by-level diagnostic renders for the 3D renderer. [Pilot code](outputs/topic-search/fresh-fields-and-personality/article-study/prototypes/perception_pilot.py)
 
-#### 16. 2.5D channel-isolation sheet
+#### 17. 2.5D channel-isolation sheet
 
 ![2.5D renderer channel-isolation sheet](outputs/topic-search/fresh-fields-and-personality/article-study/prototypes/perception-sheet-25d.png)
 

@@ -17,6 +17,10 @@
 
 How much could a linear reader find at this sample size? Amendment v3.19 added a reference reader: the same ridge pipeline, fitted on the same 200 people, but reading the 20 raw history answers. It gains 0.053 [0.027, 0.080] over P1 (MSE 1.379 against 1.432). The best hidden-state reader, I-JEPA on the bar chart, reaches 0.26 [0.07, 0.50] of that gain, and Qwen3.5-9B's middle layer on text 0.18 [0.03, 0.37]. Measured against this reference, group transfer shares fall to 0.11–0.22. The null is thus partly expected at n = 200: the answers themselves give little to a linear reader trained on 200 people. The hidden states give less. The procedure works when there is something to carry. For the visible history answers own readers gain 0.63–1.16 over P1 (MSE 1.386), and last-layer shares fall from 0.60 between sizes to 0.49 between text and picture and 0.28 to I-JEPA. For C the result is negative but weak: a linear reader trained on 200 people finds almost no knowledge of the person's Conscientiousness in untrained hidden states, and only about a quarter of what it finds in the raw answers, so there is little to transfer.
 
+![Figure B1](../figures/e11f-transfer.png)
+
+**Figure B1.** Plato's Key rotation transfer. The heatmaps summarize group-level transfer of linear readers between model sizes and between text, picture and vision-only representations. Transfer is much stronger for the visible history than for the unseen C answers, where own-reader gains are already close to zero. Values and uncertainty are reported in `e11f-platos-key.json`; the plot is not evidence of successful cross-model prediction beyond that low ceiling.
+
 **Hosted models reading pictures (V-M2-lite).** On the first 200 IPIP-4 test people, two hosted models predicted the ten target answers from the bar chart of the history instead of its text (v3.9), and Qwen3.5-397B also from the face rendering (v3.18). No picture channel came close to the cohort. Against P4 (MSE 1.302), Qwen3.5-397B lost +2.562 [2.268, 2.865] from the bars, almost entirely by level (L = 1.478), +0.403 [0.279, 0.528] from the face and +0.280 [0.193, 0.370] from the same history as text; the face beat the bars by 2.159 [1.956, 2.366] but stayed behind the text by 0.123 [0.052, 0.197]. Gemma-4-31B returned no valid distribution for 2,020 of the picture answers (2,020 of its 2,100 picture calls, 96%; one call returns the ten target forecasts for one person, history and condition: 200 test people × 2 histories × 5 conditions plus 50 training people × 2 histories), which were replaced by the fallback (the training item mean); its bar-chart score (+0.103 [0.044, 0.164] to P4, +0.007 [−0.054, 0.050] to item means) therefore mostly measures the fallback and is not read as picture skill. Neither model showed pairing from the picture (C̃ −0.025 [−0.079, 0.027] for Qwen; 0.000 [−0.036, 0.038] for Gemma). The pre-recorded forecasts — a picture not more accurate than text or P4, and the face not better than the bars — hold for the first and fail for the second. In a one-image reading probe each model returned all 20 bar values exactly, so the loss most likely lies in turning the picture into a prediction rather than in seeing it (one probe per model; not a reading-accuracy estimate). Qwen's level error of 1.478 on the bar chart points to a systematic failure of prompting or reading rather than to less information in the picture. The statement in Table 4 that predictions from pictures are worse than from text therefore holds for Qwen3.5-397B only.
 
 **Synthesis.** With Section 4.5, the account is consistent but weakly tested. Hidden states of text and pictures encode the visible history well enough to agree within a model and across sizes. Against the person's unseen answers they reach part of a very low ceiling, and a linear reader trained on 200 people gets less from them than from the raw answers. Fine-tuned readers acquire pairing only when histories and targets are linked (Section 4.2), and ridge acquires it by regression. The explicit judgments of the hosted models carry the item structure, most of which is in the published scoring key, plus a modest amount beyond it (Section 4.5). But an item kernel describes the population: a large model can know how the items hang together without our being able to read from it where a given person sits.
@@ -36,3 +40,51 @@ How much could a linear reader find at this sample size? Amendment v3.19 added a
 | Mutual: text ~ L1a in the same model | 0.683 / 0.765 | 0.131 / 0.113 | — |
 | Mutual: text ~ I-JEPA on L1a | 0.533 / 0.481 | 0.522 / 0.428 | — |
 | Any row above, against the C answers | 0.017–0.046 | 0.013–0.036 | 0.015–0.036 |
+
+### B.1 Visual atlas of renderer diagnostics
+
+The following figures make the complete visual method space inspectable rather than leaving it only in aggregate tables. They are deterministic synthetic renders and diagnostic sheets, not additional confirmatory evidence. Aesthetic similarity between pictures is not a prediction metric; the quantitative controls and their limits are given above.
+
+![Figure B2](../prototypes/between-images-demo.png)
+
+**Figure B2.** Synthetic psychotypes and between-image separability. Rows show base profiles and rendered variants used to inspect whether images of one type cluster together despite nuisance variation. Source: `prototypes/between-images-demo.json` and `between_images_demo.py`.
+
+![Figure B3](../prototypes/psychotype-examples.png)
+
+**Figure B3.** The same synthetic profiles rendered through multiple generation methods. The sheet illustrates the information bottleneck of each encoding and why method comparisons must use the same underlying profile. Source: `prototypes/psychotype_render.py`.
+
+![Figure B4](../prototypes/ladder-examples.png)
+
+**Figure B4.** The generation ladder: text in an image, bar and radar charts, statistical glyphs, colour fields, single shapes, compositions and procedural scenes. The atlas displays method diversity; only the pre-registered L1a and v3.18 glyphs enter the cross-modal comparison above. Source: `prototypes/ladder_render.py`.
+
+![Figure B5](../prototypes/rich-examples.png)
+
+**Figure B5.** Deterministic procedural 3D scenes. Supershape geometry, smooth unions, gloss, fur and colour palettes vary with the encoded profile. Source: `prototypes/rich_render.py`.
+
+![Figure B6](../prototypes/rich-nuisance.png)
+
+**Figure B6.** Procedural scenes under nuisance variation. Placement, rotation, warp phase and per-object hue change across re-renders while the underlying profile is retained. This is the visual counterpart of the re-render identification control. Source: `prototypes/rich_nuisance_demo.py`.
+
+![Figure B7](../prototypes/l4v2-examples.png)
+
+**Figure B7.** L4 shape renderer, version 2: shape-grid diagnostics across manipulated parameters. This iteration failed the rendering audit and was not promoted to the registered picture channel. Source: `prototypes/mapping-audit-l4v2.json` and `l4v2_audit.py`.
+
+![Figure B8](../prototypes/l4v4-examples.png)
+
+**Figure B8.** L4 shape renderer, version 4. The grid exposes contour and feature changes that are otherwise hidden by a single aggregate mapping statistic. Source: `prototypes/l4v4-constants.json` and `l4v4_audit.py`.
+
+![Figure B9](../prototypes/l4v5-examples.png)
+
+**Figure B9.** L4 shape renderer, version 5. Despite successive renderer changes, the shape channel did not pass the pre-registered audit; the examples are retained as a negative methodological result. Source: `prototypes/l4v5-constants.json` and `l4v5_audit.py`.
+
+![Figure B10](../prototypes/perception-matrix.png)
+
+**Figure B10.** Channel perceptibility and crosstalk. Cells are Spearman associations between manipulated renderer levels and VLM-rated visual properties. Diagonal entries measure whether the intended channel is visible; off-diagonal entries reveal crosstalk. Source: `prototypes/perception-pilot.json` and `perception_figure.py`.
+
+![Figure B11](../prototypes/perception-sheet-3d.png)
+
+**Figure B11.** Three-dimensional channel-isolation sheet. Rows and columns vary individual renderer channels over their registered levels while other parameters remain at defaults. The sheet supports visual inspection of the aggregate perceptibility matrix. Source: `prototypes/perception_pilot.py`.
+
+![Figure B12](../prototypes/perception-sheet-25d.png)
+
+**Figure B12.** The corresponding 2.5D channel-isolation sheet. Comparing this sheet with Figure B11 shows why channel visibility and crosstalk depend on the rendering mode, not only on the numerical profile. Source: `prototypes/perception_pilot.py`.

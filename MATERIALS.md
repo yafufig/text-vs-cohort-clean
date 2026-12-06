@@ -4,7 +4,7 @@ All paths below are relative to the repository root. For brevity, `A` denotes `o
 
 ## Start here
 
-- [Complete visual gallery — all 16 images](GALLERY.md)
+- [Complete visual gallery — all 17 images](GALLERY.md)
 - [Final preprint PDF](outputs/topic-search/fresh-fields-and-personality/article-study/manuscript/build/preprint-v3-draft.pdf)
 - [Abstract](outputs/topic-search/fresh-fields-and-personality/article-study/manuscript/preprint-v3-abstract.md)
 - [Complete bibliography](outputs/topic-search/fresh-fields-and-personality/article-study/manuscript/references-preprint-v3.bib)

@@ -28,7 +28,7 @@ CHROME = os.environ.get("CHROME", "/Applications/Google Chrome.app/Contents/MacO
 
 TITLE = ("How many people is a language model worth? Exchange rates between "
          "pretrained knowledge and survey data, their scaling, and the crossover point")
-STATUS = "Preprint v1.2 — 2026-12-06"
+STATUS = "Preprint v1.3 — 2026-12-06"
 
 # Ordered parts: ("file", path) or ("md", literal markdown)
 PARTS = [
@@ -39,6 +39,7 @@ PARTS = [
     ("file", HERE / "preprint-v3-S5-confirmatory.md"),
     ("file", HERE / "preprint-v3-S6-discussion.md"),
     ("refs", None),
+    ("file", HERE / "preprint-v3-appendix-A-lora.md"),
     ("file", HERE / "preprint-v3-appendix-B-images.md"),
 ]
 
