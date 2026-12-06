@@ -372,6 +372,7 @@ th, td { padding: 2pt 4pt; vertical-align: top; }
 tr { break-inside: avoid; page-break-inside: avoid; }
 tbody tr + tr td { border-top: .3pt solid #ccc; }
 .tblock, .fblock { break-inside: avoid; page-break-inside: avoid; margin: 1em 0; }
+.fblock { display: inline-block; width: 100%; }
 .tblock.long, .tblock.long table { break-inside: auto; page-break-inside: auto; }
 p.caption { font-size: 9.5pt; line-height: 1.3; margin: 0 0 .3em; text-align: left;
         break-after: avoid; page-break-after: avoid; }

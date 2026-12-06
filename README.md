@@ -3,7 +3,7 @@
 Companion repository for the preprint **“How many people is a language model worth? Exchange rates between pretrained knowledge and survey data, their scaling, and the crossover point.”**
 
 **Version:** Preprint v1.3, 6 December 2026
-**Article:** [Read the 66-page PDF](outputs/topic-search/fresh-fields-and-personality/article-study/manuscript/build/preprint-v3-draft.pdf)
+**Article:** [Read the 67-page PDF](outputs/topic-search/fresh-fields-and-personality/article-study/manuscript/build/preprint-v3-draft.pdf)
 **Materials guide:** [MATERIALS.md](MATERIALS.md)
 **Primary data and model sources:** [DATA_SOURCES.md](DATA_SOURCES.md)
 **Visual gallery:** [All 17 figures and renders](GALLERY.md)
