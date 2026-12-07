@@ -39,3 +39,14 @@ Status: **verified** means every field in the .bib entry matches a primary regis
 - **Abdurahman: 2023 or 2024.** The issue is dated 2024, so the key is `abdurahman2024deep`. Online publication was 7 Sep 2023. If the text says "Abdurahman et al. 2023", change it to 2024. The other Abdurahman et al. 2024 paper is in *PNAS Nexus* (doi:10.1093/pnasnexus/pgae245, see `references-verified.md`). If both are cited, they need distinct labels (2024a/b).
 - **Park et al.** The arXiv title has changed (v4, 2026). This entry cites v1. If the text relies on v4 results, a separate entry is needed.
 - Not included because the task did not list them: Robins 1996 and Asendorpf 2001/2003 (in the older outline `outline/manuscript.md`), the PNAS Nexus paper, and Argyle/Bisbee/Binz. Their metadata are in `references-verified.md`.
+
+
+## Addendum for preprint v1.4 (2026-12-07)
+
+The following entries were added for Appendix C and checked against the public primary artifact or paper page:
+
+| Key | Verification | Status |
+|---|---|---|
+| directenglish2026 | Public dataset repository, protocol `submission-protocol-v1.3.md`, per-run manifests and `direct-english-scores.json`; commit 37cbb74. The aggregate was independently recomputed from the four direct-run judge caches. | verified project artifact |
+| zheng2023judging | [arXiv:2306.05685](https://arxiv.org/html/2306.05685), title, author list, year and NeurIPS Datasets and Benchmarks venue; Sections 3.3–3.4 cover judge biases and position swapping. | verified primary paper |
+| liu2023geval | [arXiv:2303.16634](https://arxiv.org/html/2303.16634) and the EMNLP 2023 record; author list, title and year. Section 4 and Figure 2 report the LLM-generated-text preference relevant to Appendix C. | verified primary paper |

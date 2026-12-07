@@ -4,8 +4,9 @@
 
 | Что | Где |
 |---|---|
-| Актуальный препринт (PDF/HTML) | `manuscript/build/preprint-v3-draft.pdf`, `.html` |
-| Секции препринта | `manuscript/preprint-v3-{abstract,S1-S2,S3-design,S4-exploratory,S5-confirmatory,S6-discussion,appendix-B-images}.md` |
+| Актуальный препринт v1.4 (PDF/HTML) | `manuscript/build/preprint-v1.4.pdf`, `.html`; канонический draft также в `preprint-v3-draft.pdf`, `.html` |
+| Секции препринта | `manuscript/preprint-v3-{abstract,S1-S2,S3-design,S4-exploratory,S5-confirmatory,S6-discussion,appendix-B-images,appendix-C-direct-english}.md` |
+| Direct English Adaptive Data (v1.4) | `manuscript/preprint-v3-appendix-C-direct-english.md`, `figures/direct-english-four-runs.png`, `direct-english-scores.json` |
 | Сборщик препринта | `manuscript/build_preprint.py` |
 | Итоговая архитектура | `manuscript/outline/preprint-v3.md` |
 | Действующий основной план до IPIP‑5 | `input/ideas/text-vs-cohort-plan-v3.md` + отдельные поправки через v3.20 |
@@ -35,6 +36,7 @@
 | H16‑G на резерве IPIP‑5 | `input/ideas/text-vs-cohort-plan-v3.21.md` | `h16g_reserve.py` | `h16g-reserve.{json,md}` |
 | Внешний H16‑G на 100NP | `input/ideas/text-vs-cohort-plan-v3.22.md` | `h16g_100np.py`, `r5_scheduler.py` | `h16g-100np.{json,md}`, `h16g-100np-data-audit.json`, `h16g-100np-selftest.json` |
 | Картинки | `input/ideas/psychotype-images-design.md` | `prototypes/` | `prototypes/*.json`, `pretests/vlm-summary.json` |
+| Direct English Adaptive Data (four runs) | [Protocol v1.3](https://github.com/yafufig/adaption-psychometric-instruction-data/blob/main/protocol/submission-protocol-v1.3.md) | `figures/make_direct_english_figure.py` | `direct-english-scores.json` |
 
 `data-expansion/prepare.py` уровнем выше тоже закреплён в манифесте и не удаляется.
 

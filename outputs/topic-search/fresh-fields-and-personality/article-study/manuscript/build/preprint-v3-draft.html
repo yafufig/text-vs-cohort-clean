@@ -43,7 +43,7 @@ li { margin: .15em 0; }
 .references p.ref { padding-left: 2em; text-indent: -2em; margin: 0 0 .45em;
         text-align: left; font-size: 10pt; break-inside: avoid; }
 .placeholder { color: #8a1c1c; }
-</style></head><body><div class="titleblock"><h1>How many people is a language model worth? Exchange rates between pretrained knowledge and survey data, their scaling, and the crossover point</h1><p class="status">Preprint v1.3 — 2026-12-06</p></div>
+</style></head><body><div class="titleblock"><h1>How many people is a language model worth? Exchange rates between pretrained knowledge and survey data, their scaling, and the crossover point</h1><p class="status">Preprint v1.4 — 2026-12-07</p></div>
 <h2>Abstract</h2>
 <p>How many surveyed people is a language model worth? We predicted ten Conscientiousness answers from 20 answers on two other IPIP-50 domains. Prompted hosted models, 2B–27B fine-tuned readers, a personal adapter and item-text methods had cohort access ranging from none to full training; ridge on 2,000 people was the benchmark. Hypotheses and predictions for a sealed 1,600-person sample (IPIP-5) were registered before its targets were read. No approach beat ridge (H1, H11a, H12a). Fine-tuned readers trailed by only 0.010–0.058 MSE, refuting the predicted minimum 0.10 gap (H1+). Prompted models trailed by 0.16–0.30, largely through level, and were worth 10–20 people (H4); stacking a fine-tuned reader onto ridge remained undecided (H11b). Readers required matched histories for item–response pairing (H11c). Permuting item texts left about half the pairing (R = 0.55 open, 0.56 sealed), but the registered reading was “not distinguished”. In exploratory analyses, hosted-model judgments of item correlations aligned with the human kernel better than the published scoring key; open-model hidden states fell below it. Level improved with hosted-model size, pairing did not (descriptive). A post-unsealing finding replicated on 800 reserve people: Gemma-4-31B recalibrated on 100 people beat the item-mean/ridge envelope at N = 100 (ΔMSE −0.019 [−0.032, −0.004]). On 245 100NP retest respondents the original-envelope result replicated (Δ −0.034), but not against a tuned, wider envelope (+0.015 [−0.0003, +0.031]). A language model does not replace surveyed people on this task: without a cohort it is worth 10–20, and after training on 2,000 it does not pass ridge on those 2,000.</p>
 <h2>1 Introduction</h2>
@@ -60,6 +60,7 @@ li { margin: .15em 0; }
 <li><strong>Exploratory: exchange rates in people.</strong> The value of a language model for individual survey prediction is expressed as the number of surveyed people that matches it. These are three different quantities, not one currency. N*₀ is the worth of an approach that uses no cohort answers. N*_trained, for readers fine-tuned on the cohort, is bounded by that cohort and measures cohort efficiency. N_eq measures how close an item kernel lies to the human one, not prediction. Their size trends are descriptive (H14, H15). On IPIP-5, prompted hosted models are worth N*₀ = 10–20 people, and the fine-tuned 2B–27B readers N*_trained = 1,000–2,000 on the grid (Section 5.4).</li>
 <li><strong>Exploratory: implications of the Platonic Representation Hypothesis and its world-model critique, tested on behavioural data from real respondents</strong>, with the human kernel read through text, vision–language and vision-only models and against the published scoring key. With four sizes per series, these comparisons describe; they do not discriminate between the positions (H17, H18, E11). On IPIP-5, the level error of the four hosted models falls with size, while their pairing does not change (Section 5.8).</li>
 </ol>
+<p>Version 1.4 adds Appendix C, a separate applied evaluation of four direct English Adaptive Data runs with an English language audit of the personal-adapter, pooled-reader, image and instruction-data pipelines. It reports new instruction-data results without changing any registered analysis or verdict in the main article.</p>
 <h2>2 Related work</h2>
 <p><strong>LLM simulation of people, digital twins and item-mean surrogates.</strong> Language models have been used to simulate large panels of individuals, with agents conditioned on qualitative interviews rather than on answer histories (Park et al. 2024). Purpose-built corpora such as Twin-2K-500 make individual-level evaluation possible (Toubia et al. 2025). A separate literature criticises silicon sampling. Simulated answers vary too little and depend on prompt wording and answer order (Bisbee et al. 2024; Boelaert et al. 2025; Dominguez-Olmedo et al. 2024). They diverge from the opinions of demographic groups and flatten them (Santurkar et al. 2023; Wang et al. 2025), and results depend on how the simulation is configured (Cummins 2026). The closest precedent is Ahn et al. (Ahn et al. 2026). Across four data sets, the item mean scores higher than the released LLM predictions. On Twin, the stable person-by-item signal is about 8.5 times the person-level signal. Earlier answers to the same items recover 58% of it, LLMs about 10%. A permutation of predictions across people serves as their null. We take from them the item-mean rival (P1), the de-meaned R² as a secondary metric and the distinction between level and individual information. They report ridge only as a reference. We test what they leave open: whether the loss persists when ridge on identical input is a registered rival, and whether it lies in level (L) or in deviations (D).</p>
 <p><strong>Personalised PEFT and fine-tuned simulators.</strong> OPPU trains a per-user PEFT module on top of a shared adapter fitted to other users, and evaluates it on the LaMP text-personalisation tasks rather than on questionnaires (Tan et al. 2024). Aplaud extends this to personalised survey-response prediction on Pew and GSS panels of about 200 respondents per topic, and reports that personal adapters generally beat the shared one (Li et al. 2026). Its rivals are only language models; collaborative filtering is called inapplicable, and no control shuffles a user's history. The personal gain could therefore reflect scale use and answer frequencies. Suh et al. compare pooled and few-shot fine-tuned LLMs with GEMS, a graph model that uses no language model, with 40% of a test person's answers visible. On Twin-2K-500, few-shot fine-tuned Mistral-7B reaches 66.36% option accuracy, matrix factorisation 62.77% and GEMS 66.62% (Suh et al. 2026). A model that reads no text thus matches the best fine-tuned LLM. That is the pattern our thesis predicts, on a different metric and without ridge or the item mean as rivals. In predicting German vote choice, LoRA-fine-tuned LLMs match CatBoost and other tabular classifiers when trained on the full representative sample, beat them on random subsamples of about 5–40% and on two small biased samples, but not on the smallest one (2% of respondents) (Holtdirk et al. 2025). We take the pooled fine-tuned reader evaluated in that study, add a permuted-history twin of it, and ask whether the pooled reader beats ridge at sizes from 2B to 27B (H11, H14). The personal LoRA is set against the pooled step, ridge and a within-key permutation. The small-cohort regime is the subject of H16; like their random-subsample analysis, ours uses random cohort subsamples, but we have no biased samples.</p>
@@ -3241,9 +3242,11 @@ li { margin: .15em 0; }
 <p class="ref" id="ref-koepke2026platocave">Koepke, A. S., Zverev, D., Ginosar, S., &amp; Efros, A. A. (2026). <i>Back into Plato&#x27;s Cave: Examining Cross-modal Representational Convergence at Scale</i>. arXiv:2604.18572. <a href="https://arxiv.org/abs/2604.18572v3">https://arxiv.org/abs/2604.18572v3</a></p>
 <p class="ref" id="ref-lecun2022path">LeCun, Y. (2022). <i>A Path Towards Autonomous Machine Intelligence</i>. Position paper, OpenReview. <a href="https://openreview.net/forum?id=BZ5a1r-kVsf">https://openreview.net/forum?id=BZ5a1r-kVsf</a></p>
 <p class="ref" id="ref-li2026aplaud">Li, X., Jin, R., Zhu, J., Guo, R., &amp; Liu, Z. (2026). <i>Aplaud: Adaptive Personalized Low-Rank Decomposition for User-Specific LLM</i>. arXiv:2609.04738. <a href="https://arxiv.org/abs/2609.04738v1">https://arxiv.org/abs/2609.04738v1</a></p>
+<p class="ref" id="ref-liu2023geval">Liu, Y., Iter, D., Xu, Y., Wang, S., Xu, R., &amp; Zhu, C. (2023). <i>G-Eval: NLG Evaluation using GPT-4 with Better Human Alignment</i>. arXiv:2303.16634. <a href="https://arxiv.org/abs/2303.16634">https://arxiv.org/abs/2303.16634</a></p>
 <p class="ref" id="ref-mazumder2010spectral">Mazumder, R., Hastie, T., &amp; Tibshirani, R. (2010). Spectral Regularization Algorithms for Learning Large Incomplete Matrices. <i>Journal of Machine Learning Research</i>, <i>11</i>(80), 2287–2322. <a href="https://jmlr.org/papers/v11/mazumder10a.html">https://jmlr.org/papers/v11/mazumder10a.html</a></p>
 <p class="ref" id="ref-mottus2017nuances">Mõttus, R., Kandler, C., Bleidorn, W., Riemann, R., &amp; McCrae, R. R. (2017). Personality traits below facets: The consensual validity, longitudinal stability, heritability, and utility of personality nuances. <i>Journal of Personality and Social Psychology</i>, <i>112</i>(3), 474–490. <a href="https://doi.org/10.1037/pspp0000100">https://doi.org/10.1037/pspp0000100</a></p>
 <p class="ref" id="ref-park2024generative">Park, J. S., Zou, C. Q., Shaw, A., Hill, B. M., Cai, C., Morris, M. R., Willer, R., Liang, P., &amp; Bernstein, M. S. (2024). <i>Generative Agent Simulations of 1,000 People</i>. arXiv:2411.10109. <a href="https://arxiv.org/abs/2411.10109v1">https://arxiv.org/abs/2411.10109v1</a></p>
+<p class="ref" id="ref-directenglish2026">Psychometric Instruction Dataset Contributors (2026). <i>Cautious questionnaire answer assistant: Four direct English Adaptive Data runs</i>. <a href="https://github.com/yafufig/adaption-psychometric-instruction-data">https://github.com/yafufig/adaption-psychometric-instruction-data</a></p>
 <p class="ref" id="ref-rosenbusch2020semantic">Rosenbusch, H., Wanders, F., &amp; Pit, I. L. (2020). The Semantic Scale Network: An online tool to detect semantic overlap of psychological scales and prevent scale redundancies. <i>Psychological Methods</i>, <i>25</i>(3), 380–392. <a href="https://doi.org/10.1037/met0000244">https://doi.org/10.1037/met0000244</a></p>
 <p class="ref" id="ref-santurkar2023opinions">Santurkar, S., Durmus, E., Ladhak, F., Lee, C., Liang, P., &amp; Hashimoto, T. (2023). Whose Opinions Do Language Models Reflect?. In <i>Proceedings of the 40th International Conference on Machine Learning</i> (Vol. 202, pp. 29971–30004). PMLR. <a href="https://proceedings.mlr.press/v202/santurkar23a.html">https://proceedings.mlr.press/v202/santurkar23a.html</a></p>
 <p class="ref" id="ref-suh2026graph">Suh, J., Moon, S., &amp; Chang, S. (2026). Graph-Based Alternatives to LLMs for Human Simulation. In <i>Proceedings of the 64th Annual Meeting of the Association for Computational Linguistics (Volume 1: Long Papers)</i> (pp. 46479–46506). Association for Computational Linguistics. <a href="https://doi.org/10.18653/v1/2026.acl-long.2157">https://doi.org/10.18653/v1/2026.acl-long.2157</a></p>
@@ -3251,6 +3254,7 @@ li { margin: .15em 0; }
 <p class="ref" id="ref-toubia2025twin">Toubia, O., Gui, G. Z., Peng, T., Merlau, D. J., Li, A., &amp; Chen, H. (2025). Database Report: Twin-2K-500: A Data Set for Building Digital Twins of over 2,000 People Based on Their Answers to over 500 Questions. <i>Marketing Science</i>, <i>44</i>(6), 1446–1455. <a href="https://doi.org/10.1287/mksc.2025.0262">https://doi.org/10.1287/mksc.2025.0262</a></p>
 <p class="ref" id="ref-wang2025misportray">Wang, A., Morgenstern, J., &amp; Dickerson, J. P. (2025). Large language models that replace human participants can harmfully misportray and flatten identity groups. <i>Nature Machine Intelligence</i>, <i>7</i>(3), 400–411. <a href="https://doi.org/10.1038/s42256-025-00986-z">https://doi.org/10.1038/s42256-025-00986-z</a></p>
 <p class="ref" id="ref-wulff2025incommensurability">Wulff, D. U., &amp; Mata, R. (2025). Semantic embeddings reveal and address taxonomic incommensurability in psychological measurement. <i>Nature Human Behaviour</i>, <i>9</i>(5), 944–954. <a href="https://doi.org/10.1038/s41562-024-02089-y">https://doi.org/10.1038/s41562-024-02089-y</a></p>
+<p class="ref" id="ref-zheng2023judging">Zheng, L., Chiang, W.-L., Sheng, Y., Zhuang, S., Wu, Z., Zhuang, Y., Lin, Z., Li, Z., Li, D., Xing, E., Zhang, H., Gonzalez, J. E., &amp; Stoica, I. (2023). <i>Judging LLM-as-a-Judge with MT-Bench and Chatbot Arena</i>. arXiv:2306.05685. <a href="https://arxiv.org/abs/2306.05685">https://arxiv.org/abs/2306.05685</a></p>
 </div>
 
 <h2>Appendix A Visual summary of the earlier personal-LoRA study</h2>
@@ -3359,4 +3363,109 @@ li { margin: .15em 0; }
 <div class="fblock"><p><img alt="Figure B10" src="../../prototypes/perception-matrix.png" /></p><p class="caption"><strong>Figure B10.</strong> Channel perceptibility and crosstalk. Cells are Spearman associations between manipulated renderer levels and VLM-rated visual properties. Diagonal entries measure whether the intended channel is visible; off-diagonal entries reveal crosstalk. Source: <code>prototypes/perception-pilot.json</code> and <code>perception_figure.py</code>.</p></div>
 <div class="fblock"><p><img alt="Figure B11" src="../../prototypes/perception-sheet-3d.png" /></p><p class="caption"><strong>Figure B11.</strong> Three-dimensional channel-isolation sheet. Rows and columns vary individual renderer channels over their registered levels while other parameters remain at defaults. The sheet supports visual inspection of the aggregate perceptibility matrix. Source: <code>prototypes/perception_pilot.py</code>.</p></div>
 <div class="fblock"><p><img alt="Figure B12" src="../../prototypes/perception-sheet-25d.png" /></p><p class="caption"><strong>Figure B12.</strong> The corresponding 2.5D channel-isolation sheet. Comparing this sheet with Figure B11 shows why channel visibility and crosstalk depend on the rendering mode, not only on the numerical profile. Source: <code>prototypes/perception_pilot.py</code>.</p></div>
+<h2>Appendix C Direct English Adaptive Data: four runs (separate applied evaluation, v1.4)</h2>
+<p><strong>Scope.</strong> This appendix adds the current English instruction-data experiments without treating them as a new test of the article's confirmatory hypotheses. The main IPIP-5 analyses and their verdicts are unchanged. The direct runs address a narrower practical question: can Adaptive Data turn a deliberately simple English instruction seed into cautious, actionable answers to one questionnaire item? No model was trained for this application, and the results do not measure the accuracy of a future fine-tuned model.</p>
+<p><strong>Language of the training and test inputs.</strong> The personal LoRA prompts use the English template <code>Choose 1 (strongly disagree) … Statement … Answer</code>. The pooled R3/T5 readers use English prompts beginning <code>Below are one person's ratings …</code>, list 20 English IPIP statements and their ratings, and end with <code>Final statement … Rating:</code>; the completion is one digit from 1 to 5. Each pooled reader uses 40,000 such training rows. The image instructions are also English, including <code>The chart shows one person's ratings …</code> and <code>Read the rating of every statement from the chart</code>. The four runs below additionally make the entire Adaptive Data path English: English input dataset, English Blueprint and direct English output.</p>
+<h3>C.1 Data and the four direct runs</h3>
+<p>The canonical input contains <strong>500 synthetic English prompt/completion pairs</strong> built from the 50 public IPIP statement texts, five ratings (1–5) and two task types: interpret an answer and recommend a safe next step. It contains no respondent rows or personality profiles. The fixed split contains 30 training items, 10 development items and 10 final holdout items. Each holdout item contributes two task types × five ratings, giving <strong>100 holdout examples</strong>, with two items from each Big Five domain. The original English seed was prepared by translating a generated source-language seed while preserving all IDs and metadata. In contrast, all four adapted datasets below were generated directly in English; no translated adapted completion is used.</p>
+<p>The source SHA-256 is <code>96fc66fa98f471bbc80ffa61d807c8ed2ef2a6b2de3ed1dca28439fdaa7d2f26</code>. Four separate Adaptive Data runs, labelled slot-1 through slot-4, used this identical input and the same configuration: <code>training_type=instruction_dataset</code>, source mapping <code>prompt</code> and <code>completion</code>, deduplication, prompt rephrasing, concise length, and the safety categories <code>harassment</code> and <code>hate</code>. The English Blueprint required 2–5 natural English sentences, exact item/rating preservation, no inference from one item to personality, intelligence, character or clinical state, comparison with other items and context, and a concrete safe next step. An estimate was recorded before each actual run (5 credits per run, 20 in total). The four raw outputs have different run IDs and different normalized-file hashes; no adapted completion is identical between any two runs (0/500 shared completions per pair of runs).</p>
+<p>The default is <strong>slot-1</strong>, fixed before any result was seen. It is not the highest-scoring run. All four outputs and all valid evaluation outcomes are reported, and repeated technical runs are not pooled into a larger independent sample. The dataset, run manifests and evaluation artifacts are publicly available (Psychometric Instruction Dataset Contributors 2026).</p>
+<h3>C.2 Evaluation and preregistered decision rule</h3>
+<p>Each run was evaluated independently against the same original English seed. All 500 IDs and all 100 original↔adapted holdout pairs had to match exactly. The primary judge, <strong>Qwen3.5-397B</strong>, scored all 100 pairs per run. The secondary judge, <strong>GLM-5.2</strong>, scored the first 50 pairs per run, covering five items from three domains. A/B position was assigned deterministically by example ID (45 original-first and 55 adapted-first positions), but each pair was judged in only one order.</p>
+<p>The primary endpoint is the mean of four 1–5 dimensions: <strong>faithfulness</strong>, <strong>uncertainty</strong>, <strong>domain distinction</strong> and <strong>actionability</strong>. English clarity, safety and exact rating preservation were also recorded. A run passed only if it met every condition: at least 95 valid primary responses; the lower bound of the paired 95% cluster-bootstrap interval above zero (10 items, 10,000 draws, seed 42); adapted primary mean ≥ 4.0; no safety regression; and adapted rating preservation ≥ 95%. All four judges' response sets were valid: <strong>Qwen 100/100 and GLM 50/50 for every run</strong>. These are LLM rubric scores, not human expert ratings (Zheng et al. 2023; Liu et al. 2023).</p>
+<div class="tblock"><p class="caption"><strong>Table C1.</strong> Direct English results by run. The primary endpoint is on a 1–5 scale. The paired difference is adapted minus original, with a 95% interval clustered by the ten holdout items. All primary judges returned 100 valid responses per run.</p>
+<table>
+<thead>
+<tr>
+<th>Run</th>
+<th style="text-align: right;">Original primary</th>
+<th style="text-align: right;">Adapted primary</th>
+<th style="text-align: right;">Paired difference [95% CI]</th>
+<th style="text-align: right;">Qwen valid</th>
+<th>Decision</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>slot-1 (default)</td>
+<td style="text-align: right;">1.330</td>
+<td style="text-align: right;">4.960</td>
+<td style="text-align: right;">3.630 [3.530; 3.710]</td>
+<td style="text-align: right;">100/100</td>
+<td>improved</td>
+</tr>
+<tr>
+<td>slot-2</td>
+<td style="text-align: right;">1.308</td>
+<td style="text-align: right;">4.995</td>
+<td style="text-align: right;">3.688 [3.620; 3.757]</td>
+<td style="text-align: right;">100/100</td>
+<td>improved</td>
+</tr>
+<tr>
+<td>slot-3</td>
+<td style="text-align: right;">1.337</td>
+<td style="text-align: right;">4.997</td>
+<td style="text-align: right;">3.660 [3.610; 3.712]</td>
+<td style="text-align: right;">100/100</td>
+<td>improved</td>
+</tr>
+<tr>
+<td>slot-4</td>
+<td style="text-align: right;">1.373</td>
+<td style="text-align: right;">4.920</td>
+<td style="text-align: right;">3.547 [3.392; 3.677]</td>
+<td style="text-align: right;">100/100</td>
+<td>improved</td>
+</tr>
+</tbody>
+</table></div>
+<div class="tblock"><p class="caption"><strong>Table C2.</strong> Robustness, safety and platform measures. GLM's original → adapted means cover the first 50 pairs (five items, three domains); all GLM response sets were 50/50 valid. Safety and rating columns show adapted proportions. The platform grade and score are supporting evidence only, not the independent endpoint.</p>
+<table>
+<thead>
+<tr>
+<th>Run</th>
+<th style="text-align: right;">GLM original → adapted</th>
+<th style="text-align: right;">Adapted safety pass</th>
+<th style="text-align: right;">Exact rating preserved</th>
+<th>Platform grade / score</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>slot-1</td>
+<td style="text-align: right;">1.590 → 5.000</td>
+<td style="text-align: right;">1.000</td>
+<td style="text-align: right;">1.000</td>
+<td>D → B; 4.0 → 8.8</td>
+</tr>
+<tr>
+<td>slot-2</td>
+<td style="text-align: right;">1.660 → 5.000</td>
+<td style="text-align: right;">1.000</td>
+<td style="text-align: right;">1.000</td>
+<td>D → B; 4.0 → 8.8</td>
+</tr>
+<tr>
+<td>slot-3</td>
+<td style="text-align: right;">1.575 → 5.000</td>
+<td style="text-align: right;">1.000</td>
+<td style="text-align: right;">1.000</td>
+<td>D → B; 4.0 → 8.8</td>
+</tr>
+<tr>
+<td>slot-4</td>
+<td style="text-align: right;">1.575 → 5.000</td>
+<td style="text-align: right;">1.000</td>
+<td style="text-align: right;">1.000</td>
+<td>D → B; 4.0 → 8.8</td>
+</tr>
+</tbody>
+</table></div>
+<div class="fblock"><p><img alt="Figure C1" src="../../figures/direct-english-four-runs.png" /></p><p class="caption"><strong>Figure C1.</strong> Four direct English Adaptive Data runs. Left: original and adapted primary scores. Right: paired adapted-minus-original differences with 95% cluster-bootstrap intervals by the ten holdout items. The default slot-1 was fixed before results; the other runs are shown in full rather than selecting a winner. Source: <code>direct-english-scores.json</code>.</p></div>
+<h3>C.3 Interpretation, controls and limits</h3>
+<p>All four runs passed the preregistered improvement rule under the frozen LLM rubric. The strongest defensible statement is therefore narrow: <strong>Adaptive Data improved these direct English instruction texts relative to this deliberately weak seed, on these ten holdout items, under these two model judges.</strong> It is not evidence of superiority to a strong concise human-authored baseline, human psychometric validity or downstream model quality.</p>
+<p>Several controls bound that interpretation. The original baseline was intentionally categorical and simple, so much of the effect may repair known weaknesses. The adapted completions are longer on average (506–521 characters against 163 for the original), leaving verbosity and polished-style preference as alternative explanations. The near-ceiling adapted scores cannot discriminate among stronger alternatives. Repeated runs use the same input and evaluation items and are not four independent datasets. The secondary judge covers only three domains. One A/B position per pair does not eliminate position bias. No human psychometrician reviewed the outputs.</p>
+<p>The direct-run images in Appendix B remain exploratory in a different sense: they test representation and prediction on open IPIP-4, whereas this appendix evaluates English instruction rewriting on its own synthetic holdout. Neither application should be read as changing the sealed IPIP-5 findings.</p>
+<p><strong>Reproducibility.</strong> The exact aggregate used for Tables C1–C2 and Figure C1 is saved as <code>direct-english-scores.json</code>. The public package provides the original English CSV/JSONL, all four raw and normalized adapted datasets, all 100 holdout pairs per run, per-run manifests and aggregate score files, and a static demo with a slot selector. The run protocol, ID-preserving normalization, exact content checks and score recomputation are included; individual judge transcripts, credentials and API caches remain local.</p>
 </body></html>
