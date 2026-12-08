@@ -1,5 +1,5 @@
 ---
-title: "Текст против когорты — поправка v3.22 (внешняя проверка H16‑G на 100NP)"
+title: "Text vs. Cohort — Amendment v3.22 (External Validation of H16‑G on 100NP)"
 type: plan-amendment
 created: 2026-12-06
 status: pre-registered-before-new-model-calls
@@ -11,67 +11,68 @@ ipip5_targets_seen: true
 100np_gemma_predictions_seen: false
 100np_h16_analysis_seen: false
 ---
+<!-- English translation (machine-assisted, numbers and code checked against the source) of the Russian original in originals-ru/. The original is the registered text. -->
 
-# Поправка v3.22
+# Amendment v3.22
 
-**Основание.** H16‑G подтверждена на резерве IPIP‑5, но это та же лотерея и тот же инструмент. До вызовов Gemma на 100NP и до расчёта каких‑либо её результатов фиксируем перенос ровно одной находки на другой инструмент и повторную сессию. Модель, первичный размер когорты и направление эффекта выбраны только по IPIP‑5. Данные 100NP и результаты прежней персональной LoRA на них уже открыты; поэтому это **внешняя проверка переноса с заранее зафиксированным анализом**, а не запечатанное подтверждение и не независимое проспективное исследование всего протокола.
+**Rationale.** H16‑G is confirmed on the IPIP‑5 reserve, but this is the same lottery and the same instrument. Prior to Gemma calls on 100NP and prior to calculating any of its results, we fix the transfer of exactly one finding to another instrument and a repeated session. The model, primary cohort size, and direction of effect are selected solely based on IPIP‑5. The 100NP data and results of the previous personal LoRA on them are already open; therefore, this is an **external validation of transfer with a pre-fixed analysis**, not a sealed confirmation nor an independent prospective study of the entire protocol.
 
-## Данные и единица наблюдения
+## Data and Unit of Observation
 
-- Источник: `work/adapter-evidence/100np.RData`, SHA‑256 `c52a8b3e8c190dd1aafb79b32e919e348315f60aeba790d16e0d1b42da22786e`.
-- Загрузчик без изменений: `adapter_identity_100np.load_cohort`. Все 416 известных участников HEXACO исключены до разбиения; связь волн проверена по 2 496 оценкам в каждой волне.
-- Полные анкеты: **188 обучающих и 245 тестовых людей**. Единица анализа и бутстрэпа — **человек**, не пункт и не история. Две истории усредняются внутри человека.
-- Вход T1: истории E+A (25 пунктов) и N+O (15 пунктов), средние две категории исходной шкалы объединены, как в замороженном загрузчике. Цель: 10 пунктов C на T2, линейно приведённых к диапазону 1–5. Набор пунктов и направления определяет прежний загрузчик только по обучающим людям; нового выбора по тесту нет.
+- Source: `work/adapter-evidence/100np.RData`, SHA‑256 `c52a8b3e8c190dd1aafb79b32e919e348315f60aeba790d16e0d1b42da22786e`.
+- Loader unchanged: `adapter_identity_100np.load_cohort`. All 416 known HEXACO participants are excluded prior to splitting; wave linkage is verified across 2,496 ratings in each wave.
+- Complete questionnaires: **188 training people and 245 test people**. The unit of analysis and bootstrapping is the **person**, not the item nor the history. Two histories are averaged within each person.
+- Input T1: E+A histories (25 items) and N+O (15 items), with the two middle categories of the original scale merged, as in the frozen loader. Target: 10 C items at T2, linearly scaled to the 1–5 range. The item set and directions are determined by the previous loader using only training people; there is no new selection based on the test set.
 
-## Модель и прогнозы
+## Model and Predictions
 
-- X: Adaption `gemma-4-31b-it`, R5 base, без дообучения и без когорты в промпте.
-- Промпт и JSON‑декодер R5 сохраняются; меняются только тексты пунктов и число пунктов истории, продиктованные загрузчиком 100NP. Temperature 0, seed 0, reasoning `none`, `store=false`, не более 1 500 токенов; невалидный ответ повторяется с seed 1 и 2.
-- Тест: real для обеих историй, четыре перестановки внутри домена × направления на историю и no-history. Обучающие люди: real для обеих историй, нужные калибровке. Перестановки: `default_rng(1974)`, одна генерация на весь соответствующий блок, чтобы результат не зависел от деления очереди.
-- Всего не более **3 071 вызова**: 2 695 на тесте и 376 на обучающих. Другие модели, промпты и размеры когорты не перебираются.
-- Технический допуск до анализа: записи для всех 245 тестовых и 188 обучающих людей и не менее 95 % валидных ответов среди всех присутствующих вызовов. Иначе H16‑G‑100NP = «не проверено». Невалидные прогнозы заменяются средним пункта по всем 188 обучающим людям; их число сохраняется.
+- X: Adaption `gemma-4-31b-it`, R5 base, without fine-tuning and without cohort in the prompt.
+- The R5 prompt and JSON decoder are preserved; only the item texts and the number of history items, dictated by the 100NP loader, change. Temperature 0, seed 0, reasoning `none`, `store=false`, no more than 1,500 tokens; an invalid response is repeated with seed 1 and 2.
+- Test: real for both histories, four permutations within domain × direction to history and no-history. Training people: real for both histories, required for calibration. Permutations: `default_rng(1974)`, one generation for the entire corresponding block so that the result does not depend on queue division.
+- Total no more than **3,071 calls**: 2,695 on the test and 376 on the training. Other models, prompts, and cohort sizes are not enumerated.
+- Technical gate before analysis: records for all 245 test and 188 training people and at least 95 % valid responses among all present calls. Otherwise H16‑G‑100NP = "not tested". Invalid predictions are replaced by the item mean across all 188 training people; their count is preserved.
 
-## Первичная гипотеза H16‑G‑100NP
+## Primary hypothesis H16‑G‑100NP
 
-Гибрид Gemma‑4‑31B‑cal₁₀₀ точнее огибающей когорты min(P1₁₀₀, P4₁₀₀) на новых для модели людях 100NP.
+The hybrid Gemma‑4‑31B‑cal₁₀₀ is more accurate than the cohort envelope min(P1₁₀₀, P4₁₀₀) on people from 100NP who are new to the model.
 
-- Калибровка X: отдельно для каждой истории и целевого пункта, `a + bX`; наклон OLS сжимается как `b = 1 + (b_OLS − 1)·N/(N+20)`, перехват `a = mean(y) − b·mean(X)`; при N ≤ 2 только сдвиг. Формулы — `adapter_identity_confirm5.xcal_fit` без изменений.
-- Для калибровки: 200 подвыборок по N человек без возвращения из 188 обучающих, `default_rng(6061)`, сетка `(2, 5, 10, 20, 50, 100)`; N = 200 невозможен и не используется.
-- Для когорты: независимые 200 подвыборок того же N из 188 обучающих, `default_rng(6060)`. P1 — среднее пункта; P4 — стандартизованный ridge α = 30, только при N ≥ 21; ниже порога огибающая содержит P1. Как и в H16/H16‑G, одинаковый N не означает тождественный состав двух независимых подвыборок.
-- Для каждой подвыборки MSE сначала усредняется по 10 пунктам и двум историям внутри человека. Основная статистика: `Δ_N = median_s MSE(X‑cal_N) − median_s MSE(envelope_N)`. Дополнительно сохраняется среднее по подвыборкам.
-- 95 % интервал: 1 000 бутстрэпов людей (`default_rng(42)`, первые 1 000 из 10 000) × независимый бутстрэп двух наборов подвыборок (`default_rng(6062)`), с пересчётом огибающей в каждом draw, как `h16_delta`.
+- Calibration X: separately for each history and target item, `a + bX`; the OLS slope is shrunk as `b = 1 + (b_OLS − 1)·N/(N+20)`, intercept `a = mean(y) − b·mean(X)`; for N ≤ 2 only a shift. Formulas — `adapter_identity_confirm5.xcal_fit` without changes.
+- For calibration: 200 subsamples of N people without replacement from the 188 training, `default_rng(6061)`, grid `(2, 5, 10, 20, 50, 100)`; N = 200 is impossible and not used.
+- For the cohort: independent 200 subsamples of the same N from the 188 training, `default_rng(6060)`. P1 — item mean; P4 — standardized ridge α = 30, only for N ≥ 21; below the threshold the envelope contains P1. As in H16/H16‑G, identical N does not mean identical composition of the two independent subsamples.
+- For each subsample, MSE is first averaged over 10 items and two histories within a person. Primary statistic: `Δ_N = median_s MSE(X‑cal_N) − median_s MSE(envelope_N)`. Additionally, the mean over subsamples is saved.
+- 95 % CI: 1,000 people bootstraps (`default_rng(42)`, first 1,000 out of 10,000) × independent bootstrap of the two sets of subsamples (`default_rng(6062)`), with recalculation of the envelope in each draw, as `h16_delta`.
 
-**Единственное первичное решение, N = 100, без поправки на множественность:**
+**Sole primary decision, N = 100, without correction for multiplicity:**
 
-- подтверждена — верхняя граница 95 % интервала Δ₁₀₀ < 0;
-- опровержена — нижняя граница > 0;
-- иначе — недостаточная точность.
+- confirmed — upper bound of the 95 % CI Δ₁₀₀ < 0;
+- refuted — lower bound > 0;
+- otherwise — insufficient precision.
 
-Прогноз автора: Δ₁₀₀ < 0, но эффект может быть меньше, чем на IPIP‑5. Любой исход вносится в статью; первичная метрика, модель и N после вызовов не меняются.
+Author's forecast: Δ₁₀₀ < 0, but the effect may be smaller than on IPIP‑5. Any outcome is included in the article; the primary metric, model, and N after calls are not changed.
 
-## Заранее обязательная чувствительность к сильному сопернику
+## Pre-registered mandatory sensitivity to a strong competitor
 
-Главная альтернатива: выигрыш H16‑G объясняется слабым, заранее недорегулированным P4. Поэтому до результатов фиксируется вторичная чувствительность **S‑wide₁₀₀**:
+Main alternative: the H16‑G gain is explained by a weak, pre-underregularized P4. Therefore, before results, secondary sensitivity **S‑wide₁₀₀** is fixed:
 
-- на тех же 200 когортных подвыборках N = 100 (`seed 6060`) огибающая расширяется до `min(P1, P2, P3, P4, P4‑CV)`;
-- P2 — ridge по доменным баллам, P3 — факторная модель с пятью факторами и `random_state=0`, как R7/подтверждающий анализ;
-- P4‑CV — стандартизованный ridge, α выбирается **внутри каждой подвыборки** пятикратной CV (`KFold(5, shuffle=True, random_state=0)`) из `(1, 3, 10, 30, 100, 300, 1000, 3000)`;
-- используется тот же X‑cal₁₀₀, люди и бутстрэп; огибающая пересчитывается в каждом draw.
+- on the same 200 cohort subsamples N = 100 (`seed 6060`) the envelope expands to `min(P1, P2, P3, P4, P4‑CV)`;
+- P2 — ridge on domain scores, P3 — factor model with five factors and `random_state=0`, as R7/confirmatory analysis;
+- P4‑CV — standardized ridge, α is selected **within each subsample** by five-fold CV (`KFold(5, shuffle=True, random_state=0)`) from `(1, 3, 10, 30, 100, 300, 1000, 3000)`;
+- the same X‑cal₁₀₀, people, and bootstrap are used; the envelope is recalculated in each draw.
 
-S‑wide не заменяет первичный вердикт. Если его интервал не лежит ниже нуля, вывод формулируется только как превосходство над исходной огибающей P1/P4, а не над настроенной регрессией. Числа S‑wide обязательны независимо от знака.
+S‑wide does not replace the primary verdict. If its interval does not lie below zero, the conclusion is formulated only as superiority over the original envelope P1/P4, not over the tuned regression. S‑wide numbers are mandatory regardless of sign.
 
-## Вторичные описательные результаты
+## Secondary descriptive results
 
-Δ для N = 2, 5, 10, 20, 50; MSE Gemma без калибровки и её парная разница с P1 и P4, обученными на всех 188 людях; 95 % парный бутстрэп людей. Перестановки и no-history собираются для контроля и возможного описания привязки, но никакой новый критерий по ним не вводится после результата.
+Δ for N = 2, 5, 10, 20, 50; MSE Gemma without calibration and its paired difference with P1 and P4 trained on all 188 people; 95 % paired bootstrap of people. Permutations and no-history are collected for control and possible description of pairing, but no new criterion based on them is introduced after the result.
 
-## Порядок фиксации
+## Fixation order
 
-1. Эта поправка — до вызовов API. Допускается читать структуру, тексты пунктов и прежний загрузчик, но не получать прогнозы Gemma на 100NP и не считать H16.
-2. `r5_scheduler --dry-run` проверяет число заданий и тексты без API.
-3. После сбора — технический допуск и манифест с SHA‑256 кэшей, массивов и кода. Манифест фиксируется в git до запуска анализа.
-4. Самопроверки механики выполняются на синтетических данных и/или уже открытом IPIP‑5; затем один основной анализ 100NP. Любое отклонение записывается отдельно.
-5. Результат добавляется отдельным подразделом после H16‑G с явной пометкой: другой инструмент и ретест, но уже открытый корпус; 245 независимых тестовых людей; никакого расширения вывода на все опросники.
+1. This amendment is before API calls. Reading the structure, item texts, and the previous loader is allowed, but obtaining Gemma forecasts on 100NP and calculating H16 is not.
+2. `r5_scheduler --dry-run` checks the number of tasks and texts without API.
+3. After collection — technical approval and a manifest with SHA‑256 hashes of caches, arrays, and code. The manifest is fixed in git before running the analysis.
+4. Mechanics self-checks are performed on synthetic data and/or already open IPIP‑5; then one main 100NP analysis. Any deviation is recorded separately.
+5. The result is added as a separate subsection after H16‑G with an explicit note: different instrument and retest, but already open corpus; 245 independent test people; no extension of the conclusion to all questionnaires.
 
-## Бюджет
+## Budget
 
-Только Adaption, не более 3 071 вызова Gemma‑4‑31B по уже данному пользователем поручению использовать платные прогоны. GPU и новое обучение не требуются.
+Only Adaption, no more than 3,071 Gemma‑4‑31B calls per the user's prior instruction to use paid runs. GPU and new training are not required.

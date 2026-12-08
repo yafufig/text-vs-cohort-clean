@@ -1,24 +1,25 @@
 ---
-title: "E11f — допущения «ключа Платона» для людей (код; реальные данные ещё не получены)"
+title: "E11f — assumptions of "Plato's key" for people (code; real data not yet obtained)"
 type: synthesis
 status: draft
 author: llm
 created: 2026-12-05
 sources: ["e11f_platos_key.py", "e11f_text_states_gpu.py", "input/ideas/text-vs-cohort-plan-v3.15.md"]
 ---
+<!-- English translation (machine-assisted, numbers and code checked against the source) of the Russian original in originals-ru/. The original is the registered text. -->
 
-# Допущения E11f (проверено только на подставных данных)
+# E11f Assumptions (tested only on dummy data)
 
-| Проверка | Ожидание | Получено (подставные данные / крошечные модели) | Итог |
+| Check | Expectation | Obtained (dummy data / tiny models) | Result |
 |---|---|---|---|
-| Диагональ матрицы: ключ R→R = тождество, доля = 1 | |доля − 1| ≈ 0 | 8·10⁻¹⁵ (C), 3·10⁻¹⁶ (история) | да |
-| Нулевой донор (шум без сигнала людей) → доля ≈ 0 | ≈ 0 | 0,00 (C, последний слой) | да |
-| Ключ на перемешанном соответствии людей подгонки | доля ≤ 0 | −0,13 … −0,06 | да |
-| Получатель без сигнала: знаменатель (MSE_P1 − MSE_свой) ≈ 0 | доля не определена | доля 10⁴, ИИ содержит 0 → помечено «н/о» | да (флаг работает) |
-| PCA «до 256» при 200 людях подгонки | k = min(256, ранг) | k = 199 (ранг центрированной матрицы ≤ 199) | учтено; ключ оценивается по 200 точкам в 199 измерениях — риск переподгонки (смотри key_resid_fit против key_resid_eval, чувствительность k = 64, 16) |
-| Адаптер с нулевыми lora_B | ошибка, файл не пишется | RuntimeError, npz нет | да |
-| Адаптер с ключами `.language_model.` | загрузчик AutoModelForImageTextToText | так и выбран; sum|lora_B| = 68,0 > 0 | да |
-| Текстовые состояния e11f = e11e для одной модели | совпадают | на машине: сверка e11f‑Qwen3.5‑9B с e11e‑Qwen3.5‑9B (раздел checks) | не проверено (нет torchvision локально; проверяется на реальных данных) |
-| Независимость единиц | люди независимы | одна случайная перестановка архива IPIP | принимается по построению |
+| Matrix diagonal: key R→R = identity, share = 1 | |share − 1| ≈ 0 | 8·10⁻¹⁵ (C), 3·10⁻¹⁶ (history) | confirmed |
+| Zero donor (noise without people signal) → share ≈ 0 | ≈ 0 | 0.00 (C, last layer) | confirmed |
+| Key on shuffled correspondence of fitting people | share ≤ 0 | −0.13 … −0.06 | confirmed |
+| Recipient without signal: denominator (MSE_P1 − MSE_own) ≈ 0 | share undefined | share 10⁴, CI contains 0 → marked "n/a" | confirmed (flag works) |
+| PCA "up to 256" with 200 fitting people | k = min(256, rank) | k = 199 (rank of centered matrix ≤ 199) | accounted for; key estimated on 200 points in 199 dimensions — risk of overfitting (see key_resid_fit vs key_resid_eval, sensitivity k = 64, 16) |
+| Adapter with zero lora_B | error, file not written | RuntimeError, no npz | confirmed |
+| Adapter with keys `.language_model.` | loader AutoModelForImageTextToText | chosen as such; sum|lora_B| = 68.0 > 0 | confirmed |
+| Text states e11f = e11e for one model | match | on machine: comparison e11f‑Qwen3.5‑9B with e11e‑Qwen3.5‑9B (section checks) | not tested (no torchvision locally; tested on real data) |
+| Independence of units | people independent | one random permutation of IPIP archive | accepted by construction |
 
-Не проверено кодом: нормальность не требуется (бутстрэп людей); доля — отношение, при малом знаменателе неустойчива — поэтому доля группы считается как объединённое отношение сумм, а по 20 разбиениям выводится медиана.
+Not tested by code: normality not required (people bootstrap); share is a ratio, unstable with small denominator — therefore group share is calculated as a combined ratio of sums, and median is derived over 20 splits.

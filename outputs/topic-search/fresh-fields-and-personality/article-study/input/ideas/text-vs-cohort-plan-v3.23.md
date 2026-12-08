@@ -1,23 +1,24 @@
 ---
-title: "Текст против когорты — поправка v3.23 (S-wide для H16-G на резерве IPIP-5 и на IPIP-5)"
+title: "Text versus cohort — amendment v3.23 (S-wide for H16-G on reserve IPIP-5 and on IPIP-5)"
 type: plan-amendment
 created: 2026-12-09
 status: post-hoc-sensitivity-rule-fixed-before-computation
 version: v3.23
 amends: "v3.21, v3.22"
 ---
+<!-- English translation (machine-assisted, numbers and code checked against the source) of the Russian original in originals-ru/. The original is the registered text. -->
 
-# Поправка v3.23
+# Amendment v3.23
 
-**Статус.** Чувствительность ПОСТФАКТУМ. Цели IPIP-5 и резерва открыты, результат H16-G (Δ100 = −0,0186) и разворот знака на 100NP против широкой огибающей (+0,0147) известны. Сама S-wide для H16-G на этих двух выборках до записи правила не считалась. Вердикт H16-G (v3.21) не меняется.
+**Status.** POST-HOC sensitivity. The targets for IPIP-5 and the reserve are open; the result for H16-G (Δ100 = −0.0186) and the sign reversal on 100NP against the wide envelope (+0.0147) are known. The S-wide itself for H16-G on these two samples was not calculated prior to recording the rule. The verdict for H16-G (v3.21) does not change.
 
-**Вопрос.** Держится ли выигрыш Gemma-cal_N, если огибающая когорты — min(P1, P2, P3, P4, P4-CV), как в S-wide v3.22?
+**Question.** Does the gain of Gemma-cal_N hold if the cohort envelope is min(P1, P2, P3, P4, P4-CV), as in S-wide v3.22?
 
-**Расчёт.** Прогнозы, калибровка, подвыборки (6060/6061) и бутстрэп людей × подвыборок (42/6062) — как в H16-G. P2, P3 и P4-CV (α пятикратной CV внутри подвыборки) — код v3.19 §2. Новых вызовов моделей нет.
+**Calculation.** Predictions, calibration, subsamples (6060/6061), and bootstrap of people × subsamples (42/6062) — as in H16-G. P2, P3, and P4-CV (α of five-fold CV within subsample) — code v3.19 §2. No new model calls.
 
-**Чтение.** Главное число — резерв (800 чел.), N = 100:
-- верхняя граница 95 % ИИ < 0 → «выигрыш держится и против настроенной огибающей»;
-- нижняя граница > 0 → «настроенная когорта лучше гибрида»;
-- иначе → «выигрыш против настроенной огибающей не установлен».
+**Interpretation.** The key number is the reserve (800 people), N = 100:
+- upper bound of 95 % CI < 0 → "the gain holds even against the tuned envelope";
+- lower bound > 0 → "the tuned cohort is better than the hybrid";
+- otherwise → "the gain against the tuned envelope is not established".
 
-N = 50 и 200 и выборка IPIP-5 (1 600 чел., на ней находка отобрана) — описательно. Все числа сообщаются при любом исходе; аннотация и выводы приводятся в соответствие с результатом.
+N = 50 and 200 and the IPIP-5 sample (1,600 people, on which the finding was selected) — descriptive. All numbers are reported regardless of outcome; the annotation and conclusions are aligned with the result.

@@ -1,24 +1,25 @@
 ---
-title: "E11 — проверка допущений платонического ядра пунктов (local)"
+title: "E11 — verification of assumptions of the platonic kernel of items (local)"
 type: synthesis
 status: draft
 author: llm
 created: 2026-12-05
 sources: ["e11_platonic_kernel.py", "e11-platonic-kernel.json", "input/ideas/text-vs-cohort-plan-v3.8.md"]
 ---
+<!-- English translation (machine-assisted, numbers and code checked against the source) of the Russian original in originals-ru/. The original is the registered text. -->
 
-# Проверка допущений (E11, подкоманда `local`)
+# Verification of assumptions (E11, subcommand `local`)
 
-| Проверка | Ожидание | Получено | Итог |
+| Verification | Expectation | Obtained | Result |
 |---|---|---|---|
-| A1: тексты пунктов load_ipip(offset 0) = load_ipip(offset 10800) = `work/t5/inputs.npz` | совпадают | совпадают (sha256 9d853b7f…) | да |
-| A1: sha256 `work/r7/emb-*.npy` = записи в adapter-identity-r7-ipip4.json | совпадают | nli и qwen совпадают | да |
-| A1: строки эмбеддингов идут в порядке load_ipip (доменная блочная структура против 1 000 перестановок) | z ≫ 0 | nli z = 5,8, qwen z = 16,6, p = 0,001 | да |
-| A2: IPIP‑4 (обучение) и IPIP‑1 (тест) не пересекаются | диапазоны [10800, 14400) и [0, 3600) одной перестановки | не пересекаются (по построению) | да |
-| A4: калибровка нуля mutual‑kNN | k/49 (0,061; 0,102; 0,204) | 0,061; 0,101; 0,203 | да |
-| K_people, K_ref: неопределённые корреляции | 0 | 0 / 0 | да |
-| CKA на |K_ref| (не обязательно PSD) | мин. собственное число ≥ 0 | 0,183 (K_ref: 0,217) | да, оба PSD |
-| A5: E11b, неопределённые r при N = 5 | — | в среднем 20,7 пар на подвыборку → 0; при N ≥ 10 — 0 | учтено (заменены на 0) |
-| A3: перцентильный бутстрэп людей | ИИ содержит точку | у потолка RSA/CKA точка выше ИИ: бутстрэп с повторами смещает сходство вниз | допущение нарушено для потолка: ИИ потолка только описательные |
+| A1: item texts load_ipip(offset 0) = load_ipip(offset 10800) = `work/t5/inputs.npz` | match | match (sha256 9d853b7f…) | yes |
+| A1: sha256 `work/r7/emb-*.npy` = records in adapter-identity-r7-ipip4.json | match | nli and qwen match | yes |
+| A1: embedding rows follow the order of load_ipip (domain block structure versus 1,000 permutations) | z ≫ 0 | nli z = 5.8, qwen z = 16.6, p = 0.001 | yes |
+| A2: IPIP‑4 (training people) and IPIP‑1 (test) do not overlap | ranges [10800, 14400) and [0, 3600) of one permutation | do not overlap (by construction) | yes |
+| A4: zero calibration of mutual‑kNN | k/49 (0.061; 0.102; 0.204) | 0.061; 0.101; 0.203 | yes |
+| K_people, K_ref: undefined correlations | 0 | 0 / 0 | yes |
+| CKA on |K_ref| (not necessarily PSD) | min. eigenvalue ≥ 0 | 0.183 (K_ref: 0.217) | yes, both PSD |
+| A5: E11b, undefined r at N = 5 | — | on average 20.7 pairs per subsample → 0; at N ≥ 10 — 0 | accounted for (replaced with 0) |
+| A3: percentile bootstrap of people | CI contains the point | at the RSA/CKA ceiling the point is above the CI: bootstrap with repeats shifts similarity downward | assumption violated for the ceiling: CI of the ceiling is only descriptive |
 
-Не проверено кодом: однородность популяции IPIP‑1 и IPIP‑4 (одна случайная перестановка одного архива — принимается по построению).
+Not tested by code: homogeneity of the IPIP‑1 and IPIP‑4 population (one random permutation of one archive — accepted by construction).

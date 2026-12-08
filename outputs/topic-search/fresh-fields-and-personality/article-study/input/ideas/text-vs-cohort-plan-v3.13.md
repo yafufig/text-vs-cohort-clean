@@ -1,5 +1,5 @@
 ---
-title: "Текст против когорты — поправка v3.13 (картинка человека как развилка PRH / Лекун: третий читатель I‑JEPA в E11e)"
+title: "Text vs. Cohort — Amendment v3.13 (Image of a Person as a PRH Fork / LeCun: Third Reader I‑JEPA in E11e)"
 type: plan-amendment
 created: 2026-12-05
 status: pre-registered
@@ -8,10 +8,11 @@ amends: "[[text-vs-cohort-plan-v3.9]] (E11e), [[text-vs-cohort-plan-v3.12]] (H17
 methodology: quantitative
 ipip5_seen: false
 ---
+<!-- English translation (machine-assisted, numbers and code checked against the source) of the Russian original in originals-ru/. The original is the registered text. -->
 
-# Поправка v3.13 (разведка, открытый IPIP‑4; записано до расчётов E11e)
+# Amendment v3.13 (exploration, open IPIP‑4; recorded before E11e calculations)
 
-- В E11e добавляется третий читатель картинки истории человека — **I‑JEPA** (Assran et al. 2023, CVPR; зрительная модель без языка, путь LeCun: предсказание в пространстве представлений; Dawid & LeCun 2024). Веса — открытый чекпойнт на HF (facebook/ijepa_vith14_1k или ближайший доступный; фиксируется в журнале до расчёта), признак — среднее патч‑токенов последнего слоя.
-- Три представления одной картинки/профиля одного человека: (1) текст → LLM; (2) картинка → мультимодальная LLM (Qwen3.5‑9B, gemma‑3‑4b; PRH: зрение, сведённое с языком); (3) картинка → I‑JEPA (зрение без языка).
-- **H18 (описательная).** Какое ядро людей (400×400) ближе к ядру реальных ответов (история; цель C): сравнение mutual‑kNN/RSA/CKA с бутстрэпом людей. Чтение: (3) ≥ (2) > (1) — картинка несёт то, что текст теряет (довод в пользу позиции LeCun); (1) ≈ (2) ≈ (3) с высоким взаимным сходством — сходимость (PRH); все низкие — канал не несёт структуры людей.
-- Прогноз автора: (1) ≈ (2) > (3) по сходству с ответами C; картинка без языка (I‑JEPA) хуже, потому что подписи пунктов несут смысл.
+- In E11e, a third reader of the image of a person's story is added — **I‑JEPA** (Assran et al. 2023, CVPR; visual model without language, LeCun path: prediction in representation space; Dawid & LeCun 2024). Weights — open checkpoint on HF (facebook/ijepa_vith14_1k or nearest available; fixed in the log before calculation), feature — mean of patch tokens of the last layer.
+- Three representations of one image/profile of one person: (1) text → LLM; (2) image → multimodal LLM (Qwen3.5‑9B, gemma‑3‑4b; PRH: vision merged with language); (3) image → I‑JEPA (vision without language).
+- **H18 (descriptive).** Which core of people (400×400) is closer to the core of real responses (story; goal C): comparison of mutual‑kNN/RSA/CKA with people bootstrapping. Reading: (3) ≥ (2) > (1) — image carries what text loses (argument in favor of LeCun's position); (1) ≈ (2) ≈ (3) with high mutual similarity — convergence (PRH); all low — channel does not carry structure of people.
+- Author's forecast: (1) ≈ (2) > (3) by similarity to responses C; image without language (I‑JEPA) is worse because item captions carry meaning.

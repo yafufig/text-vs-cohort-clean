@@ -1,77 +1,78 @@
-# T5. Сильный амортизированный адаптер: выдерживает ли вывод «привязка — подмножество ridge» класс моделей 7–9B?
+<!-- English translation (machine-assisted, numbers and code checked against the source) of the Russian original in originals-ru/. The original is the registered text. -->
+# T5. Strong amortized adapter: does the "pairing — subset of ridge" conclusion hold for the 7–9B model class?
 
-Версия 1.0, 2026‑12‑04. Фиксируется **до** создания датасетов и запусков на платформе и до любых прогнозов на IPIP‑5. Основание — план v3 (`input/ideas/text-vs-cohort-plan-v3.md`, §2, H11, задачи T5‑a…c) и спецификация E5 (`input/ideas/text-vs-cohort-experiments.md`).
+Version 1.0, 2026-12-04. Fixed **before** dataset creation and runs on the platform and before any forecasts on IPIP-5. Basis — plan v3 (`input/ideas/text-vs-cohort-plan-v3.md`, §2, H11, tasks T5-a…c) and specification E5 (`input/ideas/text-vs-cohort-experiments.md`).
 
-## Зачем
+## Why
 
-Рецензия gap (2026‑12‑04, §7) считает главным пробелом, что наш персональный адаптер — 0,6B с рецептом, выбранным при известном росте MSE. Это не тот класс моделей, о котором делают выводы OPPU, Aplaud и GEMS: у GEMS дообученная 7–8B на Twin обгоняет MF. T5 — та же постановка, что у R3 (общая модель читает историю человека в промпте), но на базе класса 7–9B.
+The gap review (2026-12-04, §7) considers the main gap that our personal adapter is 0.6B with a recipe selected given known MSE growth. This is not the model class about which OPPU, Aplaud, and GEMS make conclusions: in GEMS, a fine-tuned 7–8B on Twin outperforms MF. T5 is the same setup as R3 (a general model reads a person's history in the prompt), but based on the 7–9B class.
 
-**Заявка.** На новых людях IPIP‑50 общая LLM класса 9B, дообученная на тех же 2 000 обучающих людях, не точнее ridge на том же входе (H11a), ничего не добавляет к нему при стэкинге (H11b) и учит привязку «ответ ↔ пункт» из данных (H11c: T5 против T5‑perm).
+**Claim.** On new people from IPIP-50, a general 9B-class LLM fine-tuned on the same 2,000 training people is not more accurate than ridge on the same input (H11a), adds nothing to it when stacking (H11b), and learns the "response ↔ item" pairing from the data (H11c: T5 vs T5-perm).
 
-## Данные
+## Data
 
-- Обучение — 2 000 обучающих IPIP‑4 (offset 10 800).
-- Оценка — тестовые IPIP‑4 (разведка) и тестовые IPIP‑5 (подтверждение, прогнозы до вскрытия).
-- Истории E+A и ES+O, цель — 10 пунктов C.
+- Training — 2,000 training IPIP-4 (offset 10,800).
+- Evaluation — test IPIP-4 (exploration) and test IPIP-5 (confirmation, forecasts before unsealing).
+- Histories E+A and ES+O, target — 10 items C.
 
-## Варианты обучения
+## Training variants
 
-| Вариант | База | Истории в обучении | Слот | Роль |
+| Variant | Base | Histories in training | Slot | Role |
 |---|---|---|---|---|
-| **T5** | `Qwen/Qwen3.5-9B` | настоящие | 2 | подтверждающий |
-| **T5‑perm** | `Qwen/Qwen3.5-9B` | переставлены внутри домена и ключа, зерно 7070; цели те же | 3 | контроль H11c |
-| **T5‑rep** | `Qwen/Qwen3.5-9B` | настоящие (тот же CSV, что T5) | 2 | шум рецепта (зерна обучения нет) |
-| T5‑L | `Qwen/Qwen3.6-27B` | настоящие | 3 | вторичный, только если позволит бюджет и GPU для оценки |
+| **T5** | `Qwen/Qwen3.5-9B` | real | 2 | confirmation |
+| **T5‑perm** | `Qwen/Qwen3.5-9B` | permuted within domain and key, seed 7070; targets the same | 3 | control H11c |
+| **T5‑rep** | `Qwen/Qwen3.5-9B` | real (same CSV as T5) | 2 | recipe noise (no training seeds) |
+| T5‑L | `Qwen/Qwen3.6-27B` | real | 3 | secondary, only if budget and GPU for evaluation allow |
 
-## Строки и рецепт (как R3 v1.1, меняется только база)
+## Rows and recipe (as R3 v1.1, only base changes)
 
-- **Строки.** Одна строка на человека × историю × целевой пункт: 2 000 × 2 × 10 = 40 000.
-  - Промпт: инструкция R3, 20 утверждений истории с ответами в порядке кодбука, затем целевое утверждение; заканчивается на `Rating:`.
-  - Completion — одна цифра 1–5 без пробела.
-  - Шаблон — функция из `adapter_identity_r3.py`, без изменений.
-- **Рецепт:**
+- **Rows.** One row per person × history × target item: 2,000 × 2 × 10 = 40,000.
+  - Prompt: R3 instruction, 20 history statements with answers in codebook order, then the target statement; ends with `Rating:`.
+  - Completion — a single digit 1–5 without a space.
+  - Template — function from `adapter_identity_r3.py`, unchanged.
+- **Recipe:**
   - `training_type=lora`, `lora_r=16`, `lora_alpha=32`, `lora_dropout=0.05`, `lora_trainable_modules=all-linear`;
   - `n_epochs=2`, `learning_rate=1e-4`, `lr_scheduler_type=cosine`, `warmup_ratio=0.03`;
-  - `train_on_inputs=false`, `max_iterations=1`, без аугментации;
-  - `processing_mode="raw"`, маппинг `prompt`/`completion`.
+  - `train_on_inputs=false`, `max_iterations=1`, no augmentation;
+  - `processing_mode="raw"`, mapping `prompt`/`completion`.
 
-  Если платформа отклоняет параметр для этой базы, допустимое ближайшее значение записывается до запуска как поправка v1.1. Рецепт не подбирается.
-- **Почему рецепт R3, а не OPPU.** OPPU — персональный адаптер на человека, а на платформе это невозможно (не меньше 1 000 строк на запуск). Амортизированная версия в духе GEMS и Centaur — ближайший класс, который платформа обучает. Персональный рецепт OPPU проверяется отдельно на GPU (E6).
+If the platform rejects a parameter for this database, the nearest permissible value is recorded before launch as amendment v1.1. The recipe is not selected.
+- **Why recipe R3, and not OPPU.** OPPU is a personal adapter per person, but this is impossible on the platform (no fewer than 1,000 lines per launch). The amortized version in the spirit of GEMS and Centaur is the nearest class that the platform trains. The personal recipe OPPU is tested separately on GPU (E6).
 
-## До трат
+## Before expenditure
 
-1. `list_models` на слотах 2 и 3 подтверждает `Qwen/Qwen3.5-9B` с LoRA. Проверено 2026‑12‑04, проверяется повторно перед запуском.
-2. Записываются хэши CSV, `dataset_id`, `run_id`, запрошенный рецепт и фактический (`get`, `best_hyperparams`).
-3. Формат чтения проверяется до тестовых людей. Платформа не документирует шаблон SFT, а у R3 найдено `digit_mass ≈ 0`. Поэтому по правилу R3 v1.1 на 200 обучающих людях (зерно 4049) выбирается формат с наименьшей перекрёстной энтропией среди сырого текста с разделителями «пусто / пробел / перевод строки» и шаблона чата. **Технический допуск:** масса вероятности на цифрах 1–5 > 0,9 у обучающих и ≥ 95 % валидных прогнозов. Тестовые люди в выборе не участвуют.
+1. `list_models` on slots 2 and 3 confirms `Qwen/Qwen3.5-9B` with LoRA. Checked on 2026-12-04, rechecked before launch.
+2. CSV hashes, `dataset_id`, `run_id`, requested recipe, and actual recipe (`get`, `best_hyperparams`) are recorded.
+3. Reading format is checked before test people. The platform does not document the SFT template, and R3 was found to have `digit_mass ≈ 0`. Therefore, by rule R3 v1.1, on 200 training people (seed 4049), the format with the lowest cross-entropy is selected among raw text with separators "empty / space / newline" and the chat template. **Technical gate:** probability mass on digits 1–5 > 0.9 for training and ≥ 95% for valid predictions. Test people do not participate in the selection.
 
-## Оценка (локально, по скачанным весам)
+## Evaluation (locally, by downloaded weights)
 
-- Прогноз — ожидание по вероятностям цифр 1–5.
-- Условия: real и 4 перестановки внутри домена и ключа (зерно 1974, как у всех X) × 2 истории.
-- **Объём.** Тестовые IPIP‑4 и IPIP‑5 — по 1 600 человек. Правило остановки — первые 800 (план v2). Плюс обучающие IPIP‑4 для T5‑stack (5-кратный кросс-фит β_j) и масштаба `k` для C̃.
-- **Вычисления.** 9B в bf16 на CPU с 15 ГБ ОЗУ невыполнимо. Оценка ждёт GPU пользователя, кэш префикса истории.
-- **Срок.** Прогнозы T5 на IPIP‑5 сохраняются и хэшируются в `ipip5-manifest.json` до задачи 15. Если GPU не появится до запуска задачи 15, H11 получает вердикт «не проверена (платформа/GPU)», и это записывается в журнал **до** анализа.
+- Prediction is the expectation over probabilities of digits 1–5.
+- Conditions: real and 4 permutations within domain and key (seed 1974, as for all X) × 2 histories.
+- **Volume.** Test IPIP-4 and IPIP-5 — 1,600 people each. Stopping rule — first 800 (plan v2). Plus training IPIP-4 for T5-stack (5-fold cross-fit β_j) and scale `k` for C̃.
+- **Computation.** 9B in bf16 on CPU with 15 GB RAM is infeasible. Evaluation awaits user GPU, history prefix cache.
+- **Deadline.** T5 predictions on IPIP-5 are saved and hashed in `ipip5-manifest.json` before task 15. If GPU does not appear before launch of task 15, H11 receives the verdict "not tested (platform/GPU)", and this is recorded in the log **before** analysis.
 
-## Статистики и решения (план v3, H11)
+## Statistics and decisions (plan v3, H11)
 
-- **H11a.** Δ5 = MSE(T5) − MSE(P4). Подтверждение: нижняя граница > −0,02. Опровержение: верхняя граница < −0,02.
-- **H11b.** MSE(T5‑stack) − MSE(P4). Подтверждение: нижняя граница > −0,005. Опровержение: верхняя граница < −0,005.
-- **H11c.** C̃(T5) − C̃(T5‑perm). Прогноз: нижняя граница > 0.
-- **H2b и H3 для T5** — по общим правилам v3.
-- **Шум рецепта.** |MSE(T5) − MSE(T5‑rep)| и разница C̃ сообщаются. Если разница по MSE больше 0,02, вердикт H11a сопровождается оговоркой «в пределах шума рецепта».
-- **Описательно:** L/D, точность выбора варианта, T5‑L.
+- **H11a.** Δ5 = MSE(T5) − MSE(P4). Confirmation: lower bound > −0.02. Refutation: upper bound < −0.02.
+- **H11b.** MSE(T5-stack) − MSE(P4). Confirmation: lower bound > −0.005. Refutation: upper bound < −0.005.
+- **H11c.** C̃(T5) − C̃(T5-perm). Prediction: lower bound > 0.
+- **H2b and H3 for T5** — according to general rules v3.
+- **Recipe noise.** |MSE(T5) − MSE(T5-rep)| and difference in C̃ are reported. If the difference in MSE exceeds 0.02, the verdict H11a is accompanied by the caveat "within recipe noise".
+- **Descriptive:** L/D, option selection accuracy, T5-L.
 
-## Премортем
+## Premortem
 
-| Причина провала | Последствие | Различающий тест |
+| Reason for failure | Consequence | Distinguishing test |
 |---|---|---|
-| Неверный формат чтения (как у R3) | Завышенная ошибка | Допуск по массе на цифрах на обучающих |
-| Платформа меняет рецепт | Несопоставимость с R3 | `max_iterations=1`, сверка фактического рецепта |
-| Модель выучивает только средние по пункту | T5 ≈ P1 | L/D и T5 против T5‑perm |
-| Утечка тестовых людей | Завышение | IPIP‑4 и IPIP‑5 не пересекаются с обучением по построению |
-| Предобучение видело архив IPIP‑FFM | Завышение при сценарии D′ | Повтор на 100NP и HEXACO (E8) |
-| Нет GPU к сроку | H11 не проверена | Записывается заранее, тезис сужается |
+| Incorrect reading format (as in R3) | Inflated error | Mass tolerance on digits for training people |
+| Platform changes the recipe | Incompatibility with R3 | `max_iterations=1`, verification of the actual recipe |
+| Model learns only item averages | T5 ≈ P1 | L/D and T5 versus T5‑perm |
+| Leakage of test people | Inflation | IPIP‑4 and IPIP‑5 do not overlap with training on construction |
+| Pretraining saw the IPIP‑FFM archive | Inflation under scenario D′ | Repeat on 100NP and HEXACO (E8) |
+| No GPU by deadline | H11 not tested | Recorded in advance, thesis is narrowed |
 
-## Расход
+## Expenditure
 
-Блок «T5, T5‑perm, T5‑rep (+ R3b)» ограничен 3 000 USD (план v3 §11). Смета видна только на экране подтверждения платформы. Фактическое списание по каждому запуску записывается в `knowledge/_meta/log.md`.
+The block "T5, T5‑perm, T5‑rep (+ R3b)" is limited to 3,000 USD (plan v3 §11). The estimate is visible only on the platform confirmation screen. The actual charge for each run is recorded in `knowledge/_meta/log.md`.

@@ -1,5 +1,5 @@
 ---
-title: "Сколько знает о человеке языковая модель по тексту анкеты и сколько стоит это знание в людях обучающей когорты?"
+title: "How much does a language model know about a person from questionnaire text, and what is the cost of this knowledge in people from the training cohort?"
 type: design
 created: 2026-12-04
 updated: 2026-12-04
@@ -7,128 +7,129 @@ tags: [psychometrics, personality, llm-personalization, digital-twins, vlm, eval
 status: draft
 author: mixed
 ---
+<!-- English translation (machine-assisted, numbers and code checked against the source) of the Russian original in originals-ru/. The original is the registered text. -->
 
-# Текст против когорты: какой уровень описания личности извлекают LLM-подходы при прогнозе ответов человека
+# Text versus cohort: what level of personality description do LLM approaches extract when predicting human responses
 
-## Исследовательский вопрос
+## Research question
 
-Есть ответы человека на часть пунктов анкеты Big Five. Нужно предсказать его ответы на другие пункты, в том числе через время. Мы проверяем:
+There are a person's responses to some items of the Big Five questionnaire. It is necessary to predict their responses to other items, including over time. We test:
 
-1. **Уровень.** На каком уровне описания личности работают LLM-подходы:
-   - манера ответа;
-   - черты Big Five;
-   - отдельные пункты («нюансы»), то есть привязка конкретного ответа к конкретному утверждению.
-2. **Цена в людях.** Сколько людей в обучающей когорте нужно психометрической модели на тех же пунктах, чтобы сравняться с LLM-подходами по точности и по сигналу привязки?
+1. **Level.** At what level of personality description do LLM approaches operate:
+   - response style;
+   - Big Five traits;
+   - individual items ("nuances"), that is, pairing a specific response to a specific statement.
+2. **Cost in people.** How many people in the training cohort does a psychometric model need on the same items to match LLM approaches in accuracy and in pairing signal?
 
-Вопрос фальсифицируем в обе стороны. LLM-подход может обойти ridge и факторную модель на полной когорте, как модель 27B у Park et al. Может и не дать сигнала привязки сверх манеры ответа.
+The question is falsifiable in both directions. The LLM approach may outperform ridge and factor models on the full cohort, like the 27B model in Park et al. It may also fail to provide a pairing signal beyond response style.
 
-## Положение в поле (кратко)
+## Position in the field (briefly)
 
-- **Цифровые двойники.** LLM-двойники в среднем стоят порядка 75–200 размеченных людей, а среднее по пункту и ridge часто точнее LLM (Peng et al.; Park et al.; Ahn et al.). Крупные дообученные модели иногда обходят табличных соперников (Park et al., S14; GEMS).
-- **Психометрия.** Отдельные пункты несут устойчивую информацию сверх доменов (Mõttus et al. 2017, 2019). Модели на пунктах точнее моделей на шкалах (Seeboth & Mõttus 2018; Stewart et al. 2022; Elleman et al. 2020).
-- **Текст пунктов.** По формулировкам можно оценить корреляции пунктов (Wulff & Mata 2025; Hommel & Arslan 2025).
-- **Пробел.** Нет сравнения LLM-подходов с психометрическими моделями **на одном и том же входе** с контролем, который отделяет манеру ответа от привязки. Нет и оценки «цены в людях» отдельно для сигнала привязки.
+- **Digital twins.** LLM twins on average cost around 75–200 labeled people, and the per-item mean and ridge are often more accurate than LLMs (Peng et al.; Park et al.; Ahn et al.). Large fine-tuned models sometimes outperform tabular competitors (Park et al., S14; GEMS).
+- **Psychometrics.** Individual items carry stable information beyond domains (Mõttus et al. 2017, 2019). Models based on items are more accurate than models based on scales (Seeboth & Mõttus 2018; Stewart et al. 2022; Elleman et al. 2020).
+- **Item text.** Correlations between items can be estimated from their wording (Wulff & Mata 2025; Hommel & Arslan 2025).
+- **Gap.** There is no comparison of LLM approaches with psychometric models **on the same input** with a control that separates response style from pairing. There is also no evaluation of the "cost in people" separately for the pairing signal.
 
-## Метод
+## Method
 
-**Контроль.** Ответы человека переставляются внутри его же группы «домен × направление ключа». Частоты оценок в каждой группе сохраняются, привязка ответов к пунктам разрушается.
+**Control.** A person's responses are shuffled within their own "domain × key direction" group. Rating frequencies in each group are preserved, while the pairing of responses to items is destroyed.
 
-**Метрики:**
+**Metrics:**
 
 - MSE;
-- центрированный выигрыш назначения на подобранных парах людей;
-- метрики соседних работ: точность выбора варианта, де-центрированный R², корреляция профилей черт.
+- centered assignment gain on matched pairs of people;
+- metrics from neighboring works: option selection accuracy, de-centered R², correlation of trait profiles.
 
-**Лестница соперников (психометрический подход):**
+**Ladder of competitors (psychometric approach):**
 
-| Уровень | Соперник |
+| Level | Opponent |
 |---|---|
-| Популяция | Среднее по пункту |
-| Манера ответа | Ridge по гистограммам |
-| Черты | Регрессия по доменным баллам |
-| Латентные черты | Факторная модель (5 факторов) |
-| Нюансы | Ridge по пунктам |
-| ML-соперники | Матричная факторизация или kNN; градиентный бустинг |
+| Population | Item mean |
+| Response style | Ridge on histograms |
+| Traits | Regression on domain scores |
+| Latent traits | Factor model (5 factors) |
+| Nuances | Ridge on items |
+| ML opponents | Matrix factorization or kNN; gradient boosting |
 
-**Текстовый подход:**
+**Text approach:**
 
-| ID | Подход |
+| ID | Approach |
 |---|---|
-| T0 | Семантический соперник по эмбеддингам пунктов (без генерации) |
-| T1 | Персональная LoRA (0.6B–4B) |
-| T2 | Общая модель, дообученная читать историю: Qwen3‑4B (R3), её повторы и обучение на переставленных историях; 7–27B, если оценка выполнима |
-| T3 | Промпт с историей у хостовых моделей 31–397B (R5): с перестановками и без истории |
-| T4 | **VLM-канал.** Человек кодируется алгоритмически сгенерированной абстрактной картинкой (формы, цвета, объём). Два отображения: психологически согласованное (кроссмодальные ассоциации) и произвольное с тем же объёмом информации. Плюс покодовое отображение «пункт → значок», чтобы работал контроль перестановкой. Сначала без обучения на хостовых VLM, затем после дообучения VLM на Adaption |
+| T0 | Semantic opponent on item embeddings (without generation) |
+| T1 | Personal LoRA (0.6B–4B) |
+| T2 | General model fine-tuned to read history: Qwen3‑4B (R3), its repetitions and training on shuffled histories; 7–27B if evaluation is feasible |
+| T3 | Prompt with history on host models 31–397B (R5): with shuffles and without history |
+| T4 | **VLM channel.** A person is encoded by an algorithmically generated abstract image (shapes, colors, volume). Two mappings: psychologically consistent (cross-modal associations) and arbitrary with the same information volume. Plus code-by-code mapping "item → icon" to enable shuffle control. First without training on host VLMs, then after fine-tuning VLM on Adaption |
 
-**Кривая когорты.** Психометрические соперники обучаются на N = 10 … 2 000 людях. N\* — число людей, при котором соперник сравнивается с каждым текстовым подходом. Считается отдельно по MSE и по контрасту привязки.
+**Cohort curve.** Psychometric opponents are trained on N = 10 … 2,000 people. N* is the number of people at which an opponent is compared with each text approach. Calculated separately by MSE and by pairing contrast.
 
-**Механизм.** Знаковые корреляции пунктов, восстановленные по тексту (эмбеддинги и оценки LLM), сравниваются с эмпирическими. Проверяем, связано ли качество этого восстановления с контрастом привязки LLM по пунктам.
+**Mechanism.** Sign correlations of items, recovered from text (embeddings and LLM estimates), are compared with empirical ones. We check whether the quality of this recovery is related to the LLM pairing contrast by items.
 
-**Ротация цели.** Целевым по очереди становится каждый из пяти доменов IPIP: психометрические и семантические соперники — все пять, LLM-подходы — минимум C и ещё один домен.
+**Target rotation.** Each of the five IPIP domains becomes the target in turn: psychometric and semantic opponents — all five, LLM approaches — at minimum C and one more domain.
 
-**Почему так, а не иначе.** Только психометрическое сравнение без LLM уже известно. Только LLM без психометрических соперников повторяет Peng и Park. Новое — общий вход, контроль привязки и цена в людях для привязки.
+**Why this way and not otherwise.** Only psychometric comparison without LLM is already known. Only LLM without psychometric opponents repeats Peng and Park. The novelty is common input, pairing control, and the cost in people for pairing.
 
-## Данные
+## Data
 
-- **IPIP‑50**, Open Psychometrics: четыре непересекающиеся выборки по 3 600 человек. **IPIP‑4 — свежий подтверждающий блок.**
-- **Ретесты:** 100NP (T1→T2) и HEXACO‑100 (Henry et al. 2022).
+- **IPIP‑50**, Open Psychometrics: four non-overlapping samples of 3,600 people each. **IPIP‑4 — a fresh confirmation block.**
+- **Retests:** 100NP (T1→T2) and HEXACO‑100 (Henry et al. 2022).
 - **Twin‑2K‑500, BFI‑44.**
 
-Все данные открытые и анонимные. Индивидуальные ответы не распространяем.
+All data are open and anonymous. We do not distribute individual responses.
 
-## Только открытые данные, без своих участников
+## Only open data, without our own participants
 
-Новых людей не набираем, ничего не собираем. Роль «тестовых людей» играют отложенные респонденты открытых архивов. Роль экспертов-разметчиков — опубликованные нормы и синтетические данные.
+We are not recruiting new people and are not collecting anything. The role of "test people" is played by held-out respondents from open archives. The role of expert annotators is played by published norms and synthetic data.
 
-1. **Свежие тестовые блоки из того же архива.** IPIP‑FFM (Open Psychometrics, выгрузка 8.11.2018) содержит около миллиона анкет. Лотерея `random.Random(28477) < 0.025` отбирает из них примерно 2,5 %, и из этого пула нарезаны IPIP‑1…4. Остальные ~97,5 % строк никогда не входили в анализ. Из них по заранее зафиксированному правилу (новое зерно, строки вне прежней лотереи) можно нарезать IPIP‑5, IPIP‑6 и т. д. Каждый новый блок — независимое подтверждение. Его протокол фиксируется до чтения, ровно как для IPIP‑4.
-2. **Ретест без своих людей.** Повторные измерения есть только в открытых наборах 100NP и HEXACO‑100 (Henry et al. 2022). Других ретестов не планируем.
-3. **«Согласованное» отображение для VLM без людей-оценщиков.** Параметры картинки выводятся из опубликованных формул и норм, а не из своего опроса:
-   - цвет — уравнения PAD по яркости и насыщенности (Valdez & Mehrabian 1994) и связь Big Five → PAD (Mehrabian 1996; уравнения перед использованием сверить с первоисточником);
-   - форма — угловатость/кривизна по линии bouba/kiki и «угроза» (Ćwiek et al. 2022; Bar & Neta 2006; Larson et al. 2007);
-   - кросс-культурные нормы цвет–эмоция (Jonauskaite et al. 2020) — только если их данные открыты; иначе не используем.
-   Отображение фиксируется до запуска, произвольное отображение строится перестановкой тех же визуальных параметров (та же информация, другая семантика).
-4. **Проверка манипуляции без людей.** Вместо панели оценщиков — две машинные проверки на синтетических профилях:
-   - *считываемость:* VLM по картинке восстанавливает исходный вектор (доменные баллы или ответы на пункты). Это отделяет ошибку декодирования от ошибки прогноза;
-   - *семантика:* VLM без контекста оценивает, насколько изображение «дружелюбное», «тревожное», «энергичное». Если оценки следуют задуманному отображению, а у произвольного — нет, согласованность подтверждена для модели. О людях этот тест ничего не утверждает.
-5. **Синтетическая проверка контроля перестановкой.** Генерируем людей из факторной модели, обученной на обучающей когорте, и встраиваем пунктовые «нюансы» известной величины (включая ноль). Проверяем, что контраст «настоящая минус переставленная история» находит ноль при нуле и растёт с заложенным сигналом, а у P2 всегда равен нулю. Людей не нужно.
-6. **Ограничение, которое честно пишем.** Без своих участников мы не можем сказать, что картинки «психологически осмысленны для людей»: только что они построены по опубликованным нормам и что VLM их так читает. Цвет и форма не измеряют личность (Jonauskaite et al. 2021; Lilienfeld et al. 2000) — картинка лишь канал кодирования ответов.
+1. **Fresh test blocks from the same archive.** IPIP‑FFM (Open Psychometrics, export 8.11.2018) contains about one million questionnaires. The lottery `random.Random(28477) < 0.025` selects approximately 2.5% of them, and IPIP‑1…4 are cut from this pool. The remaining ~97.5% of rows never entered the analysis. From them, according to a pre-fixed rule (new seed, rows outside the previous lottery), IPIP‑5, IPIP‑6, etc. can be cut. Each new block is an independent confirmation. Its protocol is fixed before reading, exactly as for IPIP‑4.
+2. **Retest without own people.** Repeated measurements exist only in the open datasets 100NP and HEXACO‑100 (Henry et al. 2022). No other retests are planned.
+3. **"Agreed" mapping for VLM without human raters.** Image parameters are derived from published formulas and norms, not from our own survey:
+   - color — PAD equations by brightness and saturation (Valdez & Mehrabian 1994) and the link Big Five → PAD (Mehrabian 1996; verify equations with the primary source before use);
+   - shape — angularity/curvature along the bouba/kiki line and "threat" (Ćwiek et al. 2022; Bar & Neta 2006; Larson et al. 2007);
+   - cross-cultural color–emotion norms (Jonauskaite et al. 2020) — only if their data are open; otherwise, we do not use them.
+   The mapping is fixed before launch; arbitrary mapping is constructed by permuting the same visual parameters (same information, different semantics).
+4. **Manipulation check without people.** Instead of a panel of raters — two machine checks on synthetic profiles:
+   - *readability:* VLM recovers the original vector from the image (domain scores or item responses). This separates decoding error from prediction error;
+   - *semantics:* VLM without context evaluates how "friendly," "anxious," or "energetic" the image is. If ratings follow the intended mapping, but not for the arbitrary one, consistency is confirmed for the model. This test makes no claims about people.
+5. **Synthetic check of control by permutation.** We generate people from a factor model trained on the training cohort and embed item-level "nuances" of known magnitude (including zero). We verify that the contrast "real minus permuted history" finds zero at zero and grows with the embedded signal, while for P2 it always equals zero. No people are needed.
+6. **Limitation that we state honestly.** Without our own participants, we cannot claim that the images are "psychologically meaningful to people": we can only state that they were constructed according to published norms and that VLMs interpret them as such. Color and shape do not measure personality (Jonauskaite et al. 2021; Lilienfeld et al. 2000) — the image is merely a channel for encoding responses.
 
-## Целевая публикация
+## Target Publication
 
-☑ Журнальная статья: *Behavior Research Methods*, запасной вариант — AMPPS.
-☑ Параллельно короткая версия на ACL/EMNLP Findings (методическая часть). Если правила журнала запрещают двойную подачу, выбираем одну площадку.
-☑ Препринт на arXiv после внутренней рецензии.
+☑ Journal article: *Behavior Research Methods*, backup option — AMPPS.
+☑ Simultaneously, a short version at ACL/EMNLP Findings (methodological part). If journal rules prohibit dual submission, we choose one venue.
+☑ Preprint on arXiv after internal review.
 
-## Ожидаемые результаты
+## Expected Results
 
-- **Положительный для LLM.** T2 или T3 точнее ridge и факторной модели на полной когорте, и выигрыш требует привязки. Тогда текст даёт информацию сверх когорты, и N\* > 2 000.
-- **Ожидаемый.** LLM-подходы используют привязку, но их сигнал — подмножество когортного (R4 на IPIP‑4 это уже показывает для T1). N\* — десятки или сотни людей; по привязке меньше, чем по точности.
-- **Нулевой.** Без привязки (LLM‑perm ≈ LLM‑real) LLM работают на уровне манеры ответа или черт.
-- **VLM.** Согласованное отображение лучше произвольного без обучения означает, что VLM разделяют человеческие кроссмодальные ассоциации. После обучения различие исчезает. Картинка не точнее текста.
+- **Positive for LLM.** T2 or T3 is more accurate than ridge and the factor model on the full cohort, and the gain requires pairing. Then text provides information beyond the cohort, and N\* > 2,000.
+- **Expected.** LLM approaches use pairing, but their signal is a subset of the cohort signal (R4 on IPIP‑4 already shows this for T1). N\* — tens or hundreds of people; by pairing less than by precision.
+- **Null.** Without pairing (LLM‑perm ≈ LLM‑real), LLMs operate at the level of response style or traits.
+- **VLM.** Consistent mapping being better than arbitrary without training means that VLMs share human cross-modal associations. After training, the difference disappears. The image is not more accurate than text.
 
-## Методологические и этические риски
+## Methodological and Ethical Risks
 
-- Модели могли видеть архив IPIP при обучении. Это смещение в пользу LLM, поэтому отрицательный вывод консервативен.
-- Нет `logprobs` у хостовых моделей. Распределение по оценкам запрашивается явно.
-- Seed обучения на Adaption не задаётся. Поэтому нужны повторы R3.
-- Множество анализов. Подтверждающим считаем только IPIP‑4 с замороженными протоколами, остальное — повторения и разведочный анализ.
-- Отправка анонимных ответов на хостовые модели: с `store=false`, по поручению пользователя.
-- VLM-ветка не должна читаться как проективный тест личности. Картинку мы создаём из ответов человека, а не судим о человеке по его рисунку.
+- Models may have seen the IPIP archive during training. This is a bias in favor of LLMs, therefore a negative conclusion is conservative.
+- No `logprobs` for hosted models. The distribution over ratings is requested explicitly.
+- Training seed on Adaption is not set. Therefore, R3 repetitions are needed.
+- Multiple analyses. We consider only IPIP‑4 with frozen protocols as confirmatory; the rest are replications and exploratory analysis.
+- Sending anonymous responses to hosted models: with `store=false`, by user mandate.
+- The VLM branch must not be read as a projective personality test. We create the image from a person's responses, not judge the person by their drawing.
 
-## Выполнимость
+## Feasibility
 
-- **Вычисления.** CPU с 4 ядрами и 15 ГБ памяти. Оценка 4B — часы на одну модель. 7B — после пилота по памяти. 27B локально невозможна: оценивается только при доступе к инференсу обученной модели, иначе ветку исключаем.
-- **Бюджет Adaption.** Около 6 000 USD на 4 аккаунта; ключи есть для трёх.
-- **Срок** — порядка недель.
+- **Computations.** CPU with 4 cores and 15 GB of memory. Evaluation of 4B — hours per one model. 7B — after a pilot on memory. 27B is impossible locally: evaluated only with access to inference of a trained model; otherwise, we exclude the branch.
+- **Adaption Budget.** About 6,000 USD for 4 accounts; keys exist for three.
+- **Timeline** — on the order of weeks.
 
-## Границы (что не исследуется)
+## Boundaries (what is not investigated)
 
-- Ситуационная изменчивость поведения (Mischel и Shoda): нужны данные с внутрисубъектными ситуациями.
-- Опросы общественного мнения.
-- Прогноз внешних жизненных исходов.
-- Личность по реальным фотографиям людей.
-- Сбор новых данных и любые эксперименты с участниками, включая оценку картинок людьми.
+- Situational variability of behavior (Mischel and Shoda): data with intra-subject situations are needed.
+- Public opinion surveys.
+- Prediction of external life outcomes.
+- Personality from real photographs of people.
+- Collection of new data and any experiments with participants, including image evaluation by people.
 
-## Следующий шаг
+## Next step
 
-Следующий шаг: подготовить `input/ideas/text-vs-cohort-plan.md` с гипотезами, задачами и критериями. В план войдут существующие замороженные протоколы R1–R6 и новые: ротация цели, ML-соперники, R3‑rep и R3‑perm, 7–27B, VLM.
+Next step: prepare `input/ideas/text-vs-cohort-plan.md` with hypotheses, tasks, and criteria. The plan will include existing frozen protocols R1–R6 and new ones: goal rotation, ML opponents, R3‑rep and R3‑perm, 7–27B, VLM.

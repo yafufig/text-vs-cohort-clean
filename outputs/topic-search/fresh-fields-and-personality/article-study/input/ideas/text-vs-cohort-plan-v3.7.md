@@ -1,42 +1,43 @@
 ---
-title: "Текст против когорты — поправка v3.7 (объёмы R5 под срок 2026‑12‑06 15:00; всё уже посчитанное используется)"
+title: "Text vs. Cohort — amendment v3.7 (R5 volumes for deadline 2026-12-06 15:00; all already calculated data is used)"
 type: plan-amendment
 created: 2026-12-05
 status: pre-registered
 version: v3.7
-amends: "[[text-vs-cohort-plan-v3.3]] (объёмы и приоритеты R5), [[text-vs-cohort-plan-v3.2]] §3–§4"
+amends: "[[text-vs-cohort-plan-v3.3]] (R5 volumes and priorities), [[text-vs-cohort-plan-v3.2]] §3–§4"
 methodology: quantitative
 ipip5_seen: false
 ---
+<!-- English translation (machine-assisted, numbers and code checked against the source) of the Russian original in originals-ru/. The original is the registered text. -->
 
-# Поправка v3.7
+# Amendment v3.7
 
-**Когда.** 2026‑12‑05 ≈ 01:40, до любых вызовов R5 на IPIP‑5. Основание: пользователь установил срок препринта 2026‑12‑06 15:00. Лимит API ≈ 66 вызовов/мин на 3 ключа (≈ 88 с четвёртым). Очередь v3.3 — 235 тыс. вызовов (≈ 59 ч) — в срок не помещается. Решение принято без просмотра каких-либо результатов R5 (обучающие ответы R5 собраны, но не анализировались).
+**When.** 2026-12-05 ≈ 01:40, before any R5 calls to IPIP-5. Basis: user set preprint deadline 2026-12-06 15:00. API limit ≈ 66 calls/min on 3 keys (≈ 88 with the fourth). Queue v3.3 — 235 thousand calls (≈ 59 h) — does not fit within the deadline. Decision made without viewing any R5 results (R5 training responses collected but not analyzed).
 
-## 1. Что уже есть и используется полностью
+## 1. What already exists and is used in full
 
-- R5 base, обучающие IPIP‑4 0–399 (+ повтор 100) — все 4 модели, 18 400 записей: для технического допуска, stack/cal (кросс‑фит β), масштаба k и сигнального SD.
-- R5‑icl, обучающие: gemma‑4‑31b‑it — 1 008 записей (люди 0–~100).
+- R5 base, training IPIP-4 0–399 (+ repeat 100) — all 4 models, 18,400 records: for technical gate, stack/cal (cross-fit β), scale k, and signal SD.
+- R5-icl, training: gemma-4-31b-it — 1,008 records (people 0–~100).
 
-## 2. Новая очередь (порядок — приоритет; блоки чередуют модели, чтобы при остановке все 4 модели имели одинаковое N)
+## 2. New queue (order — priority; blocks alternate models so that upon stoppage all 4 models have equal N)
 
-| # | Блок | Вызовов |
+| # | Block | Calls |
 |---|---|---|
-| 1 | R5 base IPIP‑5, люди 0–799, 4 модели | 35 200 |
-| 2 | R5‑icl обучающие 0–99, 4 модели (досчёт) | ≈ 3 000 |
-| 3 | R5 base IPIP‑5, люди 800–1599, 4 модели | 35 200 |
-| 4 | R5‑icl IPIP‑5, люди 0–399, 4 модели | 16 000 |
-| 5 | R5 base тест IPIP‑4, люди 0–199, 4 модели (разведка, разложение L/D) | 8 800 |
-| 6 | дальше по v3.3 (R5‑icl IPIP‑5 400–799, тест IPIP‑4 200–799, вторичные модели, устойчивость) — если останется время | — |
+| 1 | R5 base IPIP-5, people 0–799, 4 models | 35,200 |
+| 2 | R5-icl training 0–99, 4 models (top-up) | ≈ 3,000 |
+| 3 | R5 base IPIP-5, people 800–1599, 4 models | 35,200 |
+| 4 | R5-icl IPIP-5, people 0–399, 4 models | 16,000 |
+| 5 | R5 base test IPIP-4, people 0–199, 4 models (exploration, L/D decomposition) | 8,800 |
+| 6 | further per v3.3 (R5-icl IPIP-5 400–799, test IPIP-4 200–799, secondary models, robustness) — if time remains | — |
 
-## 3. Правило отсечки (записано заранее)
+## 3. Cutoff rule (recorded in advance)
 
-- **Время отсечки вызовов IPIP‑5 — 2026‑12‑06 05:00.** Что собрано к этому моменту, входит в манифест прогнозов; остальное — «не проверено (срок)».
-- Если блок 3 не завершён у всех 4 моделей, подтверждающий анализ R5 идёт на **первых 800** людях IPIP‑5 (правило 800, план v2); прочие X — на всех 1 600 и, для сравнения, на тех же 800.
-- R5‑icl: H12 проверяется на тех людях IPIP‑5, у которых R5‑icl есть у всех 4 моделей (не менее 400; иначе H12 — «не проверена (срок)»); k и stack для icl — по обучающим 0–99 (вместо 0–199).
-- Вторичные хостовые модели (v3.2 §3) и устойчивость (v3.2 §4) — «не проверены (срок)», если не войдут в блок 6.
-- Технический допуск R5 (≥ 95 % валидных, сигнальное SD > 0,05) считается по уже собранным обучающим ответам; модель, не прошедшая допуск, исключается до IPIP‑5 и записью в журнал.
+- **Cutoff time for IPIP-5 calls — 2026-12-06 05:00.** What is collected by this moment enters the forecast manifest; the rest — "not tested (deadline)".
+- If block 3 is not completed for all 4 models, confirmatory analysis of R5 proceeds on the **first 800** people of IPIP-5 (rule 800, plan v2); other X — on all 1,600 and, for comparison, on the same 800.
+- R5-icl: H12 is tested on those IPIP-5 people for whom R5-icl exists for all 4 models (at least 400; otherwise H12 — "not tested (deadline)"); k and stack for icl — on training 0–99 (instead of 0–199).
+- Secondary host models (v3.2 §3) and robustness (v3.2 §4) — "not tested (deadline)" if they do not enter block 6.
+- Technical admission of R5 (≥ 95 % valid, signal SD > 0.05) is calculated on already collected training responses; a model failing admission is excluded prior to IPIP-5 and recorded in the log.
 
-## 4. Остальное
+## 4. The rest
 
-GPU‑оценка T5 и прогнозы задачи 7 не меняются. Манифест прогнозов — по v3.6 §4 (закрытый список со статусами).
+GPU evaluation of T5 and forecasts for task 7 remain unchanged. Forecast manifest — per v3.6 §4 (closed list with statuses).

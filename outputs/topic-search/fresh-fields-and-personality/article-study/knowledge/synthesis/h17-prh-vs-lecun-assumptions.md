@@ -1,30 +1,31 @@
 ---
-title: "H17 — проверка допущений (PRH против позиции LeCun: структура или уровень)"
+title: "H17 — assumption check (PRH vs LeCun position: structure or level)"
 type: synthesis
 status: draft
 author: llm
 created: 2026-12-05
 sources: ["h17_prh_vs_lecun.py", "h17-prh-vs-lecun.json", "input/ideas/text-vs-cohort-plan-v3.12.md", "input/ideas/text-vs-cohort-plan-v3.16.md"]
 ---
+<!-- English translation (machine-assisted, numbers and code checked against the source) of the Russian original in originals-ru/. The original is the registered text. -->
 
-# Проверка допущений H17 (прогон 2026‑12‑05, данные: только ряд T5 по C̃̄ и L)
+# H17 Assumption Check (run 2026-12-05, data: only T5 series by C̃̄ and L)
 
-| Проверка | Ожидание | Получено | Итог |
+| Check | Expectation | Obtained | Result |
 |---|---|---|---|
-| A1: sha256 probs‑файлов T5 = записи в adapter-identity-t5-ipip4.json | совпадают | 4 из 4 | да |
-| A1: ключ кэша work/t5/analysis начинается с sha256 probs | да | 4 из 4 | да |
-| A1: k · mean(psi) = C̃̄ из T5 JSON | разница < 1e‑12 | 4 из 4 | да |
-| A1: среднее L по людям (same‑people и R7‑буквальный), пересчитанное из probs, = T5 JSON | < 1e‑12 | 4 из 4 (оба варианта) | да |
-| A1: перцентильные ИИ C̃̄ (влияние людей) и L воспроизводятся теми же выборками (default_rng(42), 10 000) | побитно | 4 из 4 (три меры) | да |
-| A1: ядра — значения E11 JSON = пересчёт из hs‑*.npz; ИИ людей E11 (4242) воспроизводится | совпадают | не проверено: hs‑*.npz и `hidden_states` в E11 JSON ещё нет | ждёт данных |
-| A3: ранги размеров HF (safetensors.total) = ранги n_params загруженных моделей | совпадают | не проверено (нет hs‑*.npz) | ждёт данных |
-| A4: ρ определён в бутстрэп‑выборке | доля неопределённых мала | 0 неопределённых из 10 000 (C̃̄, L) | да |
-| D1: значимость при n = 4 | перестановочный p ≥ 2/24 = 0,083 | подтверждено (точный p 0,333 для C̃̄ и L) | ограничение: значимость возможна только по бутстрэпу людей |
+| A1: sha256 of T5 probs files = entries in adapter-identity-t5-ipip4.json | match | 4 out of 4 | yes |
+| A1: cache key work/t5/analysis starts with sha256 of probs | yes | 4 out of 4 | yes |
+| A1: k · mean(psi) = C̃̄ from T5 JSON | difference < 1e-12 | 4 out of 4 | yes |
+| A1: mean L across people (same-people and R7-literal), recalculated from probs, = T5 JSON | < 1e-12 | 4 out of 4 (both variants) | yes |
+| A1: percentile CI for C̃̄ (people influence) and L are reproduced by the same samples (default_rng(42), 10,000) | bit-for-bit | 4 out of 4 (three measures) | yes |
+| A1: kernels — E11 JSON values = recalculation from hs-*.npz; E11 people CI (4242) is reproduced | match | not tested: hs-*.npz and `hidden_states` in E11 JSON not yet available | awaiting data |
+| A3: ranks of HF sizes (safetensors.total) = ranks of n_params of loaded models | match | not tested (no hs-*.npz) | awaiting data |
+| A4: ρ defined in bootstrap sample | proportion of undefined is small | 0 undefined out of 10,000 (C̃̄, L) | yes |
+| D1: significance at n = 4 | permutation p ≥ 2/24 = 0.083 | confirmed (exact p 0.333 for C̃̄ and L) | limitation: significance possible only via people bootstrap |
 
-**Синтетическая самопроверка** (`selftest`, зерно 1717): три сценария (PRH, LeCun, потолок) дают ожидаемые исходы (i), (ii), (iii) по обеим мерам структуры в ряду T5; R5 с 4 точками без индивидуальных данных никогда не значим (перестановка); объединённый ряд из 8 монотонных точек значим по перестановке.
+**Synthetic self-test** (`selftest`, seed 1717): three scenarios (PRH, LeCun, ceiling) yield expected outcomes (i), (ii), (iii) for both structure measures in the T5 series; R5 with 4 points without individual data is never significant (permutation); combined series of 8 monotonic points is significant by permutation.
 
-**Найденное ограничение (раскрыто):** бутстрэп людей K_ref держит ядра моделей фиксированными, поэтому устойчивые различия между моделями, вызванные их собственным шумом, дают «значимый» ρ даже при равной истинной структуре (синтетический сценарий «потолок», ряд R5: ρ = 0,6, ИИ [0,4; 0,8]). Бутстрэп пунктов (S1, 5151) это ловит (ИИ [−0,8; 1,0]). S1 — чувствительность, не правило v3.12.
+**Found limitation (unsealed):** people bootstrap K_ref keeps model kernels fixed, therefore stable differences between models caused by their own noise yield a "significant" ρ even under equal true structure (synthetic "ceiling" scenario, R5 series: ρ = 0.6, CI [0.4; 0.8]). Item bootstrap (S1, 5151) catches this (CI [−0.8; 1.0]). S1 is sensitivity, not rule v3.12.
 
-**Пограничность на реальных данных:** у C̃̄ по ряду T5 ρ = 0,8, нижняя граница 95 % ИИ ровно 0 (ρ > 0 в 97,2 % выборок, = 0 в 2,4 %); ИИ C̃̄ — консервативный бутстрэп влияния людей (разложение v3.4 нельзя пересобрать по людям).
+**Borderline on real data:** for C̃̄ in the T5 series ρ = 0.8, lower bound of 95% CI exactly 0 (ρ > 0 in 97.2% of samples, = 0 in 2.4%); C̃̄ CI — conservative people influence bootstrap (decomposition v3.4 cannot be reassembled by people).
 
-Не проверено кодом: сопоставимость 27B (800 людей) с остальными (1 600) — каждая точка сравнивается с P4 на своих людях, но выборки людей разные.
+Not tested by code: comparability of 27B (800 people) with the others (1,600) — each point is compared with P4 on its own people, but the people samples are different.

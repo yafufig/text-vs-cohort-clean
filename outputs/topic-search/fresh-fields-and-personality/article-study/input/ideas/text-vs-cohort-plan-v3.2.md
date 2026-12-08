@@ -1,5 +1,5 @@
 ---
-title: "Текст против когорты — поправка v3.2 (LLM с когортой в контексте, ряд по размеру, устойчивость, метод V)"
+title: "Text against cohort — amendment v3.2 (LLM with cohort in context, series by size, stability, method V)"
 type: plan-amendment
 created: 2026-12-04
 status: pre-registered
@@ -8,74 +8,75 @@ amends: "[[text-vs-cohort-plan-v3]], [[text-vs-cohort-plan-v3.1]]"
 methodology: quantitative
 ipip5_seen: false
 ---
+<!-- English translation (machine-assisted, numbers and code checked against the source) of the Russian original in originals-ru/. The original is the registered text. -->
 
-# Поправка v3.2
+# Amendment v3.2
 
-**Когда.** 2026‑12‑04, до любых прогнозов на тестовых людях IPIP‑4 по новым вариантам и до любых прогнозов на IPIP‑5. На обучающих людях IPIP‑4 идёт только пилот R5 из 20 человек. Ответы IPIP‑5 не читались.
+**When.** 2026-12-04, before any predictions on test people IPIP-4 for new variants and before any predictions on IPIP-5. On training people IPIP-4, only pilot R5 of 20 people is running. IPIP-5 responses were not read.
 
-**Зачем.** Рецензия rigor (§5, «Что изменило бы оценку») требует в лестнице LLM-подход, который видит **ту же когорту**. Gap-рецензия требует класс моделей 7–9B. Пользователь разрешил расходы Adaption без экономии и попросил замеры с разными параметрами для репрезентативности. Всё новое здесь **вторичное или ко-первичное с явной пометкой**. Пороги v3 не меняются.
+**Why.** The rigor review (§5, "What would change the assessment") requires in the ladder an LLM approach that sees **the same cohort**. The gap review requires a class of 7–9B models. The user allowed Adaption expenses without saving and requested measurements with different parameters for representativeness. Everything new here is **secondary or co-primary with an explicit mark**. v3 thresholds do not change.
 
-## 1. R5‑icl: LLM с когортой в контексте (ко-первичный подход, H12)
+## 1. R5-icl: LLM with cohort in context (co-primary approach, H12)
 
-- **Что.** Те же 4 хостовые модели и декодирование R5 (`reasoning_effort=none`, 1 500 токенов, JSON с вероятностями). В промпт перед историей человека добавляется **k = 50 обучающих людей IPIP‑4** в компактной таблице:
-  - тексты 30 пунктов (20 истории + 10 целевых C) перечисляются один раз;
-  - затем 50 строк цифр: 20 ответов истории | 10 ответов на C.
-- **Выбор примеров.** Для каждого вызова — случайные 50 из 2 000 обучающих (зерно `70000 + номер человека`). Одинаковы для real и perm одного человека.
-- **Условия.** real, 4 perm (перестановка только истории целевого человека; примеры когорты не меняются).
-- **Подход без когорты против подхода с когортой.** Это ровно сравнение Holtdirk et al. 2026 (ICL-импутация) на нашем равном входе.
-- **H12 (ко-первичная).**
-  - H12a: Δ = MSE(R5‑icl) − MSE(P4). Подтверждение «не лучше ridge»: нижняя граница > −0,02. Опровержение: верхняя граница < −0,02 (Holm по 4 моделям).
-  - H12b: MSE(R5‑icl‑stack) − MSE(P4), правило H10b (−0,005).
-  - H12c: знак C̃(R5‑icl), правило H2b для T1/T2/T5 (прогноз — нижняя граница > 0).
-- **Объём.** Обучающие IPIP‑4: 0–199 (только для параметров stack и `k`). Тестовые IPIP‑4: 1 600 (разведка). IPIP‑5: 1 600 (подтверждение). Если стоимость модели в пилоте превысит 1 USD за человека, используется правило 800 — записывается до запуска.
+- **What.** The same 4 host models and decoding R5 (`reasoning_effort=none`, 1,500 tokens, JSON with probabilities). Into the prompt, before the person's history, **k = 50 training people IPIP-4** are added in a compact table:
+  - texts of 30 items (20 history + 10 target C) are listed once;
+  - then 50 rows of numbers: 20 history responses | 10 responses to C.
+- **Selection of examples.** For each call — random 50 out of 2,000 training (seed `70000 + person number`). Identical for real and perm of one person.
+- **Conditions.** real, 4 perm (permutation of only the target person's history; cohort examples do not change).
+- **Approach without cohort against approach with cohort.** This is exactly the comparison of Holtdirk et al. 2026 (ICL imputation) on our equal input.
+- **H12 (co-primary).**
+  - H12a: Δ = MSE(R5-icl) − MSE(P4). Confirmation of "not better than ridge": lower bound > −0.02. Refutation: upper bound < −0.02 (Holm across 4 models).
+  - H12b: MSE(R5-icl-stack) − MSE(P4), rule H10b (−0.005).
+  - H12c: sign of C̃(R5-icl), rule H2b for T1/T2/T5 (prediction — lower bound > 0).
+- **Volume.** Training IPIP-4: 0–199 (only for stack parameters and `k`). Test IPIP-4: 1,600 (exploration). IPIP-5: 1,600 (confirmation). If the model cost in the pilot exceeds 1 USD per person, the 800 rule is used — recorded before launch.
 
-## 2. Ряд адаптеров по размеру (уточнение T5, протокол T5 v1.1)
+## 2. Series of adapters by size (refinement of T5, protocol T5 v1.1)
 
-| Код | База | Оценка | Роль |
+| Code | Base | Estimate | Role |
 |---|---|---|---|
-| T5‑2B | `Qwen/Qwen3.5-2B` | CPU | ряд по размеру |
-| T5‑4B | `Qwen/Qwen3.5-4B` | CPU, правило 800 | ряд по размеру; **запасная модель H11** |
-| T5 (9B) | `Qwen/Qwen3.5-9B` | GPU | **основная H11** |
-| T5‑27B | `Qwen/Qwen3.6-27B` | GPU | ряд по размеру |
+| T5‑2B | `Qwen/Qwen3.5-2B` | CPU | size series |
+| T5‑4B | `Qwen/Qwen3.5-4B` | CPU, rule 800 | size series; **spare model H11** |
+| T5 (9B) | `Qwen/Qwen3.5-9B` | GPU | **main H11** |
+| T5‑27B | `Qwen/Qwen3.6-27B` | GPU | size series |
 
-- Рецепт и формат строк — T5 v1.0 (= R3 v1.1) для всех размеров. Для каждого размера также T5‑perm. T5‑rep — только для 9B и 4B.
-- **Правило замены, записанное заранее.** Если прогнозы 9B на IPIP‑5 не сохранены к задаче 15, H11 проверяется на T5‑4B и сообщается как «класс 4B», а не 7–9B. Решение записывается в журнал до задачи 15.
-- **Ряд по размеру (описательно):** MSE, Δ к P4, C̃ и S1 как функции размера модели. Это ответ на возражение «большие модели обгонят ridge».
+- Recipe and line format — T5 v1.0 (= R3 v1.1) for all sizes. For each size also T5‑perm. T5‑rep — only for 9B and 4B.
+- **Replacement rule, recorded in advance.** If 9B predictions on IPIP‑5 are not saved by task 15, H11 is checked on T5‑4B and reported as "class 4B", not 7–9B. The decision is recorded in the log before task 15.
+- **Size series (descriptive):** MSE, Δ to P4, C̃ and S1 as functions of model size. This is the response to the objection "larger models will outperform ridge".
 
-## 3. Расширенный набор хостовых моделей R5 (вторично)
+## 3. Extended set of host models R5 (secondary)
 
-К четырём основным добавляются `glm-5.3-flash`, `qwen3.8-27b`, `gemma-4-26b-a4b-it`. Режим тот же. Прогнозы на тестовых IPIP‑4 и на IPIP‑5. Вердикты H1–H4 и H10 для них сообщаются как вторичные. В Holm основных гипотез они не входят.
+To the four main ones are added `glm-5.3-flash`, `qwen3.8-27b`, `gemma-4-26b-a4b-it`. The mode is the same. Predictions on test IPIP‑4 and on IPIP‑5. Verdicts H1–H4 and H10 for them are reported as secondary. They are not included in the Holm main hypotheses.
 
-## 4. Устойчивость R5 к параметрам (вторично, только тестовые IPIP‑4, первые 800)
+## 4. R5 robustness to parameters (secondary, only test IPIP‑4, first 800)
 
-Для qwen3.5‑397b и glm‑5.2:
-- **R5‑T1:** `temperature=1`, 5 независимых вызовов, вероятности усредняются;
-- **R5‑point:** ответ — одна цифра на пункт вместо распределения;
-- **R5‑cot:** `reasoning_effort=low` с лимитом 6 000 токенов, если модель принимает. Отказы сообщаются как результат.
+For qwen3.5‑397b and glm‑5.2:
+- **R5‑T1:** `temperature=1`, 5 independent calls, probabilities are averaged;
+- **R5‑point:** answer is one digit per item instead of a distribution;
+- **R5‑cot:** `reasoning_effort=low` with a limit of 6,000 tokens, if the model accepts. Refusals are reported as the result.
 
-Метрики: MSE, L/D, C̃. Вердиктов нет. Цель — показать, что вывод не держится на одном выборе декодирования.
+Metrics: MSE, L/D, C̃. No verdicts. The goal is to show that the conclusion does not rest on a single decoding choice.
 
-## 5. Метод V: кластеры и картинки (решение пользователя; формулировки по `manuscript/reviews/2026-12-04-clustering-search.md`)
+## 5. Method V: clusters and images (user decision; formulations per `manuscript/reviews/2026-12-04-clustering-search.md`)
 
-- **V‑M1, смесь манер ответа (вторичная, H13).**
-  - Модели: GMM-условное ожидание цели при известной истории (полная ковариация) и смесь регрессий.
-  - Число компонент — по 5-кратной CV на обучающих IPIP‑4 из {1, 2, 3, 4, 6, 8, 12}; при одной компоненте модель линейная.
-  - Соперники: P4, PS + P4, P5.
-  - H13: Δ = MSE(V‑M1) − MSE(P4). Подтверждение пользы: верхняя граница < −0,01. Отказ: нижняя граница > −0,01 или CV выбрала 1 компоненту. Прогноз автора — отказ.
-- **V‑M2, тип как носитель априорного знания (разведочно).**
-  - Человек → компонента V‑M1 → (а) картинка типа (исправленный рендер, `l4_shape` v2), (б) текстовое описание типа → VLM qwen3.5‑397b / gemma‑4‑31b‑it прогнозирует цель.
-  - Сетка когорты N ∈ {25, 50, 100, 200}. Соперники: P1 и P4 при том же N, R5 на сырой истории, текст против картинки.
-  - Только тестовые IPIP‑4, первые 800. На IPIP‑5 не переносится. В основной текст попадает, только если картинка лучше текста и лучше P4 при N = 50.
-- H5–H8 v2 остаются выведенными.
+- **V-M1, mixture of response styles (secondary, H13).**
+  - Models: GMM-conditional expectation of the target given known history (full covariance) and mixture of regressions.
+  - Number of components — by 5-fold CV on training IPIP-4 from {1, 2, 3, 4, 6, 8, 12}; with one component the model is linear.
+  - Competitors: P4, PS + P4, P5.
+  - H13: Δ = MSE(V-M1) − MSE(P4). Confirmation of benefit: upper bound < -0.01. Refutation: lower bound > -0.01 or CV selected 1 component. Author's prediction — refutation.
+- **V-M2, type as carrier of prior knowledge (exploratory).**
+  - Person → component V-M1 → (a) type image (corrected render, `l4_shape` v2), (b) textual description of type → VLM qwen3.5-397b / gemma-4-31b-it predicts the target.
+  - Cohort grid N ∈ {25, 50, 100, 200}. Competitors: P1 and P4 at the same N, R5 on raw history, text versus image.
+  - Only test IPIP-4, first 800. Does not transfer to IPIP-5. Enters the main text only if image is better than text and better than P4 at N = 50.
+- H5–H8 v2 remain deduced.
 
-## 6. Бюджет (уточнение v3 §11)
+## 6. Budget (amendment v3 §11)
 
-| Блок | Предел |
+| Block | Limit |
 |---|---|
-| R5 (4 основные + 3 вторичные модели; обучающие, тестовые, IPIP‑5) и устойчивость | 1 200 USD |
-| R5‑icl | 1 200 USD |
-| Адаптеры: T5 ряд (2B, 4B, 9B, 27B; perm; rep) и R3b | 1 600 USD |
-| Метод V | 300 USD |
-| Резерв | 200 USD |
+| R5 (4 main + 3 secondary models; training people, test people, IPIP-5) and stability | 1,200 USD |
+| R5-icl | 1,200 USD |
+| Adapters: T5 series (2B, 4B, 9B, 27B; perm; rep) and R3b | 1,600 USD |
+| Method V | 300 USD |
+| Reserve | 200 USD |
 
-Ключей три (слоты 1–3), поэтому общий лимит — 4 500 USD.
+There are three keys (slots 1–3), therefore the total limit is 4,500 USD.

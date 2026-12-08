@@ -1,30 +1,31 @@
 ---
-title: "Текст против когорты — поправка v3.10 (обменный курс «модель ↔ люди»: масштабирование N*, структура против уровня, точка перелома гибрида)"
+title: "Text vs. Cohort — Amendment v3.10 (Exchange Rate "Model ↔ People": Scaling N*, Structure vs. Level, Hybrid Inflection Point)"
 type: plan-amendment
 created: 2026-12-05
 status: pre-registered
 version: v3.10
-amends: "[[text-vs-cohort-plan-v3]] (H4, H10), [[text-vs-cohort-plan-v3.6]] (кривая когорты), [[text-vs-cohort-plan-v3.8]] (E11)"
+amends: "[[text-vs-cohort-plan-v3]] (H4, H10), [[text-vs-cohort-plan-v3.6]] (cohort curve), [[text-vs-cohort-plan-v3.8]] (E11)"
 methodology: quantitative
 ipip5_seen: false
 ---
+<!-- English translation (machine-assisted, numbers and code checked against the source) of the Russian original in originals-ru/. The original is the registered text. -->
 
-# Поправка v3.10
+# Amendment v3.10
 
-**Когда.** 2026‑12‑05, до вскрытия IPIP‑5 и до любых анализов R5 на IPIP‑5 (вызовы идут, ответы не просматривались; R5 на обучающих собран, но не анализировался). Новых вызовов API не требует: всё считается на прогнозах, которые и так входят в манифест (v3.6).
+**When.** 2026-12-05, before unsealing IPIP-5 and before any analyses of R5 on IPIP-5 (calls are ongoing, responses have not been viewed; R5 on training people has been collected but not analyzed). No new API calls are required: everything is calculated on forecasts that are already included in the manifest (v3.6).
 
-## Q1. Масштабирование обменного курса (H14, ко‑первичная описательная + один тест)
-- N\*(X) по v3 H4 / v3.6 (огибающая min(P1_N, P4_N), 200 подвыборок) считается для **всех** X, прошедших допуск: T5 2B/4B/9B/27B (27B — на своих 800), R5 ×4, R5‑icl ×4 (на своих людях), T1, T2, текстовые без когорты.
-- **H14 (масштаб).** Спирмен ρ между log(число параметров) и N\* по ряду T5 (4 точки) и по R5 (4 точки, размеры из карточек моделей; MoE — по полному числу параметров). Описательно, с бутстрэпом по людям для N\*. Прогноз автора: N\* ≤ 50 у всех X; рост с размером незначим.
+## Q1. Scaling the Exchange Rate (H14, co-primary descriptive + one test)
+- N*(X) per v3 H4 / v3.6 (envelope min(P1_N, P4_N), 200 subsamples) is calculated for **all** X that passed admission: T5 2B/4B/9B/27B (27B — on its own 800), R5 ×4, R5-icl ×4 (on its own people), T1, T2, text-only without cohort.
+- **H14 (scale).** Spearman ρ between log(number of parameters) and N* across the T5 series (4 points) and across the R5 series (4 points, sizes from model cards; MoE — by total number of parameters). Descriptive, with bootstrapping over people for N*. Author's prediction: N* ≤ 50 for all X; growth with size is insignificant.
 
-## Q2. Структура против уровня (H15, описательная)
-- Для каждого LLM‑X: доля проигрыша P4, приходящаяся на уровень, L/(MSE(X) − MSE(P4)) (если знаменатель > 0), и C̃(X)/C̃(P4). Сопоставляется со сходством ядра E11 (N_eq). Прогноз: у дообученных и промпт‑LLM уровень ≥ 50 % проигрыша, а C̃ > 0 при нижней границе > 0 хотя бы у части LLM.
+## Q2. Structure vs. Level (H15, descriptive)
+- For each LLM-X: share of P4 loss attributable to level, L/(MSE(X) − MSE(P4)) (if denominator > 0), and C̃(X)/C̃(P4). Compared with E11 kernel similarity (N_eq). Prediction: for fine-tuned and prompt-LLMs, level ≥ 50% of loss, and C̃ > 0 with lower bound > 0 for at least some LLMs.
 
-## Q3. Точка перелома гибрида (H16, подтверждающая на IPIP‑5)
-- **Гибрид X‑cal_N:** для каждого целевого пункта j линейная калибровка ŷ = a_j + b_j·E[X], оцениваемая на N обучающих IPIP‑4 из подвыборок кривой когорты (те же 200 подвыборок, зерно 6060, v3.6) по прогнозам X на обучающих. Для R5 обучающие — 0–399 (подвыборки N ≤ 400 берутся из 0–399 тем же генератором, `default_rng(6061)`); для T5 — обучающие 0–399; при N ≤ 2 — только сдвиг a_j (b_j = 1).
-- Сетка N ∈ {2, 5, 10, 20, 50, 100, 200, 400}. Соперник — огибающая min(P1_N, P4_N) на тех же N (кривая когорты).
-- **H16.** N_x(X) — наименьшее N, при котором медианная MSE огибающей когорты ≤ медианной MSE X‑cal_N. Подтверждение «LLM‑приор ценен при малой когорте»: для лучшего X (выбирается на обучающих по MSE X‑cal_20) существует N ≤ 20, где ΔN = MSE(X‑cal_N) − MSE(огибающей_N) < 0 с верхней границей 95 % ИИ (бутстрэп людей × подвыборок) < 0. Опровержение: при всех N ≤ 20 нижняя граница ΔN > 0. Иначе — недостаточная точность. Прогноз автора: подтверждение, N_x ≤ 20.
-- Сообщается кривая ΔN по N для всех LLM‑X.
+## Q3. Breakpoint of the hybrid (H16, confirming on IPIP‑5)
+- **Hybrid X‑cal_N:** for each target item j, linear calibration ŷ = a_j + b_j·E[X], estimated on N training IPIP‑4 from subsamples of the cohort curve (the same 200 subsamples, seed 6060, v3.6) based on X predictions on the training people. For R5, training people are 0–399 (subsamples N ≤ 400 are taken from 0–399 by the same generator, `default_rng(6061)`); for T5, training people are 0–399; for N ≤ 2, only shift a_j (b_j = 1).
+- Grid N ∈ {2, 5, 10, 20, 50, 100, 200, 400}. Competitor — envelope min(P1_N, P4_N) on the same N (cohort curve).
+- **H16.** N_x(X) is the smallest N at which the median MSE of the cohort envelope ≤ median MSE of X‑cal_N. Confirmation of "LLM prior is valuable with a small cohort": for the best X (selected on training people by MSE of X‑cal_20), there exists N ≤ 20 where ΔN = MSE(X‑cal_N) − MSE(envelope_N) < 0 with an upper 95 % CI bound (bootstrap people × subsamples) < 0. Refutation: for all N ≤ 20, the lower bound of ΔN > 0. Otherwise — insufficient precision. Author's prediction: confirmed, N_x ≤ 20.
+- The ΔN curve by N is reported for all LLM‑X.
 
-## Связь с E11
-- N_eq (E11b, ядро) и N\* (поведение) сопоставляются по моделям (Спирмен; описательно).
+## Connection with E11
+- N_eq (E11b, core) and N\* (behavior) are compared across models (Spearman; descriptively).

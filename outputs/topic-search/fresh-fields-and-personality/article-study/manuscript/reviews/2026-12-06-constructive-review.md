@@ -7,7 +7,7 @@ manuscript: manuscript/preprint-v3-S1..S6
 reporting_standard: TRIPOD + preregistration
 ---
 
-Scope of what I read: S1–S2, S3, S4, S6; the outline and its "Поправки к цепочке после разведки"; plan v3 (§5, §8) and amendments v3.6, v3.10, v3.12–v3.14, v3.16, v3.17 (plus titles of the others); the result files `adapter-identity-confirm5-ipip4-dryrun-0612(.md/.json)` and `-0612b`, `adapter-identity-t5-ipip4.md`, `e11-platonic-kernel.md`, `h17-prh-vs-lecun.md`, `e11f-platos-key.md`, `v39-images.json`; the .bib, its audit, `novelty-review.md`, `literature-map.md`, `reviews/2026-12-04-gap.md`; and `knowledge/_meta/log.md`. I did not open any IPIP-5 target and ran no model, API or GPU job. Everything I recomputed used open IPIP-4 outputs already on disk.
+Scope of what I read: S1–S2, S3, S4, S6; the outline and its "Amendments to the chain after exploration"; plan v3 (§5, §8) and amendments v3.6, v3.10, v3.12–v3.14, v3.16, v3.17 (plus titles of the others); the result files `adapter-identity-confirm5-ipip4-dryrun-0612(.md/.json)` and `-0612b`, `adapter-identity-t5-ipip4.md`, `e11-platonic-kernel.md`, `h17-prh-vs-lecun.md`, `e11f-platos-key.md`, `v39-images.json`; the .bib, its audit, `novelty-review.md`, `literature-map.md`, `reviews/2026-12-04-gap.md`; and `knowledge/_meta/log.md`. I did not open any IPIP-5 target and ran no model, API or GPU job. Everything I recomputed used open IPIP-4 outputs already on disk.
 
 ## Summary
 

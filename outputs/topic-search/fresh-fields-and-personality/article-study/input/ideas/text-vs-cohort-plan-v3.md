@@ -1,211 +1,212 @@
 ---
-title: "Текст против когорты — план исследования, версия v3"
+title: "Text versus cohort — research plan, version v3"
 type: plan
 created: 2026-12-04
 updated: 2026-12-04
 status: pre-registered
 version: v3
-supersedes: "[[text-vs-cohort-plan]] (v2, заморожена 2026-12-04; файл не меняется)"
+supersedes: "[[text-vs-cohort-plan]] (v2, frozen 2026-12-04; file unchanged)"
 methodology: quantitative
 author: mixed
 ipip5_seen: false
 ---
+<!-- English translation (machine-assisted, numbers and code checked against the source) of the Russian original in originals-ru/. The original is the registered text. -->
 
-# Текст против когорты: план v3
+# Text versus cohort: plan v3
 
-**Что это.** Поправка к замороженному плану v2 (`text-vs-cohort-plan.md`). Она внесена отдельной версией **до** вскрытия IPIP‑5: ответы IPIP‑5 никто не читал, ни один прогноз на IPIP‑5 не сделан. Основание — три независимые рецензии от 2026‑12‑04 (`manuscript/reviews/2026-12-04-{gap,rigor,premortem}.md`). Пользователь принял пересмотр целиком 2026‑12‑04.
+**What this is.** An amendment to the frozen plan v2 (`text-vs-cohort-plan.md`). It is issued as a separate version **before** unsealing IPIP‑5: no one has read the IPIP‑5 responses, and no predictions for IPIP‑5 have been made. The basis is three independent reviews dated 2026‑12‑04 (`manuscript/reviews/2026-12-04-{gap,rigor,premortem}.md`). The user accepted the revision in full on 2026‑12‑04.
 
-**Правила поправки.**
-- Всё, чего v3 явно не меняет, действует по v2: данные, зёрна, P1–P7, T0, бутстрэп, правило остановки, задачи и бюджетные пределы, если ниже не указано иное.
-- Пороги v2 не смягчаются. Новые гипотезы, варианты и соперники помечены **[после пред-тестов IPIP‑4]**: они придуманы после просмотра открытой IPIP‑4 той же популяции. Поэтому подтверждением для них считается только IPIP‑5.
-- Дальнейшие изменения вносятся только новой версией (v3.1, v4 …) с записью в `knowledge/_meta/log.md`. Анализ, изменённый после просмотра IPIP‑5, считается разведочным.
+**Amendment rules.**
+- Everything that v3 does not explicitly change remains as in v2: data, seeds, P1–P7, T0, bootstrap, stopping rule, tasks, and budget limits, unless stated otherwise below.
+- The v2 thresholds are not softened. New hypotheses, variants, and competitors are marked **[after IPIP‑4 pre-tests]**: they were devised after reviewing the open IPIP‑4 from the same population. Therefore, confirmation for them is considered valid only from IPIP‑5.
+- Further changes are made only via a new version (v3.1, v4 …) with an entry in `knowledge/_meta/log.md`. Analysis modified after viewing IPIP‑5 is considered exploratory.
 
-## 1. Что меняется и почему (сводка)
+## 1. What changes and why (summary)
 
-| № | Изменение | Рецензия | Раздел |
+| № | Change | Review | Section |
 |---|---|---|---|
-| 1 | Нуль калибровки C с равными нагрузками и порогами внутри группы «домен × ключ»; C называется «пунктовая привязка», а не «нюансы» | премортем F1 | §4 |
-| 2 | Нормированный C (амплитуда приведена к ridge) и порог эквивалентности в долях C(P4); отрицательный C — «вредная привязка» | премортем F3, rigor 3.3 | §3, H2 |
-| 3 | Разложение MSE на уровень, отклонения и привязку | премортем F2, rigor §5 | §3, H10 |
-| 4 | R5‑mc (подставленные средние когорты), R5‑cal (уровень + наклон) и R5‑stack (стэкинг на P4) | премортем F2, rigor §5 | §2, H10 |
-| 5 | Правила с тремя исходами; Holm для опровержений по X; H4 с промежуточным исходом и цензурированием | премортем F4 | §5 |
-| 6 | Точная спецификация второй лотереи IPIP‑5 и слепая проверка дубликатов | премортем §2 | §6 |
-| 7 | Соперник Abdurahman et al. 2023 в H9 | gap §7 | H9 |
-| 8 | Позиционирование относительно Ahn et al. 2026 и Holtdirk et al. 2026 | gap §5–7 | §9 |
-| 9 | Сильный адаптер T5 на Adaption — решающая проверка класса моделей **[решение пользователя 2026‑12‑04]** | gap §7, rigor В1 | §2, H11 |
-| 10 | R5 на обучающих людях IPIP‑4 (нужен для R5‑cal, R5‑stack, нормировки и допуска) **[решение пользователя]** | rigor «пробелы» 1–2 | задача 6′ |
-| 11 | Технический допуск R5 по сигналу сверх шума повторного вызова | rigor 3.3 | §5 |
-| 12 | Отрицательная контрольная цель | премортем «контроли» | §4 |
-| 13 | Ветка картинок выведена из подтверждающего блока v3; новый метод V регистрируется версией v3.1 до любых VLM-прогнозов на IPIP‑5 **[решение пользователя]** | премортем F7 | §7 |
-| 14 | Сценарий D проверяется на внешнем корпусе (100NP, HEXACO), а не на другом блоке IPIP | премортем F6 | §8 |
+| 1 | Null calibration C with equal loads and thresholds within the "domain × key" group; C is called "item pairing," not "nuances" | premortem F1 | §4 |
+| 2 | Normalized C (amplitude scaled to ridge) and equivalence threshold in fractions of C(P4); negative C — "harmful pairing" | premortem F3, rigor 3.3 | §3, H2 |
+| 3 | Decomposition of MSE into level, deviations, and pairing | premortem F2, rigor §5 | §3, H10 |
+| 4 | R5‑mc (substituted cohort means), R5‑cal (level + slope), and R5‑stack (stacking on P4) | premortem F2, rigor §5 | §2, H10 |
+| 5 | Rules with three outcomes; Holm for refutations by X; H4 with intermediate outcome and censoring | premortem F4 | §5 |
+| 6 | Exact specification of the second IPIP‑5 lottery and blind duplicate check | premortem §2 | §6 |
+| 7 | Competitor Abdurahman et al. 2023 in H9 | gap §7 | H9 |
+| 8 | Positioning relative to Ahn et al. 2026 and Holtdirk et al. 2026 | gap §5–7 | §9 |
+| 9 | Strong adapter T5 on Adaption — decisive test of the model class **[user decision 2026‑12‑04]** | gap §7, rigor B1 | §2, H11 |
+| 10 | R5 on training people IPIP‑4 (required for R5‑cal, R5‑stack, normalization, and tolerance) **[user decision]** | rigor "gaps" 1–2 | task 6′ |
+| 11 | Technical gate R5 by signal above recall noise | rigor 3.3 | §5 |
+| 12 | Negative control target | premortem "controls" | §4 |
+| 13 | Image branch removed from confirming block v3; new method V registered as version v3.1 before any VLM predictions on IPIP‑5 **[user decision]** | premortem F7 | §7 |
+| 14 | Scenario D tested on external corpus (100NP, HEXACO), not on another IPIP block | premortem F6 | §8 |
 
-## 2. Подходы
+## 2. Approaches
 
-| Обозначение | Подход | Доступ к когорте | Статус |
+| Label | Approach | Cohort Access | Status |
 |---|---|---|---|
-| T1 | Персональная LoRA, Qwen3‑0.6B (как v2) | маргиналы | подтверждающий |
-| T2 | R3, Qwen3‑4B‑Base, дообученный читатель (как v2) | полный | подтверждающий при допуске |
-| T3·m | R5, промпт; m ∈ {qwen3.5‑397b, deepseek‑v4‑flash, glm‑5.2, gemma‑4‑31b‑it}; `reasoning_effort=none`, лимит 1 500 | нет | подтверждающий |
-| **T5** | **Сильный амортизированный адаптер на Adaption** [после пред-тестов]: база `Qwen/Qwen3.5-9B` (LoRA; ближайшая к классу 7–8B, на котором сделаны выводы OPPU/Aplaud/GEMS), вторая база `Qwen/Qwen3.6-27B` (T5‑L, вторичная). Обучение SFT на 2 000 обучающих IPIP‑4 × 2 истории (вход — 20 ответов с текстами пунктов, выход — ответы на 10 пунктов C). Рецепт задаётся протоколом `adapter-identity-t5-protocol.md` до запуска | полный | подтверждающий при допуске и оценке |
-| T5‑perm | Та же база и рецепт, истории в обучении переставлены внутри домена и ключа (зерно 7070) | полный | контроль к T5 |
+| T1 | Personal LoRA, Qwen3‑0.6B (as v2) | marginals | confirming |
+| T2 | R3, Qwen3‑4B‑Base, fine-tuned reader (as v2) | full | confirming upon admission |
+| T3·m | R5, prompt; m ∈ {qwen3.5‑397b, deepseek‑v4‑flash, glm‑5.2, gemma‑4‑31b‑it}; `reasoning_effort=none`, limit 1,500 | none | confirming |
+| **T5** | **Strong amortized adapter on Adaption** [after pre-tests]: base `Qwen/Qwen3.5-9B` (LoRA; closest to the 7–8B class on which OPPU/Aplaud/GEMS conclusions were drawn), second base `Qwen/Qwen3.6-27B` (T5‑L, secondary). SFT training on 2,000 training people IPIP‑4 × 2 histories (input — 20 responses with item texts, output — responses to 10 items C). Recipe specified by protocol `adapter-identity-t5-protocol.md` before launch | full | confirming upon admission and evaluation |
+| T5‑perm | Same base and recipe, histories in training permuted within domain and key (seed 7070) | full | control for T5 |
 
-**Производные варианты R5 без новых вызовов на IPIP‑5** [после пред-тестов]. Параметры оцениваются только на обучающих людях IPIP‑4 (задача 6′):
-- **R5‑mc** — прогноз R5 минус его среднее по пункту на обучающих плюс среднее когорты по пункту (P1);
-- **R5‑cal** — по-пунктовая линейная рекалибровка `a_j + b_j·R5` (МНК на обучающих);
-- **R5‑stack** — `P4 + β_j·(R5 − P4)`, β_j по 5-кратному кросс-фиту на обучающих.
+**Derived variants of R5 without new calls on IPIP‑5** [after pre-tests]. Parameters are estimated only on training people IPIP‑4 (task 6′):
+- **R5‑mc** — R5 forecast minus its item mean on training people plus cohort item mean (P1);
+- **R5‑cal** — item-wise linear recalibration `a_j + b_j·R5` (OLS on training people);
+- **R5‑stack** — `P4 + β_j·(R5 − P4)`, β_j by 5-fold cross-fit on training people.
 
-Аналогичные варианты для T1, T2 и T5 считаются описательно.
+Similar variants for T1, T2 and T5 are considered descriptive.
 
-**Персональные адаптеры 7–8B по рецепту OPPU/Aplaud** требуют GPU (на Adaption персональный адаптер невозможен: не меньше 1 000 строк на запуск). Пользователь предоставит GPU позже. Ветка регистрируется отдельным протоколом до запуска. В v3 это вторичная проверка.
+**Personal adapters 7–8B per OPPU/Aplaud recipe** require GPU (on Adaption a personal adapter is impossible: no fewer than 1,000 lines per launch). The user will provide GPU later. The branch is registered by a separate protocol before launch. In v3 this is a secondary check.
 
-## 3. Метрики
+## 3. Metrics
 
-**MSE и Δ** — как в v2.
+**MSE and Δ** — as in v2.
 
-**Разложение MSE** [после пред-тестов]. Для каждого X на тестовых людях:
-- **уровень:** `L(X) = MSE(X) − MSE(X‑mc)`, где X‑mc получает средние когорты по пункту (с обучающих);
-- **отклонения:** `D(X) = MSE(X‑mc) − MSE(P1)`. Отрицательное значение означает, что индивидуальные отклонения X несут информацию сверх среднего по пункту;
-- **привязка:** нормированный C(X) (ниже).
+**MSE decomposition** [after pre-tests]. For each X on test people:
+- **level:** `L(X) = MSE(X) − MSE(X‑mc)`, where X‑mc receives cohort item means (from training people);
+- **deviations:** `D(X) = MSE(X‑mc) − MSE(P1)`. A negative value means that individual deviations of X carry information beyond the item mean;
+- **pairing:** normalized C(X) (below).
 
-Сумма `L + D = MSE(X) − MSE(P1)` тождественна. Разность `MSE(P1) − MSE(P4)` — эталон того, сколько индивидуальной информации извлекает ridge.
+The sum `L + D = MSE(X) − MSE(P1)` is identical. The difference `MSE(P1) − MSE(P4)` is the benchmark of how much individual information ridge extracts.
 
-**Контраст привязки C** — центрированный выигрыш назначения (`adapter_identity_lora.scores`, вариант adjusted), настоящая история минус среднее по 4 перестановкам внутри домена и ключа (зерно 1974). Пары подбираются по гистограмме, как в v2. **Название в статье — «пунктовая привязка»**, без слова «нюансы».
+**Pairing contrast C** — centered assignment gain (`adapter_identity_lora.scores`, adjusted variant), actual history minus the mean across 4 permutations within domain and key (seed 1974). Pairs are matched by histogram, as in v2. **Name in the article — "item-level pairing"**, without the word "nuances".
 
-**Нормированный C** [после пред-тестов] — главный показатель для H2:
-- прогнозы X линейно масштабируются к амплитуде ridge: `X̃ = m_j + (X − m_j)·k`, где `m_j` — среднее прогноза X по пункту j, `k = SD(P4)/SD(X)`. SD — межличностное SD прогнозов, усреднённое по пунктам и историям, **на обучающих людях IPIP‑4**. Для T1 и P-соперников — на обучающих по кросс-фиту;
-- `C̃(X)` — тот же C на `X̃`. Для P4 `k = 1`, `C̃(P4) = C(P4)`;
-- описательно — `C(X)/S(X)`, где S — центрированный счёт X на настоящей истории.
+**Normalized C** [after pre-tests] — main metric for H2:
+- predictions X are linearly scaled to the ridge amplitude: `X̃ = m_j + (X − m_j)·k`, where `m_j` is the mean prediction of X for item j, `k = SD(P4)/SD(X)`. SD is the inter-personal SD of predictions, averaged across items and histories, **on training people IPIP‑4**. For T1 and P-opponents — on training data via cross-fit;
+- `C̃(X)` — the same C on `X̃`. For P4 `k = 1`, `C̃(P4) = C(P4)`;
+- descriptively — `C(X)/S(X)`, where S is the centered score of X on the actual history.
 
-**Вторичные метрики** — как в v2: точность выбора варианта, де-центрированный R², корреляция профиля черт.
+**Secondary metrics** — as in v2: choice accuracy, de-centered R², trait profile correlation.
 
-## 4. Проверка инструмента (задача 3′, до задачи 7)
+## 4. Tool validation (task 3′, before task 7)
 
-Генератор — факторная модель (5 факторов, `FactorAnalysis`) на 2 000 обучающих IPIP‑4. Ответы округляются в 1–5 по эмпирическим порогам квантилей каждого пункта. На каждое условие 200 синтетических наборов по 3 600 человек (2 000 обучающих / 1 600 тестовых), ridge `alpha=30`, тот же код C и S1.
+Generator — factor model (5 factors, `FactorAnalysis`) on 2,000 training IPIP‑4. Responses are rounded to 1–5 using empirical quantile thresholds for each item. For each condition, 200 synthetic datasets of 3,600 people (2,000 training / 1,600 test), ridge `alpha=30`, same code for C and S1.
 
-| Условие | Генератор | Назначение | Критерий |
+| Condition | Generator | Assignment | Criterion |
 |---|---|---|---|
-| **N0 — точный нуль** | Нагрузки (включая перекрёстные) и пороги внутри каждой группы «домен × ключ» заменены средними группы. Пункты группы обмениваемы, перестановка внутри группы — точная симметрия | калибровка (размер) | доля 95 % ИИ C(P4) с нижней границей > 0 ≤ 7,5 % |
-| **N1 — нагрузки** | Эмпирическая факторная модель без нюансов (λ = 0) | доля C от неоднородности нагрузок | описательно (премортем: ≈ 0,098) |
-| **N2 — нагрузки + нюансы** | N1 + гауссова матрица «пункт истории → цель», λ ∈ {0,5; 1; 2} × эмпирическая оценка | мощность | при λ = 1 доля ≥ 80 % |
+| **N0 — exact null** | Loadings (including cross-loadings) and thresholds within each "domain × key" group replaced by the group mean. Items within a group are exchangeable; permutation within group yields exact symmetry | calibration (size) | proportion of 95% CI of C(P4) with lower bound > 0 ≤ 7.5% |
+| **N1 — loadings** | Empirical factor model without nuances (λ = 0) | share of C due to loading heterogeneity | descriptive (premortem: ≈ 0.098) |
+| **N2 — loadings + nuances** | N1 + Gaussian matrix "history item → target", λ ∈ {0.5; 1; 2} × empirical estimate | power | at λ = 1, proportion ≥ 80% |
 
-- **Разложение эмпирического C(P4)** (описательно): «от нагрузок» = C под N1; «от нюансов» = эмпирический C − C под N1.
-- **Если N0 не проходит** (> 7,5 %), H2 и H3 становятся разведочными. Это записывается в журнал до задачи 15. Пороги не подбираются заново.
-- **Отрицательная контрольная цель** [после пред-тестов]. Ответы на 10 пунктов C переставляются между тестовыми людьми (зерно 4040). На такой цели C̃ каждого X должен быть эквивалентен нулю (90 % ИИ внутри ±0,25·C(P4)). Нарушение означает дефект кода или конвейера. Анализ останавливается до разбора причины.
+- **Decomposition of empirical C(P4)** (descriptive): "from loadings" = C under N1; "from nuances" = empirical C − C under N1.
+- **If N0 fails** (> 7.5%), H2 and H3 become exploratory. This is recorded in the log before task 15. Thresholds are not re-tuned.
+- **Negative control target** [after pre-tests]. Responses to 10 C items are permuted among test people (seed 4040). On such a target, C̃ of each X must be equivalent to zero (90% CI within ±0.25·C(P4)). Violation indicates a defect in code or pipeline. Analysis stops until the cause is resolved.
 
-## 5. Гипотезы v3
+## 5. Hypotheses v3
 
-**Общие правила.**
-- 95 % бутстрэп, 10 000 выборок людей (пар для C), зерно 42 — как в v2.
-- **Три исхода** для каждой гипотезы и каждого X: «подтверждена», «опровергнута», «недостаточная точность». Дополнительно «не проверена (допуск / правило остановки / платформа)».
-- **Подтверждение «для каждого X»** — пересечение (intersection-union), без поправки.
-- **Опровержение «у какого-либо X»** — односторонние бутстрэп-p по X с поправкой Holm (α = 0,05) внутри гипотезы.
+**General rules.**
+- 95 % bootstrap, 10,000 samples of people (pairs for C), seed 42 — as in v2.
+- **Three outcomes** for each hypothesis and each X: «confirmed», «refuted», «insufficient precision». Additionally «not tested (tolerance / stopping rule / platform)».
+- **Confirmation «for each X»** — intersection (intersection-union), without amendment.
+- **Refutation «for any X»** — one-sided bootstrap-p by X with Holm amendment (α = 0.05) within hypothesis.
 
-**Технический допуск (на обучающих людях IPIP‑4, до IPIP‑5).** X входит в подтверждающий анализ, если:
-- ≥ 95 % валидных ответов при фиксированном декодировании;
-- **сигнальное SD > 0,05** [после пред-тестов]: `sqrt(max(0, Var_между_людьми(real) − Var_повтора))`, где `Var_повтора` — средняя по людям дисперсия двух повторных вызовов одного промпта на 100 обучающих людях. Для детерминированных локальных X `Var_повтора = 0`.
+**Technical gate (on training people IPIP‑4, before IPIP‑5).** X is included in the confirmatory analysis if:
+- ≥ 95 % valid responses under fixed decoding;
+- **signal SD > 0.05** [after pre-tests]: `sqrt(max(0, Var_between_people(real) − Var_repeat))`, where `Var_repeat` — the average across people variance of two repeated calls of one prompt on 100 training people. For deterministic local X `Var_repeat = 0`.
 
-Допуск по пользе не применяется.
+Tolerance on utility is not applied.
 
-### H1. Точность
-- **H1 (минимальная)** — как v2. Подтверждение: нижняя граница Δ > −0,02 для каждого X. Опровержение: верхняя граница Δ < −0,02 (Holm). Сообщается как малоинформативная.
-- **H1+** — порог v2, правило трёх исходов. Подтверждение: нижняя граница Δ > +0,10. Опровержение: верхняя граница Δ < +0,10 (Holm). Иначе — недостаточная точность. **T5 в H1+ не входит**: для него действует H11.
+### H1. Accuracy
+- **H1 (minimal)** — as v2. Confirmation: lower bound Δ > −0.02 for each X. Refutation: upper bound Δ < −0.02 (Holm). Reported as low-informative.
+- **H1+** — threshold v2, rule of three outcomes. Confirmation: lower bound Δ > +0.10. Refutation: upper bound Δ < +0.10 (Holm). Otherwise — insufficient precision. **T5 is not included in H1+**: H11 applies to it.
 
-### H2. Привязка
-- **H2a** — C(P4) − C(X). Для T1, T2 и T5 подтверждающая, правило v2. Для R5 описательная (тривиальна по пред-тесту).
-- **H2b (главная)** — знак C̃(X).
-  - T1, T2, T5: прогноз — нижняя граница C̃ > 0. Опровержение: верхняя граница < 0 («вредная привязка»).
-  - Каждая R5: прогноз — эквивалентность нулю, 90 % ИИ C̃ внутри **±0,25·C(P4)**, где C(P4) — точечная оценка на IPIP‑5. Опровержение: нижняя граница > 0 (использует историю как свою) или верхняя < 0 (вредная привязка), Holm. Иначе — недостаточная точность.
+### H2. Pairing
+- **H2a** — C(P4) − C(X). For T1, T2 and T5 confirmatory, rule v2. For R5 descriptive (trivial by pre-test).
+- **H2b (main)** — sign of C̃(X).
+  - T1, T2, T5: forecast — lower bound C̃ > 0. Refutation: upper bound < 0 («harmful pairing»).
+  - Each R5: forecast — equivalence to zero, 90 % CI C̃ within **±0.25·C(P4)**, where C(P4) — point estimate on IPIP‑5. Refutation: lower bound > 0 (uses history as its own) or upper < 0 (harmful pairing), Holm. Otherwise — insufficient precision.
 
-### H3. Подмножество (условная) — как v2
-Проверяется только для X с нижней границей C̃ > 0. Правила вердикта R4, порог 0,02.
+### H3. Subset (conditional) — as v2
+Tested only for X with lower bound C̃ > 0. Verdict rules R4, threshold 0.02.
 
-### H4. Цена в людях (только R5)
-- Сетка N расширена вниз: {1, 2, 5, 10, 20, 50, 100, 200, 500, 1 000, 2 000}. При N = 1 P1 — ответы одного человека, P4 не обучается и огибающая равна P1.
-- Подтверждение: N\* ≤ 50 для каждой R5. Опровержение: N\* > 200 хотя бы у одной (Holm по p10–p90 не применяется; используется медиана). Промежуточно (51–200) — «не различено».
-- Сообщается вместе с N\*(R5‑mc) и N\*(R5‑cal). Если N\*(R5) ≤ 10, пишется «≤ 10, цензурировано снизу» с точным значением по расширенной сетке.
+### H4. Cost in people (R5 only)
+- Grid N expanded downward: {1, 2, 5, 10, 20, 50, 100, 200, 500, 1,000, 2,000}. At N = 1 P1 — responses of one person, P4 is not trained and envelope equals P1.
+- Confirmation: N\* ≤ 50 for each R5. Refutation: N\* > 200 for at least one (Holm by p10–p90 is not applied; median is used). Intermediate (51–200) — «not distinguished».
+- Reported together with N\*(R5‑mc) and N\*(R5‑cal). If N\*(R5) ≤ 10, «≤ 10, censored from below» is written with the exact value by the expanded grid.
 
-### H10. Уровень против информации [после пред-тестов] — ко-первичная
-Для каждой R5:
-- **H10a (LLM ничего не добавляет к среднему когорты).** Δmc = MSE(R5‑mc) − MSE(P1). Подтверждение: нижняя граница Δmc > −0,02. Опровержение: верхняя граница Δmc < −0,02 (Holm) — LLM несёт индивидуальную информацию сверх среднего.
-- **H10b (LLM ничего не добавляет к ridge).** Δst = MSE(R5‑stack) − MSE(P4). Подтверждение: нижняя граница Δst > −0,005. Опровержение: верхняя граница Δst < −0,005 (Holm) → сценарий D.
-- **H10c (доля уровня).** Описательно: `L(R5)/(MSE(R5) − MSE(P1))` и Δ(R5‑cal − P4) против порога 0,10 из H1+. Если R5‑cal − P4 < 0,10 по верхней границе, тезис «хуже ridge на 0,10» относится к калибровке уровня, а не к информации, и формулируется так в рукописи.
+### H10. Level versus information [after pre-tests] — co-primary
+For each R5:
+- **H10a (LLM adds nothing to the cohort mean).** Δmc = MSE(R5‑mc) − MSE(P1). Confirmation: lower bound of Δmc > −0.02. Refutation: upper bound of Δmc < −0.02 (Holm) — LLM carries individual information beyond the mean.
+- **H10b (LLM adds nothing to ridge).** Δst = MSE(R5‑stack) − MSE(P4). Confirmation: lower bound of Δst > −0.005. Refutation: upper bound of Δst < −0.005 (Holm) → scenario D.
+- **H10c (share of level).** Descriptive: `L(R5)/(MSE(R5) − MSE(P1))` and Δ(R5‑cal − P4) against the 0.10 threshold from H1+. If R5‑cal − P4 < 0.10 by the upper bound, the thesis "worse than ridge by 0.10" refers to level calibration, not information, and is formulated as such in the manuscript.
 
-### H11. Сильный адаптер [после пред-тестов] — решающая для самостоятельности статьи
-Проверяется, если T5 прошёл допуск и оценён на IPIP‑5 до вскрытия ответов.
-- **H11a (не лучше ridge).** Δ5 = MSE(T5) − MSE(P4). Подтверждение: нижняя граница > −0,02. Опровержение: верхняя граница < −0,02.
-- **H11b (не добавляет к ridge).** Δst5 = MSE(T5‑stack) − MSE(P4). Подтверждение: нижняя граница > −0,005. Опровержение: верхняя граница < −0,005.
-- **H11c (учит привязку из данных).** C̃(T5) − C̃(T5‑perm). Прогноз: нижняя граница > 0.
-- **H3 для T5** — по общему правилу.
-- **Интерпретация, записанная заранее** (gap §7): (а) H11a и H11b подтверждены и S1(T5) — «subset» → вывод «привязка сильного адаптера — подмножество ridge» распространяется на этот класс; (б) H11a или H11b опровергнуты → главный результат меняется на «где LLM добавляет к когорте», сценарий D с внешним повтором (§8).
+### H11. Strong adapter [after pre-tests] — decisive for the article's independence
+Tested if T5 passed admission and was evaluated on IPIP‑5 before unsealing responses.
+- **H11a (not better than ridge).** Δ5 = MSE(T5) − MSE(P4). Confirmation: lower bound > −0.02. Refutation: upper bound < −0.02.
+- **H11b (adds nothing to ridge).** Δst5 = MSE(T5‑stack) − MSE(P4). Confirmation: lower bound > −0.005. Refutation: upper bound < −0.005.
+- **H11c (learns pairing from data).** C̃(T5) − C̃(T5‑perm). Prediction: lower bound > 0.
+- **H3 for T5** — according to the general rule.
+- **Pre-registered interpretation** (gap §7): (a) H11a and H11b confirmed and S1(T5) is "subset" → conclusion "strong adapter pairing is a subset of ridge" extends to this class; (b) H11a or H11b refuted → main result changes to "where LLM adds to the cohort", scenario D with external replication (§8).
 
-### H5–H8 (картинки) — выведены из v3
-Ветка картинок пересматривается как отдельный метод V (§7). Формулировки v2 сохраняются в файле v2 как история. Ни одна VLM-гипотеза не проверяется на IPIP‑5 до регистрации v3.1.
+### H5–H8 (figures) — removed from v3
+The figures branch is revised as a separate method V (§7). v2 formulations are preserved in the v2 file as history. No VLM hypothesis is tested on IPIP‑5 before registration of v3.1.
 
-### H9. Новые пункты без когорты (вторичная)
-Как v2, плюс соперник **Abdurahman et al. 2023 (JPSP)** [после пред-тестов]: персональный прогноз нового пункта по сходству эмбеддингов текстов пунктов с пунктами истории человека. Точная спецификация (модель эмбеддингов, взвешивание, учёт ключа) переносится из первоисточника в протокол R7 до задачи 7. Если первоисточник допускает варианты, выбор делается на обучающих людях IPIP‑4. Лучший соперник без когорты выбирается из трёх (середина шкалы, текстовое правило с наклоном 0,5, Abdurahman) на обучающих людях.
+### H9. New items without cohort (secondary)
+As in v2, plus competitor **Abdurahman et al. 2023 (JPSP)** [after pre-tests]: personal prediction of a new item based on similarity of item text embeddings to items in the person's history. Exact specification (embedding model, weighting, key accounting) is transferred from the primary source to protocol R7 before task 7. If the primary source allows variants, the choice is made on training people from IPIP‑4. The best competitor without cohort is selected from three (scale midpoint, text rule with slope 0.5, Abdurahman) on training people.
 
-## 6. IPIP‑5: точная спецификация (задача 0′)
+## 6. IPIP‑5: exact specification (task 0′)
 
-- Первая лотерея `random.Random(28477)` вызывается для **каждой** строки `data-final.csv` по порядку архива, как в `load_ipip`.
-- **Вторая лотерея** `random.Random(50505)` вызывается **ровно один раз для каждой строки, у которой значение первой лотереи ≥ 0,025**, по порядку архива, **до** фильтров. Строка отбирается, если значение < 0,01.
-- Фильтры после отбора: `IPC == 1`, все 50 ответов в 1–5.
-- Порядок: `np.random.default_rng(50506).permutation`; первые 1 600 — тестовые.
-- **Слепые проверки до задачи 7**, только числа:
-  - число пригодных строк;
-  - SHA‑256 списка индексов строк архива;
-  - число совпадений SHA‑256 50-векторов IPIP‑5 с IPIP‑1…4.
-  Самих ответов манифест не содержит.
+- The first lottery `random.Random(28477)` is called for **each** row of `data-final.csv` in archive order, as in `load_ipip`.
+- The **second lottery** `random.Random(50505)` is called **exactly once for each row where the first lottery value ≥ 0.025**, in archive order, **before** filters. A row is selected if the value < 0.01.
+- Filters after selection: `IPC == 1`, all 50 responses in 1–5.
+- Order: `np.random.default_rng(50506).permutation`; the first 1,600 are test.
+- **Blind checks before task 7**, numbers only:
+  - number of valid rows;
+  - SHA‑256 of the list of archive row indices;
+  - number of SHA‑256 matches of 50-vectors IPIP‑5 with IPIP‑1…4.
+  The manifest contains no actual responses.
 
-## 7. Ветка картинок: метод V (решение пользователя 2026‑12‑04)
+## 7. Image branch: method V (user decision 2026‑12‑04)
 
-Пользователь решил развивать картинки как собственный метод статьи. Вместо kNN метод опирается на кластеризацию. Порядок:
-1. **Разработка только на открытых данных** (IPIP‑1…4, обучающие и тестовые IPIP‑4). Все результаты разработки — разведочные и так помечаются.
-2. **Регистрация v3.1 до любых прогнозов V на IPIP‑5.** В v3.1 входят спецификация метода, соперники на том же входе (P1, P4, P6, лучшая смесь или кластерная модель без картинки), метрика и критерий решения.
-3. **Ограничение, записанное заранее.** Картинка — детерминированная функция тех же 20 ответов. Поэтому предиктор «ответы → картинка → голова, обученная на когорте» не может превзойти лучший предиктор на самих ответах с той же головой и той же когортой. Превосходство над ridge возможно только за счёт (а) нелинейной структуры (смеси или кластеры), которую ridge не видит, или (б) априорных знаний VLM. Обе возможности формулируются как гипотезы с соперником «та же кластерная модель без картинки».
-4. Дефект рендера формы (`prototypes/ladder_render.py`, `l4_shape`) исправляется новой версией метода, затем повторяется аудит.
+The user decided to develop images as the article's own method. Instead of kNN, the method relies on clustering. Order:
+1. **Development only on open data** (IPIP‑1…4, training and test IPIP‑4). All development results are exploratory and marked as such.
+2. **Registration v3.1 before any V predictions on IPIP‑5.** v3.1 includes the method specification, competitors on the same input (P1, P4, P6, best mixture or cluster model without image), metric, and decision criterion.
+3. **Constraint recorded in advance.** The image is a deterministic function of the same 20 responses. Therefore, the predictor "responses → image → head trained on the cohort" cannot outperform the best predictor on the responses themselves with the same head and the same cohort. Superiority over ridge is possible only due to (a) nonlinear structure (mixtures or clusters) that ridge does not see, or (b) prior knowledge of the VLM. Both possibilities are formulated as hypotheses with the competitor "the same cluster model without image".
+4. The form rendering defect (`prototypes/ladder_render.py`, `l4_shape`) is fixed by a new version of the method, then the audit is repeated.
 
-## 8. Сценарии исходов (дополняют таблицу A–F в `manuscript/outline/manuscript.md`)
+## 8. Outcome scenarios (supplement table A–F in `manuscript/outline/manuscript.md`)
 
-| Сценарий | Что видим | Как меняется статья |
+| Scenario | What we see | How the article changes |
 |---|---|---|
-| **G — инструмент не откалиброван** | N0 > 7,5 % | H2 и H3 разведочные; главным становится разложение MSE (H10) и H11a/b |
-| **H — R5‑mc ≈ P1** | H10a подтверждена | Тезис: «LLM-промпт не добавляет индивидуальной информации к среднему когорты; проигрыш сверх этого — калибровка уровня» |
-| **D′ — LLM добавляет к когорте** | H10b или H11b опровергнута | До сдачи — повтор на 100NP и HEXACO (внешние корпуса с ретестом). Повтора на блоке того же архива недостаточно |
-| **T5 не оценён** | платформа или GPU недоступны | H11 «не проверена (платформа)»; тезис сужается до «промпт и малые LoRA» |
+| **G — instrument not calibrated** | N0 > 7.5 % | H2 and H3 are exploratory; MSE decomposition (H10) and H11a/b become primary |
+| **H — R5‑mc ≈ P1** | H10a confirmed | Thesis: "LLM prompt adds no individual information to the cohort mean; loss beyond this is level calibration" |
+| **D′ — LLM adds to the cohort** | H10b or H11b refuted | Before submission — repeat on 100NP and HEXACO (external corpora with retest). Repeating on a block from the same archive is insufficient |
+| **T5 not evaluated** | platform or GPU unavailable | H11 "not tested (platform)"; thesis narrows to "prompt and small LoRA" |
 
-## 9. Позиционирование (для S1 и S2 рукописи)
+## 9. Positioning (for S1 and S2 manuscript)
 
-- **Ahn, Mao, Lee 2026, arXiv 2608.29455v2 (Item-Mean Surrogates).** Уже показано, что LLM-суррогаты не превосходят среднее по пункту, а ridge на других участниках сильнее; входы у соперников при этом неравные. Наш вклад — равный вход, контроль привязки внутри ключа и разложение уровня, отклонений и привязки. Направление «LLM не лучше» мы не заявляем как новое.
-- **Holtdirk et al. 2026, arXiv 2606.09351 (ICL-импутация опросов).** ICL-LLM в лучшем случае сопоставима с MICE/TabPFN. Наша статья дополняет это персональными адаптерами, сильным дообученным адаптером (T5) и контролем привязки. Режим малых смещённых выборок (Holtdirk, KONVENS) обсуждается как граница применимости N\*.
-- **Abdurahman et al. 2023 (JPSP)** — предшественник H9 и трактовки адаптера как персонального считывания по текстам пунктов.
-- Заявка статьи — методическая: аудит персонализации двумя контролями на одном входе плюс разложение MSE. Ссылки проверяются в `manuscript/references-verified.md` до цитирования.
+- **Ahn, Mao, Lee 2026, arXiv 2608.29455v2 (Item-Mean Surrogates).** It has already been shown that LLM surrogates do not outperform the item mean, while ridge on other participants is stronger; meanwhile, inputs for competitors are unequal. Our contribution — equal input, control of pairing within the key, and decomposition of level, deviations, and pairing. We do not claim the direction "LLM is not better" as new.
+- **Holtdirk et al. 2026, arXiv 2606.09351 (ICL-imputation of surveys).** ICL-LLM is at best comparable to MICE/TabPFN. Our article complements this with personal adapters, a strongly fine-tuned adapter (T5), and control of pairing. The mode of small biased samples (Holtdirk, KONVENS) is discussed as the boundary of applicability of N*.
+- **Abdurahman et al. 2023 (JPSP)** — predecessor of H9 and interpretation of the adapter as personal reading based on item texts.
+- Article claim — methodological: audit of personalization via two controls on the same input plus MSE decomposition. References are checked in `manuscript/references-verified.md` before citation.
 
-## 10. Задачи v3 (добавляются к задачам v2 или заменяют их)
+## 10. Tasks v3 (added to v2 tasks or replace them)
 
-- **0′** — `load_ipip5()` по §6, манифест со слепыми проверками. Заменяет задачу 0 в части спецификации.
-- **2′** — к задаче 2: соперник Abdurahman в R7; отрицательная контрольная цель; функции разложения MSE и нормированного C.
-- **3′** — синтетика по §4. Заменяет задачу 3.
-- **4′** — R3 на IPIP‑4 (задача 4): скачать адаптер с Adaption, исправить формат (`digit_mass ≈ 0`), проверить допуск T2.
-- **6′** — R5 на всех 2 000 обучающих людях IPIP‑4: 4 модели × (real, 4 perm, none) × 2 истории; повтор real на 100 людях для `Var_повтора`. Отсюда параметры R5‑mc, R5‑cal, R5‑stack, `k` для C̃ и допуск. Затем тестовые IPIP‑4 по v2. Пилот на 20 людях.
-- **T5‑a** — протокол T5 (`adapter-identity-t5-protocol.md`): каталог проверен 2026‑12‑04 (§12), базы выбраны выше; рецепт, формат строк, контроль T5‑perm и повтор T5‑rep. Фиксируется коммитом до первого обучения.
-- **T5‑b** — обучение T5, T5‑perm и T5‑rep на Adaption, скачивание адаптеров в `work/t5/`.
-- **T5‑c** — оценка T5 на IPIP‑4 и IPIP‑5 (прогнозы до вскрытия). Если локальная оценка на CPU невыполнима (замер на 20 людях), она ждёт GPU пользователя. Прогнозы T5 на IPIP‑5 должны быть сохранены до задачи 15. Иначе H11 «не проверена», и это записывается до задачи 15.
-- **V‑0…V‑2** — разработка метода V на открытых данных и регистрация v3.1 (§7).
-- Задача 15 дополняется H10, H11, разложением MSE, C̃, отрицательной контрольной целью и Holm.
+- **0′** — `load_ipip5()` per §6, manifest with blind checks. Replaces task 0 in terms of specification.
+- **2′** — to task 2: opponent Abdurahman in R7; negative control target; MSE decomposition and normalized C functions.
+- **3′** — synthetics per §4. Replaces task 3.
+- **4′** — R3 on IPIP‑4 (task 4): download adapter from Adaption, fix format (`digit_mass ≈ 0`), check T2 tolerance.
+- **6′** — R5 on all 2,000 training people of IPIP‑4: 4 models × (real, 4 perm, none) × 2 histories; repeat real on 100 people for `Var_repeat`. Hence parameters R5‑mc, R5‑cal, R5‑stack, `k` for C̃ and tolerance. Then test IPIP‑4 per v2. Pilot on 20 people.
+- **T5‑a** — protocol T5 (`adapter-identity-t5-protocol.md`): catalog checked 2026‑12‑04 (§12), databases selected above; recipe, line format, control T5‑perm and repeat T5‑rep. Fixed by commit before first training.
+- **T5‑b** — training T5, T5‑perm and T5‑rep on Adaption, downloading adapters to `work/t5/`.
+- **T5‑c** — evaluation of T5 on IPIP‑4 and IPIP‑5 (predictions before unsealing). If local evaluation on CPU is infeasible (measurement on 20 people), it waits for the user's GPU. T5 predictions on IPIP‑5 must be saved before task 15. Otherwise H11 is "not tested", and this is recorded before task 15.
+- **V‑0…V‑2** — development of method V on open data and registration v3.1 (§7).
+- Task 15 is supplemented with H10, H11, MSE decomposition, C̃, negative control target and Holm.
 
-## 11. Бюджет (Adaption, 4 аккаунта × 1 500 USD; решение пользователя «не жалеть денег»)
+## 11. Budget (Adaption, 4 accounts × 1,500 USD; user decision "do not spare money")
 
-| Блок | Предел |
+| Block | Limit |
 |---|---|
-| R5: IPIP‑4 (обучающие и тестовые) и IPIP‑5 | 1 500 USD |
-| T5, T5‑perm, T5‑rep (+ R3‑fix / R3b по v2) | 3 000 USD |
-| Метод V (после v3.1) | 1 000 USD |
-| Резерв (R6‑C с LLM, ретест R5) | 500 USD |
+| R5: IPIP‑4 (training and test) and IPIP‑5 | 1,500 USD |
+| T5, T5‑perm, T5‑rep (+ R3‑fix / R3b per v2) | 3,000 USD |
+| Method V (after v3.1) | 1,000 USD |
+| Reserve (R6‑C with LLM, R5 retest) | 500 USD |
 
-Каждый блок при достижении предела останавливается и записывается в журнал. Деньги не перебрасываются молча. Расход по каждому запуску пишется в `knowledge/_meta/log.md`.
+Each block stops upon reaching the limit and is recorded in the log. Funds are not silently reallocated. Expenditure for each run is written to `knowledge/_meta/log.md`.
 
-## 12. Снимок каталога Adaption, 2026‑12‑04 (слоты 1–3, только чтение, без расходов)
+## 12. Snapshot of Adaption catalog, 2026‑12‑04 (slots 1–3, read-only, no expenses)
 
-- **AutoScientist (обучение):** gemma‑3‑4b‑pt (SFT), gemma‑4‑31B‑it (+VLM), gpt‑oss‑20b/120b, Llama‑3.3‑70B‑Instruct, Llama‑4‑Scout‑17B‑16E, Mixtral‑8x7B, Nemotron‑3‑Nano‑30B‑A3B, Nemotron‑3‑Super‑120B, Qwen3‑4B‑Base, Qwen3.5‑2B/4B/9B/122B‑A10B, Qwen3.6‑27B/35B‑A3B. Каталог одинаков во всех трёх слотах. Qwen3‑4B‑Base (база R3) доступна, поэтому R3b выполним.
-- **Хостовые модели (R5):** qwen3.5‑397b, deepseek‑v4‑flash, glm‑5.2, gemma‑4‑31b‑it — все четыре на месте; кроме них gemma‑4‑26b‑a4b‑it, glm‑5.3‑flash, qwen3.8‑27b и две SEA‑LION. Набор R5 не меняется.
-- Ключей три (слоты 1–3), а не четыре; слот 4 пуст.
+- **AutoScientist (training):** gemma‑3‑4b‑pt (SFT), gemma‑4‑31B‑it (+VLM), gpt‑oss‑20b/120b, Llama‑3.3‑70B‑Instruct, Llama‑4‑Scout‑17B‑16E, Mixtral‑8x7B, Nemotron‑3‑Nano‑30B‑A3B, Nemotron‑3‑Super‑120B, Qwen3‑4B‑Base, Qwen3.5‑2B/4B/9B/122B‑A10B, Qwen3.6‑27B/35B‑A3B. Catalog identical in all three slots. Qwen3‑4B‑Base (R3 base) is available, therefore R3b is feasible.
+- **Host models (R5):** qwen3.5‑397b, deepseek‑v4‑flash, glm‑5.2, gemma‑4‑31b‑it — all four in place; besides them gemma‑4‑26b‑a4b‑it, glm‑5.3‑flash, qwen3.8‑27b and two SEA‑LION. R5 set does not change.
+- Three keys (slots 1–3), not four; slot 4 is empty.

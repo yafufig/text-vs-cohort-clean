@@ -1,100 +1,101 @@
-# V‑M1. Смесь манер ответа как прогноз (H13), разведочная оценка на IPIP‑4
+<!-- English translation (machine-assisted, numbers and code checked against the source) of the Russian original in originals-ru/. The original is the registered text. -->
+# V-M1. Mixture of response styles as a forecast (H13), exploratory estimate on IPIP-4
 
-Версия 1.1, 4 декабря 2026 года (v1.0 — 4 декабря 2026 года, записана **до** любых прогнозов V‑M1 на тестовых людях IPIP‑4; изменения v1.1 — в конце, раздел «Версия 1.1»). Правило H13 и выбор K в v1.1 не меняются. Основание: план v3.2 §5 (`input/ideas/text-vs-cohort-plan-v3.2.md`), спецификация E9‑M1 (`input/ideas/text-vs-cohort-experiments.md`), формулировка М1 в `manuscript/reviews/2026-12-04-clustering-search.md` §4. Код — `adapter_identity_vm1.py`. Метрики и пары импортируются из `adapter_identity_r7.py` (R7 v1.0) без изменений.
+Version 1.1, December 4, 2026 (v1.0 — December 4, 2026, recorded **before** any V-M1 forecasts on IPIP-4 test people; changes in v1.1 — at the end, section "Version 1.1"). Rule H13 and the choice of K in v1.1 do not change. Basis: plan v3.2 §5 (`input/ideas/text-vs-cohort-plan-v3.2.md`), specification E9-M1 (`input/ideas/text-vs-cohort-experiments.md`), formulation M1 in `manuscript/reviews/2026-12-04-clustering-search.md` §4. Code — `adapter_identity_vm1.py`. Metrics and pairs are imported from `adapter_identity_r7.py` (R7 v1.0) without changes.
 
-**Статус — разведка.** Тестовые 1 600 человек IPIP‑4 уже открыты в R6/R7, поэтому любой результат здесь — «разведочная оценка», а не подтверждение. Прогноз автора на H13 — отказ. Подтверждение возможно только на IPIP‑5 после записи отдельной версии плана. **IPIP‑5 этот протокол не трогает**: `ipip5_access` не импортируется, `load_ipip5` не вызывается.
+**Status — exploration.** The 1,600 IPIP-4 test people are already unsealed in R6/R7, so any result here is an "exploratory estimate," not a confirmation. The author's forecast for H13 is refutation. Confirmation is possible only on IPIP-5 after recording a separate version of the plan. **This protocol does not touch IPIP-5**: `ipip5_access` is not imported, `load_ipip5` is not called.
 
-## Данные, цель, единица
+## Data, objective, unit
 
-- `load_ipip(work/adapter-evidence/ipip50.zip, offset=10800)` → обучающие 2 000, тестовые 1 600.
-- Цель — 10 пунктов C. Истории — E+A и ES+O (20 ответов каждая), как в `load_ipip` и R7.
-- Единица: человек (MSE, L, D, точность варианта); пара людей, подобранная по гистограмме истории (`pairs_and_draws`), — для C.
-- Все результаты — среднее по двум историям (как `person_mse` в R7).
+- `load_ipip(work/adapter-evidence/ipip50.zip, offset=10800)` → training 2,000, test 1,600.
+- Objective — 10 items C. Histories — E+A and ES+O (20 responses each), as in `load_ipip` and R7.
+- Unit: person (MSE, L, D, variant accuracy); pair of people, paired by history histogram (`pairs_and_draws`) — for C.
+- All results — average over two histories (as `person_mse` in R7).
 
-## Модели V‑M1 (вход: 20 ответов истории; когорта — обучающие 2 000)
+## Models V-M1 (input: 20 history responses; cohort — training 2,000)
 
-**(а) GMM‑условное ожидание.** `GaussianMixture(K, covariance_type="full", reg_covar=1/12, n_init=3, max_iter=500, random_state=0)` на 30‑векторе z = (20 ответов истории, 10 ответов цели) в сырых единицах 1–5. Прогноз
-E[y | x] = Σ_k w_k(x) (μ_k,y + Σ_k,yx Σ_k,xx⁻¹ (x − μ_k,x)), w_k(x) ∝ π_k N(x; μ_k,x, Σ_k,xx) — по маргинальной плотности истории.
+**(a) GMM conditional expectation.** `GaussianMixture(K, covariance_type="full", reg_covar=1/12, n_init=3, max_iter=500, random_state=0)` on the 30-vector z = (20 history responses, 10 objective responses) in raw units 1–5. Forecast
+E[y | x] = Σ_k w_k(x) (μ_k,y + Σ_k,yx Σ_k,xx⁻¹ (x − μ_k,x)), w_k(x) ∝ π_k N(x; μ_k,x, Σ_k,xx) — by the marginal density of the history.
 
-**(б) Смесь регрессий.** При K ≥ 2: `GaussianMixture(K, full, reg_covar=1/12, n_init=3, max_iter=500, random_state=0)` на 20 ответах истории → апостериоры r_ik. В каждой компоненте k — `StandardScaler(sample_weight=r_·k)` и `Ridge(alpha=30, sample_weight=r_·k)`. Прогноз Σ_k p(k|x) ŷ_k(x). При K = 1 веса не передаются, и модель **ровно P4** (проверяется численно, допуск 1e‑8).
+**(b) Mixture of regressions.** For K ≥ 2: `GaussianMixture(K, full, reg_covar=1/12, n_init=3, max_iter=500, random_state=0)` on 20 history responses → posteriors r_ik. In each component k — `StandardScaler(sample_weight=r_·k)` and `Ridge(alpha=30, sample_weight=r_·k)`. Forecast Σ_k p(k|x) ŷ_k(x). For K = 1 weights are not passed, and the model is **exactly P4** (verified numerically, tolerance 1e-8).
 
-**`reg_covar = 1/12`** — фиксированная регуляризация ковариации против вырождения компонент на решётке 1–5; при K = 1 эквивалентна ridge с α = n/12 в сырых единицах (v1.1). Значение фиксировано заранее и по CV не подбирается. (В v1.0 здесь ошибочно стояла ссылка на поправку Шеппарда; та поправка, наоборот, вычитает h²/12.)
+**`reg_covar = 1/12`** — fixed covariance regularization against component degeneracy on the 1–5 grid; for K = 1 equivalent to ridge with α = n/12 in raw units (v1.1). The value is fixed in advance and not tuned by CV. (In v1.0, a reference to Sheppard's amendment was erroneously placed here; that amendment, on the contrary, subtracts h²/12.)
 
-**Выбор K.** K ∈ {1, 2, 3, 4, 6, 8, 12}; 5‑кратная CV на обучающих (`KFold(5, shuffle=True, random_state=0)` = `r7.folds`), критерий — MSE по (человек, пункт), среднее по фолдам. Отдельно для каждой истории и каждого варианта; записывается вся кривая.
+**Choice of K.** K ∈ {1, 2, 3, 4, 6, 8, 12}; 5‑fold CV on training people (`KFold(5, shuffle=True, random_state=0)` = `r7.folds`), criterion — MSE by (people, item), mean across folds. Separately for each history and each variant; the entire curve is recorded.
 
-**Модель H13 («V‑M1»).** Для каждой истории — пара (вариант, K) с наименьшей CV‑MSE среди 2 × 7 кандидатов (при равенстве — меньшее K, затем вариант (б)). Варианты (а) и (б) с собственным K сообщаются отдельно как вторичные.
+**Model H13 ("V‑M1").** For each history — a pair (variant, K) with the lowest CV‑MSE among 2 × 7 candidates (in case of a tie — smaller K, then variant (b)). Variants (a) and (b) with their own K are reported separately as secondary.
 
-## Соперники на том же входе
+## Competitors on the same input
 
-| Код | Модель |
+| Code | Model |
 |---|---|
-| P1 | среднее по пункту у обучающих |
-| P4 | ridge по 20 пунктам, стандартизация, `alpha=30` — эталон (`adapter_identity_audit.predict`) |
-| PS | гистограммы 1–5 в группах «домен × ключ» → ridge `alpha=30`. **PS — манера по гистограммам (мотивировано Austin 2006; модель Grimmond et al. 2025 не воспроизводится)** |
-| PS+P4 | ridge `alpha=30` со стандартизацией на 20 пунктах + 20 признаках PS |
-| P5 | kNN (стандартизованные ответы), k ∈ {10, 20, 50, 100, 200} по той же CV (`r7.knn_pred`) |
+| P1 | mean by item among training people |
+| P4 | ridge on 20 items, standardization, `alpha=30` — reference (`adapter_identity_audit.predict`) |
+| PS | histograms 1–5 in "domain × key" groups → ridge `alpha=30`. **PS — manner by histograms (motivated by Austin 2006; model Grimmond et al. 2025 is not reproduced)** |
+| PS+P4 | ridge `alpha=30` with standardization on 20 items + 20 features from PS |
+| P5 | kNN (standardized responses), k ∈ {10, 20, 50, 100, 200} using the same CV (`r7.knn_pred`) |
 
-## Метрики (импорт из R7)
+## Metrics (import from R7)
 
-- **MSE**; **Δ = MSE(X) − MSE(P4)** с парным бутстрэпом по людям: `default_rng(42).integers(1600, (10000, 1600))`, 95 % ИИ по перцентилям.
-- **L/D** — `r7.mse_decomposition`; прогнозы на обучающих — 5‑кратный кросс‑фит с гиперпараметрами из полной CV (как R7, A6).
-- **C** — `r7.pairing_values` + `r7.contrast_summary`: настоящая история минус среднее по 4 перестановкам внутри домена и ключа (`shuffle_within_key`, одно `default_rng(1974)`, история E+A, затем ES+O, по 4 перестановки — как в R7), пары `pairs_and_draws`, бутстрэп по парам 10 000 (зерно 42).
-- **C̃** = k·C, k = SD(P4)/SD(X) на кросс‑фите (`r7.scale_factor`, `r7.normalized_contrast`).
-- **Точность варианта** — `r7.variant_accuracy`; описательно де‑центрированный R² (`r7.decentered_r2`).
-- **Отрицательная контрольная цель** (проверка кода, как в R7): `r7.negative_control`, зерно 4040; критерий — 90 % ИИ C̃ внутри ±0,25·C(P4).
+- **MSE**; **Δ = MSE(X) − MSE(P4)** with paired bootstrap over people: `default_rng(42).integers(1600, (10000, 1600))`, 95 % CI by percentiles.
+- **L/D** — `r7.mse_decomposition`; predictions on training people — 5‑fold cross‑fit with hyperparameters from full CV (as in R7, A6).
+- **C** — `r7.pairing_values` + `r7.contrast_summary`: actual history minus mean across 4 permutations within domain and key (`shuffle_within_key`, single `default_rng(1974)`, history E+A, then ES+O, 4 permutations each — as in R7), pairs `pairs_and_draws`, bootstrap over pairs 10,000 (seed 42).
+- **C̃** = k·C, k = SD(P4)/SD(X) on cross‑fit (`r7.scale_factor`, `r7.normalized_contrast`).
+- **Variant accuracy** — `r7.variant_accuracy`; descriptively de‑centered R² (`r7.decentered_r2`).
+- **Negative control target** (code check, as in R7): `r7.negative_control`, seed 4040; criterion — 90 % CI of C̃ within ±0.25·C(P4).
 
-## Правило H13 (разведочное применение)
+## Rule H13 (exploratory application)
 
-Δ = MSE(V‑M1) − MSE(P4), 95 % ИИ парного бутстрэпа по людям.
-- **«Польза»** — верхняя граница < −0,01.
-- **«Отказ»** — нижняя граница > −0,01, **или** CV выбрала K = 1 для V‑M1 в обеих историях (тогда V‑M1 линейна).
-- Иначе — **«недостаточная точность»**.
+Δ = MSE(V‑M1) − MSE(P4), 95 % CI of paired bootstrap over people.
+- **"Benefit"** — upper bound < −0.01.
+- **"Rejection"** — lower bound > −0.01, **or** CV selected K = 1 for V‑M1 in both histories (then V‑M1 is linear).
+- Otherwise — **"insufficient precision"**.
 
-Если K = 1 выбрано только в одной истории, решает правило по Δ. Вердикт формулируется только как «разведочная оценка на открытом тесте». Те же правила описательно применяются к вариантам (а) и (б) отдельно. Δ V‑M1 к PS+P4 и P5 — описательно (формулировка М1 в литотчёте сравнивает с минимумом соперников).
+If K = 1 is selected in only one history, the decision is made by the rule on Δ. The verdict is formulated only as "exploratory estimate on the open test". The same rules are applied descriptively to variants (a) and (b) separately. Δ of V‑M1 to PS+P4 and P5 — descriptively (formulation M1 in the literature report compares with the minimum of competitors).
 
-## Разведка вне регистрации (не входит в H13; не больше трёх вариантов)
+## Exploration without registration (not part of H13; no more than three variants)
 
-Параметры — только CV на обучающих, той же схемой; на тесте ничего не настраивается.
+Parameters — only CV on training people, using the same scheme; nothing is tuned on the test set.
 
-- **E1. Смесь факторных анализаторов (GMM «диагональ + низкий ранг»).** Σ_k = Λ_kΛ_kᵀ + Ψ_k на 30‑векторе, EM (Ghahramani & Hinton 1996; M‑шаг — 10 итераций ФА на взвешенной ковариации компоненты с тёплым стартом), Ψ ≥ 1/12, старт — `KMeans(K, n_init=3, random_state=0)`, до 300 итераций, допуск 1e‑6 на среднее лог‑правдоподобие. Прогноз — та же формула условного ожидания. Сетка K ∈ {1, 2, 3, 4, 6, 8} × q ∈ {2, 5}.
-- **E2. k‑means‑кластер one‑hot + P4.** `KMeans(K, n_init=10, random_state=0)` на стандартизованной истории; one‑hot кластера добавляется к 20 пунктам; ridge `alpha=30` со стандартизацией. K ∈ {1, 2, 3, 4, 6, 8, 12}; K = 1 ≡ P4.
-- **E3. Латентные классы.** Категориальная смесь по 1–5 на 30 пунктах (локальная независимость), EM, априорный псевдосчёт 1 на категорию и класс, 3 старта из Дирихле (`default_rng(0)`), до 500 итераций, допуск 1e‑7. Прогноз E[y_j | x] = Σ_k p(k | x) Σ_c c·θ_kjc. K ∈ {1, 2, 4, 6, 8, 12, 16, 24, 32}; K = 1 ≈ P1.
+- **E1. Mixture of factor analyzers (GMM "diagonal + low rank").** Σ_k = Λ_kΛ_kᵀ + Ψ_k on a 30-vector, EM (Ghahramani & Hinton 1996; M-step — 10 FA iterations on the weighted covariance of the component with a warm start), Ψ ≥ 1/12, start — `KMeans(K, n_init=3, random_state=0)`, up to 300 iterations, tolerance 1e-6 on mean log-likelihood. Prediction — the same conditional expectation formula. Grid K ∈ {1, 2, 3, 4, 6, 8} × q ∈ {2, 5}.
+- **E2. k-means cluster one-hot + P4.** `KMeans(K, n_init=10, random_state=0)` on standardized history; the cluster one-hot is added to the 20 items; ridge `alpha=30` with standardization. K ∈ {1, 2, 3, 4, 6, 8, 12}; K = 1 ≡ P4.
+- **E3. Latent classes.** Categorical mixture over 1–5 on 30 items (local independence), EM, prior pseudocount 1 per category and class, 3 starts from Dirichlet (`default_rng(0)`), up to 500 iterations, tolerance 1e-7. Prediction E[y_j | x] = Σ_k p(k | x) Σ_c c·θ_kjc. K ∈ {1, 2, 4, 6, 8, 12, 16, 24, 32}; K = 1 ≈ P1.
 
-Если какая‑либо из E1–E3 бьёт P4 на тесте, это помечается как **разведка на открытом тесте**, требующая подтверждения на IPIP‑5 отдельной версией плана.
+If any of E1–E3 beats P4 on the test set, this is marked as **exploration on an open test**, requiring confirmation on IPIP-5 with a separate version of the plan.
 
-## Порядок и защита от утечек
+## Procedure and leak protection
 
-1. `select`: загружаются данные, тестовая матрица удаляется сразу после загрузки; CV для всех моделей и сеток только на обучающих; результат — `work/vm1/selection-ipip4.json` с SHA‑256 обучающей матрицы. Кривые CV печатаются до шага 2.
-2. `evaluate`: читает выбор (и сверяет SHA обучающих), обучает модели на всех обучающих, прогнозирует тест по 20 ответам истории.
-3. Проверки: (i) выбор не получает тестовых данных (структурно; SHA сверяется); (ii) структурная проверка: прогнозы на тесте не меняются при замене целевых ответов тестовых людей случайными (модель получает только столбцы истории, так что это проверка кода, а не независимое свидетельство); (iii) кросс‑фит на обучающих строго вне фолда; (iv) V‑M1(б) при K = 1 совпадает с P4; (v) C(P1) = 0, L + D = MSE(X) − MSE(P1), C̃(P4) = C(P4); (vi) P4, P1, C(P4) совпадают с R6/R7 (1,3155; 1,4016; 0,0902).
+1. `select`: data are loaded, the test matrix is removed immediately after loading; CV for all models and grids only on training people; result — `work/vm1/selection-ipip4.json` with the SHA-256 of the training matrix. CV curves are printed before step 2.
+2. `evaluate`: reads the selection (and verifies the SHA of the training set), trains models on all training people, predicts the test set from 20 history responses.
+3. Checks: (i) the selection does not receive test data (structurally; SHA is verified); (ii) structural check: predictions on the test set do not change when replacing target responses of test people with random ones (the model receives only history columns, so this is a code check, not independent evidence); (iii) cross-fit on training people strictly outside the fold; (iv) V-M1(b) at K = 1 coincides with P4; (v) C(P1) = 0, L + D = MSE(X) − MSE(P1), C̃(P4) = C(P4); (vi) P4, P1, C(P4) coincide with R6/R7 (1.3155; 1.4016; 0.0902).
 
-## Допущения
+## Assumptions
 
-- Люди независимы; пары независимы (как R7 A1–A2). Интервалы — перцентильные бутстрэпы, нормальность не нужна.
-- Гауссова смесь — модель для ограниченных дискретных данных; её возможная польза как раз и состоит в учёте негауссовости (скос, края шкалы, подгруппы манеры).
-- Выбор по CV‑MSE оптимистичен на обучающих, но тест в выборе не участвует.
+- People are independent; pairs are independent (as in R7 A1–A2). Intervals are percentile bootstraps; normality is not required.
+- Gaussian mixture is a model for bounded discrete data; its potential utility lies precisely in accounting for non-Gaussianity (skew, scale edges, manner subgroups).
+- Selection by CV-MSE is optimistic on training people, but the test set does not participate in the selection.
 
-## Ограничения
+## Limitations
 
-- Тест открыт (R6/R7, пред-тесты H8), так что это не независимое подтверждение.
-- Модель смещения шкалы Grimmond 2025 не воспроизводится; её заменяет PS.
-- Одна выборка, одна цель (C), две истории. Ротация целей не делается.
-- E1–E3 — после того как известны результаты R6/R7 на этом тесте; их нельзя смешивать с H13.
+- Test is open (R6/R7, pre-tests H8), so this is not an independent confirmation.
+- The Grimmond 2025 scale bias model is not reproduced; it is replaced by PS.
+- One sample, one target (C), two histories. Target rotation is not performed.
+- E1–E3 — after the R6/R7 results on this test became known; they cannot be mixed with H13.
 
-## Файлы
+## Files
 
-- Агрегаты: `adapter-identity-vm1-ipip4.json`, отчёт `adapter-identity-vm1-ipip4.md`.
-- Индивидуальные прогнозы и выбор: только `work/vm1/` (вне git).
+- Aggregates: `adapter-identity-vm1-ipip4.json`, report `adapter-identity-vm1-ipip4.md`.
+- Individual predictions and choices: only `work/vm1/` (outside git).
 
-## Версия 1.1 (4 декабря 2026 года, после методической рецензии; тест уже открыт)
+## Version 1.1 (December 4, 2026, after methodological review; test already open)
 
-Записано после того, как результаты v1.0 на тесте стали известны. Всё ниже — **вне регистрации H13**. Вердикт H13 вынесен по правилу v1.0 и не пересматривается.
+Recorded after the v1.0 results on the test became known. Everything below is **outside H13 registration**. The H13 verdict was issued under rule v1.0 and is not revised.
 
-1. **Интерпретация K = 1.** Условное ожидание одной гауссианы с `reg_covar = r` равно Ridge(α = n·r) по сырым ответам (выборочная ковариация с делителем n). При r = 1/12 и n = 2 000 получаем α ≈ 167 в сырых единицах. В стандартизованных единицах это α_j = α/Var_j ≈ 90–200, то есть сжатие **сильнее**, чем у P4 (α = 30). Равенство проверяется численно (`GMM_K1_minus_Ridge_alpha_n_over_12_raw_maxabs_test`).
-2. **P4‑CV (соперник v1.1).** Тот же ridge со стандартизацией, α ∈ {1, 3, 10, 30, 100, 300, 1 000, 3 000} по той же 5‑кратной CV на обучающих, отдельно для каждой истории. Δ к P4‑CV сообщается для всех моделей.
-3. **Выбор K смешан с регуляризацией.** При K ≥ 2 эффективное сжатие компоненты α_k = n_k·r слабее, чем при K = 1. Поэтому отказ H13 относится только к «GMM с полной ковариацией и фиксированным `reg_covar = 1/12`». Разведка:
-   - X‑full: GMM `covariance_type="full"`; X‑tied: GMM `covariance_type="tied"` (одна ковариация на все компоненты). Сетка K ∈ {1, 2, 3, 4, 6, 8, 12} × `reg_covar` ∈ {1/12; 0,25; 0,5; 1}, выбор по CV‑MSE на обучающих (`n_init=3`, `random_state=0`).
-   - Для каждого семейства — лучшая точка всей сетки и лучшая при K ≥ 2. «Лучшая смесь» — минимум CV‑MSE по обоим семействам при K ≥ 2; на тесте она сравнивается с P4‑CV и P4.
-   - BIC (по полной обучающей выборке) сообщается описательно вместе с CV‑MSE.
-   - Выбор — отдельный этап `select11` без тестовой матрицы (`work/vm1/selection11-ipip4.json`).
-4. **Мелкое.** P1 считается константой: k не определён, C̃ = 0. Проверка (ii) переименована в структурную. Метка PS исправлена. В JSON записаны версии библиотек, `git HEAD`, список незакоммиченных файлов кода и SHA‑256 `adapter_identity_vm1.py` и `adapter_identity_r7.py`.
+1. **Interpretation of K = 1.** The conditional expectation of a single Gaussian with `reg_covar = r` equals Ridge(α = n·r) on raw responses (sample covariance with divisor n). With r = 1/12 and n = 2,000, we obtain α ≈ 167 in raw units. In standardized units, this is α_j = α/Var_j ≈ 90–200, meaning shrinkage is **stronger** than for P4 (α = 30). Equality is verified numerically (`GMM_K1_minus_Ridge_alpha_n_over_12_raw_maxabs_test`).
+2. **P4‑CV (competitor to v1.1).** The same ridge with standardization, α ∈ {1, 3, 10, 30, 100, 300, 1,000, 3,000} using the same 5‑fold CV on training people, separately for each history. Δ relative to P4‑CV is reported for all models.
+3. **Choice of K mixed with regularization.** For K ≥ 2, the effective shrinkage of component α_k = n_k·r is weaker than for K = 1. Therefore, the H13 refutation applies only to "GMM with full covariance and fixed `reg_covar = 1/12`". Exploration:
+   - X‑full: GMM `covariance_type="full"`; X‑tied: GMM `covariance_type="tied"` (one covariance for all components). Grid K ∈ {1, 2, 3, 4, 6, 8, 12} × `reg_covar` ∈ {1/12; 0.25; 0.5; 1}, selection by CV‑MSE on training people (`n_init=3`, `random_state=0`).
+   - For each family — the best point of the entire grid and the best point with K ≥ 2. "Best mixture" — minimum CV‑MSE across both families with K ≥ 2; on the test, it is compared with P4‑CV and P4.
+   - BIC (on the full training sample) is reported descriptively together with CV‑MSE.
+   - Selection — a separate stage `select11` without a test matrix (`work/vm1/selection11-ipip4.json`).
+4. **Minor points.** P1 is treated as a constant: k is undefined, C̃ = 0. Check (ii) is renamed to structural. The PS label is corrected. The JSON records library versions, `git HEAD`, a list of uncommitted code files, and the SHA‑256 of `adapter_identity_vm1.py` and `adapter_identity_r7.py`.

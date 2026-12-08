@@ -1,71 +1,72 @@
-# R3. Общая модель, дообученная читать историю человека: точнее ли она ridge и нужна ли ей привязка ответов к пунктам?
+<!-- English translation (machine-assisted, numbers and code checked against the source) of the Russian original in originals-ru/. The original is the registered text. -->
+# R3. General model, fine-tuned to read a person's history: is it more accurate than ridge and does it need pairing of responses to items?
 
-Версия 1.0, зафиксирована 4 декабря 2026 года до создания датасетов на платформе и до чтения ответов выборки IPIP‑4.
+Version 1.0, fixed on December 4, 2026, before creating datasets on the platform and before reading responses from the IPIP‑4 sample.
 
-## Исходная заявка и почему её проверяем
+## Original claim and why we are testing it
 
-Персональная LoRA статьи проигрывает ridge по MSE и извлекает из подлинной привязки «пункт — ответ» примерно вдвое меньше, чем ridge (R1c на IPIP‑1 и IPIP‑2). Сильнейшее возражение из сверки с полем — GEMS (Suh, Moon, Chang, ACL 2026, табл. 1 и 5). На Twin‑2K few-shot fine-tuning одной общей модели 7–8B, которая получает в промпте 8 ответов человека, даёт 66,36% точности выбора варианта против 62,77% у матричной факторизации. Тогда проигрыш нашей LoRA может объясняться устройством персонального шага (ранг 4, одна проекция, 35 шагов на 20 примерах), а не тем, что LLM в принципе извлекает меньше, чем линейная модель.
+The personal LoRA from the article loses to ridge in MSE and extracts approximately half as much from the genuine "item — response" pairing as ridge does (R1c on IPIP‑1 and IPIP‑2). The strongest objection from field validation comes from GEMS (Suh, Moon, Chang, ACL 2026, Tables 1 and 5). On Twin‑2K, few-shot fine-tuning of a single general 7–8B model, which receives 8 human responses in the prompt, yields 66.36% accuracy in option selection versus 62.77% for matrix factorization. Thus, the loss of our LoRA may be explained by the design of the personal step (rank 4, one projection, 35 steps on 20 examples), rather than by LLMs inherently extracting less than linear models.
 
-**Заявка R3 в одном предложении.** На новых людях IPIP‑50 общая LLM, дообученная предсказывать оценку целевого пункта по истории из 20 ответов, в промпте даёт MSE не хуже ridge на тех же 2 000 обучающих людях, и её выигрыш в назначении зависит от подлинной привязки ответов к пунктам.
+**Claim R3 in one sentence.** On new people from IPIP‑50, a general LLM fine-tuned to predict the score of a target item based on a history of 20 responses in the prompt yields MSE no worse than ridge on the same 2,000 training people, and its gain in assignment depends on the genuine pairing of responses to items.
 
-Единица анализа — человек (MSE) и пара людей (назначение). Популяция — респонденты открытого архива IPIP‑50 с `IPC=1`. Решение читателя: нужна ли для персонализации анкетных прогнозов LLM, или достаточно ridge на том же входе.
+Unit of analysis — person (MSE) and pair of people (assignment). Population — respondents from the open IPIP‑50 archive with `IPC=1`. Reader's decision: is an LLM needed for personalizing questionnaire predictions, or is ridge on the same input sufficient.
 
-## Мысленный эксперимент до запуска
+## Thought experiment before launch
 
-- **Если R3 точнее ridge и выигрыш требует привязки:** вывод статьи сужается до «маленький персональный адаптер проигрывает, а общая обусловленная модель — нет». Это совпадает с GEMS по направлению и переносит его на MSE и анкету Big Five с контролем перестановкой.
-- **Если R3 хуже ridge или не отличается от него:** вывод «ridge на том же входе не хуже LLM» распространяется с персональной LoRA на общую модель 4B, обученную на тех же людях. Это ограничивает перенос результата GEMS на нашу постановку.
-- **Если интервал широкий:** вопрос остаётся открытым, отсутствие различия не объявляем.
+- **If R3 is more accurate than ridge and the gain requires pairing:** the article's conclusion narrows to "a small personal adapter loses, but a general conditioned model does not." This aligns with GEMS in direction and transfers it to MSE and the Big Five questionnaire with control via permutation.
+- **If R3 is worse than ridge or does not differ from it:** the conclusion "ridge on the same input is no worse than LLM" extends from the personal LoRA to the general 4B model trained on the same people. This limits the transfer of the GEMS result to our setup.
+- **If the interval is wide:** the question remains open; we do not declare an absence of difference.
 
-Любой точный исход меняет формулировку главного вывода статьи. Это оправдывает расход.
+Any precise outcome changes the formulation of the article's main conclusion. This justifies the expense.
 
-## Данные
+## Data
 
-IPIP‑50, архив и фильтры из [протокола IPIP](adapter-identity-ipip-confirmation.md), та же лотерея `28477` и перестановка `99860`. Выборка IPIP‑4 — записи 10800–14399: 2 000 обучающих и 1 600 тестовых. Ни с IPIP‑1/2/3, ни с другими экспериментами записи не пересекаются. До фиксации проверено только наличие 14 893 пригодных записей, сами ответы не читались. Истории E+A и ES+O (по 20 пунктов), цель — 10 пунктов C, как в основном эксперименте.
+IPIP‑50, archive and filters from the [IPIP protocol](adapter-identity-ipip-confirmation.md), same lottery `28477` and permutation `99860`. IPIP‑4 sample — records 10800–14399: 2,000 training and 1,600 test. Records do not overlap with IPIP‑1/2/3 or with other experiments. Before fixing, only the presence of 14,893 suitable records was verified; the responses themselves were not read. Histories E+A and ES+O (20 items each), target — 10 items C, as in the main experiment.
 
-## Обучение на Adaption
+## Training on Adaption
 
-- **Строки.** Для каждого обучающего человека, каждой из двух историй и каждого из 10 целевых пунктов — одна строка: 2 000 × 2 × 10 = 40 000 строк. Промпт: фиксированная инструкция, 20 утверждений истории с ответами человека в исходном порядке кодбука, затем целевое утверждение. Completion — одна цифра 1–5. Шаблон промпта сохраняется в коде.
-- **Модель.** `Qwen/Qwen3-4B-Base` из живого каталога. Архитектура Qwen3 позволяет оценивать скачанный адаптер локально.
-- **Рецепт.** Задаётся явно: `training_type=lora`, `lora_r=16`, `lora_alpha=32`, `lora_dropout=0.05`, `lora_trainable_modules=all-linear`, `n_epochs=2`, `learning_rate=1e-4`, `lr_scheduler_type=cosine`, `warmup_ratio=0.03`, `train_on_inputs=false`, `max_iterations=1`, без аугментации. Зерно обучения API не задаёт.
-- **Обработка датасета.** `processing_mode="raw"`, маппинг `prompt`/`completion`.
-- **Один запуск**, слот 1. Повтор только при ошибке платформы, с тем же рецептом и тем же датасетом. Причину повтора записываем.
+- **Rows.** For each training person, each of the two stories, and each of the 10 target items — one row: 2,000 × 2 × 10 = 40,000 rows. Prompt: fixed instruction, 20 story statements with the person's answers in the original codebook order, then the target statement. Completion — a single digit 1–5. The prompt template is saved in the code.
+- **Model.** `Qwen/Qwen3-4B-Base` from the live catalog. The Qwen3 architecture allows evaluating the downloaded adapter locally.
+- **Recipe.** Specified explicitly: `training_type=lora`, `lora_r=16`, `lora_alpha=32`, `lora_dropout=0.05`, `lora_trainable_modules=all-linear`, `n_epochs=2`, `learning_rate=1e-4`, `lr_scheduler_type=cosine`, `warmup_ratio=0.03`, `train_on_inputs=false`, `max_iterations=1`, without augmentation. The API does not set a training seed.
+- **Dataset processing.** `processing_mode="raw"`, mapping `prompt`/`completion`.
+- **One run**, slot 1. Repeat only upon platform error, with the same recipe and the same dataset. Record the reason for repetition.
 
-## Локальная оценка
+## Local Evaluation
 
-Скачиваем лучший чекпойнт, проверяем `adapter_config.json`, фактический рецепт из `get` и снимок `get_best_launch_config`. Прогноз — ожидание по пяти цифрам после промпта.
+Download the best checkpoint, verify `adapter_config.json`, the actual recipe from `get`, and a snapshot of `get_best_launch_config`. Prediction — expectation over the five digits after the prompt.
 
-**Формат промпта.** Платформа не документирует шаблон чата при SFT. До теста считаем перекрёстную энтропию на 200 случайных обучающих людях (зерно 4049) для двух форматов: сырой текст и шаблон чата токенизатора. Выбираем формат с меньшей энтропией и записываем все величины. Уточнение v1.1 до создания датасета: completion — цифра без пробела, промпт заканчивается на `Rating:`. Поскольку платформа может вставлять разделитель между промптом и completion, к сырому формату добавляются три варианта разделителя (пустой, пробел, перевод строки); выбор среди всех вариантов по тому же правилу на тех же 200 обучающих людях. Тестовые люди в выборе не участвуют.
+**Prompt format.** The platform does not document the chat template for SFT. Before the test, compute cross-entropy on 200 random training people (seed 4049) for two formats: raw text and the tokenizer's chat template. Select the format with lower entropy and record all values. Refinement v1.1 prior to dataset creation: completion is a digit without a space, prompt ends with `Rating:`. Since the platform may insert a separator between the prompt and completion, three separator variants (empty, space, newline) are added to the raw format; selection among all variants follows the same rule on the same 200 training people. Test people do not participate in the selection.
 
-**Условия на 1 600 тестовых людях** (из-за CPU-бюджета берём первые 800 по порядку перестановки, это 400 пар; если позволит время, считаем все 1 600 и сообщаем оба результата, первичным остаётся 800):
+**Conditions on 1,600 test people** (due to CPU budget, take the first 800 in permutation order, which is 400 pairs; if time permits, compute all 1,600 and report both results, with 800 remaining primary):
 
-- **FT‑real:** настоящая история.
-- **FT‑perm:** та же модель, история переставлена внутри шкалы и направления. Две независимые перестановки на историю, прогнозы усредняются.
-- **Ridge:** `alpha=30`, стандартизация, обучен на тех же 2 000 людях.
-- **Pooled:** среднее по пункту у обучающих людей.
+- **FT‑real:** real story.
+- **FT‑perm:** same model, story permuted within scale and direction. Two independent permutations per story, predictions are averaged.
+- **Ridge:** `alpha=30`, standardization, trained on the same 2,000 people.
+- **Pooled:** mean per item across training people.
 
-## Статистики и решения
+## Statistics and Decisions
 
-Бутстрэп 10 000 выборок людей (MSE) или пар (назначение). Пары строятся по гистограммам историй, как в основном эксперименте.
+Bootstrap 10,000 samples of people (MSE) or pairs (assignment). Pairs are constructed based on story histograms, as in the main experiment.
 
-- **Q1, первичная.** MSE(FT‑real) − MSE(ridge), усреднение по двум историям внутри человека. Порог практической значимости 0,02 MSE (около 1,5% ошибки ridge).
-  - Верхняя граница ниже −0,02 — FT точнее ridge.
-  - Нижняя граница выше +0,02 — FT хуже ridge.
-  - Интервал внутри [−0,02; +0,02] — практическая эквивалентность.
-  - Иначе — недостаточная точность.
-- **Q2.** Центрированный выигрыш назначения FT‑real минус FT‑perm. Критерий повторения из подтверждения: обе истории положительны и нижняя граница выше нуля. Для сравнения на тех же людях — та же величина для ridge (R1a).
-- **Вторичные.** Центрированное назначение FT‑real минус ridge. MSE FT‑perm минус MSE ridge. Абсолютные MSE.
+- **Q1, primary.** MSE(FT‑real) − MSE(ridge), averaging over two stories within a person. Threshold of practical significance 0.02 MSE (about 1.5% of ridge error).
+  - Upper bound below −0.02 — FT is more accurate than ridge.
+  - Lower bound above +0.02 — FT is worse than ridge.
+  - Interval inside [−0.02; +0.02] — practical equivalence.
+  - Otherwise — insufficient precision.
+- **Q2.** Centered gain of assignment FT‑real minus FT‑perm. Repetition criterion from confirmation: both stories are positive and the lower bound is above zero. For comparison on the same people — the same value for ridge (R1a).
+- **Secondary.** Centered assignment FT‑real minus ridge. MSE FT‑perm minus MSE ridge. Absolute MSE.
 
-## Премортем: почему результат может оказаться неверным
+## Premortem: why the result may turn out to be incorrect
 
-| Причина провала | Свидетельство | Последствие | Дешёвый различающий тест | Когда снимаем |
+| Cause of failure | Evidence | Consequence | Cheap distinguishing test | When removed |
 |---|---|---|---|---|
-| Несовпадение формата обучения и оценки | Шаблон SFT не документирован | Завышенная ошибка FT | Выбор формата по энтропии на обучающих людях; доля массы вероятности на цифрах 1–5 | Масса на цифрах > 0,9 у обучающих людей |
-| Платформа переподбирает рецепт | AutoScientist меняет рецепт между итерациями | Несопоставимость с заявленным рецептом | `max_iterations=1`, сверка `best_hyperparams` | Фактический рецепт совпадает с заданным |
-| Утечка тестовых людей | Общий архив | Завышение точности | Записи IPIP‑4 не пересекаются с обучающими | По построению |
-| Модель учит частоту по пункту, а историю игнорирует | Обычное поведение | FT ≈ pooled | Сравнение с pooled и FT‑perm | Q2 и разность с pooled |
-| Повторные анкеты с разных адресов | Нельзя исключить | Лёгкое завышение у всех методов одинаково | — | Ограничение указывается |
-| Недостаток CPU для оценки 1 600 людей | 4 ядра, 4B bf16 | Меньшая точность | Первичные 800, кэш префикса истории | Ширина интервала Q1 < 0,06 |
+| Mismatch between training and evaluation format | SFT template not documented | Inflated FT error | Format selection by entropy on training people; proportion of probability mass on digits 1–5 | Mass on digits > 0.9 for training people |
+| Platform re-selects the recipe | AutoScientist changes the recipe between iterations | Incomparability with the declared recipe | `max_iterations=1`, verification of `best_hyperparams` | Actual recipe matches the specified one |
+| Leakage of test people | Shared archive | Inflation of accuracy | IPIP‑4 records do not overlap with training people | By construction |
+| Model learns frequency by item, and ignores the story | Usual behavior | FT ≈ pooled | Comparison with pooled and FT‑perm | Q2 and difference with pooled |
+| Repeated questionnaires from different addresses | Cannot be excluded | Slight inflation for all methods equally | — | Limitation is indicated |
+| Insufficient CPU to evaluate 1,600 people | 4 cores, 4B bf16 | Lower accuracy | Primary 800, story prefix cache | Width of Q1 interval < 0.06 |
 
-## Расход
+## Cost
 
-Цена запуска до создания неизвестна: у `autoscientist.create` нет режима сметы. Расход согласован пользователем в пределах 1 500 USD на аккаунт. Фиксируем фактическое списание, если оно станет видно.
+Price of the run before creation is unknown: `autoscientist.create` has no estimation mode. Cost is approved by the user within 1,500 USD per account. We record the actual charge if it becomes visible.

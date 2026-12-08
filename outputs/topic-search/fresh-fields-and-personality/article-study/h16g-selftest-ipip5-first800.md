@@ -1,12 +1,13 @@
-# H16-G selftest (ipip5-first800) — проверка механики, не результат
+<!-- English translation (machine-assisted, numbers and code checked against the source) of the Russian original in originals-ru/. The original is the registered text. -->
+# H16-G selftest (ipip5-first800) — mechanics check, not result
 
-Корпус: **ipip5-first800**, людей 800; X = R5:gemma-4-31b-it (base); план v3.21.
+Corpus: **ipip5-first800**, people 800; X = R5:gemma-4-31b-it (base); plan v3.21.
 
-## H16-G: вердикт **подтверждена**
+## H16-G: verdict **confirmed**
 
-Основное правило: N = 100; Δ100 = -0.0202 [-0.0327; -0.0062]. N_x = 5.
+Main rule: N = 100; Δ100 = -0.0202 [-0.0327; -0.0062]. N_x = 5.
 
-| N | Δ_N (медиана) | 95 % ИИ | Δ_N (среднее) | MSE X-cal_N | MSE огибающей |
+| N | Δ_N (median) | 95 % CI | Δ_N (mean) | MSE X-cal_N | MSE envelope |
 |---|---|---|---|---|---|
 | 2 | -0.0020 | [-0.1124; +0.1069] | -0.0299 | 1.9845 | 1.9865 |
 | 5 | +0.0284 | [-0.0127; +0.0731] | +0.0211 | 1.6513 | 1.6228 |
@@ -16,14 +17,14 @@
 | 100 | -0.0202 | [-0.0327; -0.0062] | -0.0209 | 1.3750 | 1.3952 |
 | 200 | -0.0204 | [-0.0293; -0.0038] | -0.0181 | 1.3646 | 1.3850 |
 
-## Вторично (описательно)
+## Secondarily (descriptive)
 
 - MSE(Gemma) = 1.6050; MSE(P4) = 1.2990; MSE(P4-CV) = 1.2929; MSE(P1) = 1.3830
 - MSE − MSE(P4) = +0.3060 [+0.2759; +0.3368]
 - MSE − MSE(P4-CV) = +0.3121 [+0.2832; +0.3418]
 - C̃̄(Gemma) = +0.0145 [+0.0009; +0.0285] (k = 1.3824); C̃̄(P4) = +0.0806
 
-## Проверка механики (не результат)
+## Mechanics check (not result)
 
 ```
 {

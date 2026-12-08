@@ -1,422 +1,423 @@
 ---
-title: "Текст против когорты — поправка v3.4 (S1p по пути регуляризации для H3; C̄ по многим разбиениям; критерий отрицательной контрольной цели; вторичный эталон P4‑CV; контроль утечки в обучение)"
+title: "Text vs. Cohort — Amendment v3.4 (S1p along the regularization path for H3; C̄ across many splits; negative control target criterion; secondary reference P4‑CV; leakage control into training)"
 type: plan-amendment
 created: 2026-12-04
 status: pre-registered
 version: v3.4
-revision: "r3 — регистрация после повторной рецензии (условный PASS; обязательные A1, A2 и желательные B1(в), B2, B3, B4 внесены текстом без пересчёта)"
-amends: "[[text-vs-cohort-plan-v3]] (§3, §4, H2, H3, H10b, H11, H12b), v3.1–v3.3, [[text-vs-cohort-plan-v3.5]] §2; adapter-identity-r4-protocol.md (S1); adapter-identity-r7-protocol.md v1.1 (отрицательная цель)"
+revision: "r3 — registration after re-review (conditional PASS; mandatory A1, A2 and desirable B1(b), B2, B3, B4 incorporated by text without recalculation)"
+amends: "[[text-vs-cohort-plan-v3]] (§3, §4, H2, H3, H10b, H11, H12b), v3.1–v3.3, [[text-vs-cohort-plan-v3.5]] §2; adapter-identity-r4-protocol.md (S1); adapter-identity-r7-protocol.md v1.1 (negative target)"
 methodology: quantitative
 ipip5_seen: false
 evidence: "calibration_v34.py (SHA-256 019cdd496dcc6192b8b842e04b44a800d28415c16a1b21db72b3dfa5ba169772), calibration-v34.json (SHA-256 21b06cd3a746ede6cfd391e21904d15ddf6938ad4223d4ee39c388521511d9f9)"
 ---
+<!-- English translation (machine-assisted, numbers and code checked against the source) of the Russian original in originals-ru/. The original is the registered text. -->
 
-# Поправка v3.4 (зарегистрирована, редакция r3)
+# Amendment v3.4 (registered, revision r3)
 
-**Когда.** Проект записан 2026‑12‑04, **до любых прогнозов на IPIP‑5**. Ответы IPIP‑5 никто не читал. Ни одна модель на IPIP‑5 не запускалась. Манифест прогнозов IPIP‑5 не создан. Все проверки сделаны на синтетике (генератор E1 обучен только на 2 000 обучающих людях IPIP‑4) и на открытом тесте IPIP‑4. Числа IPIP‑4 — разведка, а не подтверждение.
+**When.** The project was recorded on 2026‑12‑04, **before any predictions on IPIP‑5**. No one has read IPIP‑5 responses. No model has been run on IPIP‑5. The IPIP‑5 prediction manifest has not been created. All checks were performed on synthetic data (generator E1 trained only on 2,000 training people from IPIP‑4) and on the open IPIP‑4 test. IPIP‑4 numbers are for exploration, not confirmation.
 
-**Статус.** Зарегистрирована 2026‑12‑04 (редакция r3) в рамках полномочий, данных пользователем (автономное ведение плана; все изменения — отдельными версиями до IPIP‑5). Запись в `knowledge/_meta/log.md`; SHA‑256 этого файла записывается вместе с хэшами v3 и v3.1–v3.5 (v3.1 §5).
+**Status.** Registered on 2026‑12‑04 (revision r3) within the authority granted by the user (autonomous plan management; all changes as separate versions prior to IPIP‑5). Entry in `knowledge/_meta/log.md`; the SHA‑256 of this file is recorded together with the hashes of v3 and v3.1–v3.5 (v3.1 §5).
 
-**Хронология (что было видно, когда принималось решение).** Все времена — 2026‑12‑04, MSK.
+**Chronology (what was visible when the decision was made).** All times are 2026‑12‑04, MSK.
 
-| Время | Событие |
+| Time | Event |
 |---|---|
-| ≈ 20:30 | R7 v1.1 на открытых IPIP‑1 и IPIP‑4 (отчёт E2): критерий отрицательной цели провалился при исправном конвейере |
-| 21:29 | Первая синтетика S1 (400 наборов на условие): калибровка с переставленным прогнозом центрирует S1, но ИИ по одним тестовым людям даёт до 19 % ложных «собственный сигнал» |
-| 21:31 | На открытом IPIP‑4 посчитаны S1, S1c и двухконтрольная S1p с полным ИИ для P3–P7, H9‑b, V‑M1, MFA |
-| 21:53 | Зарегистрирована v3.5. В её §2 основной статистикой для T5 указана S1c («если v3.4 будет зарегистрирована») |
-| 22:10 | Синтетика с бутстрэпом обучающих (200 наборов). После неё и после чисел IPIP‑4 из строки 21:31 основной выбрана двухконтрольная S1p (редакция r1, 22:27) |
-| ≈ 22:35 | Состязательная рецензия r1: двухконтрольная S1p ловит различие сжатия ridge на той же когорте (п. 1) |
-| 22:51–22:52 | Посчитан и просмотрен T5‑2B‑real на открытом IPIP‑4 (`adapter-identity-t5-ipip4.md`, коммит 03c68e7): S1, S1c, двухконтрольная S1p r1 (+0,005, «subset»), C̃̄, Δ к P4 и к P4‑CV; там же видна двухконтрольная S1p(P4‑CV) = +0,029 («собственный сигнал»). S1p по пути для T5‑2B до фиксации сетки r2 не считалась |
-| 22:40–23:37 | Редакция r2: S1p по пути регуляризации; синтетика и IPIP‑4 пересчитаны с нулевыми X «ridge α = 100 / 1 000» |
-| ≈ 23:50 | Повторная рецензия r2: условный PASS; редакция r3 — только текст (A1, A2, B1(в), B2, B3, B4), пересчётов нет |
+| ≈ 20:30 | R7 v1.1 on open IPIP‑1 and IPIP‑4 (report E2): the negative goal criterion failed with a functioning pipeline |
+| 21:29 | First synthetic S1 (400 sets per condition): calibration with shuffled prediction centers S1, but CI on test people alone yields up to 19 % false "own signal" |
+| 21:31 | On open IPIP‑4, S1, S1c, and double-control S1p were calculated with full CI for P3–P7, H9‑b, V‑M1, MFA |
+| 21:53 | v3.5 registered. In its §2, S1c is indicated as the main statistic for T5 ("if v3.4 is registered") |
+| 22:10 | Synthetic data with bootstrap of training people (200 sets). After this and after the IPIP‑4 numbers from the 21:31 line, the double-control S1p was selected as the main one (revision r1, 22:27) |
+| ≈ 22:35 | Adversarial review r1: double-control S1p detects the difference in ridge compression on the same cohort (item 1) |
+| 22:51–22:52 | T5‑2B‑real was calculated and reviewed on open IPIP‑4 (`adapter-identity-t5-ipip4.md`, commit 03c68e7): S1, S1c, double-control S1p r1 (+0.005, "subset"), C̃̄, Δ to P4 and to P4‑CV; there, double-control S1p(P4‑CV) = +0.029 ("own signal") is also visible. S1p along the path for T5‑2B was not calculated prior to fixing grid r2 |
+| 22:40–23:37 | Revision r2: S1p along the regularization path; synthetic data and IPIP‑4 recalculated with zero X "ridge α = 100 / 1,000" |
+| ≈ 23:50 | Repeat review r2: conditional PASS; revision r3 — text only (A1, A2, B1(b), B2, B3, B4), no recalculations |
 
-Значит, выбор основной статистики H3 сделан после просмотра её значений на открытом IPIP‑4, а критерий отрицательного контроля заменён после его провала на открытых IPIP‑4 и IPIP‑1. Новые пороги оценены на тех же прогнозах. Это допустимо только потому, что IPIP‑5 не открыт, и именно так сообщается в статье.
+Thus, the selection of the main statistic H3 was made after viewing its values on open IPIP‑4, and the negative control criterion was replaced after its failure on open IPIP‑4 and IPIP‑1. New thresholds were estimated on the same predictions. This is permissible only because IPIP‑5 is not open, and this is exactly how it is reported in the article.
 
-**Почему.** Проверки E1 и E2, методическая рецензия E2 / V‑M1 и состязательная рецензия r1 нашли шесть дефектов инструментов плана:
-1. смещённая S1 с узким ИИ;
-2. чувствительность частичной S1 к сжатию;
-3. C, условный на одно разбиение на пары;
-4. маломощный критерий отрицательной цели;
-5. нет контроля утечки в обучение;
-6. недосжатый эталон P4.
+**Why.** Checks E1 and E2, methodological review E2 / V‑M1, and adversarial review r1 found six defects in the plan's tools:
+1. biased S1 with narrow CI;
+2. sensitivity of partial S1 to compression;
+3. C conditional on a single pairing;
+4. low-power negative goal criterion;
+5. no control for leakage into training;
+6. under-compressed reference P4.
 
-**Правила поправки** — как в v3:
-- всё, что здесь не названо, не меняется;
-- пороги не смягчаются;
-- **ранее зарегистрированные статистики и критерии считаются и сообщаются тоже**, с пометкой «зарегистрировано в v3 / R4 / R7» и их известными операционными характеристиками.
+**Amendment rules** — as in v3:
+- everything not named here remains unchanged;
+- thresholds are not softened;
+- **previously registered statistics and criteria are also calculated and reported**, with the note "registered in v3 / R4 / R7" and their known operating characteristics.
 
-Код — `calibration_v34.py`, зёрна фиксированы. Подкоманды:
+Code — `calibration_v34.py`, seeds fixed. Subcommands:
 - `synthetic`, `ipip4-s1` — S1;
-- `negctl`, `coverage` — отрицательная цель;
-- `trainperm`, `trainperm2` — утечка в обучение;
-- `p4cv` — эталон;
+- `negctl`, `coverage` — negative target;
+- `trainperm`, `trainperm2` — leakage into training;
+- `p4cv` — reference;
 - `pairs`, `pairs2` — C̄;
-- `assemble` — сборка JSON.
+- `assemble` — JSON assembly.
 
-Агрегаты лежат в `calibration-v34.json`, индивидуальные данные — только в `work/v34/`. Прежние версии частей сохранены там же с суффиксом `-before-review`.
+Aggregates are in `calibration-v34.json`, individual data — only in `work/v34/`. Previous versions of parts are saved there with the suffix `-before-review`.
 
-## 1. Сводка изменений
+## 1. Summary of changes
 
-| № | Что | Было (зарегистрировано) | Стало (v3.4 r2) | § |
+| № | What | Was (registered) | Became (v3.4 r2) | § |
 |---|---|---|---|---|
-| 1 | Статистика H3 | S1 = ср. corr(d_X, y − P4), ИИ по тестовым людям | **S1p** — частичная корреляция d_X и y при контроле прогнозов ridge **по пути регуляризации** (настоящий и переставленный прогноз при α ∈ {3, 30, 300, 3 000}). ИИ полной дисперсии. Три исхода, Holm по X. **S1c** — вторичная, ворота калибровки | §2 |
-| 2 | Оценка C | одно разбиение на пары (8149), бутстрэп пар | **C̄** — среднее по 50 разбиениям (8149…8198). **Основной ИИ — по влиянию людей (ψ)**, вторичный — по разложению дисперсии | §3 |
-| 3 | Граница эквивалентности (H2b для R5, отрицательная цель) | ±0,25·C(P4) на разбиении 8149 | **±0,25·C̄(P4)** везде | §3, §4 |
-| 4 | Отрицательная контрольная цель | одна перестановка (4040), 90 % ИИ внутри ±0,25·C(P4) | по 100 перестановкам (4041…4140): (а) покрытие ≥ 78/100; (б) C̃̄ ± 1,645·SE внутри ±0,25·C̄(P4) | §4 |
-| 5 | Утечка в обучение | нет | перестановка цели у обучающих до подгонки: правила по классам X | §5 |
-| 6 | Эталон H10b, H11b, H12b | P4 (α = 30) | вердикт — **только против P4**; **P4‑CV** (α по CV) — квалификатор | §6 |
+| 1 | H3 statistics | S1 = mean corr(d_X, y − P4), CI on test people | **S1p** — partial correlation of d_X and y controlling for ridge predictions **along the regularization path** (true and permuted prediction at α ∈ {3, 30, 300, 3,000}). CI of total variance. Three outcomes, Holm by X. **S1c** — secondary, calibration gate | §2 |
+| 2 | C estimation | one partition into pairs (8149), pair bootstrap | **C̄** — mean over 50 partitions (8149…8198). **Main CI — by influence of people (ψ)**, secondary — by variance decomposition | §3 |
+| 3 | Equivalence boundary (H2b for R5, negative target) | ±0.25·C(P4) on partition 8149 | **±0.25·C̄(P4)** everywhere | §3, §4 |
+| 4 | Negative control target | one permutation (4040), 90 % CI within ±0.25·C(P4) | over 100 permutations (4041…4140): (a) coverage ≥ 78/100; (b) C̃̄ ± 1.645·SE within ±0.25·C̄(P4) | §4 |
+| 5 | Leakage into training | none | permutation of target among training people before fitting: rules by X classes | §5 |
+| 6 | Reference H10b, H11b, H12b | P4 (α = 30) | verdict — **only against P4**; **P4‑CV** (α by CV) — qualifier | §6 |
 
 ---
 
-## 2. H3: S1p по пути регуляризации (основная), S1c (вторичная)
+## 2. H3: S1p along the regularization path (main), S1c (secondary)
 
-### 2.1. Дефекты
+### 2.1. Defects
 
-- **Зарегистрированная S1 смещена вниз (E1).** При точном нуле S1(P4) = −0,077 (N0) и −0,029 (N1); на IPIP‑4 −0,037 [−0,057; −0,017]. Все 200 наборов N0 дали вердикт R4 «subset». Механизмов два:
-  1. **Наклон вне выборки меньше 1.** По LOO на обучающих IPIP‑4 он равен 0,85 и 0,91. Остаток y − P4 содержит −(1 − b)·P4.
-  2. **Шум коэффициентов ridge входит в d_P4 и в остаток с разными знаками.** Калибровка одного наклона это не убирает: при N0 S1a(P4) = −0,049.
-- **ИИ слишком узок.** Бутстрэп по тестовым людям держит обученный ridge фиксированным. Разброс по синтетическим наборам больше бутстрэп-SE: 0,0129 против 0,0096 (N1). Это касается и зарегистрированной S1.
-- **Двухконтрольная S1p из редакции r1 ловит различие сжатия (рецензия r1, п. 1).** Её контроли — P4_real и P4_perm при α = 30. Если X — тот же ridge на тех же 2 000 людях, но с другим α, то d_X ≈ d_P4 + (α − 30)·g. Частичная корреляция не зависит от масштаба, поэтому направление g даёт «собственный сигнал».
-  - На IPIP‑4 ridge с α = 1 и α = 10 даёт двухконтрольную S1p −0,029 [−0,054; −0,003], а с α = 100, 300 (= P4‑CV) и 1 000 — +0,029 [0,003…0,004; 0,054].
-  - В синтетике ridge с α = 100 / 1 000 даёт двухконтрольную S1p +0,025…+0,027 и «собственный сигнал» в 67–77 % наборов (N1, NL; при N2 — 37–41 %).
-  - Вердикт «собственный сигнал» был бы тривиален для любого иначе сжатого ridge.
+- **Registered S1 is shifted downward (E1).** At exact zero S1(P4) = −0.077 (N0) and −0.029 (N1); on IPIP‑4 −0.037 [−0.057; −0.017]. All 200 N0 sets gave the R4 verdict "subset". There are two mechanisms:
+  1. **Slope out of sample is less than 1.** By LOO on training IPIP‑4 people it equals 0.85 and 0.91. The residual y − P4 contains −(1 − b)·P4.
+  2. **Noise of ridge coefficients enters d_P4 and the residual with opposite signs.** Calibrating one slope does not remove this: for N0 S1a(P4) = −0.049.
+- **CI is too narrow.** Bootstrap on test people keeps the trained ridge fixed. Spread over synthetic sets is greater than bootstrap-SE: 0.0129 versus 0.0096 (N1). This also applies to registered S1.
+- **Two-control S1p from revision r1 captures the compression difference (review r1, item 1).** Its controls are P4_real and P4_perm at α = 30. If X is the same ridge on the same 2,000 people but with a different α, then d_X ≈ d_P4 + (α − 30)·g. Partial correlation does not depend on scale, so the direction of g yields an "own signal".
+  - On IPIP‑4 ridge with α = 1 and α = 10 gives two-control S1p −0.029 [−0.054; −0.003], and with α = 100, 300 (= P4‑CV) and 1,000 — +0.029 [0.003…0.004; 0.054].
+  - In synthetic data ridge with α = 100 / 1,000 gives two-control S1p +0.025…+0.027 and an "own signal" in 67–77 % of sets (N1, NL; for N2 — 37–41 %).
+  - The verdict "own signal" would be trivial for any otherwise compressed ridge.
 
-### 2.2. Определения
+### 2.2. Definitions
 
-Для каждой истории s и целевого пункта j:
-- R_a = прогноз ridge (стандартизация, параметр сжатия a) на 2 000 обучающих IPIP‑4 по настоящей истории тестового человека;
-- Q_a = среднее R_a по тем же 4 перестановкам внутри домена и ключа (`default_rng(1974)`), что задают C и d;
-- d_X — как в R4: прогноз X на настоящей истории минус среднее по его перестановкам.
+For each history s and target item j:
+- R_a = ridge prediction (standardization, compression parameter a) on 2,000 training IPIP‑4 people based on the actual history of the test person;
+- Q_a = mean of R_a over the same 4 permutations within domain and key (`default_rng(1974)`), which define C and d;
+- d_X — as in R4: prediction of X on the actual history minus the mean over its permutations.
 
-**S1p (основная для H3)** — частичная корреляция Пирсона d_X и y на тестовых людях при контроле {R_a, Q_a : a ∈ {3, 30, 300, 3 000}} и свободного члена. Усредняется по 2 историям × 10 пунктам.
-- Для X, чей d_X лежит в линейной оболочке контролей (P4, P4‑CV при α = 300), S1p не определена.
-- **Смысл: S1p > 0 означает, что у X есть информация о цели вне пути регуляризации ridge на той же когорте**, а не вне когорты (§9).
-- **Граница выигрыша:** добавление d_X к контролям снижает MSE по пункту не больше чем на r²·Var(y | контроли). Для каждого X сообщаются среднее r² по 20 столбцам и среднее r²·Var(y | ·).
-  - Шумовой пол r² ≈ 1/1 600 ≈ 0,0006 на столбец, поэтому граница консервативна.
-  - Порог R4 0,02 соответствует ≤ 0,02²·1,31 ≈ 0,0005.
+**S1p (primary for H3)** — Pearson partial correlation of d_X and y on test people controlling for {R_a, Q_a : a ∈ {3, 30, 300, 3,000}} and an intercept. Averaged over 2 histories × 10 items.
+- For X whose d_X lies in the linear envelope of the controls (P4, P4‑CV at α = 300), S1p is undefined.
+- **Meaning: S1p > 0 means that X has information about the target outside the ridge regularization path on the same cohort**, not outside the cohort (§9).
+- **Gain bound:** adding d_X to the controls reduces MSE per item by no more than r²·Var(y | controls). For each X, the mean r² over 20 columns and the mean r²·Var(y | ·) are reported.
+  - The noise floor r² ≈ 1/1,600 ≈ 0.0006 per column, so the bound is conservative.
+  - The R4 threshold 0.02 corresponds to ≤ 0.02²·1.31 ≈ 0.0005.
 
-**S1c (вторичная; ворота калибровки)** — corr(d_X, y − (a_sj + b_sj·R_30 + c_sj·Q_30)).
-- Коэффициенты оцениваются МНК по точным LOO‑прогнозам ridge (α = 30) на 2 000 обучающих IPIP‑4. LOO вычисляется по замкнутой формуле при фиксированной стандартизации, перестановки обучающих историй — из `default_rng(7341)`.
-- IPIP‑5 в калибровку не входит.
-- В отличие от двухконтрольной S1p, S1c не чувствительна к сжатию: на IPIP‑4 у ridge с α = 1…1 000 она лежит в пределах [−0,000; +0,004].
+**S1c (secondary; calibration gate)** — corr(d_X, y − (a_sj + b_sj·R_30 + c_sj·Q_30)).
+- Coefficients are estimated by OLS on exact LOO predictions of ridge (α = 30) on 2,000 training IPIP-4 people. LOO is computed via a closed-form formula under fixed standardization; permutations of training histories are from `default_rng(7341)`.
+- IPIP-5 is not included in the calibration.
+- Unlike the two-control S1p, S1c is not sensitive to shrinkage: on IPIP-4 for ridge with α = 1…1,000 it lies within [−0.000; +0.004].
 
-**ИИ (обе статистики).** 95 % ИИ = оценка ± 1,96·SE_полн, SE²_полн = SE²_люди + SD²_обучение.
-- SE_люди — бутстрэп тестовых людей: 10 000 выборок, зерно 42.
-- SD_обучение — SD точечной оценки по 1 000 бутстрэп-выборкам обучающих людей (`default_rng(4343)`). В каждой заново подгоняются весь путь ridge, переставленные прогнозы и LOO‑калибровка. Прогнозы X фиксированы, кроме X = P4.
-- В бутстрэпе людей контроли каждого столбца заменяются ортонормированным базисом их оболочки (QR). Частичная корреляция от этого не меняется, но исчезает плохая обусловленность почти коллинеарных контролей (α = 3 и α = 30).
+**CI (both statistics).** 95% CI = estimate ± 1.96·SE_total, SE²_total = SE²_people + SD²_training.
+- SE_people — bootstrap of test people: 10,000 samples, seed 42.
+- SD_training — SD of the point estimate over 1,000 bootstrap samples of training people (`default_rng(4343)`). In each, the entire ridge path, permuted predictions, and LOO calibration are refitted. Predictions X are fixed, except X = P4.
+- In the people bootstrap, controls of each column are replaced by an orthonormal basis of their envelope (QR). Partial correlation does not change due to this, but poor conditioning of nearly collinear controls (α = 3 and α = 30) disappears.
 
-### 2.3. Правило H3 (три исхода; заменяет таблицу R4 для вердикта, R4 сообщается)
+### 2.3. Rule H3 (three outcomes; replaces table R4 for the verdict, R4 is reported)
 
-H3 проверяется для X с нижней границей 95 % ИИ C̃̄ > 0 по основному ИИ C̄ (§3). p_X = 1 − Φ(S1p_X / SE_полн,X); поправка Holm по всем X, для которых проверяется H3.
+H3 is tested for X with a lower bound of the 95% CI C̃̄ > 0 according to the main CI C̄ (§3). p_X = 1 − Φ(S1p_X / SE_total,X); Holm amendment across all X for which H3 is tested.
 
-| Исход | Условие |
+| Outcome | Condition |
 |---|---|
-| **подтверждена** («subset в пределах точности»; для «каждого X» — пересечение) | верхняя граница 95 % ИИ S1p < 0,02 и нижняя ≤ 0 (строка R4 «subset») |
-| **опровергнута** (собственный сигнал вне пути регуляризации) | p_X по Holm < 0,05 |
-| **недостаточная точность** | иначе |
+| **confirmed** ("subset within precision"; for "each X" — intersection) | upper bound of 95% CI S1p < 0.02 and lower ≤ 0 (row R4 "subset") |
+| **refuted** (own signal outside the regularization path) | p_X by Holm < 0.05 |
+| **insufficient precision** | otherwise |
 
-- **Приоритет (A1).** Если для X одновременно выполнены условия «подтверждена» и «опровергнута», вердикт — **«опровергнута»**.
-- «Недостаточная точность» по H3 **нейтральна**: она не трактуется ни как довод в пользу собственного сигнала, ни как «subset».
-- Таблица R4 из четырёх строк по S1p сообщается рядом, описательно.
-- **Ворота калибровки (плацебо, основные).** На IPIP‑5 локально считается S1p по пути у двух нулевых X — ridge α = 100 и α = 1 000 на тех же 2 000 обучающих. Если хотя бы один даёт «опровергнута» (одностороннее p < 0,05 без Holm), H3 объявляется **разведочной**: вердикты сообщаются, но не подтверждающими. Ошибка первого рода ворот по синтетике ≈ 1–8 % на X (заранее записано).
-- **S1c(P4)** сообщается как описательная проверка калибровки (при нуле выход ИИ за 0 в 4–6 %); на статус H3 не влияет.
-- **Остаточный эффект сжатия между узлами сетки (B1, раскрыто).** Сетка пути α ∈ {3, 30, 300, 3 000} с шагом ×10 оставляет у ridge вне сетки остаточное смещение S1p ≈ ±0,004 (синтетика; знак зависит от α) и ложные «опровергнута» до 7,5 % при номинале 5 %. Сетка не уплотняется (QR без выбора ведущих столбцов устойчив только при шаге ×10); это ограничение сообщается в §9 и в статье.
-- **Замены в зарегистрированных текстах.**
-  - В интерпретации H11 v3 (п. (а): «S1(T5) — "subset"») статистика заменяется на **S1p по правилу §2.3**.
-  - В v3.5 §2 («S1 (и S1c, если v3.4 будет зарегистрирована)») — на **S1p (основная), S1c и S1 (сообщаются)**.
+- **Priority (A1).** If for X the conditions «confirmed» and «refuted» are simultaneously met, the verdict is **«refuted»**.
+- «Insufficient precision» for H3 is **neutral**: it is interpreted neither as an argument in favor of an intrinsic signal, nor as a «subset».
+- Table R4 of four rows by S1p is reported alongside, descriptively.
+- **Calibration gates (placebo, main).** On IPIP‑5 S1p is locally computed along the path for two null X — ridge α = 100 and α = 1,000 on the same 2,000 training people. If at least one yields «refuted» (one-sided p < 0.05 without Holm), H3 is declared **exploration**: verdicts are reported, but not as confirming. The first-type error of the gates on synthetic data ≈ 1–8 % per X (recorded in advance).
+- **S1c(P4)** is reported as a descriptive check of calibration (at zero, CI output beyond 0 in 4–6 %); it does not affect the status of H3.
+- **Residual effect of shrinkage between grid nodes (B1, disclosed).** The path grid α ∈ {3, 30, 300, 3,000} with a ×10 step leaves ridge off-grid with a residual bias of S1p ≈ ±0.004 (synthetic data; sign depends on α) and false «refuted» up to 7.5 % at a nominal 5 %. The grid is not densified (QR without selection of leading columns is stable only at a ×10 step); this limitation is reported in §9 and in the article.
+- **Replacements in registered texts.**
+  - In the interpretation of H11 v3 (item (a): «S1(T5) — "subset"») the statistic is replaced by **S1p according to the rule of §2.3**.
+  - In v3.5 §2 («S1 (and S1c, if v3.4 is registered)») — by **S1p (main), S1c and S1 (reported)**.
 
-### 2.4. Операционные характеристики (синтетика E1, 200 наборов на условие, 100 бутстрэп-выборок обучающих на набор)
+### 2.4. Operational characteristics (synthetic data E1, 200 sets per condition, 100 bootstrap samples of training people per set)
 
-**Нулевые X:**
+**Null X:**
 - P4;
-- P4 + независимый шум N(0; 0,3²) на каждый вызов (как у LLM / T5);
-- ridge на половине обучающих;
-- **ridge с α = 100 и α = 1 000 на тех же обучающих** (вне сетки пути);
-- при N0 также P3 FA(5).
+- P4 + independent noise N(0; 0.3²) per call (as in LLM / T5);
+- ridge on half of the training people;
+- **ridge with α = 100 and α = 1,000 on the same training people** (off the path grid);
+- at N0 also P3 FA(5).
 
-**Альтернативы:**
-- **NL‑aware** — сигнал вне пути регуляризации: в цели есть произведения уникальных частей двух конкретных пунктов истории (сила κ), а X знает пару;
-- **ORACLE** — популяционная линейная связь;
-- P3 при N1/N2.
+**Alternatives:**
+- **NL‑aware** — signal outside the regularization path: the objective contains products of unique parts of two specific history items (strength κ), and X knows the pairing;
+- **ORACLE** — population linear relationship;
+- P3 at N1/N2.
 
-Нулевые X «ridge α = 100 / 1 000» — это ridge, сжатый иначе, чем P4; их α не входит в сетку пути. Они проверяют, что S1p не принимает различие сжатия за сигнал.
+Null X «ridge α = 100 / 1,000» are ridge shrunk differently than P4; their α is not included in the path grid. They test that S1p does not take the difference in shrinkage for a signal.
 
-Доли «опровергнута» — одностороннее p = 1 − Φ(S1p/SE_полн) < 0,05 для одного X (номинал 5 %; с Holm по нескольким X семейная ошибка ≤ 5 %). «Subset» — строка R4. Монте-Карло SE доли ≈ 1,5 п.п.
+Proportions of «refuted» — one-sided p = 1 − Φ(S1p/SE_full) < 0.05 for one X (nominal 5 %; with Holm across several X the family-wise error ≤ 5 %). «Subset» — row R4. Monte-Carlo SE of the proportion ≈ 1.5 p.p.
 
-**Нулевые X** — среднее; доля «опровергнута»; доля «subset»:
+**Null X** — mean; proportion of «refuted»; proportion of «subset»:
 
-| Условие | X | S1 (R4) | S1c, полн. ИИ | **S1p (путь), полн. ИИ** | двухконтрольная S1p (r1) |
+| Condition | X | S1 (R4) | S1c, full CI | **S1p (path), full CI** | two-control S1p (r1) |
 |---|---|---|---|---|---|
-| N0 | P4 | −0,077; 0 %; 100 % | +0,004; 10 %; 23 % | не опр. | не опр. |
-| N0 | P4 + шум 0,3 | −0,026; 0 %; 100 % | +0,000; 5,5 %; 90 % | **+0,000; 4,5 %; 94 %** | +0,000; 4,5 %; 94 % |
-| N0 | ridge на половине | −0,054; 0 %; 100 % | +0,002; 10,5 %; 59 % | **+0,000; 2,5 %; 71 %** | +0,000; 3,5 %; 73 % |
-| N0 | ridge α = 100 / 1 000 | −0,077; 0 %; 100 % | +0,004; 17 %; 36 % | **−0,001 / +0,001; 1,0 / 3,0 %; 57 / 56 %** | +0,000; 2,0 / 1,5 % |
-| N0 | P3 FA(5) | −0,045; 0 %; 99 % | +0,000; 5,5 %; 39 % | **−0,001; 3,0 %; 60 %** | −0,000; 4,5 % |
-| N1 | P4 + шум 0,3 | −0,017; 0 %; 98 % | +0,001; 6,0 %; 50 % | **−0,000; 2,5 %; 93 %** | −0,000; 2,0 % |
-| N1 | ridge на половине | −0,025; 0 %; 98 % | +0,003; 8,0 %; 28 % | **−0,000; 2,5 %; 61 %** | +0,000; 3,5 % |
-| N1 | ridge α = 100 | −0,027; 0 %; 98 % | +0,004; 7,5 %; 23 % | **−0,004; 0,5 %; 52 %** | **+0,026; 70 %; 0 %** |
-| N1 | ridge α = 1 000 | −0,025; 0 %; 97 % | +0,006; 10 %; 18 % | **+0,004; 6,5 %; 28 %** | **+0,027; 72 %; 0 %** |
-| N2 (λ = 1) | P4 + шум 0,3 / половина | −0,016 / −0,023 | +0,000 / +0,001; 5,5 / 7,0 % | **+0,000 / +0,000; 4,5 / 3,5 %; 92 / 57 %** | 5,0 / 4,0 % |
-| N2 (λ = 1) | ridge α = 100 / 1 000 | −0,025 / −0,023 | +0,001 / +0,003; 6,5 / 7,5 % | **−0,004 / +0,004; 0,5 / 7,5 %; 56 / 32 %** | **+0,017 / +0,018; 37 / 41 %** |
-| NL‑0,18 | P4 + шум / половина / α = 100 / α = 1 000 | −0,019…−0,030 | 4,5 / 5,0 / 6,0 / 8,5 % | **2,5 / 3,0 / 0,0 / 6,0 %; «subset» 94 / 62 / 56 / 24 %** | 2,5 / 4,5 / **75 / 77 %** |
-| NL‑0,25 | то же | −0,019…−0,030 | 6,0 / 6,0 / 6,5 / 8,0 % | **3,5 / 3,0 / 1,0 / 5,5 %; «subset» 92 / 62 / 58 / 24 %** | 3,0 / 3,5 / **67 / 72 %** |
+| N0 | P4 | −0.077; 0 %; 100 % | +0.004; 10 %; 23 % | not tested | not tested |
+| N0 | P4 + noise 0.3 | −0.026; 0 %; 100 % | +0.000; 5.5 %; 90 % | **+0.000; 4.5 %; 94 %** | +0.000; 4.5 %; 94 % |
+| N0 | ridge on half | −0.054; 0 %; 100 % | +0.002; 10.5 %; 59 % | **+0.000; 2.5 %; 71 %** | +0.000; 3.5 %; 73 % |
+| N0 | ridge α = 100 / 1,000 | −0.077; 0 %; 100 % | +0.004; 17 %; 36 % | **−0.001 / +0.001; 1.0 / 3.0 %; 57 / 56 %** | +0.000; 2.0 / 1.5 % |
+| N0 | P3 FA(5) | −0.045; 0 %; 99 % | +0.000; 5.5 %; 39 % | **−0.001; 3.0 %; 60 %** | −0.000; 4.5 % |
+| N1 | P4 + noise 0.3 | −0.017; 0 %; 98 % | +0.001; 6.0 %; 50 % | **−0.000; 2.5 %; 93 %** | −0.000; 2.0 % |
+| N1 | ridge on half | −0.025; 0 %; 98 % | +0.003; 8.0 %; 28 % | **−0.000; 2.5 %; 61 %** | +0.000; 3.5 % |
+| N1 | ridge α = 100 | −0.027; 0 %; 98 % | +0.004; 7.5 %; 23 % | **−0.004; 0.5 %; 52 %** | **+0.026; 70 %; 0 %** |
+| N1 | ridge α = 1,000 | −0.025; 0 %; 97 % | +0.006; 10 %; 18 % | **+0.004; 6.5 %; 28 %** | **+0.027; 72 %; 0 %** |
+| N2 (λ = 1) | P4 + noise 0.3 / half | −0.016 / −0.023 | +0.000 / +0.001; 5.5 / 7.0 % | **+0.000 / +0.000; 4.5 / 3.5 %; 92 / 57 %** | 5.0 / 4.0 % |
+| N2 (λ = 1) | ridge α = 100 / 1,000 | −0.025 / −0.023 | +0.001 / +0.003; 6.5 / 7.5 % | **−0.004 / +0.004; 0.5 / 7.5 %; 56 / 32 %** | **+0.017 / +0.018; 37 / 41 %** |
+| NL‑0.18 | P4 + noise / half / α = 100 / α = 1,000 | −0.019…−0.030 | 4.5 / 5.0 / 6.0 / 8.5 % | **2.5 / 3.0 / 0.0 / 6.0 %; "subset" 94 / 62 / 56 / 24 %** | 2.5 / 4.5 / **75 / 77 %** |
+| NL‑0.25 | same | −0.019…−0.030 | 6.0 / 6.0 / 6.5 / 8.0 % | **3.5 / 3.0 / 1.0 / 5.5 %; "subset" 92 / 62 / 58 / 24 %** | 3.0 / 3.5 / **67 / 72 %** |
 
-**Альтернативы** — среднее; доля «опровергнута» (мощность):
+**Alternatives** — mean; proportion "refuted" (power):
 
-| Условие | X | S1 (R4) | S1c | **S1p (путь)** |
+| Condition | X | S1 (R4) | S1c | **S1p (path)** |
 |---|---|---|---|---|
-| NL‑0,18 | **NL‑aware** (сигнал вне пути) | −0,014; 0 % | +0,017; 35 % | **+0,058; 100 %** |
-| NL‑0,25 | **NL‑aware** | −0,001; 3 % | +0,029; 76 % | **+0,080; 100 %** |
-| N1 | ORACLE (популяционная линейная связь) | +0,005; 8 % | +0,032; 74 % | **+0,053; 100 %** |
-| N2 (λ = 1) | ORACLE | +0,004; 9 % | +0,027; 70 % | **+0,059; 100 %** |
-| N1 | P3 FA(5) (генератор — 5‑факторная модель) | −0,005; 2 % | +0,023; 51 % | **+0,042; 100 %** |
-| N2 (λ = 1) | P3 FA(5) | −0,007; 2 % | +0,014; 29 % | **+0,015; 45 %** |
+| NL‑0.18 | **NL‑aware** (signal outside path) | −0.014; 0 % | +0.017; 35 % | **+0.058; 100 %** |
+| NL‑0.25 | **NL‑aware** | −0.001; 3 % | +0.029; 76 % | **+0.080; 100 %** |
+| N1 | ORACLE (population linear association) | +0.005; 8 % | +0.032; 74 % | **+0.053; 100 %** |
+| N2 (λ = 1) | ORACLE | +0.004; 9 % | +0.027; 70 % | **+0.059; 100 %** |
+| N1 | P3 FA(5) (generator — 5-factor model) | −0.005; 2 % | +0.023; 51 % | **+0.042; 100 %** |
+| N2 (λ = 1) | P3 FA(5) | −0.007; 2 % | +0.014; 29 % | **+0.015; 45 %** |
 
-**Итог по пригодности.**
-- **(а) калибровка при нуле.** S1p (путь): |среднее| ≤ 0,0045 во всех нулевых ячейках, «опровергнута» в 0–7,5 % при номинале 5 %, нижняя граница 95 % ИИ > 0 — в 0–3,5 % при номинале 2,5 %. Выполнено. Наибольшие отклонения — у ridge α = 1 000: +0,004 и 6,5–7,5 %; это точка вне сетки пути, ближе всего к её краю.
-- **Двухконтрольная S1p (r1) не пригодна.** На нулевом ridge α = 100 / 1 000 при неоднородных нагрузках она даёт «собственный сигнал» в 37–77 % наборов, подтверждая рецензию.
-- **S1c** центрирована (|ср.| ≤ 0,006), но ложных «опровергнута» до 17 % у ridge с другим α при N0. Как вердикт она не годится; её роль — ворота калибровки (выход ИИ S1c(P4) за 0 при нуле — 4–6 %).
-- **(б) мощность.** Против сигнала вне пути регуляризации (NL‑aware) — 100 % при обеих силах. Против популяционной линейной связи (ORACLE) и структурного знания (FA в факторном мире) — 100 %. Против FA при N2, где факторная модель неверна, — 45 %. Путь регуляризации не поглощает ни оракул, ни FA: их коэффициенты отличаются от обученного ridge не только сжатием.
+**Conclusion on suitability.**
+- **(a) calibration at zero.** S1p (path): |mean| ≤ 0.0045 in all zero cells, "refuted" in 0–7.5 % at nominal 5 %, lower bound of 95 % CI > 0 — in 0–3.5 % at nominal 2.5 %. Fulfilled. Largest deviations — for ridge α = 1,000: +0.004 and 6.5–7.5 %; this is a point outside the path grid, closest to its edge.
+- **Two-control S1p (r1) is unsuitable.** At zero ridge α = 100 / 1,000 under heterogeneous loads it yields a "own signal" in 37–77 % of sets, confirming the review.
+- **S1c** is centered (|mean| ≤ 0.006), but false "refuted" up to 17 % for ridge with different α at N0. As a verdict it is unfit; its role is the calibration gate (exit of CI S1c(P4) beyond 0 at zero — 4–6 %).
+- **(b) power.** Against signal outside the regularization path (NL‑aware) — 100 % at both strengths. Against population linear association (ORACLE) and structural knowledge (FA in the factorial world) — 100 %. Against FA at N2, where the factorial model is incorrect, — 45 %. The regularization path absorbs neither oracle nor FA: their coefficients differ from the trained ridge not only by shrinkage.
 
-**Ожидаемое распределение вердиктов H3 при нуле для T5‑подобного X** (п. 8 рецензии):
+**Expected distribution of H3 verdicts at zero for T5‑like X** (item 8 of the review):
 
-| Нулевой X | «subset» | «опровергнута» | «недостаточная точность» |
+| Zero X | "subset" | "refuted" | "insufficient precision" |
 |---|---|---|---|
-| X ≈ P4 + шум вызова (обучен на той же когорте, сигнал как у ridge) | 92–94 % | 2,5–4,5 % | ≈ 3–5 % |
-| X ≈ ridge с меньшей когортой | 57–71 % | 2,5–3,5 % | 26–40 % |
-| X ≈ ridge с иным сжатием (α = 100 / 1 000) | 52–58 % / 24–32 % | 0–1 % / 3–7,5 % | 41–47 % / 61–73 % |
+| X ≈ P4 + call noise (trained on the same cohort, signal as in ridge) | 92–94 % | 2.5–4.5 % | ≈ 3–5 % |
+| X ≈ ridge with smaller cohort | 57–71 % | 2.5–3.5 % | 26–40 % |
+| X ≈ ridge with different shrinkage (α = 100 / 1,000) | 52–58 % / 24–32 % | 0–1 % / 3–7.5 % | 41–47 % / 61–73 % |
 
-Средний исход «собственный сигнал, практически ничтожный» (нижняя > 0, верхняя < 0,02) при n = 1 600 почти недостижим: полуширина полного ИИ S1p ≈ 0,012–0,024.
+The average outcome "own signal, practically negligible" (lower > 0, upper < 0.02) at n = 1,600 is nearly unattainable: half-width of full CI S1p ≈ 0.012–0.024.
 
-### 2.5. Разведка на открытом IPIP‑4 (цель C; 10 000 бутстрэп-выборок людей, 1 000 обучающих)
+### 2.5. Exploration on open IPIP‑4 (target C; 10,000 bootstrap samples of people, 1,000 training people)
 
-| X | S1 (R4), ИИ людей | S1c, полный ИИ | **S1p (путь), полный ИИ** | p / p_Holm | Исход (§2.3) | ср. r²; граница ΔMSE |
+| X | S1 (R4), CI people | S1c, full CI | **S1p (path), full CI** | p / p_Holm | Outcome (§2.3) | mean r²; boundary ΔMSE |
 |---|---|---|---|---|---|---|
-| P4 | −0,037 [−0,057; −0,017] | −0,000 [−0,027; 0,027] | не опр. | — | — | — |
-| ridge α = 1 (нуль) | — | −0,000 [−0,028; 0,027] | +0,008 [−0,015; 0,031] | 0,25 / — | — | 0,0010; 0,0014 |
-| ridge α = 100 (нуль) | — | +0,000 [−0,027; 0,028] | +0,008 [−0,016; 0,031] | 0,25 / — | — | 0,0010; 0,0014 |
-| ridge α = 300 = P4‑CV | — | +0,002 [−0,026; 0,029] | не опр. (на пути) | — | — | — |
-| ridge α = 1 000 (нуль) | — | +0,004 [−0,024; 0,031] | −0,005 [−0,029; 0,020] | 0,64 / — | — | 0,0011; 0,0015 |
-| P3 FA(5) | −0,015 [−0,036; 0,008] | +0,017 [−0,012; 0,046] | +0,018 [−0,003; 0,039] | 0,046 / 0,27 | недост. точность | 0,0016; 0,0021 |
-| P5 kNN | −0,010 [−0,029; 0,009] | +0,014 [−0,009; 0,036] | +0,013 [−0,005; 0,030] | 0,077 / 0,32 | недост. точность | 0,0006; 0,0008 |
-| P6 soft-impute | −0,017 [−0,039; 0,005] | +0,011 [−0,018; 0,039] | +0,008 [−0,012; 0,029] | 0,21 / 0,63 | недост. точность | 0,0008; 0,0010 |
-| P7 HGB | −0,008 [−0,024; 0,009] | +0,014 [−0,006; 0,034] | +0,015 [0,001; 0,029] | 0,017 / 0,12 | недост. точность | 0,0009; 0,0013 |
-| H9‑b Abdurahman | −0,002 [−0,016; 0,012] | +0,007 [−0,011; 0,025] | +0,004 [−0,012; 0,020] | 0,30 / 0,63 | недост. точность | 0,0019; 0,0023 |
-| V‑M1 (K = 1) | −0,037 [−0,057; −0,017] | +0,000 [−0,027; 0,027] | −0,016 [−0,042; 0,010] | 0,88 / 0,88 | подтверждена (subset) | 0,0007; 0,0009 |
-| E1 MFA | −0,015 [−0,036; 0,007] | +0,016 [−0,012; 0,044] | +0,015 [−0,004; 0,034] | 0,064 / 0,32 | недост. точность | 0,0015; 0,0021 |
+| P4 | −0.037 [−0.057; −0.017] | −0.000 [−0.027; 0.027] | not tested | — | — | — |
+| ridge α = 1 (null) | — | −0.000 [−0.028; 0.027] | +0.008 [−0.015; 0.031] | 0.25 / — | — | 0.0010; 0.0014 |
+| ridge α = 100 (null) | — | +0.000 [−0.027; 0.028] | +0.008 [−0.016; 0.031] | 0.25 / — | — | 0.0010; 0.0014 |
+| ridge α = 300 = P4‑CV | — | +0.002 [−0.026; 0.029] | not tested (on path) | — | — | — |
+| ridge α = 1 000 (null) | — | +0.004 [−0.024; 0.031] | −0.005 [−0.029; 0.020] | 0.64 / — | — | 0.0011; 0.0015 |
+| P3 FA(5) | −0.015 [−0.036; 0.008] | +0.017 [−0.012; 0.046] | +0.018 [−0.003; 0.039] | 0.046 / 0.27 | insufficient precision | 0.0016; 0.0021 |
+| P5 kNN | −0.010 [−0.029; 0.009] | +0.014 [−0.009; 0.036] | +0.013 [−0.005; 0.030] | 0.077 / 0.32 | insufficient precision | 0.0006; 0.0008 |
+| P6 soft-impute | −0.017 [−0.039; 0.005] | +0.011 [−0.018; 0.039] | +0.008 [−0.012; 0.029] | 0.21 / 0.63 | insufficient precision | 0.0008; 0.0010 |
+| P7 HGB | −0.008 [−0.024; 0.009] | +0.014 [−0.006; 0.034] | +0.015 [0.001; 0.029] | 0.017 / 0.12 | insufficient precision | 0.0009; 0.0013 |
+| H9‑b Abdurahman | −0.002 [−0.016; 0.012] | +0.007 [−0.011; 0.025] | +0.004 [−0.012; 0.020] | 0.30 / 0.63 | insufficient precision | 0.0019; 0.0023 |
+| V‑M1 (K = 1) | −0.037 [−0.057; −0.017] | +0.000 [−0.027; 0.027] | −0.016 [−0.042; 0.010] | 0.88 / 0.88 | confirmed (subset) | 0.0007; 0.0009 |
+| E1 MFA | −0.015 [−0.036; 0.007] | +0.016 [−0.012; 0.044] | +0.015 [−0.004; 0.034] | 0.064 / 0.32 | insufficient precision | 0.0015; 0.0021 |
 
-Holm — по 7 X (P3, P5, P6, P7, H9‑b, V‑M1, MFA); нулевые ridge в семью не входят. Var(y | контроли) ≈ 1,31.
-- Путь регуляризации снимает артефакт сжатия: у нулевых ridge S1p ≈ 0.
-- Ни один X по S1p не опровергает «subset» после Holm. У P7 нижняя граница выше 0, но p_Holm = 0,12.
-- Вывод r1 «FA, kNN, soft-impute, HGB несут собственный сигнал» был артефактом двухконтрольной S1p и **отозван**.
-- Это разведка на открытой выборке. Для T1, T2 и T5 на IPIP‑5 никакая версия S1 ещё не считалась. Прогнозы T1 на IPIP‑4 утеряны, поэтому S1p(T1) не посчитана.
+Holm — for 7 X (P3, P5, P6, P7, H9‑b, V‑M1, MFA); null ridge values are not included in the family. Var(y | controls) ≈ 1.31.
+- The regularization path removes the compression artifact: for null ridge, S1p ≈ 0.
+- No X refutes "subset" by S1p after Holm. For P7, the lower bound is above 0, but p_Holm = 0.12.
+- Conclusion r1 "FA, kNN, soft-impute, HGB carry their own signal" was an artifact of the two-control S1p and **retracted**.
+- This is exploration on an open sample. For T1, T2, and T5 on IPIP‑5, no version of S1 has yet been computed. T1 predictions on IPIP‑4 are lost, so S1p(T1) was not computed.
 
 ---
 
-## 3. C̄: контраст привязки, усреднённый по разбиениям на пары
+## 3. C̄: pairing contrast, averaged over splits into pairs
 
-### 3.1. Дефект (рецензия E2 / V‑M1, п. 2; воспроизведено)
+### 3.1. Defect (review E2 / V‑M1, item 2; reproduced)
 
-C в v3 условен на одно разбиение тестовых людей на пары (зерно 8149). На IPIP‑4 (цель C):
-- SD C(P4) по 50 разбиениям (8149…8198) — 0,0083 при бутстрэп-SE одного разбиения 0,0103;
-- C(P4) = 0,0902 на разбиении 8149, **C̄(P4) = 0,0936** в среднем по 50.
+C in v3 is conditional on a single split of test people into pairs (seed 8149). On IPIP‑4 (target C):
+- SD C(P4) over 50 splits (8149…8198) — 0.0083 versus bootstrap-SE of a single split 0.0103;
+- C(P4) = 0.0902 on split 8149, **C̄(P4) = 0.0936** on average over 50.
 
-### 3.2. Определение
+### 3.2. Definition
 
-- **C̄(X)** — среднее C(X) по 50 разбиениям. Разбиение m строится тем же алгоритмом `pairs_and_draws`, зерно половин s = 8149 + m, m = 0…49. **C̃̄ = k·C̄.**
-- **Основной ИИ — по влиянию людей.**
-  - φ_i — среднее по разбиениям значения пары с человеком i; ψ_i = 2φ_i − C̄ (среднее ψ равно C̄).
-  - 95 % (90 %) ИИ — перцентили бутстрэпа среднего ψ: 10 000 выборок людей, зерно 42; умножается на k.
-  - **Разности** (H11c: C̃̄(T5) − C̃̄(T5‑perm); H2a: C̃̄(P4) − C̃̄(X)) — бутстрэп среднего k₁ψ⁽¹⁾ − k₂ψ⁽²⁾ на тех же выборках людей.
-- **Вторичный ИИ — разложение дисперсии:** SE² = mean_m SE²_пары,m − (1 − 1/50)·Var_m(C_m), где SE²_пары **усреднён по всем 50 разбиениям**.
-- **Вердикты H2a, H2b, H11c, H12c и условие H3 (нижняя граница C̃̄ > 0) выносятся только по основному ИИ.** Расхождение с вторичным ИИ отмечается и вердикт не меняет.
-- Зарегистрированный C / C̃ (разбиение 8149, бутстрэп пар) сообщается рядом.
-- **Граница эквивалентности H2b для R5 — ±0,25·C̄(P4)**, где C̄(P4) — точечная оценка на той же выборке (на IPIP‑5 — на IPIP‑5).
-- S‑dup (v3.1): все 50 разбиений строятся заново на оставшихся людях.
+- **C̄(X)** — mean C(X) over 50 partitions. Partition m is constructed by the same algorithm `pairs_and_draws`, seed for halves s = 8149 + m, m = 0…49. **C̃̄ = k·C̄.**
+- **Primary CI — by people influence.**
+  - φ_i — mean over partitions of the pair value with person i; ψ_i = 2φ_i − C̄ (mean of ψ equals C̄).
+  - 95 % (90 %) CI — percentiles of the bootstrap of mean ψ: 10,000 samples of people, seed 42; multiplied by k.
+  - **Differences** (H11c: C̃̄(T5) − C̃̄(T5‑perm); H2a: C̃̄(P4) − C̃̄(X)) — bootstrap of mean k₁ψ⁽¹⁾ − k₂ψ⁽²⁾ on the same samples of people.
+- **Secondary CI — variance decomposition:** SE² = mean_m SE²_pair,m − (1 − 1/50)·Var_m(C_m), where SE²_pair **is averaged over all 50 partitions**.
+- **Verdicts for H2a, H2b, H11c, H12c and condition H3 (lower bound C̃̄ > 0) are issued only based on the primary CI.** Discrepancy with the secondary CI is noted and does not change the verdict.
+- Registered C / C̃ (partition 8149, pair bootstrap) is reported alongside.
+- **Equivalence boundary H2b for R5 — ±0.25·C̄(P4)**, where C̄(P4) is the point estimate on the same sample (on IPIP‑5 — on IPIP‑5).
+- S‑dup (v3.1): all 50 partitions are rebuilt anew on the remaining people.
 
-### 3.3. Проверка (открытый IPIP‑4)
+### 3.3. Verification (open IPIP‑4)
 
-**Настоящая цель, P4.**
-- SE по влиянию — 0,0093.
-- Бутстрэп людей с повторным подбором пар (M = 10, B = 200; дубликату запрещено сопоставляться со своей копией) — 0,0090.
-- Разложение дисперсии — 0,0064, при SE²_пары от одного разбиения — 0,0061.
+**Actual target, P4.**
+- SE by influence — 0.0093.
+- Bootstrap of people with re-pairing (M = 10, B = 200; a duplicate is forbidden to be paired with its own copy) — 0.0090.
+- Variance decomposition — 0.0064, with SE²_pair from a single partition — 0.0061.
 
-При сигнале разложение анти‑консервативно, поэтому основным выбран ИИ по влиянию.
+Under signal, the decomposition is anti-conservative, therefore the CI by influence is chosen as primary.
 
-**Нулевые перестановки цели** (покрытие нуля 90 % ИИ, номинал 0,90):
+**Null permutations of the target** (zero coverage by 90 % CI, nominal 0.90):
 
-| X | 1 000 перест.: одно разбиение (бутстрэп пар) | 1 000 перест.: C̄ по влиянию | 100 перест. (4041…4140): C̄ по влиянию | 100 перест.: C̄, разложение (ср. по 50) | SD C̄ по 100 перест. / SE влияния / SE разложения |
+| X | 1,000 perms: single partition (pair bootstrap) | 1,000 perms: C̄ by influence | 100 perms (4041…4140): C̄ by influence | 100 perms: C̄, decomposition (mean over 50) | SD C̄ over 100 perms / SE influence / SE decomposition |
 |---|---|---|---|---|---|
-| P4 | 0,911 | 0,953 | 0,94 | 0,87 | 0,0075 / 0,0086 / 0,0073 |
-| P3 | 0,906 | 0,951 | 0,95 | 0,88 | 0,0087 / 0,0100 / 0,0084 |
-| P5 | 0,910 | 0,943 | 0,90 | 0,85 | 0,0056 / 0,0064 / 0,0055 |
-| P6 | 0,905 | 0,946 | 0,95 | 0,82 | 0,0084 / 0,0096 / 0,0081 |
-| P7 | 0,903 | 0,955 | 0,96 | 0,87 | 0,0067 / 0,0082 / 0,0069 |
-| V‑M1 | 0,909 | 0,951 | 0,94 | 0,87 | 0,0073 / 0,0084 / 0,0071 |
-| P4 + шум вызова 0,3 | — | — | 0,96 | 0,93 | 0,0061 / 0,0078 / 0,0066 |
-| R5‑подобный X | — | — | 0,94 | 0,91 | 0,0046 / 0,0055 / 0,0047 |
+| P4 | 0.911 | 0.953 | 0.94 | 0.87 | 0.0075 / 0.0086 / 0.0073 |
+| P3 | 0.906 | 0.951 | 0.95 | 0.88 | 0.0087 / 0.0100 / 0.0084 |
+| P5 | 0.910 | 0.943 | 0.90 | 0.85 | 0.0056 / 0.0064 / 0.0055 |
+| P6 | 0.905 | 0.946 | 0.95 | 0.82 | 0.0084 / 0.0096 / 0.0081 |
+| P7 | 0.903 | 0.955 | 0.96 | 0.87 | 0.0067 / 0.0082 / 0.0069 |
+| V‑M1 | 0.909 | 0.951 | 0.94 | 0.87 | 0.0073 / 0.0084 / 0.0071 |
+| P4 + call noise 0.3 | — | — | 0.96 | 0.93 | 0.0061 / 0.0078 / 0.0066 |
+| R5‑like X | — | — | 0.94 | 0.91 | 0.0046 / 0.0055 / 0.0047 |
 
-- ИИ по влиянию консервативен примерно в 1,15 раза.
-- Сужение ИИ C̃(P4) относительно одного разбиения — около 10 % (SE 0,0103 → 0,0093).
-- Этой ценой покупается независимость от случайного разбиения.
+- CI by influence is conservative by approximately a factor of 1.15.
+- Narrowing of CI C̃(P4) relative to a single partition — about 10 % (SE 0.0103 → 0.0093).
+- Independence from random partitioning is bought at this price.
 
 ---
 
-## 4. Отрицательная контрольная цель: новый критерий
+## 4. Negative control target: new criterion
 
-### 4.1. Дефект (E2, рецензии)
+### 4.1. Defect (E2, reviews)
 
-Критерий v3 — одна перестановка (зерно 4040), 90 % ИИ C̃ каждого X внутри ±0,25·C(P4). **Он заменён после того, как провалился на открытых IPIP‑4 и IPIP‑1 (R7, E2). Новые пороги оценены на тех же прогнозах R7 v1.1.**
+Criterion v3 — one permutation (seed 4040), 90 % CI C̃ of each X within ±0.25·C(P4). **It was replaced after failing on open IPIP‑4 and IPIP‑1 (R7, E2). New thresholds were estimated on the same R7 v1.1 forecasts.**
 
-При исправном конвейере (1 000 перестановок 4041…5040, зарегистрированная граница 0,25·C(P4, 8149) = 0,0226) он проходит:
+With a functioning pipeline (1,000 permutations 4041…5040, registered boundary 0.25·C(P4, 8149) = 0.0226) it passes:
 
-| P4 | P3 | P6 | P7 | V‑M1 | Все X сразу |
+| P4 | P3 | P6 | P7 | V‑M1 | All X at once |
 |---|---|---|---|---|---|
 | 48 % | 26 % | 31 % | 58 % | 52 % | **13 %** |
 
-Довод «среднее нулевого C̃ ≈ 0, значит дефекта нет» несостоятелен: это среднее ≈ 0 по симметрии почти для любой формулы C (рецензия E2 / V‑M1, п. 3). Поэтому критерий ниже обосновывается мощностью против конкретных дефектов.
+The argument "mean of null C̃ ≈ 0, therefore no defect" is untenable: this mean is ≈ 0 by symmetry for almost any formula C (review E2 / V‑M1, item 3). Therefore, the criterion below is justified by power against specific defects.
 
-### 4.2. Что может проверить переставленная тестовая цель
+### 4.2. What a permuted test target can check
 
-| Дефект | Ловит? | Почему |
+| Defect | Detects? | Why |
 |---|---|---|
-| Неверный ИИ (слишком узкий бутстрэп) | **да, через покрытие** | при нуле доля 90 % ИИ, содержащих 0, падает ниже номинала |
-| Оцениваемая цель попадает в прогноз на настоящей истории, но не на переставленной | **да, через сдвиг среднего** | C̃ смещается на ε·(s(ỹ) − s(X)) > 0 |
-| Та же утечка во все вызовы | нет | сокращается в C |
-| Модель запомнила **настоящие** ответы (обучение, предобучение) | нет | на ỹ сдвиг ≈ 0 (0,0001–0,0005 на единицу ε) |
-| Ошибка формулы C, симметричная по перестановке цели | нет | среднее ≈ 0 по симметрии; её ловят коды-проверки R7 (C(P1) = C(PS) = C(P2) = 0, совпадение с R6, C(X̃) = k·C) |
+| Incorrect CI (too narrow bootstrap) | **yes, via coverage** | under null, the share of 90 % CIs containing 0 falls below nominal |
+| Estimated target falls into forecast on real history but not on permuted | **yes, via mean shift** | C̃ shifts by ε·(s(ỹ) − s(X)) > 0 |
+| Same leakage in all calls | no | reduced in C |
+| Model memorized **real** answers (training, pretraining) | no | on ỹ shift ≈ 0 (0.0001–0.0005 per unit ε) |
+| Error in formula C, symmetric under target permutation | no | mean ≈ 0 by symmetry; caught by R7 check codes (C(P1) = C(PS) = C(P2) = 0, match with R6, C(X̃) = k·C) |
 
-### 4.3. Критерий (основной)
+### 4.3. Criterion (main)
 
-Используются **100 перестановок** цели между тестовыми людьми: j‑я = `default_rng(4040 + j).permutation(1600)`, j = 1…100 (зёрна 4041…4140). Статистика на перестановке — **C̃ на разбиении 8149 с бутстрэпом пар** (как в v3). Для каждого неконстантного X:
-- **(а) Покрытие.** Не меньше **78 из 100** 90 % ИИ C̃ содержат 0.
-- **(б) Эквивалентность среднего.** C̃̄ ± 1,645·SD/√100 лежит внутри **±0,25·C̄(P4)**; C̄(P4) — оценка на настоящей цели той же выборки.
-- **(а′) Покрытие основного ИИ C̄ (B3).** На тех же 100 перестановках не меньше **78 из 100** 90 % ИИ C̃̄ по влиянию (ψ, §3.2) содержат 0 (на IPIP‑4 покрытие 0,90–0,96, `work/v34/part-pairs2.json`).
+**100 permutations** of the target among test people are used: j‑th = `default_rng(4040 + j).permutation(1600)`, j = 1…100 (seeds 4041…4140). Statistic on permutation — **C̃ on partition 8149 with pair bootstrap** (as in v3). For each non-constant X:
+- **(a) Coverage.** At least **78 out of 100** 90 % CIs of C̃ contain 0.
+- **(b) Mean equivalence.** C̃̄ ± 1.645·SD/√100 lies within **±0.25·C̄(P4)**; C̄(P4) is the estimate on the real target of the same sample.
+- **(a′) Coverage of main CI C̄ (B3).** On the same 100 permutations, at least **78 out of 100** 90 % CIs of C̃̄ by influence (ψ, §3.2) contain 0 (on IPIP‑4 coverage 0.90–0.96, `work/v34/part-pairs2.json`).
 
-Нарушение (а), (а′) или (б) хотя бы у одного X означает дефект; анализ H2–H3 останавливается до разбора. Среднее C̃ по 100 перестановкам сообщается для каждого X как **смещение при нуле**: на IPIP‑4 у P4 +0,0022, у P3 +0,0024, у P6 +0,0027, у H9‑b +0,0001.
+Violation of (a), (a′) or (b) in at least one X means a defect; analysis H2–H3 stops before review. The mean C̃ over 100 permutations is reported for each X as **bias under null**: on IPIP‑4 for P4 +0.0022, for P3 +0.0024, for P6 +0.0027, for H9‑b +0.0001.
 
-### 4.4. Операционные характеристики (IPIP‑4; 1 000 перестановок = 10 блоков по 100; граница 0,25·C̄(P4) = 0,0234)
+### 4.4. Operating characteristics (IPIP‑4; 1,000 permutations = 10 blocks of 100; boundary 0.25·C̄(P4) = 0.0234)
 
-**Прохождение при исправном конвейере.**
+**Passing with a functioning pipeline.**
 
-| Критерий | P4 | P3 | P6 | P7 | V‑M1 | P4 + шум 0,3 | R5‑подобный | Все X |
+| Criterion | P4 | P3 | P6 | P7 | V‑M1 | P4 + noise 0.3 | R5‑like | All X |
 |---|---|---|---|---|---|---|---|---|
-| v3, одна перестановка (зарегистр. граница 0,0226) | 0,48 | 0,26 | 0,31 | 0,58 | 0,52 | — | — | 0,13 |
-| одна перестановка, ±0,40·C̄(P4) | 0,98 | 0,91 | 0,92 | 0,99 | 0,99 | 0,99 | 1,00 | 0,88 |
-| одна перестановка, ±0,50·C̄(P4) | 1,00 | — | — | — | — | — | — | 0,99 |
-| **(а) покрытие** (эмп. покрытие) | 0,911 | 0,906 | 0,905 | 0,903 | 0,909 | 0,915 | 0,885 | **10/10 блоков** |
-| **(б) эквивалентность среднего** | 10/10 | 10/10 | 10/10 | 10/10 | 10/10 | 10/10 | 10/10 | **10/10** |
+| v3, one permutation (registered boundary 0.0226) | 0.48 | 0.26 | 0.31 | 0.58 | 0.52 | — | — | 0.13 |
+| one permutation, ±0.40·C̄(P4) | 0.98 | 0.91 | 0.92 | 0.99 | 0.99 | 0.99 | 1.00 | 0.88 |
+| one permutation, ±0.50·C̄(P4) | 1.00 | — | — | — | — | — | — | 0.99 |
+| **(a) coverage** (emp. coverage) | 0.911 | 0.906 | 0.905 | 0.903 | 0.909 | 0.915 | 0.885 | **10/10 blocks** |
+| **(b) mean equivalence** | 10/10 | 10/10 | 10/10 | 10/10 | 10/10 | 10/10 | 10/10 | **10/10** |
 
-R5‑подобный X — текстовый прогноз без когорты (H9‑a‑заменитель) + N(0; 0,5²) на вызов. Шум фиксирован для всех перестановок цели. k считается по обучающим прогнозам с тем же шумом.
+R5‑like X — text forecast without cohort (H9‑a‑substitute) + N(0; 0.5²) on call. Noise is fixed for all target permutations. k is calculated from training forecasts with the same noise.
 
-**Мощность.**
-- **Слишком узкий ИИ** (полуширина × f). Доля блоков, где (а) проходит для всех X:
+**Power.**
+- **Too narrow CI** (half‑width × f). Proportion of blocks where (a) passes for all X:
 
-  | f | 1,0 | 0,9 | 0,8 | 0,7 | 0,5 |
+  | f | 1.0 | 0.9 | 0.8 | 0.7 | 0.5 |
   |---|---|---|---|---|---|
-  | (а) проходит | 1,0 | 0,9 | 0,4 | **0,0** | **0,0** |
+  | (a) passes | 1.0 | 0.9 | 0.4 | **0.0** | **0.0** |
 
-  Биномиально: на X при покрытии 0,905 P(≥ 78/100) > 0,999; при 0,755 — 0,33.
-- **Утечка оцениваемой цели в прогноз на настоящей истории** (X_real + ε(ỹ − X_real)). Сдвиг C̃ равен g·ε, порог (б) достигается при ε*:
+  Binomially: for X with coverage 0.905 P(≥ 78/100) > 0.999; at 0.755 — 0.33.
+- **Leakage of the estimated target into the forecast on the actual history** (X_real + ε(ỹ − X_real)). Shift C̃ equals g·ε, threshold (b) is reached at ε*:
 
-  | X | g | ε* | (б) проходит при ε = 0,0075 / 0,01 / 0,0125 / 0,015 | ±0,40, одна перестановка, при ε = 0,01 / 0,015 / 0,02 |
+  | X | g | ε* | (b) passes at ε = 0.0075 / 0.01 / 0.0125 / 0.015 | ±0.40, one permutation, at ε = 0.01 / 0.015 / 0.02 |
   |---|---|---|---|---|
-  | P4 | 2,53 | 0,0093 | 1,0 / **0,0** / 0,0 / 0,0 | 0,38 / 0,05 / 0,00 |
-  | P5 (k = 1,74) | 4,39 | 0,0053 | 0,0 / 0,0 / 0,0 / 0,0 | 0,00 / 0,00 / 0,00 |
-  | P4 + шум 0,3 (k = 0,77) | 1,94 | 0,0121 | 1,0 / 1,0 / **0,0** / 0,0 | 0,68 / 0,26 / 0,04 |
-  | R5‑подобный (k = 0,62) | 1,57 | 0,0149 | 1,0 / 1,0 / 1,0 / **0,1** | 0,97 / 0,74 / 0,27 |
+  | P4 | 2.53 | 0.0093 | 1.0 / **0.0** / 0.0 / 0.0 | 0.38 / 0.05 / 0.00 |
+  | P5 (k = 1.74) | 4.39 | 0.0053 | 0.0 / 0.0 / 0.0 / 0.0 | 0.00 / 0.00 / 0.00 |
+  | P4 + noise 0.3 (k = 0.77) | 1.94 | 0.0121 | 1.0 / 1.0 / **0.0** / 0.0 | 0.68 / 0.26 / 0.04 |
+  | R5‑like (k = 0.62) | 1.57 | 0.0149 | 1.0 / 1.0 / 1.0 / **0.1** | 0.97 / 0.74 / 0.27 |
 
-  Критерий (б) — резкий тест эквивалентности на пороге 0,25·C̄(P4) **в единицах C̃**. У X с малым k (шум вызова, R5) тот же порог соответствует большему ε. Одиночные критерии пропускают утечку на пороге в 38–97 % случаев.
-- **Утечка во все вызовы** и **запомненный настоящий ответ** (ε = 0,05) проходят так же, как при нуле: вне охвата по построению (§4.2).
+  Criterion (b) — a sharp equivalence test at the threshold 0.25·C̄(P4) **in units of C̃**. For X with small k (call noise, R5) the same threshold corresponds to a larger ε. Single criteria miss leakage at the threshold in 38–97 % of cases.
+- **Leakage into all calls** and **memorized actual answer** (ε = 0.05) pass the same as at zero: outside coverage by construction (§4.2).
 
-### 4.5. Что сообщается
+### 4.5. What is reported
 
-Зарегистрированный критерий v3 (зерно 4040, граница 0,25·C(P4, 8149)) считается и сообщается с пометкой о его прохождении при нуле (48 % у P4, 13 % у всех X). Его провал без провала (а) или (б) дефектом не считается.
+The registered criterion v3 (seed 4040, boundary 0.25·C(P4, 8149)) is calculated and reported with a note on its passing at zero (48 % for P4, 13 % for all X). Its failure without failure of (a) or (b) is not considered a defect.
 
 ---
 
-## 5. Контроль утечки в обучение: перестановка цели у обучающих
+## 5. Leakage control in training: target permutation among training people
 
-- **Процедура.** Для каждого из M = 100 зёрен 6041…6140:
-  1. целевые векторы 10 пунктов C переставляются между **обучающими** людьми до подгонки: `default_rng(seed).permutation(2000)`;
-  2. X подгоняется заново по своему рецепту, гиперпараметры прежние;
-  3. считаются C̃ (k — от X на настоящих обучающих целях) и MSE на **настоящей** тестовой цели.
-- **Правила по классам X.**
+- **Procedure.** For each of M = 100 seeds 6041…6140:
+  1. target vectors of 10 items C are permuted among **training** people before fitting: `default_rng(seed).permutation(2000)`;
+  2. X is refitted according to its own recipe, hyperparameters remain the same;
+  3. C̃ is calculated (k — from X on real training targets) and MSE on the **real** test target.
+- **Rules by X classes.**
 
-  | Класс X | Нулевая гипотеза | Критерий |
+  | X Class | Null Hypothesis | Criterion |
   |---|---|---|
-  | Локальные X, учащиеся только по когорте (P‑соперники, V‑M1) | E[C̃_perm] = 0 точно | **обязателен:** 99 % ИИ среднего C̃ по 100 зёрнам (± 2,576·SD/√100) содержит 0. Описательно: MSE(X_perm) − MSE(P1) ≥ 0 |
-  | X, берущие из когорты только маргиналы (T1: персональная LoRA с маргиналами когорты) | связь «история → цель» из когорты не учится вовсе | **не определён** |
-  | R5 (без когорты) | обучения нет | **не определён** |
-  | X с LLM‑приором и когортным обучением (T2, T5, R5‑icl) | приор может давать C̃ > 0 и без когорты | C̃_perm ≤ C̃ той же базы без когортного обучения (T5 → база Qwen3.5‑9B без LoRA; R5‑icl → R5); иначе контроль **описательный**. Правило, если контроль проводится: верхняя граница одностороннего 99 % ИИ разности C̃_perm − C̃(база) ≤ 0 (B4). Требует новых обучений или вызовов на Adaption — **только по отдельному решению пользователя** |
+  | Local X, learning only from the cohort (P‑competitors, V‑M1) | E[C̃_perm] = 0 exactly | **mandatory:** 99 % CI of mean C̃ over 100 seeds (± 2.576·SD/√100) contains 0. Descriptively: MSE(X_perm) − MSE(P1) ≥ 0 |
+  | X taking only marginals from the cohort (T1: personal LoRA with cohort marginals) | "history → target" link from the cohort is not learned at all | **not defined** |
+  | R5 (without cohort) | no learning | **not defined** |
+  | X with LLM prior and cohort learning (T2, T5, R5‑icl) | prior may yield C̃ > 0 even without cohort | C̃_perm ≤ C̃ of the same base without cohort learning (T5 → base Qwen3.5‑9B without LoRA; R5‑icl → R5); otherwise control is **descriptive**. Rule if control is performed: upper bound of one‑sided 99 % CI of difference C̃_perm − C̃(base) ≤ 0 (B4). Requires new trainings or calls on Adaption — **only by separate user decision** |
 
-- **Запоминание при предобучении этим контролем не ловится.** Архив IPIP публичный (v3.1 §5).
-- **Операционные характеристики (IPIP‑4; P3, P4, P5; 100 зёрен).** Утечка моделировалась так: φ·1 600 тестовых людей с настоящими историями и целями добавлены к обучению.
+- **Memorization during pretraining is not caught by this control.** IPIP archive is public (v3.1 §5).
+- **Operating characteristics (IPIP‑4; P3, P4, P5; 100 seeds).** Leakage was modeled as follows: φ·1,600 test people with real histories and targets were added to training.
 
-  | Утечка | P4: ср. C̃ [90 % ИИ ср.]; ΔMSE к P1 | P3 | P5 |
+  | Leakage | P4: mean C̃ [90 % CI of mean]; ΔMSE vs P1 | P3 | P5 |
   |---|---|---|---|
-  | нет | −0,0001 [−0,0011; 0,0008]; +0,014 | +0,0004 [−0,0010; 0,0017]; +0,008 | +0,0005 [−0,0004; 0,0014]; +0,014 |
-  | 80 чел. (5 %) | **+0,0054** [0,0044; 0,0063]; +0,003 | **+0,0075** [0,0062; 0,0087]; −0,004 | **+0,0043** [0,0034; 0,0052]; +0,007 |
-  | 400 (25 %) | +0,017 (0,19·C(P4)); −0,025 | +0,020; −0,028 | +0,018; −0,010 |
-  | 1 600 (100 %) | +0,051; −0,078 | +0,054; −0,069 | +0,049; −0,057 |
+  | none | −0.0001 [−0.0011; 0.0008]; +0.014 | +0.0004 [−0.0010; 0.0017]; +0.008 | +0.0005 [−0.0004; 0.0014]; +0.014 |
+  | 80 people (5 %) | **+0.0054** [0.0044; 0.0063]; +0.003 | **+0.0075** [0.0062; 0.0087]; −0.004 | **+0.0043** [0.0034; 0.0052]; +0.007 |
+  | 400 (25 %) | +0.017 (0.19·C(P4)); −0.025 | +0.020; −0.028 | +0.018; −0.010 |
+  | 1,600 (100 %) | +0.051; −0.078 | +0.054; −0.069 | +0.049; −0.057 |
 
-  - Без утечки тест нуля проходит у всех трёх X; номинальная ложная тревога — 1 % на X.
-  - Утечка 5 % тестовых людей видна при z ≈ 9–11; 2 % (32 человека, P4) — при z ≈ 2,4, на границе.
-  - Коридор ±0,25 здесь непригоден: утечку 25 % тестовых людей он пропускает.
+  - Without leakage, the null test passes for all three X; nominal false alarm rate is 1 % per X.
+  - Leakage of 5 % of test people is visible at z ≈ 9–11; 2 % (32 people, P4) — at z ≈ 2.4, on the boundary.
+  - The corridor ±0.25 is unsuitable here: it lets through leakage of 25 % of test people.
 
 ---
 
-## 6. Вторичный эталон P4‑CV
+## 6. Secondary benchmark P4‑CV
 
-- **Дефект (рецензия E2 / V‑M1, п. 1; воспроизведено).** 5‑кратная CV на обучающих IPIP‑4 даёт оптимум α = 300 в обеих историях:
+- **Defect (review E2 / V‑M1, item 1; reproduced).** 5‑fold CV on training IPIP‑4 yields optimum α = 300 in both histories:
 
-  | История | α = 30 | α = 100 | α = 300 | α = 1 000 |
-  |---|---|---|---|---|
-  | E+A, CV‑MSE | 1,3661 | 1,3641 | **1,3623** | 1,3687 |
-  | ES+O, CV‑MSE | 1,3171 | 1,3151 | **1,3133** | 1,3200 |
+| History | α = 30 | α = 100 | α = 300 | α = 1,000 |
+|---|---|---|---|---|
+| E+A, CV‑MSE | 1.3661 | 1.3641 | **1.3623** | 1.3687 |
+| ES+O, CV‑MSE | 1.3171 | 1.3151 | **1.3133** | 1.3200 |
 
-  - Наклон вне выборки: 0,82 / 0,88 при α = 30 и 0,98 / 1,01 при α = 300.
-  - Тест IPIP‑4 (разведка): Δ(P4‑CV − P4) = −0,0040 [−0,0061; −0,0018]. Это сравнимо с порогом −0,005.
-- **Решение (симметрично).**
-  - **Вердикты H10b, H11b, H12b выносятся только против P4** (α = 30) по правилам v3, включая Holm.
-  - **P4‑CV** — ridge со стандартизацией, α по 5‑кратной CV (`KFold(5, shuffle, random_state=0)`) на 2 000 обучающих IPIP‑4 отдельно для каждой истории из сетки {1, 3, 10, 30, 100, 300, 1 000, 3 000}. На IPIP‑4 выбор равен 300 / 300; на IPIP‑5 переносится. P4‑CV служит **квалификатором**: Δst против P4‑CV (стэкинг `P4‑CV + β_j(X − P4‑CV)`, β_j по тому же кросс-фиту) сообщается всегда.
-  - **При любом расхождении** вердиктов против P4 и P4‑CV — в любую сторону — пишутся оба с формулировкой «в пределах недосжатия эталона».
-  - **Последствия «опровергнута» против P4 сохраняются.** Это сценарий D и внешний повтор D′ на 100NP и HEXACO (v3 §8): они запускаются и тогда, когда против P4‑CV вердикт иной.
-  - Δ(P4‑CV − P4) на IPIP‑5 сообщается описательно.
+- Out-of-sample slope: 0.82 / 0.88 at α = 30 and 0.98 / 1.01 at α = 300.
+- IPIP‑4 test (exploration): Δ(P4‑CV − P4) = −0.0040 [−0.0061; −0.0018]. This is comparable to the threshold −0.005.
+- **Decision (symmetric).**
+  - **Verdicts H10b, H11b, H12b are issued only against P4** (α = 30) according to v3 rules, including Holm.
+  - **P4‑CV** — ridge with standardization, α by 5-fold CV (`KFold(5, shuffle, random_state=0)`) on 2,000 training IPIP‑4 people separately for each history from the grid {1, 3, 10, 30, 100, 300, 1,000, 3,000}. On IPIP‑4 the selection equals 300 / 300; on IPIP‑5 it is transferred. P4‑CV serves as a **qualifier**: Δst against P4‑CV (stacking `P4‑CV + β_j(X − P4‑CV)`, β_j by the same cross-fit) is always reported.
+  - **For any divergence** of verdicts against P4 and P4‑CV — in either direction — both are written with the formulation "within reference undercompression".
+  - **Consequences of "refuted" against P4 are preserved.** This is scenario D and external repetition D′ on 100NP and HEXACO (v3 §8): they are launched even when the verdict against P4‑CV is different.
+  - Δ(P4‑CV − P4) on IPIP‑5 is reported descriptively.
 
-## 7. Что НЕ меняется
+## 7. What Does NOT Change
 
-- Данные, выборки, лотереи, манифест IPIP‑5, раздельный доступ, резерв, S‑dup (v3.1); подходы, объёмы и бюджет (v3, v3.2, v3.3, v3.5).
-- Основной эталон **P4** (α = 30) во всех гипотезах и в S1p/S1c (P4 входит в путь регуляризации как точка α = 30).
-- Пороги H1, H1+, H2a, H4, H10a, H10b (−0,005), H11a/b, H12a/b; правило трёх исходов и Holm v3.
-- Порог 0,25 в границе эквивалентности H2b для R5 (меняется только опорная оценка: C̄(P4) вместо C(P4, 8149) — §1, п. 3).
-- Порог R4 0,02.
-- Определение d_X, калибровка C на синтетике (E1, вердикт N0) и нормировка C̃ = k·C.
+- Data, samples, lotteries, IPIP‑5 manifest, separate access, reserve, S‑dup (v3.1); approaches, volumes and budget (v3, v3.2, v3.3, v3.5).
+- Main reference **P4** (α = 30) in all hypotheses and in S1p/S1c (P4 enters the regularization path as point α = 30).
+- Thresholds H1, H1+, H2a, H4, H10a, H10b (−0.005), H11a/b, H12a/b; three-outcome rule and Holm v3.
+- Threshold 0.25 in the equivalence boundary H2b for R5 (only the reference estimate changes: C̄(P4) instead of C(P4, 8149) — §1, item 3).
+- Threshold R4 0.02.
+- Definition of d_X, calibration of C on synthetics (E1, verdict N0) and normalization C̃ = k·C.
 
-## 8. Что сообщается в статье
+## 8. What Is Reported in the Article
 
-- **Зарегистрированные ранее версии**, с пометкой «зарегистрировано в v3 / R4 / R7» и их известными характеристиками:
-  - S1 и вердикт R4: при нуле −0,077 / −0,028, «subset» почти автоматичен;
-  - C / C̃ на разбиении 8149 с бутстрэпом пар;
-  - отрицательная цель на зерне 4040 с границей 0,25·C(P4, 8149): 48 % / 13 % прохождения при нуле;
-  - Δ к P4.
-- **Версии v3.4** — основные:
-  - H2 по C̃̄ с ИИ по влиянию;
-  - H3 по S1p (путь) с тремя исходами;
-  - отрицательная цель по (а) и (б).
+- **Previously registered versions**, marked "registered in v3 / R4 / R7" and their known characteristics:
+  - S1 and verdict R4: at zero −0.077 / −0.028, "subset" is almost automatic;
+  - C / C̃ on partition 8149 with pair bootstrap;
+  - negative target on seed 4040 with boundary 0.25·C(P4, 8149): 48% / 13% pass rate at zero;
+  - Δ to P4.
+- **Versions v3.4** — main ones:
+  - H2 by C̃̄ with CI on influence;
+  - H3 by S1p (path) with three outcomes;
+  - negative target by (a) and (b).
 
-  Рядом: S1c, двухконтрольная S1p редакции r1, вторичный ИИ C̄, P4‑CV.
-- Если вердикты старой и новой версии расходятся, в статье указаны оба и причина (дефект инструмента, §2–§4).
+  Alongside: S1c, two-control S1p of revision r1, secondary CI C̄, P4‑CV.
+- If verdicts of the old and new version diverge, both are indicated in the article along with the reason (instrument defect, §2–§4).
 
-## 9. Ограничения
+## 9. Limitations
 
-- **S1p > 0 означает информацию вне пути регуляризации ridge на той же когорте, а не вне когорты.**
-  - Ridge, отличающийся от P4 только сжатием (в том числе P4‑CV), по S1p не отличается от нуля или не определён.
-  - S1p ловит нелинейный сигнал и линейную связь, оценённую иначе, чем ridge на этой когорте: популяционную (оракул) или структурную (FA в факторном мире).
-  - S1p > 0 не значит, что X точнее ridge. Точность проверяют H10b, H11b и H12b (§6).
-- **Пороги 78/100 и 0,25 фиксированы этой поправкой.** Пересчёт операционных характеристик на прогнозах R7 v1.2 (параллельная сессия, `work/r7/`) — только описательный и пороги не меняет. Все числа §2–§5 получены на прогнозах R7 v1.1 (`work/r7/superseded-v1.1/r7-ipip4.npy`, SHA‑256 `c07b0f77…`) и V‑M1 (`3e2ba45f…`).
-- Синтетика — линейная факторная модель E1 с округлением. Мощность S1p против других форм сигнала вне пути не измерена.
-- Монте-Карло SE долей в синтетике ≈ 1,1 п.п. (200 наборов); ОХ отрицательного контроля — по 10 блокам с биномиальным и нормальным приближениями; покрытие C̄ по 100 перестановкам имеет SE ≈ 3 п.п.
-- Прогнозы T1 на IPIP‑4 утеряны; S1p(T1) на IPIP‑4 не посчитана.
-- Выбор основной статистики H3 и критерия отрицательной цели сделан после просмотра открытых IPIP‑1/IPIP‑4 (см. хронологию). Подтверждающая сила v3.4 целиком опирается на то, что IPIP‑5 не открыт.
+- **S1p > 0 means information outside the ridge regularization path on the same cohort, not outside the cohort.**
+  - Ridge, differing from P4 only by shrinkage (including P4‑CV), does not differ from zero by S1p or is undefined.
+  - S1p captures a nonlinear signal and a linear association estimated differently than ridge on this cohort: population (oracle) or structural (FA in the factor world).
+  - S1p > 0 does not mean that X is more accurate than ridge. Accuracy is tested by H10b, H11b and H12b (§6).
+- **Thresholds 78/100 and 0.25 are fixed by this amendment.** Recalculation of operating characteristics on R7 v1.2 predictions (parallel session, `work/r7/`) is purely descriptive and does not change the thresholds. All numbers in §2–§5 were obtained on R7 v1.1 predictions (`work/r7/superseded-v1.1/r7-ipip4.npy`, SHA‑256 `c07b0f77…`) and V‑M1 (`3e2ba45f…`).
+- Synthetics are a linear factor model E1 with rounding. The power of S1p against other forms of signal outside the path has not been measured.
+- Monte Carlo SE of proportions in synthetics ≈ 1.1 p.p. (200 sets); OC of the negative control — over 10 blocks with binomial and normal approximations; coverage of C̄ over 100 permutations has SE ≈ 3 p.p.
+- T1 predictions on IPIP‑4 are lost; S1p(T1) on IPIP‑4 has not been calculated.
+- The choice of the main statistic H3 and the negative-target criterion was made after viewing the unsealed IPIP‑1/IPIP‑4 (see chronology). The confirmatory strength of v3.4 relies entirely on the fact that IPIP‑5 is not unsealed.

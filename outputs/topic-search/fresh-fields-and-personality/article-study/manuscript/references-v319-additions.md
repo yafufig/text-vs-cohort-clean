@@ -1,125 +1,126 @@
-# Добавления в библиографию v3.19 и сверка [CHECK]
+<!-- English translation (machine-assisted, numbers and code checked against the source) of the Russian original in originals-ru/. The original is the registered text. -->
+# Additions to bibliography v3.19 and verification [CHECK]
 
-Дата: 2026-12-06. В `references-preprint-v3.bib` добавлено 16 записей в блок «v3.19 additions» в конце файла. Существующие записи не менялись. Перед добавлением каждую запись сверял с DOI‑записью Crossref, а где было нужно, ещё и с OpenAlex, arXiv API, страницей PMLR или полным текстом. Записей, которые не удалось проверить, в .bib нет. Все символы вне ASCII экранированы LaTeX, скобки сбалансированы, повторяющихся ключей нет (всего 47 ключей).
+Date: 2026-12-06. Added 16 entries to the "v3.19 additions" block at the end of `references-preprint-v3.bib`. Existing entries were not changed. Before adding each entry, it was verified against the Crossref DOI record, and where necessary, also against OpenAlex, arXiv API, the PMLR page, or the full text. Entries that could not be verified are not in the .bib file. All non-ASCII characters are LaTeX-escaped, brackets are balanced, and there are no duplicate keys (47 keys in total).
 
-Как читать столбец «Статус»:
-- **✔ мета** — авторы, год, название, журнал, том, выпуск, страницы и DOI совпадают с Crossref;
-- **✔ аннот.** — содержание сверено с аннотацией;
-- **✔ текст** — нужные места прочитаны в полном тексте;
-- **◐** — проверены только метаданные, текст закрыт платным доступом.
+How to read the "Status" column:
+- **✔ meta** — authors, year, title, journal, volume, issue, pages, and DOI match Crossref;
+- **✔ abstract** — content verified against the abstract;
+- **✔ text** — required sections read in the full text;
+- **◐** — only metadata verified; text is behind a paywall.
 
-## 1. Метки в рукописи, ключи и статус
+## 1. Labels in the manuscript, keys, and status
 
-| Метка в рукописи | Ключ | Статус | Источник проверки |
+| Label in the manuscript | Key | Status | Verification source |
 |---|---|---|---|
-| S3:67 `[CITE: Cronbach 1955 …]` | `cronbach1955processes` | ✔ мета; ◐ содержание | Crossref 10.1037/h0044919 (Psych. Bull. 52(3), 177–193). Аннотации в Crossref и OpenAlex нет, текст платный |
-| S3:67 (дополнительно) | `cronbach1953profiles` | ✔ мета; ◐ содержание | Crossref 10.1037/h0057173 (Psych. Bull. 50(6), 456–473) |
-| S3:67 `Furr 2008` | `furr2008profile` | ✔ мета, ✔ аннот. | Crossref 10.1111/j.1467-6494.2008.00521.x (J. Pers. 76(5), 1267–1316) |
-| S3:67 `Biesanz 2010` | `biesanz2010social` | ✔ мета, ✔ аннот. | Crossref 10.1080/00273171.2010.519262 (MBR 45(5), 853–885); аннотация из OpenAlex |
-| S1:3 `[CHECK: Argyle et al. 2023 …]` | `argyle2023silicon` | ✔ мета, ✔ аннот. | Crossref 10.1017/pan.2023.2 (Pol. Anal. 31(3), 337–351) |
-| S1:3, S2:24 `Bisbee et al. 2024` | `bisbee2024synthetic` | ✔ мета, ✔ аннот. | Crossref 10.1017/pan.2024.5 (Pol. Anal. 32(4), 401–416) |
-| S1:3, S2:24 `Santurkar et al. 2023` | `santurkar2023opinions` | ✔ мета, ✔ аннот. | PMLR v202, 29971–30004 (meta‑теги страницы proceedings.mlr.press/v202/santurkar23a); arXiv 2303.17548 |
-| S1:3, S2:24 `Dominguez-Olmedo et al. 2024` | `dominguezolmedo2024questioning` | ✔ мета, ✔ аннот. | Crossref 10.52202/079017-1458 (NeurIPS 37, 45850–45878); аннотация из arXiv 2306.07951v4 |
-| S1:3, S2:24 `Wang, Morgenstern & Dickerson 2025` | `wang2025misportray` | ✔ мета, ✔ аннот. | Crossref 10.1038/s42256-025-00986-z (NMI 7(3), 400–411); аннотация из arXiv 2402.01908v3 |
-| S2:24, дополнительный сильный критик | `boelaert2025machinebias` | ✔ мета, ✔ аннот. | Crossref 10.1177/00491241251330582 (SMR 54(3), 1156–1196) |
-| S2:24, дополнительный сильный критик | `cummins2026flexibility` | ✔ мета, ✔ аннот. | Crossref 10.1177/25152459261461505 (AMPPS 9(3), 2026, номер статьи) |
-| S2:28 `[CHECK: arXiv 2305.09620; not in .bib]` (Kim & Lee) | `kim2026augmented` | ✔ мета, ✔ текст | Crossref 10.1177/00811750261506352 (Sociological Methodology, online first 2026‑11‑28, без тома); arXiv 2305.09620v4, раздел Results |
-| S2:32 `Rosenbusch et al. 2020` | `rosenbusch2020semantic` | ✔ мета, ✔ аннот. | Crossref 10.1037/met0000244 (Psych. Methods 25(3), 380–392); аннотация из OpenAlex |
-| S2:32 `Wulff & Mata 2025` | `wulff2025incommensurability` | ✔ мета, ✔ текст | Crossref 10.1038/s41562-024-02089-y (NHB 9(5), 944–954); PDF nature.com (OA) |
-| S2:32 `Hommel & Arslan (SurveyBot3000)` | `hommel2025surveybot` | ✔ мета, ✔ аннот., ✔ текст (препринт) | Crossref 10.1177/25152459251377093 (AMPPS 8(4), 2025, номер статьи); полный текст PsyArXiv kjuce_v5. PDF Sage вернул 403 |
-| S1:11, S2:32 `[CHECK]` `lecun2022path` | без изменений | ✔ текст | Копия PDF OpenReview id=BZ5a1r-kVsf в Wayback (снимок 2026‑06‑26). См. §3 |
-| S1:5, S1:7 `[CHECK]` `ahn2026itemmean` | без изменений | ✔ текст | arXiv 2608.29455v2 (PDF). См. §4 |
+| S3:67 `[CITE: Cronbach 1955 …]` | `cronbach1955processes` | ✔ meta; ◐ content | Crossref 10.1037/h0044919 (Psych. Bull. 52(3), 177–193). No abstract in Crossref or OpenAlex; text is paywalled |
+| S3:67 (additional) | `cronbach1953profiles` | ✔ meta; ◐ content | Crossref 10.1037/h0057173 (Psych. Bull. 50(6), 456–473) |
+| S3:67 `Furr 2008` | `furr2008profile` | ✔ meta, ✔ abstract | Crossref 10.1111/j.1467-6494.2008.00521.x (J. Pers. 76(5), 1267–1316) |
+| S3:67 `Biesanz 2010` | `biesanz2010social` | ✔ meta, ✔ abstract | Crossref 10.1080/00273171.2010.519262 (MBR 45(5), 853–885); abstract from OpenAlex |
+| S1:3 `[CHECK: Argyle et al. 2023 …]` | `argyle2023silicon` | ✔ meta, ✔ abstract | Crossref 10.1017/pan.2023.2 (Pol. Anal. 31(3), 337–351) |
+| S1:3, S2:24 `Bisbee et al. 2024` | `bisbee2024synthetic` | ✔ meta, ✔ abstract | Crossref 10.1017/pan.2024.5 (Pol. Anal. 32(4), 401–416) |
+| S1:3, S2:24 `Santurkar et al. 2023` | `santurkar2023opinions` | ✔ meta, ✔ abstract | PMLR v202, 29971–30004 (meta tags of page proceedings.mlr.press/v202/santurkar23a); arXiv 2303.17548 |
+| S1:3, S2:24 `Dominguez-Olmedo et al. 2024` | `dominguezolmedo2024questioning` | ✔ meta, ✔ abstract | Crossref 10.52202/079017-1458 (NeurIPS 37, 45850–45878); abstract from arXiv 2306.07951v4 |
+| S1:3, S2:24 `Wang, Morgenstern & Dickerson 2025` | `wang2025misportray` | ✔ meta, ✔ abstract | Crossref 10.1038/s42256-025-00986-z (NMI 7(3), 400–411); abstract from arXiv 2402.01908v3 |
+| S2:24, additional strong critic | `boelaert2025machinebias` | ✔ meta, ✔ abstract | Crossref 10.1177/00491241251330582 (SMR 54(3), 1156–1196) |
+| S2:24, additional strong critic | `cummins2026flexibility` | ✔ meta, ✔ abstract | Crossref 10.1177/25152459261461505 (AMPPS 9(3), 2026, article number) |
+| S2:28 `[CHECK: arXiv 2305.09620; not in .bib]` (Kim & Lee) | `kim2026augmented` | ✔ meta, ✔ text | Crossref 10.1177/00811750261506352 (Sociological Methodology, online first 2026‑11‑28, without volume); arXiv 2305.09620v4, Results section |
+| S2:32 `Rosenbusch et al. 2020` | `rosenbusch2020semantic` | ✔ meta, ✔ abstract | Crossref 10.1037/met0000244 (Psych. Methods 25(3), 380–392); abstract from OpenAlex |
+| S2:32 `Wulff & Mata 2025` | `wulff2025incommensurability` | ✔ meta, ✔ text | Crossref 10.1038/s41562-024-02089-y (NHB 9(5), 944–954); PDF nature.com (OA) |
+| S2:32 `Hommel & Arslan (SurveyBot3000)` | `hommel2025surveybot` | ✔ meta, ✔ abstract, ✔ text (preprint) | Crossref 10.1177/25152459251377093 (AMPPS 8(4), 2025, article number); full text PsyArXiv kjuce_v5. Sage PDF returned 403 |
+| S1:11, S2:32 `[CHECK]` `lecun2022path` | unchanged | ✔ text | Copy of PDF OpenReview id=BZ5a1r-kVsf in Wayback (snapshot 2026‑06‑26). See §3 |
+| S1:5, S1:7 `[CHECK]` `ahn2026itemmean` | unchanged | ✔ text | arXiv 2608.29455v2 (PDF). See §4 |
 
-Замена меток (предложение):
+Label replacement (proposal):
 - **S1:3.** `[CHECK: Argyle …]` → `[@argyle2023silicon]`. `[CITE: Bisbee …]` → `[@bisbee2024synthetic; @santurkar2023opinions; @dominguezolmedo2024questioning; @wang2025misportray]`.
-- **S2:24.** То же; при желании добавить `@boelaert2025machinebias; @cummins2026flexibility`.
+- **S2:24.** Same; optionally add `@boelaert2025machinebias; @cummins2026flexibility`.
 - **S2:28.** `[CHECK: arXiv 2305.09620 …]` → `[@kim2026augmented]`.
 - **S2:32.** → `[@rosenbusch2020semantic; @wulff2025incommensurability; @hommel2025surveybot]`.
-- **S3:67.** → `[@cronbach1955processes; @furr2008profile; @biesanz2010social]`, при желании ещё `@cronbach1953profiles`.
+- **S3:67.** → `[@cronbach1955processes; @furr2008profile; @biesanz2010social]`, optionally also `@cronbach1953profiles`.
 
-## 2. Что утверждают работы и как это связано с нами
+## 2. What the works claim and how this relates to us
 
-**Cronbach 1955.** Работа разлагает точность суждений о людях на четыре компонента: elevation, differential elevation, stereotype accuracy и differential accuracy. Аннотации нет и текст я не открывал, так что это стандартный пересказ. Его подтверждает аннотация Biesanz 2010: «integration of Cronbach's componential approach», а точность делится на normative и distinctive.
+**Cronbach 1955.** The work decomposes the accuracy of judgments about people into four components: elevation, differential elevation, stereotype accuracy, and differential accuracy. There is no abstract and I have not opened the text, so this is a standard summary. This is confirmed by the Biesanz 2010 abstract: "integration of Cronbach's componential approach", and accuracy is divided into normative and distinctive.
 
-**Furr 2008.** Сходство профилей нужно оценивать вместе с нормативностью (normativeness) и отличительностью (distinctiveness), иначе получаются конфаунды.
+**Furr 2008.** Profile similarity must be evaluated together with normativeness and distinctiveness, otherwise confounds arise.
 
-**Biesanz 2010.** Модель SAM: точность восприятия и выразительная точность делятся на нормативную и отличительную, по Кронбаху и по модели социальных отношений Кенни.
+**Biesanz 2010.** SAM model: perceiver accuracy and expressive accuracy are divided into normative and distinctive, according to Cronbach and according to Kenny's social relations model.
 
-**Важная поправка к S3:67.** В рукописи сказано, что «L is close to elevation». Но L заменяет средние X по пунктам на средние когорты, то есть измеряет ошибку в средних по пунктам. По Кронбаху это elevation плюс stereotype accuracy, а у Furr и Biesanz — нормативная точность. Остаток D соответствует differential elevation и differential accuracy. Контраст спаривания при фиксированном стиле ответа ближе всего к differential accuracy у Кронбаха и к distinctive accuracy у Biesanz. Предлагаю формулировку: «L is close to normative (elevation plus stereotype) accuracy, D to the remaining, distinctive part». Перед окончательной правкой это стоит сверить с текстом Cronbach 1955 (платный).
+**Important amendment to S3:67.** The manuscript states that "L is close to elevation". But L replaces item means with cohort means, that is, it measures error in item means. According to Cronbach, this is elevation plus stereotype accuracy, and according to Furr and Biesanz — normative accuracy. The remainder D corresponds to differential elevation and differential accuracy. The pairing contrast with fixed response style is closest to differential accuracy in Cronbach and to distinctive accuracy in Biesanz. I propose the formulation: "L is close to normative (elevation plus stereotype) accuracy, D to the remaining, distinctive part". Before the final revision, this should be checked against the text of Cronbach 1955 (paid).
 
-**Argyle et al. 2023.** При правильном демографическом обусловливании GPT‑3 воспроизводит распределения ответов подгрупп. Авторы называют это «algorithmic fidelity», а такие выборки — «silicon samples». Это позитивная позиция, а не критика.
+**Argyle et al. 2023.** With proper demographic conditioning, GPT‑3 reproduces response distributions of subgroups. The authors call this "algorithmic fidelity", and such samples — "silicon samples". This is a positive position, not a criticism.
 
-**Bisbee et al. 2024.** Средние ответы ChatGPT‑персон по термометрам ANES близки к реальным. Однако вариация ниже, регрессионные коэффициенты отличаются, ответы чувствительны к формулировке промпта и нестабильны во времени. Для нас это прямой прецедент сжатия разброса и правильного «уровня» при неправильной структуре.
+**Bisbee et al. 2024.** Mean responses of ChatGPT personas on ANES thermometers are close to real ones. However, variation is lower, regression coefficients differ, responses are sensitive to prompt wording and unstable over time. For us, this is a direct precedent of range compression and correct "level" with incorrect structure.
 
-**Santurkar et al. 2023 (OpinionQA).** Мнения языковых моделей заметно расходятся с мнениями 60 демографических групп США, и это сохраняется даже после настройки модели на группу.
+**Santurkar et al. 2023 (OpinionQA).** Opinions of language models noticeably diverge from opinions of 60 demographic groups in the USA, and this persists even after tuning the model to the group.
 
-**Dominguez-Olmedo et al. 2024.** Ответы 43 моделей на ACS определяются смещениями порядка и меток вариантов. После рандомизации порядка ответы тяготеют к равномерным. Поэтому кажущееся «представительство» подгрупп объясняется близостью их распределений к равномерному.
+**Dominguez-Olmedo et al. 2024.** Responses of 43 models to ACS are determined by biases in order and option labels. After randomization of order, responses tend toward uniform. Therefore, the apparent "representativeness" of subgroups is explained by the closeness of their distributions to uniform.
 
-**Wang, Morgenstern & Dickerson 2025.** Аналитически и на 3 200 участниках (16 идентичностей, 4 модели) авторы показывают, что LLM искажают (misportray) и уплощают (flatten) демографические группы. Работа подтверждена: NMI 7(3), 400–411.
+**Wang, Morgenstern & Dickerson 2025.** Analytically and on 3,200 participants (16 identities, 4 models), the authors show that LLMs misportray and flatten demographic groups. The work is confirmed: NMI 7(3), 400–411.
 
-**Boelaert et al. 2025 (дополнительно).** Модели пока не могут заменить респондентов в исследованиях мнений: у них сильное смещение и низкая дисперсия по каждой теме, а направление смещения случайно меняется от темы к теме («machine bias»).
+**Boelaert et al. 2025 (additional).** Models cannot yet replace respondents in opinion research: they have strong bias and low variance on each topic, and the direction of bias changes randomly from topic to topic ("machine bias").
 
-**Cummins 2026 (дополнительно, AMPPS).** Перебор 252 конфигураций silicon sample на двух шкалах показал, что ранжирование участников, распределения и межшкальные корреляции сильно зависят от выбора конфигурации. При перепроверке Study 3 из Argyle et al. корреляция структур ассоциаций менялась от r = .23 до .84. Это близко к нашей теме аналитической гибкости и к сравнению структуры с человеческой.
+**Cummins 2026 (additional, AMPPS).** Exhaustive search of 252 silicon sample configurations on two scales showed that participant ranking, distributions, and inter-scale correlations strongly depend on configuration choice. Upon rechecking Study 3 from Argyle et al., the correlation of association structures varied from r = .23 to .84. This is close to our topic of analytical flexibility and to comparing structure with human structure.
 
-**Kim & Lee 2026.** Проверка по arXiv v4. В задаче импутации Alpaca‑7B получает AUC 0.868, матричная факторизация (MF) 0.856, то есть почти столько же. В ретродикции 0.862 против 0.807 у MF и 0.727 у MICE. Фраза рукописи верна, но для импутации стоит написать «slightly higher (0.868 vs 0.856)». Статья вышла в Sociological Methodology, поэтому ссылаться лучше на журнальную версию.
+**Kim & Lee 2026.** Verification via arXiv v4. In the imputation task, Alpaca‑7B achieves an AUC of 0.868, while matrix factorization (MF) achieves 0.856, that is, nearly the same. In retrodiction, 0.862 versus 0.807 for MF and 0.727 for MICE. The manuscript phrase is correct, but for imputation it is worth writing "slightly higher (0.868 vs 0.856)". The article was published in Sociological Methodology, so it is better to cite the journal version.
 
-**Rosenbusch et al. 2020.** Semantic Scale Network находит семантическое перекрытие шкал через латентный семантический анализ (LSA), без эмпирических данных. По аннотации это прецедент для «перекрытия шкал по тексту», а не для предсказания эмпирических корреляций пунктов. Прецедент слабее двух следующих.
+**Rosenbusch et al. 2020.** Semantic Scale Network finds semantic overlap of scales via latent semantic analysis (LSA), without empirical data. According to the abstract, this is a precedent for "scale overlap by text", not for predicting empirical item correlations. The precedent is weaker than the following two.
 
-**Wulff & Mata 2025.** Дообученная MPNet‑модель строит эмбеддинги 4 452 пунктов IPIP. Вне выборки она предсказывает абсолютные эмпирические корреляции на уровне пунктов с r ≈ 0.64 (MAE 0.065–0.07), а на уровне шкал с r ≈ 0.63. Внутри выборки r = 0.96 и 0.92. Оценивались только корреляции без знака («unsigned»), и об этом стоит сказать. Среди валидационных наборов есть «BIG5» (5 шкал). Возможно, это тот же открытый архив IPIP‑50, но из текста статьи это не подтверждено: нужно смотреть Supplementary.
+**Wulff & Mata 2025.** A fine-tuned MPNet model constructs embeddings for 4,452 IPIP items. Out-of-sample, it predicts absolute empirical correlations at the item level with r ≈ 0.64 (MAE 0.065–0.07), and at the scale level with r ≈ 0.63. In-sample r = 0.96 and 0.92. Only unsigned correlations were evaluated, and this should be stated. Among the validation sets is "BIG5" (5 scales). Possibly, this is the same open IPIP‑50 archive, but this is not confirmed by the article text: the Supplementary materials need to be checked.
 
-**Hommel & Arslan 2025 (SurveyBot3000).** Registered Report в AMPPS 8(4). Bi‑encoder all‑mpnet‑base‑v2 дообучен в два этапа:
-- калибровка полярности на SNLI, чтобы противоположные утверждения давали отрицательный косинус;
-- обучение на эмпирических корреляциях пунктов из 29 открытых наборов данных; разбиение 80/10/10 с непересекающимися пунктами, отложенный набор Bainbridge et al. 2022.
+**Hommel & Arslan 2025 (SurveyBot3000).** Registered Report in AMPPS 8(4). Bi‑encoder all‑mpnet‑base‑v2 fine-tuned in two stages:
+- polarity calibration on SNLI, so that opposite statements yield a negative cosine;
+- training on empirical item correlations from 29 open datasets; 80/10/10 split with non-overlapping items, held-out set Bainbridge et al. 2022.
 
-Результаты. В пилоте точность по корреляциям пунктов r = .71 (manifest .67), по надёжностям .89, по межшкальным корреляциям .89. В предрегистрированной валидации на новых пунктах (квотная выборка США; 219 пунктов плюс 27 для работающих, 30 135 пар) .59 (manifest .57), .84 и .84; RMSE по корреляциям пунктов .17. Исходная SBERT заметно хуже: .33 в валидации, manifest .19 в пилоте. По доменам минимум у установок (attitudes, ~.34), максимум в организационной психологии (.75).
+Results. In the pilot, accuracy for item correlations r = .71 (manifest .67), for reliabilities .89, for inter-scale correlations .89. In the pre-registered validation on new items (quota sample of USA; 219 items plus 27 for working people, 30,135 pairs) .59 (manifest .57), .84 and .84; RMSE for item correlations .17. The original SBERT is noticeably worse: .33 in validation, manifest .19 in the pilot. By domain, the minimum is for attitudes (~.34), the maximum in organizational psychology (.75).
 
-**Насколько Hommel & Arslan предвосхищают наш E11.** В главном они его предвосхищают: структура «пункт ↔ пункт» анкеты личности в заметной мере восстанавливается из текста пунктов. Поэтому заявлять это как новость нельзя, их надо цитировать как прямой прецедент. Отличия от нашего E11:
-1. У них нет базовой линии в виде ключа шкалы или принадлежности к шкале. Сколько точности даёт сама известная структура домен × знак, не измерено. Наш K_key (mutual‑kNN 0.724, CKA 0.813, около 39–107 человек) и вопрос «превышают ли суждения ключ» (ΔCKA +0.10…+0.12; частичная RSA 0.65–0.74) — это новое.
-2. У них дообученный энкодер, который учился на эмпирических корреляциях. Так что «from text alone» относится к входу во время предсказания, а не к обучению. У нас явные суждения размещённых LLM без дообучения против скрытых состояний и эмбеддеров.
-3. Метрика у них — r между предсказанными и наблюдаемыми корреляциями по всем парам. У нас mutual‑kNN, RSA, CKA и перевод в N_eq. Их .59–.71 напрямую не сравнимы с нашими RSA 0.80–0.86: внутри одного инвентаря с сильной доменной структурой задача легче.
-4. Их наблюдение, что исходная SBERT почти не даёт отрицательных косинусов («croissant shape»), объясняет, почему наши недообученные эмбеддеры и скрытые состояния проигрывают ключу на знаковом K_ref. Это стоит упомянуть в §4.5.
-5. Возможна утечка: их обучающий корпус собран из открытых репозиториев, и IPIP‑50 мог в него попасть (Supplementary Note 4 я не открывал). Это та же оговорка, что у нас про публичность архива.
+**How much Hommel & Arslan anticipate our E11.** In the main, they do anticipate it: the "item ↔ item" structure of the personality questionnaire is restored to a noticeable extent from the item text. Therefore, this cannot be claimed as new; they must be cited as a direct precedent. Differences from our E11:
+1. They lack a baseline in the form of a scale key or scale membership. How much precision the known domain × sign structure itself provides has not been measured. Our K_key (mutual‑kNN 0.724, CKA 0.813, about 39–107 people) and the question "do judgments exceed the key" (ΔCKA +0.10…+0.12; partial RSA 0.65–0.74) are new.
+2. They use a fine-tuned encoder that learned on empirical correlations. Thus, "from text alone" refers to the input during prediction, not to training. We have explicit judgments from deployed LLMs without fine-tuning versus hidden states and embedders.
+3. Their metric is r between predicted and observed correlations across all pairs. We use mutual‑kNN, RSA, CKA, and conversion to N_eq. Their .59–.71 are not directly comparable to our RSA 0.80–0.86: within a single inventory with strong domain structure, the task is easier.
+4. Their observation that the original SBERT yields almost no negative cosines ("croissant shape") explains why our undertrained embedders and hidden states lose to the key on the sign-based K_ref. This is worth mentioning in §4.5.
+5. Leakage is possible: their training corpus was collected from open repositories, and IPIP‑50 could have entered it (I did not open Supplementary Note 4). This is the same caveat as ours regarding the public nature of the archive.
 
 ## 3. [CHECK] `lecun2022path`
 
-Текст прочитан по копии PDF с OpenReview (id=BZ5a1r-kVsf, архивный снимок Wayback 2026‑06‑26; сам OpenReview отдаёт challenge 403). Шапка документа: «A Path Towards Autonomous Machine Intelligence, Version 0.9.2, 2022-06-27», Yann LeCun. Метаданные записи в .bib верны. В её `note` стоит дописать версию 0.9.2 и дату 2022‑06‑27, а «content not read» заменить на «content checked via Wayback copy». Сам я запись не правил: по поручению можно только добавлять.
+The text was read from a PDF copy from OpenReview (id=BZ5a1r-kVsf, Wayback archive snapshot 2026‑06‑26; OpenReview itself returns challenge 403). The document header: "A Path Towards Autonomous Machine Intelligence, Version 0.9.2, 2022-06-27", Yann LeCun. The record metadata in .bib are correct. Its `note` should be updated to add version 0.9.2 and date 2022‑06‑27, and "content not read" should be replaced with "content checked via Wayback copy". I did not edit the record myself: by instruction, one may only add.
 
-**Что в тексте есть.** В §8.2.2 «Could this be a Path towards Machine Common Sense?» (с. 45) сказано: LLM обладают большим объёмом фоновых знаний из текста, «but much of human common-sense knowledge is not represented in any text and results from our interaction with the physical world». Без прямого опыта реальности их здравый смысл «very shallow and can be disconnected from reality».
+**What is in the text.** In §8.2.2 "Could this be a Path towards Machine Common Sense?" (p. 45) it is stated: LLMs possess a large volume of background knowledge from text, "but much of human common-sense knowledge is not represented in any text and results from our interaction with the physical world". Without direct experience of reality, their common sense is "very shallow and can be disconnected from reality".
 
-**Чего в тексте нет в таком виде.** В §8.3.1 «Scaling is not enough» (с. 46) LeCun не верит, что масштабирования достаточно. Но причины у него другие: (1) токенизированные генеративные модели плохо подходят для непрерывных многомерных сигналов вроде видео; (2) рассуждение очень ограничено. Тезиса «масштаб не восполнит то, чего нет в тексте» в этом разделе нет.
+**What is not in the text in this form.** In §8.3.1 "Scaling is not enough" (p. 46) LeCun does not believe that scaling is enough. But his reasons are different: (1) tokenized generative models are poorly suited for continuous multidimensional signals like video; (2) reasoning is very limited. The thesis "scale will not make up for what is not in the text" is not in this section.
 
-**Вывод.** Фраза S1:11 «a text-trained model receives only the part of the world that language expresses, and that scale does not repair this» склеивает два отдельных утверждения и приписывает второму не ту причину. Корректный пересказ одной фразой:
+**Conclusion.** Phrase S1:11 "a text-trained model receives only the part of the world that language expresses, and that scale does not repair this" glues together two separate statements and attributes the wrong cause to the second. A correct one-sentence summary:
 
 > LeCun argues that much of human common-sense knowledge is not represented in any text, so that the common sense of text-trained models stays shallow, and, separately, that scaling such models is not enough [@lecun2022path].
 
-Аналогично в S2:32 и S6:44 «text gives only part of the world» допустимо как пересказ §8.2.2. «Predictive, language-free learning can recover more» соответствует его общей программе (JEPA/H‑JEPA, §8.2.2 — спекулятивно: «I speculate that common sense may emerge from learning world models…»). Связку с масштабом лучше брать из Balestriero & LeCun.
+Similarly, in S2:32 and S6:44 "text gives only part of the world" is acceptable as a summary of §8.2.2. "Predictive, language-free learning can recover more" corresponds to his overall program (JEPA/H‑JEPA, §8.2.2 — speculatively: "I speculate that common sense may emerge from learning world models…"). The link to scaling is better taken from Balestriero & LeCun.
 
 ## 4. [CHECK] `ahn2026itemmean`
 
-Сверено по полному тексту arXiv 2608.29455v2 (2026‑11‑02). Метаданные в .bib верны.
+Verified against the full text of arXiv 2608.29455v2 (2026‑11‑02). Metadata in .bib is correct.
 
-**Есть ли сравнение с ridge.** Да. Ridge (RidgeCV, 13 значений штрафа, 5 фолдов) предсказывает отклонение от среднего по пункту по записям персоны: демография и числовые блоки волн 1–3 (личность, когнитивные задачи, экономические предпочтения). Обучается на ответах других участников на целевой пункт. Целевые пункты в признаки не входят. De‑meaned R²:
-- ridge: **15.35 %** в Twin‑2K‑500 (49 пунктов) и **9.00 %** в Megastudy (133 пункта);
-- LLM с полной персоной: **5.28 %** и **4.44 %**.
+**Is there a comparison with ridge.** Yes. Ridge (RidgeCV, 13 penalty values, 5 folds) predicts deviation from the item mean based on person records: demographics and numeric blocks from waves 1–3 (personality, cognitive tasks, economic preferences). It is trained on other participants' responses to the target item. Target items are not included in the features. De‑meaned R²:
+- ridge: **15.35 %** in Twin‑2K‑500 (49 items) and **9.00 %** in Megastudy (133 items);
+- LLM with full person: **5.28 %** and **4.44 %**.
 
-Сам вход у ridge и LLM одинаковый, это записи персоны. Отличие в том, что ridge учится на ответах других людей на целевой пункт. Поэтому авторы и называют его «reference», а не соперником.
+The input itself is the same for ridge and LLM: person records. The difference is that ridge learns from other people's responses to the target item. Therefore, the authors call it a "reference," not a competitor.
 
-**Цитата в S1:5 дана неточно.** Дословно в основном тексте: «We report the ridge regression as a reference for the signal in the records when such answers are available, not as a competitor on the same information.» В SI: «…reports it as a reference rather than as a comparison on equal information». Строка в рукописи «a reference, not a competitor on the same information» — сокращённая склейка без многоточия. Нужно цитировать с многоточием («as a reference … not as a competitor on the same information») или пересказывать без кавычек. Слова «stronger still» по числам верны.
+**The quote in S1:5 is imprecise.** Verbatim in the main text: "We report the ridge regression as a reference for the signal in the records when such answers are available, not as a competitor on the same information." In SI: "…reports it as a reference rather than as a comparison on equal information". The line in the manuscript "a reference, not a competitor on the same information" is a shortened concatenation without an ellipsis. It should be quoted with an ellipsis ("as a reference … not as a competitor on the same information") or paraphrased without quotation marks. The words "stronger still" are numerically correct.
 
-**Цитата в S1:7 дословна.** Фраза «A gain at one level does not show a gain at another» есть в тексте. Но «level» у Ahn означает уровень соответствия: средние по пунктам, разброс предсказаний, восстановление сигнала person‑by‑item. Это не наш L (level = средние по пунктам). Пересказ после двоеточия верен: при дообучении разброс в Megastudy растёт с 63 % до 93 % человеческого, а сигнал person‑by‑item падает с 4.31 до 1.71 в Megastudy и с 5.67 до 0.52 в Twin. Рекомендую явно сказать, что их «level» — уровни соответствия, иначе читатель спутает его с нашим L.
+**Quote in S1:7 is verbatim.** The phrase "A gain at one level does not show a gain at another" is in the text. But "level" in Ahn means correspondence level: item means, prediction spread, person-by-item signal recovery. This is not our L (level = item means). The summary after the colon is correct: during fine-tuning, the spread in Megastudy grows from 63% to 93% of human, while the person-by-item signal drops from 4.31 to 1.71 in Megastudy and from 5.67 to 0.52 in Twin. I recommend explicitly stating that their "level" refers to correspondence levels, otherwise the reader will confuse it with our L.
 
-**S1:5 и S2:24: «item mean beats every LLM surrogate» — небольшое преувеличение.** У них сказано: «The item-mean baseline scores higher than the LLM in all four datasets by 1.1 to 2.9 points on 0–100 accuracy scales». Сравнение идёт с предсказаниями, которые выпустило каждое исходное исследование (основная спецификация; включены предсказания Argyle et al. и модель, дообученная на 170 исследованиях). Альтернативные спецификации оцениваются по de‑meaned R², а не против среднего по пункту. Лучше: «the item mean scores higher than the released LLM predictions in all four data sets».
+**S1:5 and S2:24: "item mean beats every LLM surrogate" — a slight exaggeration.** They state: "The item-mean baseline scores higher than the LLM in all four datasets by 1.1 to 2.9 points on 0–100 accuracy scales". The comparison is with predictions released by each original study (main specification; includes predictions by Argyle et al. and a model fine-tuned on 170 studies). Alternative specifications are evaluated by de-meaned R², not against the item mean. Better: "the item mean scores higher than the released LLM predictions in all four data sets".
 
-**Остальное в S2:24 верно:**
-- сигнал person‑by‑item примерно в 8.5 раза больше сигнала персоны (54.8 и 6.4 п.п.);
-- более ранние ответы восстанавливают 58 % стабильного сигнала person‑by‑item, LLM около 10 %;
-- нулевая модель — перестановка предсказаний между участниками внутри исследования (10 000 перестановок; R² падает с 4.44 % максимум до 0.036 %).
+**The rest in S2:24 is correct:**
+- the person-by-item signal is approximately 8.5 times larger than the person signal (54.8 and 6.4 p.p.);
+- earlier responses recover 58% of the stable person-by-item signal, LLM about 10%;
+- the null model is permutation of predictions between participants within a study (10,000 permutations; R² drops from a maximum of 4.44% to 0.036%).
 
-Термин у них «de‑meaned R²», а не «decentred»; лучше взять их термин.
+Their term is "de-meaned R²", not "decentred"; better to use their term.
 
-## 5. Замечания для проверяющего
+## 5. Notes for the reviewer
 
-- Полные тексты Cronbach 1953/1955, Furr 2008, Biesanz 2010 и Rosenbusch 2020 платные (OpenAlex: closed). Их содержание сверено только по аннотациям, а у Cronbach — по вторичному описанию в Biesanz.
-- Для Hommel & Arslan журнальный PDF недоступен (Sage 403). Числа взяты из PsyArXiv v5, и они совпадают с журнальной аннотацией в Crossref (.71/.89/.89; .59/.84/.84; .17).
-- Ключ `argyle2023silicon` по слову «silicon» назван по понятию, а не по первому слову названия; при желании переименуйте.
-- В литературной карте (`literature-map.md`) и в `references-verified.md` новые ключи не отражены: эти файлы вне разрешённого объёма правок.
+- Full texts of Cronbach 1953/1955, Furr 2008, Biesanz 2010, and Rosenbusch 2020 are paid (OpenAlex: closed). Their content was verified only by abstracts, and for Cronbach — by secondary description in Biesanz.
+- For Hommel & Arslan, the journal PDF is unavailable (Sage 403). Numbers were taken from PsyArXiv v5, and they match the journal abstract in Crossref (.71/.89/.89; .59/.84/.84; .17).
+- The key `argyle2023silicon` is named by the concept "silicon" rather than by the first word of the title; rename if desired.
+- New keys are not reflected in the literature map (`literature-map.md`) and in `references-verified.md`: these files are outside the permitted scope of edits.

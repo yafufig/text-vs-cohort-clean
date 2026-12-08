@@ -1,39 +1,40 @@
 ---
-title: "E11 — платоническое ядро пунктов (разведка по поправке v3.8)"
+title: "E11 — Platonic core of items (exploration by amendment v3.8)"
 type: analysis
 generated: 2026-12-05 01:53:48
 status: exploratory
 author: llm
 ipip5_seen: false
 ---
+<!-- English translation (machine-assisted, numbers and code checked against the source) of the Russian original in originals-ru/. The original is the registered text. -->
 
-# E11 — платоническое ядро пунктов
+# E11 — Platonic core of items
 
-Поправка: `input/ideas/text-vs-cohort-plan-v3.8.md` (зарегистрирована до расчётов). Скрипт: `e11_platonic_kernel.py`; агрегаты: `e11-platonic-kernel.json`; рисунок: `figures/e11-alignment.png`. Всё описательно, вердиктов нет; IPIP‑5 не используется.
+Amendment: `input/ideas/text-vs-cohort-plan-v3.8.md` (registered before calculations). Script: `e11_platonic_kernel.py`; aggregates: `e11-platonic-kernel.json`; figure: `figures/e11-alignment.png`. Everything is descriptive, no verdicts; IPIP‑5 is not used.
 
-## Связь с гипотезой платонического представления (PRH)
+## Connection with the Platonic Representation Hypothesis (PRH)
 
-Huh, Cheung, Wang, Isola (2024) утверждают, что представления разных моделей сходятся к общей статистической модели реальности, и измеряют сходство ядер через mutual‑kNN. Здесь «реальность» — ядро совместных ответов людей на 50 пунктов IPIP‑50 (K_ref, 1 600 тестовых IPIP‑1), модель — косинусное ядро текстов пунктов. Метрика mutual‑kNN повторяет `platonic-rep/metrics.py` (k ближайших соседей по каждому ядру без самого объекта, среднее |пересечение|/k). Нуль — 1 000 перестановок меток пунктов (зерно 1111), ИИ — бутстрэп людей K_ref (1 000, зерно 4242). Ожидаемое значение mutual‑kNN при случайных метках = k/49 (k = 5: 0.102; наблюдаемое среднее нуля 0.101).
+Huh, Cheung, Wang, Isola (2024) claim that representations of different models converge to a common statistical model of reality, and measure kernel similarity via mutual‑kNN. Here "reality" is the kernel of joint responses of people to 50 IPIP‑50 items (K_ref, 1,600 test IPIP‑1), model — cosine kernel of item texts. The mutual‑kNN metric repeats `platonic-rep/metrics.py` (k nearest neighbors by each kernel excluding the object itself, mean |intersection|/k). Null — 1,000 permutations of item labels (seed 1111), CI — bootstrap of people K_ref (1,000, seed 4242). Expected value of mutual‑kNN under random labels = k/49 (k = 5: 0.102; observed null mean 0.101).
 
-Семейства: **знаковое** — сравнение с K_ref как есть; **|r|** — с |K_ref| (для ядер‑оценок корреляций — людей и R5 — берётся модуль; косинусные ядра без изменений). Косинусное ядро текстов не знает ключа пункта («Я душа компании» и «Я мало говорю» близки по смыслу и противоположны по ответам), поэтому знаковое семейство для текстов заведомо труднее; |r| — их честное сравнение.
+Families: **signed** — comparison with K_ref as is; **|r|** — with |K_ref| (for correlation-estimate kernels — people and R5 — the modulus is taken; cosine kernels without changes). The cosine kernel of texts does not know the item key ("I am the life of the party" and "I talk little" are close in meaning and opposite in responses), therefore the signed family for texts is a priori more difficult; |r| is their fair comparison.
 
-## Проверки допущений
+## Assumption checks
 
-| Проверка | Результат |
+| Check | Result |
 |---|---|
-| Тексты пунктов IPIP‑1 = IPIP‑4 = `work/t5/inputs.npz` | True / True |
-| sha256 эмбеддингов = записи r7 | nli: True, qwen: True |
-| Порядок строк эмбеддингов (доменная блочная структура против перестановок) | nli-roberta-large: z = 5.8, p = 0.000999, qwen3-embedding-0.6b: z = 16.6, p = 0.000999 |
-| Неопределённые корреляции в K_people / K_ref | 0 / 0 |
-| Мин. собственное число K_ref / |K_ref| (CKA на не‑PSD ядре — описательно) | 0.217 / 0.183 |
-| E11b: неопределённых r на подвыборку (N = 5, 10) | 20.70, 0.00 (заменены на 0) |
+| IPIP‑1 item texts = IPIP‑4 = `work/t5/inputs.npz` | True / True |
+| sha256 of embeddings = r7 records | nli: True, qwen: True |
+| Order of embedding rows (domain block structure vs permutations) | nli-roberta-large: z = 5.8, p = 0.000999, qwen3-embedding-0.6b: z = 16.6, p = 0.000999 |
+| Undefined correlations in K_people / K_ref | 0 / 0 |
+| Min. eigenvalue K_ref / |K_ref| (CKA on non‑PSD kernel — descriptive) | 0.217 / 0.183 |
+| E11b: undefined r on subsample (N = 5, 10) | 20.70, 0.00 (replaced with 0) |
 
-## E11a/E11b — сходство с K_ref и N‑эквивалент (эмбеддинги; зарегистрированный вариант — сырой косинус)
+## E11a/E11b — similarity with K_ref and N‑equivalent (embeddings; registered variant — raw cosine)
 
-| Ядро | Семейство | mutual‑kNN k=5 [95% ИИ людей] | нуль q95 | RSA [ИИ] | нуль q95 | CKA [ИИ] | нуль q95 | N_eq (kNN5 / RSA / CKA) |
+| Kernel | Family | mutual‑kNN k=5 [95% CI people] | null q95 | RSA [CI] | null q95 | CKA [CI] | null q95 | N_eq (kNN5 / RSA / CKA) |
 |---|---|---|---|---|---|---|---|---|
-| **K_people (2 000) — потолок** | signed | 0.896 [0.836, 0.896] | — | 0.964 [0.914, 0.945] | — | 0.990 [0.976, 0.983] | — | 2000 / 2000 / 2000 |
-| **K_people (2 000) — потолок** | abs | 0.892 [0.812, 0.880] | — | 0.888 [0.788, 0.846] | — | 0.986 [0.969, 0.977] | — | 2000 / 2000 / 2000 |
+| **K_people (2,000) — ceiling** | signed | 0.896 [0.836, 0.896] | — | 0.964 [0.914, 0.945] | — | 0.990 [0.976, 0.983] | — | 2000 / 2000 / 2000 |
+| **K_people (2,000) — ceiling** | abs | 0.892 [0.812, 0.880] | — | 0.888 [0.788, 0.846] | — | 0.986 [0.969, 0.977] | — | 2000 / 2000 / 2000 |
 | nli-roberta-large | signed | 0.468 [0.440, 0.480] | 0.140 | 0.520 [0.486, 0.534] | 0.052 | 0.671 [0.655, 0.679] | 0.310 | 50 (≈20) / 20 (≈17) / 20 (≈16) |
 | nli-roberta-large | abs | 0.304 [0.276, 0.320] | 0.140 | 0.156 [0.128, 0.172] | 0.049 | 0.484 [0.473, 0.491] | 0.348 | 20 (≈11) / 10 (≈9) / 20 (≈10) |
 | qwen3-embedding-0.6b | signed | 0.456 [0.432, 0.468] | 0.140 | 0.225 [0.204, 0.238] | 0.047 | 0.593 [0.581, 0.598] | 0.437 | 20 (≈19) / <=5 / 20 (≈11) |
@@ -43,9 +44,9 @@ Huh, Cheung, Wang, Isola (2024) утверждают, что представл�
 | qwen3-embedding-0.6b|centered | signed | 0.464 [0.440, 0.480] | 0.140 | 0.257 [0.237, 0.269] | 0.049 | 0.596 [0.584, 0.601] | 0.437 | 20 (≈20) / <=5 / 20 (≈11) |
 | qwen3-embedding-0.6b|centered | abs | 0.492 [0.452, 0.496] | 0.140 | 0.375 [0.337, 0.394] | 0.046 | 0.770 [0.757, 0.774] | 0.494 | 50 (≈31) / 50 (≈31) / 50 (≈39) |
 
-ИИ потолка — бутстрэп обеих когорт. Бутстрэп‑интервалы сходства смещены вниз (повторы людей добавляют шум и ослабляют сходство), поэтому точечная оценка потолка может лежать у верхней границы или выше ИИ — это артефакт перцентильного интервала, а не ошибка. N_eq — наименьшее N сетки, где медиана K_N ≥ сходства модели; в скобках — описательная лог‑линейная интерполяция между точками сетки. `|centered` — описательный вариант (центрирование признаков по 50 пунктам до косинуса; снимает анизотропию).
+CI ceiling — bootstrap of both cohorts. Bootstrap similarity intervals are shifted downward (repeated people add noise and weaken similarity), so the point estimate of the ceiling may lie at the upper bound or above the CI — this is an artifact of the percentile interval, not an error. N_eq — the smallest grid N where the median K_N ≥ model similarity; in parentheses — descriptive log-linear interpolation between grid points. `|centered` — descriptive variant (centering features across 50 items before cosine; removes anisotropy).
 
-### Кривая N‑эквивалента (медиана сходства K_N с K_ref по 200 подвыборкам, знаковое семейство)
+### N-equivalent curve (median similarity K_N with K_ref across 200 subsamples, signed family)
 
 | N | mknn3 | mknn5 | mknn10 | rsa | cka |
 |---|---|---|---|---|---|
@@ -58,7 +59,7 @@ Huh, Cheung, Wang, Isola (2024) утверждают, что представл�
 | 500 | 0.827 [0.787, 0.860] | 0.856 [0.824, 0.884] | 0.828 [0.802, 0.852] | 0.925 [0.907, 0.938] | 0.977 [0.972, 0.981] |
 | 2000 | 0.867 [0.867, 0.867] | 0.896 [0.896, 0.896] | 0.884 [0.884, 0.884] | 0.964 [0.964, 0.964] | 0.990 [0.990, 0.990] |
 
-То же, семейство |r|:
+The same, family |r|:
 
 | N | mknn3 | mknn5 | mknn10 | rsa | cka |
 |---|---|---|---|---|---|
@@ -71,13 +72,13 @@ Huh, Cheung, Wang, Isola (2024) утверждают, что представл�
 | 500 | 0.800 | 0.842 | 0.890 | 0.805 | 0.970 |
 | 2000 | 0.893 | 0.892 | 0.934 | 0.888 | 0.986 |
 
-### Межмодельное сходство (ядро PRH)
+### Inter-model similarity (PRH kernel)
 
-nli‑roberta‑large ↔ Qwen3‑Embedding‑0.6B: mutual‑kNN k=5 = 0.452 (нуль q95 0.140), RSA = 0.414 (нуль q95 0.067), CKA = 0.686 (нуль q95 0.350).
+nli‑roberta‑large ↔ Qwen3‑Embedding‑0.6B: mutual‑kNN k=5 = 0.452 (null q95 0.140), RSA = 0.414 (null q95 0.067), CKA = 0.686 (null q95 0.350).
 
-## E11d — сходство ядра и поведение (цель CSN)
+## E11d — kernel similarity and behavior (CSN target)
 
-| X | ядро | kNN5 | RSA | CKA | C̃ | Δ к P4 |
+| X | kernel | kNN5 | RSA | CKA | C̃ | Δ to P4 |
 |---|---|---|---|---|---|---|
 | T0_text_ridge | qwen3-embedding-0.6b | 0.456 | 0.225 | 0.593 | -0.0025 | +0.073 |
 | H9a_text_rule | qwen3-embedding-0.6b | 0.456 | 0.225 | 0.593 | -0.0022 | +0.271 |
@@ -94,11 +95,11 @@ nli‑roberta‑large ↔ Qwen3‑Embedding‑0.6B: mutual‑kNN k=5 = 0.452 (н
 | t5-9b-rep | t5-9b-rep|last | 0.232 | 0.032 | 0.411 | +0.0570 | +0.028 |
 | t5-hp-9b | t5-hp-9b|last | 0.224 | 0.029 | 0.411 | +0.0667 | +0.073 |
 
-Спирмен(kNN5, C̃) = -0.54, Спирмен(kNN5, Δ к P4) = 0.37; n = 14, различных ядер 13. описательно; при < 6 точках или < 4 различных ядрах ранговая связь не информативна (T0 и H9-a используют одно ядро).
+Spearman(kNN5, C̃) = -0.54, Spearman(kNN5, Δ to P4) = 0.37; n = 14, distinct kernels 13. descriptive; with < 6 points or < 4 distinct kernels rank correlation is not informative (T0 and H9-a use one kernel).
 
-## Скрытые состояния LLM (GPU)
+## Hidden states of LLM (GPU)
 
-| Модель | слой | kNN5 знак. [ИИ] | нуль q95 | RSA знак. | CKA знак. | kNN5 |r| | N_eq kNN5 / RSA / CKA |
+| Model | layer | kNN5 sign. [CI] | null q95 | RSA sign. | CKA sign. | kNN5 |r| | N_eq kNN5 / RSA / CKA |
 |---|---|---|---|---|---|---|---|
 | base-Qwen3-4B-Base | last | 0.192 [0.172, 0.204] | 0.140 | -0.013 | 0.312 | 0.204 | <=5 / <=5 / <=5 |
 | base-Qwen3-4B-Base | mid | 0.264 [0.240, 0.272] | 0.136 | 0.079 | 0.319 | 0.260 | 10 (≈5) / <=5 / <=5 |
@@ -141,9 +142,9 @@ nli‑roberta‑large ↔ Qwen3‑Embedding‑0.6B: mutual‑kNN k=5 = 0.452 (н
 | R5:glm-5.2 | — | 0.788 [0.748, 0.804] | 0.140 | 0.843 | 0.920 | 0.696 | 200 (≈187) / 200 (≈158) / 200 (≈112) |
 | R5:qwen3.5-397b | — | 0.784 [0.748, 0.796] | 0.140 | 0.831 | 0.928 | 0.692 | 200 (≈180) / 200 (≈141) / 200 (≈129) |
 
-### E11c — сдвиг к ядру людей от обучения (последний слой, знаковое, бутстрэп пунктов 1 000)
+### E11c — shift toward the core of people from training (last layer, signed, 1,000 bootstrap items)
 
-| Пара | метрика | base | Δreal [ИИ] | Δperm [ИИ] | real − perm [ИИ] |
+| Pair | metric | base | Δreal [CI] | Δperm [CI] | real − perm [CI] |
 |---|---|---|---|---|---|
 | t5-2b | mknn5 | 0.256 | +0.004 [-0.020, +0.024] | +0.004 [-0.024, +0.024] | +0.000 [-0.016, +0.016] |
 | t5-2b | rsa | 0.021 | +0.002 [-0.006, +0.008] | +0.001 [-0.004, +0.007] | +0.001 [-0.004, +0.006] |
@@ -164,63 +165,63 @@ nli‑roberta‑large ↔ Qwen3‑Embedding‑0.6B: mutual‑kNN k=5 = 0.452 (н
 | r3-4b-base | rsa | -0.013 | -0.001 [-0.008, +0.007] | — | — |
 | r3-4b-base | cka | 0.312 | -0.002 [-0.007, +0.003] | — | — |
 
-## База «ключ шкалы» K_key (v3.19 §5; описательно)
+## "Scale key" base K_key (v3.19 §5; descriptive)
 
-K_key: +1 один домен и один знак ключа; −1 один домен, разный знак; 0 разные домены; диагональ 1 (ключ IPIP-50 = adapter_identity_ipip.POSITIVE); семейство |r| — |K_key|. «знание сверх ключа», если нижняя граница 95 % ИИ разности (модель − K_key) > 0 по CKA и по RSA. ИИ — люди K_ref, 1000, зерно 4242 (те же пересэмплы, что у бутстрэпа E11). у K_key массовые совпадения значений; mutual-kNN разрывает их по меньшему индексу пункта.
+K_key: +1 one domain and one key sign; −1 one domain, different sign; 0 different domains; diagonal 1 (key IPIP-50 = adapter_identity_ipip.POSITIVE); family |r| — |K_key|. "knowledge beyond key" if the lower bound of the 95 % CI of the difference (model − K_key) > 0 by CKA and by RSA. CI — people K_ref, 1000, seed 4242 (same resamples as bootstrap E11). K_key has massive value collisions; mutual-kNN breaks them by the smaller item index.
 
-Проверки: симметрично True, диагональ 1 True, значения ∈ {−1, 0, 1} True; совпадение знака K_key со знаком r людей внутри доменов: K_people 1.000, K_ref 1.000; поток бутстрэпа = бутстрэп E11 (макс. |Δ| 1.1e-16).
+Checks: symmetric True, diagonal 1 True, values ∈ {−1, 0, 1} True; match of K_key sign with sign of r people within domains: K_people 1.000, K_ref 1.000; bootstrap stream = bootstrap E11 (max |Δ| 1.1e-16).
 
-| Семейство | kNN3 | kNN5 | kNN10 | kNN20 | RSA | CKA | N_eq kNN5 / RSA / CKA |
+| Family | kNN3 | kNN5 | kNN10 | kNN20 | RSA | CKA | N_eq kNN5 / RSA / CKA |
 |---|---|---|---|---|---|---|---|
 | signed | 0.620 [0.580, 0.640] | 0.724 [0.700, 0.740] | 0.562 [0.542, 0.570] | 0.516 [0.503, 0.526] | 0.661 [0.655, 0.662] | 0.813 [0.800, 0.817] | 200 (≈107) / 50 (≈38) / 50 (≈39) |
 | abs | 0.287 [0.247, 0.320] | 0.548 [0.528, 0.576] | 0.840 [0.808, 0.840] | 0.647 [0.619, 0.661] | 0.640 [0.627, 0.642] | 0.778 [0.762, 0.784] | 50 (≈42) / 200 (≈138) / 50 (≈40) |
 
-Прирост ядер сверх ключа (знаковое семейство; разность модель − K_key [95 % ИИ бутстрэпа людей K_ref]; частичная RSA при фиксированном K_key):
+Kernel gain beyond key (signed family; difference model − K_key [95 % CI of people K_ref bootstrap]; partial RSA with fixed K_key):
 
-| Ядро | kNN5: модель − ключ | RSA: модель − ключ | CKA: модель − ключ | частичная RSA | RSA(модель, ключ) | сверх ключа |
+| Kernel | kNN5: model − key | RSA: model − key | CKA: model − key | partial RSA | RSA(model, key) | beyond key |
 |---|---|---|---|---|---|---|
-| base-Qwen3-4B-Base|last | -0.532 [-0.556, -0.504] | -0.674 [-0.682, -0.660] | -0.501 [-0.509, -0.487] | -0.012 [-0.023, +0.003] | -0.007 | нет |
-| base-Qwen3.5-2B|last | -0.468 [-0.496, -0.444] | -0.640 [-0.650, -0.625] | -0.393 [-0.402, -0.379] | -0.007 [-0.021, +0.010] | 0.039 | нет |
-| base-Qwen3.5-4B|last | -0.496 [-0.524, -0.472] | -0.641 [-0.650, -0.627] | -0.403 [-0.412, -0.389] | -0.008 [-0.022, +0.008] | 0.039 | нет |
-| base-Qwen3.5-9B|last | -0.484 [-0.512, -0.456] | -0.629 [-0.638, -0.615] | -0.401 [-0.410, -0.387] | +0.003 [-0.011, +0.018] | 0.046 | нет |
-| base-Qwen3.6-27B|last | -0.504 [-0.528, -0.476] | -0.618 [-0.628, -0.606] | -0.448 [-0.457, -0.434] | +0.025 [+0.010, +0.039] | 0.036 | нет |
-| base-gemma-3-4b-pt|last | -0.504 [-0.532, -0.476] | -0.616 [-0.626, -0.603] | -0.362 [-0.373, -0.348] | +0.032 [+0.017, +0.046] | 0.032 | нет |
-| r3-4b-base|last | -0.528 [-0.552, -0.500] | -0.675 [-0.682, -0.661] | -0.503 [-0.511, -0.489] | -0.014 [-0.026, +0.001] | -0.005 | нет |
-| t5-27b-perm|last | -0.496 [-0.520, -0.468] | -0.619 [-0.629, -0.606] | -0.448 [-0.457, -0.434] | +0.025 [+0.010, +0.039] | 0.036 | нет |
-| t5-27b-real|last | -0.504 [-0.528, -0.476] | -0.618 [-0.628, -0.605] | -0.447 [-0.457, -0.433] | +0.025 [+0.010, +0.039] | 0.036 | нет |
-| t5-2b-perm|last | -0.464 [-0.492, -0.444] | -0.639 [-0.649, -0.623] | -0.391 [-0.401, -0.377] | -0.007 [-0.021, +0.011] | 0.040 | нет |
-| t5-2b-real|last | -0.464 [-0.496, -0.444] | -0.639 [-0.648, -0.623] | -0.391 [-0.400, -0.377] | -0.008 [-0.022, +0.010] | 0.042 | нет |
-| t5-4b-perm|last | -0.496 [-0.524, -0.468] | -0.641 [-0.650, -0.626] | -0.401 [-0.410, -0.387] | -0.008 [-0.022, +0.009] | 0.039 | нет |
-| t5-4b-real|last | -0.496 [-0.524, -0.472] | -0.641 [-0.650, -0.626] | -0.401 [-0.410, -0.387] | -0.007 [-0.022, +0.009] | 0.039 | нет |
-| t5-4b-rep|last | -0.500 [-0.528, -0.476] | -0.640 [-0.649, -0.625] | -0.399 [-0.408, -0.386] | -0.007 [-0.021, +0.010] | 0.040 | нет |
-| t5-9b-perm|last | -0.488 [-0.516, -0.460] | -0.630 [-0.639, -0.616] | -0.401 [-0.411, -0.387] | +0.002 [-0.012, +0.017] | 0.045 | нет |
-| t5-9b-real|last | -0.492 [-0.516, -0.464] | -0.630 [-0.639, -0.616] | -0.402 [-0.411, -0.388] | +0.001 [-0.013, +0.016] | 0.046 | нет |
-| t5-9b-rep|last | -0.492 [-0.516, -0.464] | -0.629 [-0.638, -0.615] | -0.402 [-0.412, -0.389] | +0.002 [-0.012, +0.017] | 0.046 | нет |
-| t5-hp-9b|last | -0.500 [-0.528, -0.472] | -0.632 [-0.641, -0.617] | -0.402 [-0.411, -0.388] | +0.003 [-0.012, +0.018] | 0.042 | нет |
-| R5:deepseek-v4-flash | +0.064 [+0.020, +0.072] | +0.142 [+0.108, +0.155] | +0.104 [+0.092, +0.115] | +0.649 [+0.588, +0.669] | 0.664 | да |
-| R5:gemma-4-31b-it | +0.060 [+0.028, +0.076] | +0.194 [+0.164, +0.199] | +0.096 [+0.083, +0.108] | +0.742 [+0.686, +0.746] | 0.663 | да |
-| R5:glm-5.2 | +0.064 [+0.032, +0.080] | +0.182 [+0.148, +0.191] | +0.107 [+0.096, +0.118] | +0.717 [+0.655, +0.731] | 0.671 | да |
-| R5:qwen3.5-397b | +0.060 [+0.028, +0.076] | +0.170 [+0.138, +0.180] | +0.115 [+0.105, +0.125] | +0.698 [+0.640, +0.711] | 0.667 | да |
-| nli-roberta-large | -0.256 [-0.292, -0.232] | -0.141 [-0.173, -0.124] | -0.142 [-0.156, -0.125] | +0.380 [+0.331, +0.402] | 0.389 | нет |
-| qwen3-embedding-0.6b | -0.268 [-0.292, -0.244] | -0.437 [-0.455, -0.421] | -0.219 [-0.230, -0.206] | +0.150 [+0.122, +0.168] | 0.172 | нет |
+| base-Qwen3-4B-Base|last | -0.532 [-0.556, -0.504] | -0.674 [-0.682, -0.660] | -0.501 [-0.509, -0.487] | -0.012 [-0.023, +0.003] | -0.007 | no |
+| base-Qwen3.5-2B|last | -0.468 [-0.496, -0.444] | -0.640 [-0.650, -0.625] | -0.393 [-0.402, -0.379] | -0.007 [-0.021, +0.010] | 0.039 | no |
+| base-Qwen3.5-4B|last | -0.496 [-0.524, -0.472] | -0.641 [-0.650, -0.627] | -0.403 [-0.412, -0.389] | -0.008 [-0.022, +0.008] | 0.039 | no |
+| base-Qwen3.5-9B|last | -0.484 [-0.512, -0.456] | -0.629 [-0.638, -0.615] | -0.401 [-0.410, -0.387] | +0.003 [-0.011, +0.018] | 0.046 | no |
+| base-Qwen3.6-27B|last | -0.504 [-0.528, -0.476] | -0.618 [-0.628, -0.606] | -0.448 [-0.457, -0.434] | +0.025 [+0.010, +0.039] | 0.036 | no |
+| base-gemma-3-4b-pt|last | -0.504 [-0.532, -0.476] | -0.616 [-0.626, -0.603] | -0.362 [-0.373, -0.348] | +0.032 [+0.017, +0.046] | 0.032 | no |
+| r3-4b-base|last | -0.528 [-0.552, -0.500] | -0.675 [-0.682, -0.661] | -0.503 [-0.511, -0.489] | -0.014 [-0.026, +0.001] | -0.005 | no |
+| t5-27b-perm|last | -0.496 [-0.520, -0.468] | -0.619 [-0.629, -0.606] | -0.448 [-0.457, -0.434] | +0.025 [+0.010, +0.039] | 0.036 | no |
+| t5-27b-real|last | -0.504 [-0.528, -0.476] | -0.618 [-0.628, -0.605] | -0.447 [-0.457, -0.433] | +0.025 [+0.010, +0.039] | 0.036 | no |
+| t5-2b-perm|last | -0.464 [-0.492, -0.444] | -0.639 [-0.649, -0.623] | -0.391 [-0.401, -0.377] | -0.007 [-0.021, +0.011] | 0.040 | no |
+| t5-2b-real|last | -0.464 [-0.496, -0.444] | -0.639 [-0.648, -0.623] | -0.391 [-0.400, -0.377] | -0.008 [-0.022, +0.010] | 0.042 | no |
+| t5-4b-perm|last | -0.496 [-0.524, -0.468] | -0.641 [-0.650, -0.626] | -0.401 [-0.410, -0.387] | -0.008 [-0.022, +0.009] | 0.039 | no |
+| t5-4b-real|last | -0.496 [-0.524, -0.472] | -0.641 [-0.650, -0.626] | -0.401 [-0.410, -0.387] | -0.007 [-0.022, +0.009] | 0.039 | no |
+| t5-4b-rep|last | -0.500 [-0.528, -0.476] | -0.640 [-0.649, -0.625] | -0.399 [-0.408, -0.386] | -0.007 [-0.021, +0.010] | 0.040 | no |
+| t5-9b-perm|last | -0.488 [-0.516, -0.460] | -0.630 [-0.639, -0.616] | -0.401 [-0.411, -0.387] | +0.002 [-0.012, +0.017] | 0.045 | no |
+| t5-9b-real|last | -0.492 [-0.516, -0.464] | -0.630 [-0.639, -0.616] | -0.402 [-0.411, -0.388] | +0.001 [-0.013, +0.016] | 0.046 | no |
+| t5-9b-rep|last | -0.492 [-0.516, -0.464] | -0.629 [-0.638, -0.615] | -0.402 [-0.412, -0.389] | +0.002 [-0.012, +0.017] | 0.046 | no |
+| t5-hp-9b|last | -0.500 [-0.528, -0.472] | -0.632 [-0.641, -0.617] | -0.402 [-0.411, -0.388] | +0.003 [-0.012, +0.018] | 0.042 | no |
+| R5:deepseek-v4-flash | +0.064 [+0.020, +0.072] | +0.142 [+0.108, +0.155] | +0.104 [+0.092, +0.115] | +0.649 [+0.588, +0.669] | 0.664 | yes |
+| R5:gemma-4-31b-it | +0.060 [+0.028, +0.076] | +0.194 [+0.164, +0.199] | +0.096 [+0.083, +0.108] | +0.742 [+0.686, +0.746] | 0.663 | yes |
+| R5:glm-5.2 | +0.064 [+0.032, +0.080] | +0.182 [+0.148, +0.191] | +0.107 [+0.096, +0.118] | +0.717 [+0.655, +0.731] | 0.671 | yes |
+| R5:qwen3.5-397b | +0.060 [+0.028, +0.076] | +0.170 [+0.138, +0.180] | +0.115 [+0.105, +0.125] | +0.698 [+0.640, +0.711] | 0.667 | yes |
+| nli-roberta-large | -0.256 [-0.292, -0.232] | -0.141 [-0.173, -0.124] | -0.142 [-0.156, -0.125] | +0.380 [+0.331, +0.402] | 0.389 | no |
+| qwen3-embedding-0.6b | -0.268 [-0.292, -0.244] | -0.437 [-0.455, -0.421] | -0.219 [-0.230, -0.206] | +0.150 [+0.122, +0.168] | 0.172 | no |
 
-Средний слой, семейство |r| и kNN3/10/20 — в JSON (`hidden_states.K_key.gain_over_key`).
+Middle layer, family |r| and kNN3/10/20 — in JSON (`hidden_states.K_key.gain_over_key`).
 
 
-## Прогнозы автора из v3.8
+## Author's forecasts from v3.8
 
-| # | Прогноз | Статус | Основание |
+| # | Prediction | Status | Basis |
 |---|---|---|---|
-| P1 | Сходство растёт с размером | не подтверждается (описательно) | Спирмен(размер, mknn5 последнего слоя) по лестнице Qwen3.5/3.6 = -0.80, n = 4 |
-| P2 | N_eq лучшей модели ≤ 50 людей | не подтверждается | лучшая по mknn5 (знаковое ядро): R5:deepseek-v4-flash, N_eq = 200 (≈187); RSA: 200 (≈108), CKA: 200 (≈105) |
-| P3 | T5-real сдвигает ядро к людям сильнее T5-perm | не подтверждается (направление обратное, ИИ включают 0) (описательно; real − perm > 0 в 0/4, ИИ > 0 в 0/4) | Δreal − Δperm по mknn5, последний слой: t5-2b: +0.000 [-0.016, +0.016]; t5-4b: +0.000 [-0.020, +0.012]; t5-9b: -0.004 [-0.020, +0.016]; t5-27b: -0.008 [-0.016, +0.020] |
-| P4 | Сходство ядра слабо связано с точностью | подтверждается (описательно) | Спирмен(mknn5, Δ к P4) = 0.37, n = 14 |
+| P1 | Similarity increases with size | not confirmed (descriptive) | Spearman(size, mknn5 of last layer) across Qwen3.5/3.6 ladder = -0.80, n = 4 |
+| P2 | N_eq of best model ≤ 50 people | not confirmed | best by mknn5 (sign kernel): R5:deepseek-v4-flash, N_eq = 200 (≈187); RSA: 200 (≈108), CKA: 200 (≈105) |
+| P3 | T5-real shifts kernel toward people more strongly than T5-perm | not confirmed (direction opposite, CI includes 0) (descriptive; real − perm > 0 in 0/4, CI > 0 in 0/4) | Δreal − Δperm by mknn5, last layer: t5-2b: +0.000 [-0.016, +0.016]; t5-4b: +0.000 [-0.020, +0.012]; t5-9b: -0.004 [-0.020, +0.016]; t5-27b: -0.008 [-0.016, +0.020] |
+| P4 | Kernel similarity is weakly related to accuracy | confirmed (descriptive) | Spearman(mknn5, Δ to P4) = 0.37, n = 14 |
 
-## Отклонения и решения, не зафиксированные в v3.8
+## Deviations and solutions not recorded in v3.8
 
-- Зерно нуля перестановок (1111) и бутстрэпа пунктов E11c (5151) в v3.8 не указаны — выбраны здесь.
-- E11b: неопределённые корреляции малых подвыборок (пункт без разброса) заменены на 0; подвыборки без возвращения.
-- Семейство |r| сравнивает косинусные ядра с |K_ref| без модуля (косинус уже «без знака»); модуль берётся только у ядер‑оценок корреляции (люди, R5).
-- Вариант `|centered` (центрирование признаков) и `last_tok` — описательные, не зарегистрированы.
-- E11d: T0 и H9‑a используют одно ядро (Qwen3‑Embedding), поэтому до GPU‑ядер ранговая связь не информативна.
-- Скрытые состояния: среднее по токенам без спецтокенов (BOS), без шаблона чата; слой «середина» = L//2 индекса hidden_states (0 — эмбеддинги).
+- Zero seed for permutations (1111) and bootstrap of items E11c (5151) not specified in v3.8 — chosen here.
+- E11b: undefined correlations of small subsamples (item without spread) replaced with 0; subsamples without replacement.
+- Family |r| compares cosine kernels with |K_ref| without modulus (cosine is already "signless"); modulus is taken only for correlation-estimate kernels (people, R5).
+- Variant `|centered` (feature centering) and `last_tok` — descriptive, not registered.
+- E11d: T0 and H9-a use one kernel (Qwen3-Embedding), therefore rank association is not informative prior to GPU kernels.
+- Hidden states: mean over tokens without special tokens (BOS), without chat template; "middle" layer = L//2 index of hidden_states (0 — embeddings).

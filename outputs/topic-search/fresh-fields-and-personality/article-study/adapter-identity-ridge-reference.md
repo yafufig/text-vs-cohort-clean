@@ -1,26 +1,27 @@
-# R1. Сколько связи «пункт — ответ» извлекает простой соперник
+<!-- English translation (machine-assisted, numbers and code checked against the source) of the Russian original in originals-ru/. The original is the registered text. -->
+# R1. How much "item — response" association a simple competitor extracts
 
-Версия 1.0, зафиксирована 4 декабря 2026 года до любого расчёта этой величины на тестовых людях. Это отдельная версия анализа поверх [замороженного подтверждения](adapter-identity-confirmation.md). Тестовые ответы Twin, HEXACO, IPIP и 100NP уже просматривались при подтверждении. Поэтому R1 — повторный анализ уже открытых данных, а не независимое подтверждение.
+Version 1.0, fixed on December 4, 2026 before any calculation of this value on test people. This is a separate version of analysis on top of the [frozen confirmation](adapter-identity-confirmation.md). Test responses for Twin, HEXACO, IPIP and 100NP were already reviewed during confirmation. Therefore, R1 is a re-analysis of already open data, not an independent confirmation.
 
-## Зачем
+## Why
 
-Сверка агрегатов показала, что ridge по ответам истории выигрывает в центрированном назначении у ridge по гистограммам шкал и направлений. На IPIP‑1 0,135 против 0,054, на 100NP 0,145 против 0,061. Инкремент LoRA над перестановкой там же 0,041 и 0,055. Первичная метрика статьи отвечает на вопрос, сохраняет ли адаптер связь ответа с пунктом. Читателю нужна точка отсчёта: сколько такой связи доступно в той же истории линейной модели, обученной на других людях. Валидационный пилот уже давал такую величину для ridge на Twin (0,126 до центрирования, [протокол](adapter-identity-protocol.md)), но подтверждающий отчёт её не содержит.
+Aggregation cross-check showed that ridge on response history wins in centered assignment over ridge on histograms of scales and directions. On IPIP‑1 0.135 versus 0.054, on 100NP 0.145 versus 0.061. The LoRA increment over permutation there is 0.041 and 0.055. The primary metric of the article answers the question of whether the adapter preserves the association of the response with the item. The reader needs a reference point: how much such association is available in the same history of a linear model trained on other people. The validation pilot already gave such a value for ridge on Twin (0.126 before centering, [protocol](adapter-identity-protocol.md)), but the confirmation report does not contain it.
 
-## Определения
+## Definitions
 
-Корпуса и модели из подтверждения: Twin (97 пар), HEXACO T1→T2 (52 пары), IPIP‑1 и IPIP‑2 (по 800 пар), 100NP T1→T2 (122 пары). Людей, истории, целевые пункты, пары и бутстрэп‑выборки воспроизводим кодом `evaluate` из [adapter_identity_lora.py](adapter_identity_lora.py) с теми же зёрнами.
+Corpora and models from confirmation: Twin (97 pairs), HEXACO T1→T2 (52 pairs), IPIP‑1 and IPIP‑2 (800 pairs each), 100NP T1→T2 (122 pairs). People, histories, target items, pairs and bootstrap samples are reproduced by the code `evaluate` from [adapter_identity_lora.py](adapter_identity_lora.py) with the same seeds.
 
-- **R1a, основная величина.** Ridge (`alpha=30`, стандартизация признаков) обучен на настоящих историях и целевых ответах обучающих людей. Применяем один и тот же обученный ridge к настоящей истории тестового человека и к его восьми перестановкам внутри шкалы и направления. Перестановки совпадают с перестановками LoRA, так как генератор `1974` проходит тот же порядок вызовов. Величина — центрированный выигрыш назначения для настоящей истории минус тот же показатель для среднего прогноза по перестановкам. Это прямой аналог инкремента LoRA: обучаемая часть неизменна, портится только привязка ответа к пункту во входе.
-- **R1b, дополнительная величина.** Ridge обучен и применён в мире без привязки: обучающие и тестовые истории перемешаны внутри шкалы и направления. Восемь независимых перестановок, прогнозы усредняются. Величина — центрированный выигрыш настоящего ridge минус этот показатель.
-- **R1c, парное сравнение с LoRA.** Повторно запускаем замороженный код Qwen3‑0.6B на IPIP‑1, IPIP‑2 и 100NP и сохраняем значения по парам локально в `work/`. Сначала проверяем воспроизведение опубликованных агрегатов: центрированный инкремент должен совпасть с сохранённым с точностью до 1e‑3. Затем считаем парную разность «инкремент ridge (R1a) минус инкремент LoRA» с тем же бутстрэпом 10 000 выборок пар.
+- **R1a, primary metric.** Ridge (`alpha=30`, feature standardization) is trained on true histories and target responses of training people. We apply the same trained ridge to the true history of a test person and to their eight permutations within scale and direction. The permutations match the LoRA permutations because generator `1974` undergoes the same call order. The metric is the centered assignment gain for the true history minus the same metric for the mean prediction over permutations. This is a direct analog of the LoRA increment: the trainable part remains unchanged; only the pairing of the response to the item in the input is corrupted.
+- **R1b, secondary metric.** Ridge is trained and applied in a world without pairing: training and test histories are shuffled within scale and direction. Eight independent permutations are used, and predictions are averaged. The metric is the centered gain of the true ridge minus this metric.
+- **R1c, pairwise comparison with LoRA.** We re-run the frozen Qwen3‑0.6B code on IPIP‑1, IPIP‑2, and 100NP and save the pairwise values locally in `work/`. First, we verify reproduction of the published aggregates: the centered increment must match the saved value within 1e‑3. Then we compute the pairwise difference "ridge increment (R1a) minus LoRA increment" using the same bootstrap of 10,000 sample pairs.
 
-Интервалы, как в подтверждении, условны на обученных моделях, историях и матчинге. Для Twin и HEXACO выполняем только R1a и R1b: их LoRA‑результаты не входили в подтверждение.
+Intervals, as in confirmation, are conditional on trained models, histories, and matching. For Twin and HEXACO, we perform only R1a and R1b: their LoRA results were not included in the confirmation.
 
-## Как читать результат
+## How to read the result
 
-- Если в R1c нижняя граница парного интервала выше нуля хотя бы в двух из трёх корпусов (IPIP‑1, IPIP‑2, 100NP), а точечные оценки во всех трёх положительны: в рукописи пишем, что адаптер извлекает из подлинных связок меньше, чем ridge по тем же пунктам с доступом к другим людям.
-- Если интервалы R1c включают ноль: пишем, что различие в извлечении связок между LoRA и ridge этой точностью не установлено, и приводим, какие разности интервалы допускают.
-- Если верхняя граница ниже нуля хотя бы в двух корпусах: адаптер извлекает больше связки, чем ridge. В рукописи это даётся как наблюдение на уже открытых данных, требующее нового теста.
-- Если воспроизведение R1c не совпадает с опубликованным агрегатом более чем на 1e‑3: останавливаемся, фиксируем расхождение и не используем R1c до выяснения причины.
+- If in R1c the lower bound of the pairwise interval is above zero in at least two of the three corpora (IPIP‑1, IPIP‑2, 100NP), and the point estimates in all three are positive: in the manuscript we write that the adapter extracts less from genuine pairings than ridge on the same items with access to other people.
+- If R1c intervals include zero: we write that the difference in extraction of pairings between LoRA and ridge is not distinguished with this precision, and we report which differences the intervals allow.
+- If the upper bound is below zero in at least two corpora: the adapter extracts more pairings than ridge. In the manuscript, this is presented as an observation on already unsealed data requiring a new test.
+- If reproduction in R1c does not match the published aggregate by more than 1e‑3: we stop, record the discrepancy, and do not use R1c until the cause is determined.
 
-Ни один исход R1 не меняет решения замороженного подтверждения. R1 меняет только интерпретацию: что именно означает положительный инкремент LoRA относительно уже доступной в данных информации.
+No outcome of R1 changes the decision of the frozen confirmation. R1 changes only the interpretation: what exactly a positive LoRA increment means relative to information already available in the data.

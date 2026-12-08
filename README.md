@@ -4,6 +4,7 @@ Companion repository for the preprint **“How many people is a language model w
 
 **Version:** Preprint v1.5, 9 December 2026
 **Article:** [Read the PDF](outputs/topic-search/fresh-fields-and-personality/article-study/manuscript/build/preprint-v1.5.pdf)
+**Language:** documents, prompts and data are in English; see the [glossary for strings in frozen code](outputs/topic-search/fresh-fields-and-personality/article-study/GLOSSARY-ru-en.md)
 **Materials guide:** [MATERIALS.md](MATERIALS.md)
 **Primary data and model sources:** [DATA_SOURCES.md](DATA_SOURCES.md)
 **Visual gallery:** [All 17 figures and renders](GALLERY.md)

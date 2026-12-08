@@ -1,67 +1,68 @@
-# R2. Добавляет ли персональная LoRA что-нибудь к ridge? Подтверждение на свежей выборке IPIP‑3
+<!-- English translation (machine-assisted, numbers and code checked against the source) of the Russian original in originals-ru/. The original is the registered text. -->
+# R2. Does personal LoRA add anything to ridge? Confirmation on a fresh IPIP‑3 sample
 
-Версия 1.0, зафиксирована 4 декабря 2026 года. Свежая выборка не открывалась: проверено только, что после смещения 7200 в той же случайной перестановке архива есть 3 600 пригодных записей. Ответы не читались, модели на ней не запускались.
+Version 1.0, fixed on December 4, 2026. The fresh sample was not unsealed: it was only verified that after offset 7200 in the same random permutation of the archive, there are 3,600 suitable records. Responses were not read, and models were not run on it.
 
-## Почему этот тест
+## Why this test
 
-Сверка новизны ([отчёт](manuscript/novelty-review.md)) и агрегаты подтверждения указывают на один пробел, который может изменить вывод статьи. На тех же людях ridge точнее LoRA и даёт большее центрированное назначение. Отсюда два прочтения:
+The novelty check ([report](manuscript/novelty-review.md)) and confirmation aggregates point to one gap that could change the article's conclusion. On the same people, ridge is more accurate than LoRA and yields greater centered assignment. Hence two interpretations:
 
-- **A. Подмножество.** LoRA извлекает из истории меньшую часть той же информации, что ridge. Её персональный сигнал ничего не добавляет к ridge.
-- **B. Другая информация.** LoRA, читающая тексты пунктов, хранит сигнал, которого нет в ridge, а проигрывает из-за калибровки. Тогда комбинация «ridge + LoRA» точнее одного ridge, и выигрыш требует подлинной привязки ответов к пунктам.
+- **A. Subset.** LoRA extracts a smaller portion of the same information from history as ridge. Its personal signal adds nothing to ridge.
+- **B. Different information.** LoRA, reading item texts, stores a signal absent in ridge but loses due to calibration. Then the "ridge + LoRA" combination is more accurate than ridge alone, and the gain requires genuine pairing of responses to items.
 
-Различающее наблюдение — ошибка комбинации на новых людях по сравнению с ridge и с комбинацией, где LoRA обучена на перестановках.
+The distinguishing observation is the combination error on new people compared to ridge and to a combination where LoRA is trained on permutations.
 
-## Данные и разбиение
+## Data and splitting
 
-IPIP‑50, архив и фильтры из [протокола IPIP](adapter-identity-ipip-confirmation.md): 2,5% строк по лотерее `28477`, `IPC=1`, все 50 ответов 1–5, перестановка `99860`. Берём записи 7200–10799: первые 2 000 — обучение, следующие 1 600 — тест. С выборками IPIP‑1 (0–3599) и IPIP‑2 (3600–7199) записи не пересекаются. Повторные анкеты с других адресов исключить нельзя. Истории E+A и ES+O, цель C, официальный ключ.
+IPIP‑50, archive and filters from the [IPIP protocol](adapter-identity-ipip-confirmation.md): 2.5% of rows by lottery `28477`, `IPC=1`, all 50 responses 1–5, permutation `99860`. We take records 7200–10799: the first 2,000 for training, the next 1,600 for testing. Records do not overlap with samples IPIP‑1 (0–3599) and IPIP‑2 (3600–7199). Repeat questionnaires from other addresses cannot be excluded. Histories E+A and ES+O, target C, official key.
 
-## Модели и рецепт
+## Models and recipe
 
-Рецепт обучения и предсказания из [adapter_identity_lora.py](adapter_identity_lora.py) без изменений: общий адаптер ранга 4 на последней `down_proj` (60 шагов), персональный адаптер того же ранга (35 шагов AdamW, lr 0,005, зерно 862), восемь перестановок внутри шкалы и направления, те же зёрна матчинга и бутстрэпа.
+The training and prediction recipe from [adapter_identity_lora.py](adapter_identity_lora.py) without changes: a general adapter of rank 4 on the last `down_proj` (60 steps), a personal adapter of the same rank (35 steps AdamW, lr 0.005, seed 862), eight permutations within scale and direction, the same matching and bootstrap seeds.
 
-- **Основная модель:** Qwen3‑0.6B, ревизия из манифеста.
-- **Вторая модель (масштаб):** Qwen3‑4B, ревизия фиксируется хэшем при скачивании. Отклонение от рецепта: прямой проход для кэширования признаков выполняется в bfloat16, потому что float32-модель не помещается в 15 ГБ памяти. Обучение адаптеров и голова считаются в float32 на кэшированных признаках, как и раньше. Проверку совпадения логитов выполняем с допуском, соответствующим bfloat16, и записываем фактическое расхождение.
+- **Main model:** Qwen3‑0.6B, revision from the manifest.
+- **Second model (scale):** Qwen3‑4B, revision fixed by hash upon download. Deviation from the recipe: the forward pass for feature caching is performed in bfloat16 because the float32 model does not fit in 15 GB of memory. Adapter training and the head are computed in float32 on cached features, as before. We perform the logit match check with a tolerance corresponding to bfloat16 and record the actual discrepancy.
 
-## Комбинация с ridge
+## Combination with ridge
 
-Для каждой истории и каждого из 10 целевых пунктов отдельно:
+For each history and each of the 10 target items separately:
 
-1. Ridge (`alpha=30`, стандартизация) на ответах истории. На обучающих людях берём прогнозы ridge по 5 фолдам (`KFold(5, shuffle=True, random_state=1221)`), на тестовых — ridge, обученный на всех 2 000.
-2. Персональные LoRA обучаем по тому же рецепту и на обучающих людях: настоящая история и восемь перестановок, прогнозы перестановок усредняются. Общий адаптер — тот же, обученный на всех 2 000.
-3. Линейная регрессия с константой на обучающих людях: `y ~ ridge + lora_real` (комбинация R) и `y ~ ridge + lora_shuffled` (комбинация S). Коэффициенты применяем к тестовым людям без изменений.
+1. Ridge (`alpha=30`, standardization) on history responses. On training people, we take ridge predictions across 5 folds (`KFold(5, shuffle=True, random_state=1221)`); on test people — ridge trained on all 2,000.
+2. Personal LoRAs are trained by the same recipe and on training people: real history and eight permutations, permutation predictions are averaged. The common adapter is the same, trained on all 2,000.
+3. Linear regression with an intercept on training people: `y ~ ridge + lora_real` (combination R) and `y ~ ridge + lora_shuffled` (combination S). Coefficients are applied to test people without changes.
 
-## Первичные и вторичные статистики
+## Primary and secondary statistics
 
-Все интервалы — 95% по 10 000 бутстрэп-выборкам людей (для MSE) или непересекающихся пар (для назначения), условно на обученных моделях. Метрики усредняются по двум историям внутри человека или пары.
+All intervals are 95% CI based on 10,000 bootstrap samples of people (for MSE) or non-overlapping pairs (for assignment), conditionally on trained models. Metrics are averaged over two histories within a person or pair.
 
-- **Первичная P1 (Qwen3‑0.6B).** Δ = MSE(R) − MSE(ridge) на 1 600 тестовых людях.
-- **P2 (Qwen3‑0.6B).** MSE(R) − MSE(S): требует ли выигрыш комбинации подлинной привязки.
-- **P3, повторение исходного эффекта (Qwen3‑0.6B).** Центрированный выигрыш назначения LoRA с настоящей историей минус с перестановками, критерий из подтверждения: обе истории положительны и нижняя граница выше нуля.
-- **Вторичные.** P1–P3 для Qwen3‑4B. Центрированное назначение комбинаций R и S минус ridge. Инкремент ridge по R1a. Абсолютные MSE всех прогнозов.
+- **Primary P1 (Qwen3‑0.6B).** Δ = MSE(R) − MSE(ridge) on 1,600 test people.
+- **P2 (Qwen3‑0.6B).** MSE(R) − MSE(S): whether the gain of the combination requires genuine pairing.
+- **P3, replication of the original effect (Qwen3‑0.6B).** Centered gain of LoRA assignment with real history minus with permutations; confirmation criterion: both histories are positive and the lower bound is above zero.
+- **Secondary.** P1–P3 for Qwen3‑4B. Centered assignment of combinations R and S minus ridge. Ridge increment over R1a. Absolute MSE of all predictions.
 
-## Правила решения (до просмотра)
+## Decision rules (prior to unsealing)
 
-Порог практической значимости для P1 — 0,005 MSE: около 0,4% ошибки ridge на IPIP и около 1% от разности MSE между ridge и общей моделью.
+Practical significance threshold for P1 — 0.005 MSE: about 0.4% of ridge error on IPIP and about 1% of the MSE difference between ridge and the common model.
 
-- **Прочтение B подтверждено**, если верхняя граница P1 ниже −0,005 и верхняя граница P2 ниже нуля. Тогда в статье: LoRA хранит сигнал, дополнительный к ridge, и этот сигнал требует подлинной привязки.
-- **Частичная поддержка B**, если верхняя граница P1 ниже нуля, но P2 включает ноль или выигрыш меньше порога. Тогда LoRA добавляет к ridge, но связь добавки с привязкой не установлена или добавка практически мала.
-- **Прочтение A подтверждено**, если интервал P1 целиком внутри [−0,005; +0,005] или выше нуля. Тогда персональная LoRA в этом режиме не добавляет к ridge практически значимой информации.
-- **Недостаточная точность** — в остальных случаях. Не объявляем отсутствие эффекта.
-- **P3** засчитывается как третье независимое повторение исходного эффекта только по критерию подтверждения. Иначе сообщаем результат как неповторение.
-- Для Qwen3‑4B применяются те же правила, вывод относится к масштабу 4B при отклонении bf16.
+- **Reading B confirmed**, if the upper bound of P1 is below −0.005 and the upper bound of P2 is below zero. Then in the article: LoRA stores a signal additional to ridge, and this signal requires genuine pairing.
+- **Partial support for B**, if the upper bound of P1 is below zero, but P2 includes zero or the gain is below the threshold. Then LoRA adds to ridge, but the link of the addition to pairing is not established or the addition is practically small.
+- **Reading A confirmed**, if the P1 interval lies entirely within [−0.005; +0.005] or is above zero. Then personal LoRA in this mode does not add practically significant information to ridge.
+- **Insufficient precision** — in all other cases. We do not declare absence of an effect.
+- **P3** counts as a third independent replication of the original effect only by the confirmation criterion. Otherwise, we report the result as a non-replication.
+- The same rules apply to Qwen3‑4B; the conclusion pertains to the 4B scale under bf16 deviation.
 
-Расхождение логитов bf16 сверх 0,05 по модулю для Qwen3‑4B останавливает ветку 4B до выяснения причины. Основная ветка 0.6B от неё не зависит.
+The divergence of bf16 logits exceeding 0.05 in absolute value for Qwen3‑4B halts the 4B branch until the cause is clarified. The main 0.6B branch does not depend on it.
 
-## Разведочная часть на уже открытых данных
+## Exploration part on already unsealed data
 
-Те же P1 и P2 считаем на IPIP‑1, IPIP‑2 и 100NP (Qwen3‑0.6B). Для 100NP целевые ответы — T2, ridge и комбинация обучаются на T2 обучающих людей. Эти результаты помечаются как разведочные и не меняют решения по IPIP‑3.
+The same P1 and P2 are calculated on IPIP‑1, IPIP‑2 and 100NP (Qwen3‑0.6B). For 100NP, the target answers are T2, ridge, and the combination trained on T2 training people. These results are marked as exploratory and do not change decisions regarding IPIP‑3.
 
-## Что сохраняем
+## What is saved
 
-Агрегаты, коэффициенты комбинаций, хэши входов и весов, фактическое расхождение bf16. Индивидуальные прогнозы и ответы — только в `work/`.
+Aggregates, combination coefficients, input and weight hashes, actual bf16 divergence. Individual predictions and answers — only in `work/`.
 
-## Поправка v1.1 (до получения результатов Qwen3‑4B)
+## Amendment v1.1 (before obtaining Qwen3‑4B results)
 
-Первый запуск ветки 4B остановлен правилом выше: расхождение логитов 0,070 без обновления и 0,104 со случайным обновлением. Диагностика на тех же 50 промптах: финальные `norm` и `lm_head` в bfloat16, применённые к кэшированному скрытому состоянию, воспроизводят логиты полной bf16-модели с расхождением 0,0. Кэш скрытых состояний точен. Расхождение целиком вызвано округлением bf16 в последних операциях эталонного прохода при масштабе логитов около 30. Для ожидаемой оценки оно не превышает 0,022. Голова в float32, которую использует эксперимент, точнее эталона.
+The first run of the 4B branch was halted by the rule above: logit divergence of 0.070 without update and 0.104 with random update. Diagnostics on the same 50 prompts: final `norm` and `lm_head` in bfloat16, applied to the cached hidden state, reproduce the logits of the full bf16 model with a divergence of 0.0. The hidden state cache is exact. The divergence is entirely caused by bf16 rounding in the last operations of the reference pass at a logit scale of about 30. For the expected estimate, it does not exceed 0.022. The head in float32 used by the experiment is more precise than the reference.
 
-Проверка для ветки 4B заменяется: bf16-эмуляция головы на кэше должна совпасть с полной моделью с точностью 1e‑3. Расхождения float-головы записываются без порога. Ветка 0.6B и правила решения не меняются. Результаты 4B на момент поправки не получены.
+The check for the 4B branch is replaced: bf16 emulation of the head on the cache must match the full model with a precision of 1e‑3. Divergences of the float head are recorded without a threshold. The 0.6B branch and decision rules remain unchanged. The 4B results at the time of the amendment have not been obtained.

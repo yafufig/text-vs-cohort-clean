@@ -3,7 +3,7 @@ S4 draft (preprint v3), written 2026-12-06. EXPLORATORY ONLY: open IPIP-4 (and I
 
 Sources used (all paths relative to article-study/):
 - REVISION 2026-12-06 (after reviews M1–M10, m1–m4): numbers updated from adapter-identity-confirm5-ipip4-dryrun-v319.md / .json (code d6560faa522c…, 52/52 self-checks; same verdicts as 0612 plus v3.19 blocks: S-stack, N*₀/N*_trained, interpolation, wide envelope, P4-CV columns, P8_mice), e11-platonic-kernel.md (K_key section), e11f-platos-key.md (raw20 reference reader), e11e-crossmodal.json (v319_cka_C_over_ceiling), h17-prh-vs-lecun.md (current, 08:27), knowledge/_meta/log.md (R3: 92 steps).
-- adapter-identity-confirm5-ipip4-dryrun-0612.md / .json  (main "Все X" table, H1-H3, H11, H13-H16 dry-run verdicts, T5-stack in json "derived", negative control, leak control, S-dup, technical gates, R5/R5-icl gate on training answers, H16 envelope medians from json)
+- adapter-identity-confirm5-ipip4-dryrun-0612.md / .json  (main "All X" table, H1-H3, H11, H13-H16 dry-run verdicts, T5-stack in json "derived", negative control, leak control, S-dup, technical gates, R5/R5-icl gate on training answers, H16 envelope medians from json)
 - adapter-identity-r7-ipip4.md  (cohort ladder, target rotation, H9-b positive control and native metric, best no-cohort rival)
 - adapter-identity-vm1-ipip4.md  (V-M1 / H13, alpha curve, PS+P4, tied mixture vs P4-CV)
 - adapter-identity-t5-ipip4.md  (T5 ladder, real/perm/rep, H11c exploration, variants, item-mean SD/correlations, in-sample MSE of hp-9B)

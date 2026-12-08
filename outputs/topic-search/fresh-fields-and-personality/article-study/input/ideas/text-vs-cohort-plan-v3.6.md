@@ -1,31 +1,32 @@
 ---
-title: "Текст против когорты — поправка v3.6 (кривая когорты H4; кросс‑фит T1; полнота манифеста прогнозов)"
+title: "Text vs. Cohort — Amendment v3.6 (H4 cohort curve; T1 cross-fit; completeness of the prediction manifesto)"
 type: plan-amendment
 created: 2026-12-05
 status: pre-registered
 version: v3.6
-amends: "[[text-vs-cohort-plan-v3]] (H4, §3, задачи 7–8, 15), [[text-vs-cohort-plan-v3.4]] (§2.3, §5)"
+amends: "[[text-vs-cohort-plan-v3]] (H4, §3, tasks 7–8, 15), [[text-vs-cohort-plan-v3.4]] (§2.3, §5)"
 methodology: quantitative
 ipip5_seen: false
 ---
+<!-- English translation (machine-assisted, numbers and code checked against the source) of the Russian original in originals-ru/. The original is the registered text. -->
 
-# Поправка v3.6
+# Amendment v3.6
 
-**Когда.** 2026‑12‑05, до манифеста прогнозов IPIP‑5 и до вскрытия целей. Основание — рецензия задачи 7 (FAIL: не хватает плацебо‑ворот H3, контроля утечки в обучение, кривой когорты; T1‑train не по кросс‑фиту; нет закрытого списка X). Никакие результаты IPIP‑5 не видны; на IPIP‑4 для этих решений новых чисел не смотрели.
+**When.** 2026-12-05, before the IPIP-5 prediction manifesto and before unsealing the targets. Basis — review of task 7 (FAIL: lack of H3 placebo gates, control of leakage into training, cohort curve; T1-train not by cross-fit; no closed list of X). No IPIP-5 results are visible; for IPIP-4, no new numbers were examined for these decisions.
 
-## 1. Кривая когорты (H4) — разрешение противоречия
+## 1. Cohort curve (H4) — resolution of contradiction
 
-План v2 задача 8 — «20 подвыборок, зерно 6060»; H4 v2/v3 — «p10–p90 по 200 подвыборкам». Действует **200 подвыборок** на каждое N сетки {1, 2, 5, 10, 20, 50, 100, 200, 500, 1 000, 2 000} (при N = 2 000 — одна, полная когорта), зерно `default_rng(6060)`; подвыборки — без возвращения из 2 000 обучающих IPIP‑4. На каждой обучаются P1 и P4 (α = 30; при N < 21 — только P1, как в v3 H4: P4 не обучается и огибающая = P1); прогнозы на 1 600 тестовых IPIP‑5 (только real) сохраняются до вскрытия (`work/ipip5/curve-*.npz`). То же для IPIP‑4 (сверка). Огибающая и N\* считаются после вскрытия замороженным кодом.
+Plan v2 task 8 — "20 subsamples, seed 6060"; H4 v2/v3 — "p10–p90 over 200 subsamples". **200 subsamples** apply for each N of the grid {1, 2, 5, 10, 20, 50, 100, 200, 500, 1,000, 2,000} (for N = 2,000 — one, full cohort), seed `default_rng(6060)`; subsamples — without replacement from 2,000 training people of IPIP-4. On each, P1 and P4 are trained (α = 30; for N < 21 — only P1, as in v3 H4: P4 is not trained and the envelope = P1); predictions on 1,600 test people of IPIP-5 (only real) are saved until unsealing (`work/ipip5/curve-*.npz`). The same for IPIP-4 (verification). The envelope and N* are calculated after unsealing by frozen code.
 
-## 2. T1: k для C̃ — по кросс‑фиту
+## 2. T1: k for C̃ — by cross-fit
 
-Как требует v3 §3: обучающие прогнозы T1 — 5‑кратный кросс‑фит (`KFold(5, shuffle, 0)`; глобальная LoRA на маргиналах 4/5 обучающих, персональные — без изменений). Прогноз «direct» сохраняется и сообщается рядом.
+As required by v3 §3: T1 training predictions — 5-fold cross-fit (`KFold(5, shuffle, 0)`; global LoRA on marginals 4/5 of training, personal ones — unchanged). The "direct" prediction is saved and reported alongside.
 
-## 3. Что ещё добавляется до манифеста (уточнение v3.4)
+## 3. What else is added before the manifesto (clarification of v3.4)
 
-- Плацебо‑ворота H3 (v3.4 §2.3): ridge α = 100 и α = 1 000 (real, 4 perm, train crossfit5).
-- Контроль утечки в обучение (v3.4 §5) для локальных X, учащихся только по когорте: PS, P2, P3, P4, P5, P6, P7, T0, P4‑CV, PS+P4, V‑M1, V‑M1 v1.1 (описательно), путь ridge (описательно): 100 перестановок целей обучающих (зёрна 6041…6140; цели переставляются внутри матрицы обучающих до подгонки), прогнозы real и 4 perm на IPIP‑5; самопроверка на IPIP‑4.
+- Placebo gates H3 (v3.4 §2.3): ridge α = 100 and α = 1,000 (real, 4 perm, train crossfit5).
+- Control of leakage into training (v3.4 §5) for local X, learning only by cohort: PS, P2, P3, P4, P5, P6, P7, T0, P4-CV, PS+P4, V-M1, V-M1 v1.1 (descriptive), ridge path (descriptive): 100 permutations of training targets (seeds 6041…6140; targets are permuted within the training matrix before fitting), real and 4 perm predictions on IPIP-5; self-check on IPIP-4.
 
-## 4. Манифест прогнозов: закрытый список
+## 4. Prediction manifesto: closed list
 
-`ipip5-predictions-manifest.json` содержит **закрытый список** всех X плана (v3–v3.6) со статусом каждого: «есть, sha256» или «не проверена (причина), решение в журнале от <дата>». Задача 15 отказывается работать, если в списке есть X без одного из двух статусов. До коммита манифеста записываются заранее: правило замены T5 9B → 4B (v3.2 §2), правило 800 (v3.3), и список расчётов, которые задача 15 делает после вскрытия замороженным кодом (SD по бутстрэпу обучающих для S1p, LOO‑калибровка S1c, ротация целей невозможна по построению — истории содержат C).
+`ipip5-predictions-manifest.json` contains a **closed list** of all X of the plan (v3–v3.6) with the status of each: "present, sha256" or "not tested (reason), decision in the log from <date>". Task 15 refuses to work if the list contains an X without one of the two statuses. Before committing the manifest, the following are recorded in advance: the T5 9B → 4B replacement rule (v3.2 §2), rule 800 (v3.3), and the list of calculations that Task 15 performs after unsealing with frozen code (SD by bootstrap of training people for S1p, LOO calibration S1c, rotation of targets is impossible by construction — histories contain C).

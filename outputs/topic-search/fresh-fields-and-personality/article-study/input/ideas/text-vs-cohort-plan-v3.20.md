@@ -1,5 +1,5 @@
 ---
-title: "Текст против когорты — поправка v3.20 (снятие неоднозначностей выбора сценария до вскрытия)"
+title: "Text vs. Cohort — amendment v3.20 (resolving scenario selection ambiguities before unsealing)"
 type: plan-amendment
 created: 2026-12-06
 status: pre-registered
@@ -8,21 +8,22 @@ amends: "[[text-vs-cohort-plan-v3]] §8, v3.4 §6, v3.19 §1"
 methodology: quantitative
 ipip5_seen: false
 ---
+<!-- English translation (machine-assisted, numbers and code checked against the source) of the Russian original in originals-ru/. The original is the registered text. -->
 
-# Поправка v3.20
+# Amendment v3.20
 
-**Когда и почему.** 2026‑12‑06, до отсечки 15:00 и до вскрытия IPIP‑5 (цели не читались; манифест прогнозов не закоммичен). Генератор раздела 5 (`manuscript/make_s5.py`), проверенный на сухом прогоне IPIP‑4, нашёл места, где правила выбора сценария в v3 §8 неоднозначны. Они закрываются здесь, до того как известен хоть один вердикт IPIP‑5. Вердикты и пороги не меняются; меняется только то, как сочетания вердиктов переводятся в сценарии и текст.
+**When and why.** 2026-12-06, before the 15:00 cutoff and before unsealing IPIP-5 (objectives were not read; the prediction manifest was not committed). The Section 5 generator (`manuscript/make_s5.py`), tested on a dry run of IPIP-4, found places where the scenario selection rules in v3 §8 are ambiguous. These are closed here, before any IPIP-5 verdict is known. Verdicts and thresholds do not change; only how combinations of verdicts are translated into scenarios and text changes.
 
-## Правила
+## Rules
 
-1. **D′ и H12b.** v3 §8 называет триггером D′ опровержение H10b или H11b; v3.4 §6 ставит H12b с ними в один ряд как эталон «X добавляет к ridge». Решение: **опровержение H12b тоже запускает D′** (с теми же последствиями: внешний повтор до сдачи).
-2. **Только строка S‑stack.** Если основная H10b/H11b/H12b не опровергнута, а опровергнута лишь её строка S‑stack (v3.19 §1) — **D′ не запускается**; в тексте: «добавка к ridge зависит от подгонки стэкинга», оба числа рядом. Если опровергнута основная, а S‑stack нет — D′ запускается (основное правило), S‑stack приводится как оговорка.
-3. **Сценарий E.** Триггер E из v2 (правило остановки на 400 парах) в v3 не существует. **E не применяется.** Вердикты «недостаточная точность» сообщаются как есть, без сценария.
-4. **Несколько сценариев сразу.** Если срабатывают несколько меняющих тезис сценариев (B, C, D, D′, H), **сообщаются все**, последствия суммируются; приоритета нет. Тезис формулируется по самому сильному утверждению, которое ни один из них не опровергает.
-5. **G.** Условие G (N0 > 7,5 %) решено до IPIP‑5 (§3.6); в разделе 5 не пересчитывается.
-6. **«Воспроизвелось ли» (IPIP‑4 → IPIP‑5), описательно.** Класс по 95 % ИИ Δ: «хуже», «лучше», «ИИ покрывает 0». «Да» — класс совпал; «только направление» — совпал знак точечной оценки; «нет» — знак сменился. Без вердиктов.
-7. **T5‑2b‑relabel на IPIP‑5.** Отношение R (v3.19 §7) считается и на IPIP‑5 (первые 400) тем же скриптом с заменой корпуса; чтение — тем же правилом; результат описательный.
+1. **D′ and H12b.** v3 §8 names refutation of H10b or H11b as the trigger for D′; v3.4 §6 places H12b in the same row as them as the benchmark for "X adds to ridge". Decision: **refutation of H12b also triggers D′** (with the same consequences: external repetition before submission).
+2. **Only the S-stack row.** If the main H10b/H11b/H12b is not refuted, but only its S-stack row is refuted (v3.19 §1) — **D′ is not triggered**; in the text: "the addition to ridge depends on stacking fit", both numbers side by side. If the main one is refuted but S-stack is not — D′ is triggered (main rule), S-stack is cited as a caveat.
+3. **Scenario E.** Trigger E from v2 (stopping rule at 400 pairings) does not exist in v3. **E is not applied.** Verdicts of "insufficient precision" are reported as is, without a scenario.
+4. **Multiple scenarios at once.** If several thesis-changing scenarios are triggered (B, C, D, D′, H), **all are reported**, consequences are summed; there is no priority. The thesis is formulated according to the strongest assertion that none of them refutes.
+5. **G.** Condition G (N0 > 7.5 %) was resolved before IPIP-5 (§3.6); it is not recalculated in Section 5.
+6. **"Was it reproduced" (IPIP-4 → IPIP-5), descriptively.** Class by 95 % CI of Δ: "worse", "better", "CI covers 0". "Yes" — the class matched; "direction only" — the sign of the point estimate matched; "no" — the sign changed. Without verdicts.
+7. **T5-2b-relabel on IPIP-5.** Relation R (v3.19 §7) is calculated on IPIP-5 (first 400) by the same script with corpus replacement; reading follows the same rule; the result is descriptive.
 
-## Где применяется
+## Where applied
 
-`manuscript/make_s5.py` выводит `[SCENARIO: decide]` в этих местах; после вскрытия координатор заменяет их по правилам 1–7 и ссылается на v3.20.
+`manuscript/make_s5.py` outputs `[SCENARIO: decide]` in these places; after unsealing, the coordinator replaces them according to rules 1–7 and references v3.20.

@@ -1,5 +1,5 @@
 ---
-title: "Текст против когорты — поправка v3.19 (по рецензиям до вскрытия: чувствительность H11b, разведение N*, база «ключ шкалы», эталонный читатель E11f, MICE, контроль перемаркировки текстов)"
+title: "Text vs. Cohort — amendment v3.19 (per reviews prior to unsealing: H11b sensitivity, N* separation, 'scale key' base, reference reader E11f, MICE, text relabeling control)"
 type: plan-amendment
 created: 2026-12-06
 status: pre-registered
@@ -8,66 +8,67 @@ amends: "[[text-vs-cohort-plan-v3]], v3.4, v3.8, v3.10, v3.12/v3.16, v3.15"
 methodology: quantitative
 ipip5_seen: false
 ---
+<!-- English translation (machine-assisted, numbers and code checked against the source) of the Russian original in originals-ru/. The original is the registered text. -->
 
-# Поправка v3.19
+# Amendment v3.19
 
-**Когда и почему.** 2026‑12‑06, после двух рецензий (`manuscript/reviews/2026-12-06-review.md`) и решения пользователя «принять рекомендации» (журнал, 08:20). Цели IPIP‑5 не читались; манифест прогнозов не закоммичен. Всё, что ниже, видело **открытый IPIP‑4** (разведку). Поэтому ни один пункт не меняет основных правил вердиктов v3/v3.4/v3.14: добавляются только **зарегистрированные чувствительности и описательные блоки**, которые сообщаются рядом с основными. Если основной вердикт и чувствительность расходятся, в статье пишется «зависит от …» с обоими числами.
+**When and why.** 2026-12-06, after two reviews (`manuscript/reviews/2026-12-06-review.md`) and the user's decision to "accept recommendations" (log, 08:20). IPIP-5 targets were not read; the prediction manifest was not committed. Everything below saw **open IPIP-4** (exploration). Therefore, no item changes the core verdict rules of v3/v3.4/v3.14: only **registered sensitivities and descriptive blocks** are added, which are reported alongside the main ones. If the main verdict and sensitivity diverge, the article states "depends on ..." with both numbers.
 
-## 1. H11b (и H10b, H12b): чувствительность подгонки стэкинга (рецензия M2)
+## 1. H11b (and H10b, H12b): stacking fit sensitivity (review M2)
 
-- Основной анализ не меняется: β_j по OLS без свободного члена на обучающих 0–399 (кросс‑фит P4), порог −0,005.
-- **S‑stack (новое).** β_j подгоняется на **тестовых IPIP‑4** (1 600 открытых; для T5‑27B — его 800; для R5 — первые 200, если блок полон у модели) — людях, которых адаптер не видел в обучении; P4 на них — обычный прогноз когорты (α = 30). β_j затем применяется к IPIP‑5 без изменений. Решения — по тем же порогам, отдельной строкой «S‑stack».
-- Масштаб k для C̃ по‑прежнему из обучающих; слово «консервативный» про k из текста убирается (по числам IPIP‑4 k_train 1,297 > k_test 1,230).
+- The main analysis does not change: β_j by OLS without an intercept on training people 0–399 (cross-fit P4), threshold −0.005.
+- **S-stack (new).** β_j is fitted on **test IPIP-4** (1,600 open; for T5-27B — its 800; for R5 — the first 200, if the block is full for the model) — people the adapter did not see during training; P4 on them is the usual cohort prediction (α = 30). β_j is then applied to IPIP-5 unchanged. Decisions follow the same thresholds, on a separate line "S-stack".
+- Scale k for C̃ remains from training; the word "conservative" regarding k is removed from the text (by IPIP-4 numbers k_train 1.297 > k_test 1.230).
 
-## 2. N*: разведение и чувствительность соперника (M4)
+## 2. N*: separation and competitor sensitivity (M4)
 
-- **N*₀** — для X без когортной калибровки (R5, текстовые без когорты): как в v3.10. **N*_trained** — для X, обученных на 2 000 людях когорты (T5, T1, R3): сообщается с пометкой «ограничен сверху собственной обучающей когортой; верхняя граница сетки — 2 000».
-- **Чувствительность огибающей (описательно):** min(P1_N, P2_N, P3_N, P4_N, P4‑CV_N), где P4‑CV_N — ridge с α по 5‑кратной CV внутри подвыборки N (сетка α как у P4‑CV); тот же seed 6060 и 200 подвыборок.
-- **Интерполяция:** N* дополнительно сообщается лог‑линейной интерполяцией между узлами сетки (описательно). В тексте указывается, если ρ(размер, N*) держится на одной точке (вывод без 27B).
+- **N*₀** — for X without cohort calibration (R5, text-only without cohort): as in v3.10. **N*_trained** — for X trained on 2,000 cohort people (T5, T1, R3): reported with the note "upper-bounded by its own training cohort; grid upper limit — 2,000".
+- **Envelope sensitivity (descriptive):** min(P1_N, P2_N, P3_N, P4_N, P4-CV_N), where P4-CV_N is ridge with α by 5-fold CV within N subsample (α grid as for P4-CV); same seed 6060 and 200 subsamples.
+- **Interpolation:** N* is additionally reported via log-linear interpolation between grid nodes (descriptive). The text indicates if ρ(size, N*) holds at a single point (conclusion without 27B).
 
-## 3. P4‑CV рядом с P4 (M9)
+## 3. P4-CV alongside P4 (M9)
 
-Во всех таблицах S4/S5/S6 Δ к P4‑CV стоит рядом с Δ к P4. Слово «паритет» употребляется только с указанием эталона.
+In all tables S4/S5/S6, Δ to P4-CV stands next to Δ to P4. The word "parity" is used only with specification of the reference.
 
-## 4. MICE как описательный соперник (M9)
+## 4. MICE as a descriptive competitor (M9)
 
-- **P8_mice:** `sklearn.impute.IterativeImputer(BayesianRidge, max_iter=10, sample_posterior=False, random_state=0)`, обучение на 2 000 обучающих IPIP‑4 (все 50 пунктов), прогноз 10 пунктов C по 20 пунктам истории (остальные 20 — пропуск). Без вердикта; входит в таблицу «Все X» и в манифест прогнозов IPIP‑5.
+- **P8_mice:** `sklearn.impute.IterativeImputer(BayesianRidge, max_iter=10, sample_posterior=False, random_state=0)`, training on 2,000 training people IPIP‑4 (all 50 items), prediction of 10 C items from 20 history items (the remaining 20 — missing). No verdict; included in the "All X" table and in the IPIP‑5 prediction manifest.
 
-## 5. E11: база «ключ шкалы» (M5)
+## 5. E11: "scale key" database (M5)
 
-- **K_key** = бинарное ядро 50 × 50: +1, если пункты одного домена и одного знака ключа; −1 — один домен, разный знак; 0 — разные домены (диагональ 1). Ключ — опубликованный ключ IPIP‑50.
-- Сообщаются: сходство K_key с K_ref (mknn k ∈ {3, 5, 10, 20}, RSA, CKA), его N_eq, и **прирост ядер моделей сверх ключа**: (а) разность метрик модель − K_key с бутстрэпом людей K_ref (1 000, seed 4242); (б) частичная RSA: Спирмен(вектор модели, вектор K_ref | вектор K_key). Чтение: «знание сверх ключа», если нижняя граница (а) > 0 по CKA и RSA.
+- **K_key** = binary kernel 50 × 50: +1 if items are of the same domain and same key sign; −1 — same domain, different sign; 0 — different domains (diagonal 1). The key is the published IPIP‑50 key.
+- Reported: similarity of K_key with K_ref (mknn k ∈ {3, 5, 10, 20}, RSA, CKA), its N_eq, and **gain of model kernels over the key**: (a) difference of metrics model − K_key with bootstrap of people K_ref (1,000, seed 4242); (b) partial RSA: Spearman(model vector, K_ref vector | K_key vector). Interpretation: "knowledge beyond the key" if the lower bound of (a) > 0 by CKA and RSA.
 
-## 6. E11f: эталонный читатель на сырых ответах (M7)
+## 6. E11f: reference reader on raw responses (M7)
 
-- Тот же протокол читателей (ridge, подгонка на людях 0–199 IPIP‑4‑тест, оценка 200–399), но вход — 20 сырых ответов истории. Это потолок того, что линейный читатель может извлечь при n = 200. Доли и выигрыши читателей скрытых состояний сообщаются и относительно этого эталона.
-- В E11e CKA к ответам C делится на потолок (CKA ядра ответов истории к ядру C: 0,039 / 0,064) — описательно.
+- Same reader protocol (ridge, fitting on people 0–199 IPIP‑4‑test, evaluation 200–399), but input — 20 raw history responses. This is the ceiling of what a linear reader can extract at n = 200. Shares and gains of hidden state readers are reported relative to this reference as well.
+- In E11e CKA to C responses is divided by the ceiling (CKA of history response kernel to C kernel: 0.039 / 0.064) — descriptively.
 
-## 7. Контроль перемаркировки текстов пунктов (M3; поручение пользователя 2026‑12‑06 «успеешь, ставь»)
+## 7. Control of item text relabeling (M3; user assignment 2026‑12‑06 "if you have time, do it")
 
-**Вопрос.** Берёт ли дообученная модель привязку «ответ ↔ пункт» из данных когорты или из априорного знания смысла текстов? Контроль real против perm этого не различает.
+**Question.** Does the fine-tuned model derive the "response ↔ item" pairing from the cohort data or from a priori knowledge of text meanings? The real versus perm control does not distinguish this.
 
-**Дизайн.**
-- Перестановка π текстов 50 пунктов: `np.random.default_rng(9393).permutation(50)`, при наличии неподвижных точек — повторный вызов того же генератора до перестановки без неподвижных точек. Пункт j показывается с текстом пункта π(j) **и в обучении, и в оценке**; ответы, порядок, шаблон и рецепт не меняются.
-- **T5‑2b‑relabel:** `Qwen/Qwen3.5-2B`, рецепт R3/T5 v1.0 (как t5‑2b‑real), CSV из 2 000 обучающих IPIP‑4 с перемаркированными текстами, Adaption AutoScientist, `max_iterations=1`.
-- Оценка: слияние LoRA исправленной функцией `adapter_identity_t5_gpu.merge` (класс по ключам, допуск B ≠ 0), чтение на Apple MPS тем же шаблоном и правилом выбора формата (200 обучающих), сплиты: обучающие 0–399, тестовые IPIP‑4 первые 400, IPIP‑5 первые 400 (если успевает до отсечки; иначе «не проверено (срок)»).
-- Сравнение — **t5‑2b‑real на тех же людях** (и t5‑2b‑perm).
+**Design.**
+- Permutation π of texts of 50 items: `np.random.default_rng(9393).permutation(50)`, if fixed points exist — repeated call of the same generator until a permutation without fixed points is obtained. Item j is shown with the text of item π(j) **both in training and in evaluation**; responses, order, template, and recipe remain unchanged.
+- **T5‑2b‑relabel:** `Qwen/Qwen3.5-2B`, recipe R3/T5 v1.0 (as t5‑2b‑real), CSV from 2,000 training people IPIP‑4 with relabeled texts, Adaption AutoScientist, `max_iterations=1`.
+- Evaluation: merging LoRA with the corrected function `adapter_identity_t5_gpu.merge` (class by keys, tolerance B ≠ 0), reading on Apple MPS with the same template and format selection rule (200 training people), splits: training 0–399, test IPIP‑4 first 400, IPIP‑5 first 400 (if completed before the cutoff; otherwise "not tested (deadline)").
+- Comparison — **t5‑2b‑real on the same people** (and t5‑2b‑perm).
 
-**Метрики и чтение (описательно, без Holm).** C̃̄ (50 разбиений) и Δ к P4.
-- Отношение R = C̃̄(relabel) / C̃̄(real) с бутстрэпом людей.
-- **R ≥ 0,7 (нижняя граница ИИ ≥ 0,5)** → «привязка в основном из данных когорты».
-- **Верхняя граница ИИ R ≤ 0,5** → «существенная часть привязки опирается на смысл текстов пунктов».
-- Иначе — «не различено».
-- Прогноз автора: R ≈ 0,8–1,0 (2B мало знает о смысле пунктов; real и perm различаются на порядок).
+**Metrics and reading (descriptive, without Holm).** C̃̄ (50 splits) and Δ to P4.
+- Ratio R = C̃̄(relabel) / C̃̄(real) with people bootstrap.
+- **R ≥ 0.7 (lower CI bound ≥ 0.5)** → "pairing is mainly from cohort data".
+- **Upper CI bound R ≤ 0.5** → "a substantial part of the pairing relies on the meaning of item texts".
+- Otherwise — "not distinguished".
+- Author's forecast: R ≈ 0.8–1.0 (2B knows little about the meaning of items; real and perm differ by an order of magnitude).
 
-## 8. Тексты (M1, M6, M7, M8, M10)
+## 8. Texts (M1, M6, M7, M8, M10)
 
-- §3.8: полная таблица v3.1–v3.19 с колонкой «что было видно» (открыт ли IPIP‑4; какие результаты); пометить v3.10, v3.14, v3.17, v3.19 как написанные после разведки.
-- H17 — только описательно (таблица по всем метрикам, без «исходов»).
-- Формулировки «PRH / LeCun / Plato's Key проверены на людях» → «проверяем следствия … на поведенческих данных людей».
-- Приложение B: оговорки о пулинге и разрешении, обобщение Табл. 4 по картинкам только для Qwen.
-- Литература: GEMS (графовый метод без LLM), сверка Ahn по PDF, LeCun — `lecun2022path`, критика silicon sampling.
+- §3.8: full table v3.1–v3.19 with column "what was visible" (whether IPIP‑4 was opened; which results); mark v3.10, v3.14, v3.17, v3.19 as written after exploration.
+- H17 — only descriptive (table for all metrics, without "outcomes").
+- Formulations "PRH / LeCun / Plato's Key tested on people" → "we test implications … on behavioral data of people".
+- Appendix B: caveats about pooling and resolution, generalization of Table 4 for images only for Qwen.
+- Literature: GEMS (graph method without LLM), Ahn check against PDF, LeCun — `lecun2022path`, criticism of silicon sampling.
 
-## 9. Бюджет и срок
+## 9. Budget and deadline
 
-Adaption — одно обучение 2B (лимит пользователя не ограничивает). vast.ai не используется (остаток ≈ 1,2 $ до лимита 55 $). Всё в п. 1–6 — локально на CPU. Отсечка сбора — 2026‑12‑06 15:00; вскрытие IPIP‑5 — только по решению пользователя.
+Adaption — one training of 2B (user limit does not restrict). vast.ai is not used (remainder ≈ $1.2 up to $55 limit). Everything in items 1–6 — locally on CPU. Data collection cutoff — 2026‑12‑06 15:00; unsealing of IPIP‑5 — only by user decision.

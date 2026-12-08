@@ -1,5 +1,5 @@
 ---
-title: "v3.18 глифы (L2a лицо, L2b Эндрюс, L3 цвет, L1a‑agg) — проверка допущений"
+title: "v3.18 glyphs (L2a face, L2b Andrews, L3 color, L1a‑agg) — assumption check"
 status: draft
 author: llm
 created: 2026-12-05
@@ -7,43 +7,44 @@ plan: "[[text-vs-cohort-plan-v3.18]]"
 code: "[[v39_images.py]], [[e11e_crossmodal_gpu.py]], [[r5_scheduler.py]]"
 ipip5_seen: false
 ---
+<!-- English translation (machine-assisted, numbers and code checked against the source) of the Russian original in originals-ru/. The original is the registered text. -->
 
-Источник чисел: `v39-images.json → checks` (ключи `V318_*`), команда `v39_images.py check --set v318`.
+Source of numbers: `v39-images.json → checks` (keys `V318_*`), command `v39_images.py check --set v318`.
 
-## Определения (зафиксированы до расчётов)
-- **Шесть агрегатов истории** = `prototypes/pretest_vlm.profile` на 20 ответах истории (тот же профиль, что у L6 в E11e):
-  - E, A, ES, O: ключёванный балл домена, (среднее ключёванных ответов − 3)/2, для двух доменов истории; два отсутствующих домена = 0 (нейтрально);
-  - extremity = 2·доля ответов 1 или 5 − 1;
-  - acquiescence = (среднее неключёванных ответов − 3)/2.
+## Definitions (fixed before calculations)
+- **Six history aggregates** = `prototypes/pretest_vlm.profile` on 20 history responses (the same profile as L6 in E11e):
+  - E, A, ES, O: keyed domain score, (mean of keyed responses − 3)/2, for two history domains; two missing domains = 0 (neutral);
+  - extremity = 2·proportion of responses 1 or 5 − 1;
+  - acquiescence = (mean of unkeyed responses − 3)/2.
 
-  Все шесть лежат в [−1, 1]. «4 домена истории» в v3.18 читается как четыре слота E/A/ES/O, из которых в истории заполнены два.
-- **Рендер**: функции `ladder_render` (`l2_face`, `l2_andrews`, `l3_colour`, `l1_bars`). Геометрия `mapping_audit.ax_method`: квадрат 1,5 дюйма, оси на всё полотно, Agg, RGB. Отличие от аудита одно: dpi = 256/1,5, то есть 256 px вместо 96. Это та же картинка в разрешении L6 и Stage‑1. ν = 0: у этих рендереров нет шума.
-- Что кодирует каждый рендер:
-  - лицо — E, A, ES, O;
-  - Эндрюс — все шесть;
-  - цвет — E, знак A, ES, O, экстремальность;
-  - L1a‑agg — все шесть; значение −1 даёт столбец нулевой длины. Подписи осей уходят за полотно, как в аудите.
+  All six lie in [−1, 1]. "4 history domains" in v3.18 is read as four slots E/A/ES/O, of which two are filled in the history.
+- **Render**: functions `ladder_render` (`l2_face`, `l2_andrews`, `l3_colour`, `l1_bars`). Geometry `mapping_audit.ax_method`: 1.5-inch square, axes across the entire canvas, Agg, RGB. Difference from audit: dpi = 256/1.5, i.e., 256 px instead of 96. This is the same image at L6 and Stage‑1 resolution. ν = 0: these renderers have no noise.
+- What each render encodes:
+  - face — E, A, ES, O;
+  - Andrews — all six;
+  - color — E, sign of A, ES, O, extremity;
+  - L1a‑agg — all six; value −1 yields a column of zero length. Axis labels extend beyond the canvas, as in the audit.
 
-## Таблица проверок
-| Проверка | Ожидалось | Получено | Итог |
+## Verification Table
+| Check | Expected | Obtained | Result |
 |---|---|---|---|
-| PNG на месте (тест 0–399 ×2 × 4 рендера; L2a perm 0–199 ×2 ×4; L2a train 0–49 ×2) | 4 900 | 4 900 | пройдено |
-| Детерминизм: повторный рендер в новом процессе = файл | 4 900/4 900 | 4 900 по пикселям, 4 900 по байтам PNG | пройдено |
-| L1a‑agg: агрегаты из пикселей (длина столбца) | ошибка ≤ 1 px = 0,0078 | max 0,0078, mean 0,0013; после округления к сетке 0,025 точно 800/800 | пройдено |
-| C4‑аналог: ridge по дешёвым пиксельным признакам (5 фолдов, 400 людей, по истории), min R² по закодированным непостоянным измерениям | ориентир аудита: L1a 0,999, L2b 0,854, L3 0,574, L2a 0,719 | L1a‑agg 0,984; L2b 0,652 (acq., h0); L3 0,664 (A — только знак); L2a 0,865 | описательно; все ≥ 0,65 |
-| Перестановки внутри ключа меняют лицо L2a? | — | 1 600 из 1 600 perm‑PNG **побайтно равны** real | см. ниже |
-| Задания `img` (L1a) после правки | идентичны v3.9 | ключи и content идентичны (train 100, test 2 000; системный Python планировщика) | пройдено |
-| Анализ V‑M2‑lite img/text после правки | идентичен | синтетические кэши: каналы img, text, img−text совпадают с прежним кодом бит в бит | пройдено |
-| GPU‑скрипт: базовая часть | как прежний скрипт | tiny Qwen3.5 / Gemma3 / I‑JEPA на CPU: массивы base‑npz равны прежнему скрипту; старый скрипт работает с новым items.json | пройдено |
-| GPU‑скрипт: часть v318 | двухпроходный прогон = однопроходный | равны; base пропускается, если npz есть | пройдено |
-| Нуль mutual‑kNN, k ∈ {3, 5, 10, 20} | k/399 | 0,0081 / 0,0129 / 0,0253 / 0,0500 (синтетика, 30 перестановок) | пройдено |
+| PNG in place (test 0–399 ×2 × 4 renders; L2a perm 0–199 ×2 ×4; L2a train 0–49 ×2) | 4,900 | 4,900 | passed |
+| Determinism: re-render in a new process = file | 4,900/4,900 | 4,900 by pixels, 4,900 by PNG bytes | passed |
+| L1a‑agg: aggregates from pixels (column length) | error ≤ 1 px = 0.0078 | max 0.0078, mean 0.0013; after rounding to grid 0.025 exactly 800/800 | passed |
+| C4‑analog: ridge on cheap pixel features (5 folds, 400 people, by history), min R² on encoded non-constant measurements | audit benchmark: L1a 0.999, L2b 0.854, L3 0.574, L2a 0.719 | L1a‑agg 0.984; L2b 0.652 (acq., h0); L3 0.664 (A — sign only); L2a 0.865 | descriptive; all ≥ 0.65 |
+| Do permutations within the key change the L2a face? | — | 1,600 out of 1,600 perm‑PNG are **byte-wise equal** to real | see below |
+| `img` tasks (L1a) after amendment | identical to v3.9 | keys and content identical (train 100, test 2,000; system Python scheduler) | passed |
+| V‑M2‑lite img/text analysis after amendment | identical | synthetic caches: img, text, img−text channels match previous code bit-for-bit | passed |
+| GPU script: base part | as previous script | tiny Qwen3.5 / Gemma3 / I‑JEPA on CPU: base‑npz arrays equal to previous script; old script works with new items.json | passed |
+| GPU script: part v318 | two-pass run = one-pass run | equal; base is skipped if npz exists | passed |
+| Null mutual‑kNN, k ∈ {3, 5, 10, 20} | k/399 | 0.0081 / 0.0129 / 0.0253 / 0.0500 (synthetic, 30 permutations) | passed |
 
-## Что не выполняется и что из этого следует
-1. **Перестановка не меняет шесть агрегатов.** Она переставляет ответы внутри групп «домен × направление ключа». Средние ключёванных ответов, доля 1/5 и общее среднее от этого не меняются. Поэтому все рендеры профиля (L1a‑agg, L2a, L2b, L3, L6) инвариантны к перестановке. Отсюда:
-   - для канала лица в V‑M2‑lite C и C̃ равны 0 по построению, если API детерминирован;
-   - 1 600 перестановочных вызовов повторяют реальные запросы.
+## What is not fulfilled and what follows from it
+1. **Permutation does not change six aggregates.** It rearranges responses within "domain × key direction" groups. Means of keyed responses, the 1/5 fraction, and the overall mean do not change from this. Therefore, all profile renders (L1a‑agg, L2a, L2b, L3, L6) are invariant to permutation. Hence:
+   - for the face channel in V‑M2‑lite C and C̃ are 0 by construction, if the API is deterministic;
+   - 1,600 permutation calls repeat real requests.
 
-   Это не отменяет предрегистрацию, а только записывается. Решение о строке очереди без perm остаётся за пользователем.
-2. **C4 на реальных данных: неотмеченные измерения декодируются частично** (acquiescence у лица до 0,57, extremity до 0,58). Причина — корреляция с закодированными доменами в реальных ответах, а не утечка рендера. В аудите на синтетике это было ≈ 0.
-3. **L3 кодирует A только знаком** (оттенок 0,08 при A > 0, иначе 0,6). При A = 0 (история ES+O) все картинки синие.
-4. Независимость людей (бутстрэп по людям) остаётся допущением дизайна; кодом не проверяется.
+This does not cancel pre-registration, but is only recorded. The decision on the queue line without perm remains with the user.
+2. **C4 on real data: unmarked measurements are partially decoded** (acquiescence per person up to 0.57, extremity up to 0.58). The reason is correlation with encoded domains in real responses, not a renderer leak. In the audit on synthetic data, this was ≈ 0.
+3. **L3 encodes A only by sign** (shade 0.08 when A > 0, otherwise 0.6). When A = 0 (ES+O history), all images are blue.
+4. Independence of people (bootstrap by people) remains a design assumption; it is not checked by code.

@@ -1,5 +1,5 @@
 ---
-title: "Текст против когорты — поправка v3.15 (E11f: «ключ Платона» для людей — перенос знания о человеке между моделями одним поворотом)"
+title: "Text vs. Cohort — Amendment v3.15 (E11f: 'Plato's Key' for people — transferring knowledge about a person between models with a single rotation)"
 type: plan-amendment
 created: 2026-12-05
 status: pre-registered
@@ -8,17 +8,18 @@ amends: "[[text-vs-cohort-plan-v3.8]], [[text-vs-cohort-plan-v3.9]], [[text-vs-c
 methodology: quantitative
 ipip5_seen: false
 ---
+<!-- English translation (machine-assisted, numbers and code checked against the source) of the Russian original in originals-ru/. The original is the registered text. -->
 
-# Поправка v3.15 — E11f (разведка, открытый IPIP‑4; записано до расчётов)
+# Amendment v3.15 — E11f (exploration, open IPIP‑4; recorded before calculations)
 
-**Основание.** Cheng, Liu, Yau, Ré (Stanford Hazy Research, 2026), «Plato's Key»: представления независимо обученных замороженных LLM связаны одним ортогональным поворотом (+ общий масштаб), через который одна модель читает факты из представлений другой (метаданные и числа — сверить по первоисточнику до цитирования). Родственные: PRH в пространстве якобианов (arXiv 2611.33304), PRH и JEPA (arXiv 2610.39302), «Back into Plato's Cave» (arXiv 2604.18572) — сверить.
+**Basis.** Cheng, Liu, Yau, Ré (Stanford Hazy Research, 2026), "Plato's Key": representations of independently trained frozen LLMs are linked by a single orthogonal rotation (+ common scale), through which one model reads facts from the representations of another (metadata and numbers — verify against the primary source before citing). Related: PRH in Jacobian space (arXiv 2611.33304), PRH and JEPA (arXiv 2610.39302), "Back into Plato's Cave" (arXiv 2604.18572) — verify.
 
-**Данные.** Представления профилей тех же 400 тестовых IPIP‑4 (E11e): текст истории (шаблон R3) → скрытые состояния (среднее по токенам, средний и последний слой) у моделей: Qwen3.5‑2B/4B/9B, Qwen3.6‑27B, gemma‑3‑4b (база), T5‑9B‑real и T5‑9B‑perm (слитые адаптеры); картинка L1a → Qwen3.5‑9B, gemma‑3‑4b, I‑JEPA.
+**Data.** Representations of profiles of the same 400 test IPIP‑4 (E11e): history text (template R3) → hidden states (mean across tokens, middle and last layer) in models: Qwen3.5‑2B/4B/9B, Qwen3.6‑27B, gemma‑3‑4b (base), T5‑9B‑real and T5‑9B‑perm (merged adapters); image L1a → Qwen3.5‑9B, gemma‑3‑4b, I‑JEPA.
 
-**Процедура.** Люди 0–199 — «подгонка», 200–399 — «оценка» (фиксированное разбиение; дополнительно 20 случайных разбиений, зерно 9191).
-1. Читатель донора: ridge (α по 5‑кратной CV на подгонке) из пространства донора (PCA до 256 компонент на подгонке) в 10 ответов C (и, отдельно, в 20 ответов истории).
-2. Ключ: ортогональный Procrustes с общим масштабом от получателя к донору, оценённый на подгонке (те же люди, без целей C).
-3. Перенос: читатель донора на повёрнутых представлениях получателя (оценка). Метрики: MSE и корреляция профиля; **доля переноса** = (MSE_P1 − MSE_перенос)/(MSE_P1 − MSE_свой), где «свой» — читатель, обученный на самом получателе.
-4. Пары: размер↔размер, база↔T5‑real, T5‑real↔T5‑perm, текст↔картинка (одна модель), LLM↔I‑JEPA.
+**Procedure.** People 0–199 — "fitting", 200–399 — "evaluation" (fixed split; additionally 20 random splits, seed 9191).
+1. Donor reader: ridge (α via 5‑fold CV on fitting) from donor space (PCA to 256 components on fitting) to 10 C answers (and, separately, to 20 history answers).
+2. Key: orthogonal Procrustes with common scale from recipient to donor, estimated on fitting (same people, without C targets).
+3. Transfer: donor reader on rotated recipient representations (evaluation). Metrics: MSE and profile correlation; **transfer share** = (MSE_P1 − MSE_transfer)/(MSE_P1 − MSE_own), where "own" is a reader trained on the recipient itself.
+4. Pairs: size↔size, base↔T5‑real, T5‑real↔T5‑perm, text↔image (one model), LLM↔I‑JEPA.
 
-**Прогнозы автора.** Доля переноса между моделями одного семейства ≥ 0,5; между текстом и картинкой < 0,5; T5‑real → база переносит меньше, чем база → база (дообучение меняет геометрию); I‑JEPA ↔ LLM — наименьшая.
+**Author's predictions.** Transfer share between models of the same family ≥ 0.5; between text and image < 0.5; T5‑real → base transfers less than base → base (fine-tuning changes geometry); I‑JEPA ↔ LLM — the lowest.

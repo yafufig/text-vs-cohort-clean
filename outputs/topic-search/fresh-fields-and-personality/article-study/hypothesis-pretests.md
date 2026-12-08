@@ -1,249 +1,250 @@
 ---
-title: "Пред-тесты гипотез H1–H9 до заморозки"
+title: "Pre-tests of hypotheses H1–H9 before freeze"
 type: report
 created: 2026-12-04
 status: draft
 plan: "[[text-vs-cohort-plan]]"
 ---
+<!-- English translation (machine-assisted, numbers and code checked against the source) of the Russian original in originals-ru/. The original is the registered text. -->
 
-# Пред-тесты гипотез H1–H9 до заморозки
+# Pre-tests of hypotheses H1–H9 before freeze
 
-**Цель.** До предрегистрации проверить каждую гипотезу на уже открытых данных и решить по каждой: оставить, изменить, добавить или перевести в разведочные. Решение должно отражать честный прогноз, а не удобный исход. Новые гипотезы и критерии должны давать рискованную проверку, а не тривиальное подтверждение.
+**Objective.** Before preregistration, test each hypothesis on already unsealed data and decide for each: retain, amend, add, or move to exploratory. The decision must reflect an honest forecast, not a convenient outcome. New hypotheses and criteria must provide a risky test, not a trivial confirmation.
 
-**Данные.** Только открытая IPIP‑4 (offset 10 800, train 2 000 / test 1 600). IPIP‑5 не тронута. Ни один пред-тест не является подтверждением.
+**Data.** Only open IPIP‑4 (offset 10,800, train 2,000 / test 1,600). IPIP‑5 remains untouched. No pre-test constitutes confirmation.
 
-**Источники чисел.** В репозитории лежат только агрегаты:
+**Sources of numbers.** Only aggregates are stored in the repository:
 
-| Файл | Что посчитано | Скрипт |
+| File | What was calculated | Script |
 |---|---|---|
-| `hypothesis-pretests.json` | T1 на тесте IPIP‑4, H2–H4, граница H5, H8 и H9 на ответах | `hypothesis_pretests.py` |
-| `pretests/r5-summary.json` | R5, 4 модели, 60 обучающих людей (строки 20–79), условия real / 4 perm / none | `pretest_r5.py` |
-| `pretests/vlm-summary.json` | 2 VLM, 120 обучающих людей (строки 100–219) | `prototypes/pretest_vlm.py` |
-| `pretests/extra.json` | H9 на той же выборке R5; потолок H8 на шести числах | `pretest_extra.py` |
+| `hypothesis-pretests.json` | T1 on IPIP‑4 test, H2–H4, boundary H5, H8 and H9 on responses | `hypothesis_pretests.py` |
+| `pretests/r5-summary.json` | R5, 4 models, 60 training people (rows 20–79), conditions real / 4 perm / none | `pretest_r5.py` |
+| `pretests/vlm-summary.json` | 2 VLM, 120 training people (rows 100–219) | `prototypes/pretest_vlm.py` |
+| `pretests/extra.json` | H9 on the same R5 sample; ceiling H8 on six numbers | `pretest_extra.py` |
 
-В VLM-пилоте сравнивались три отображения (лицо, цвет, форма), каждое согласованное и перевёрнутое (z → −z).
+In the VLM pilot, three mappings (face, color, shape) were compared, each consistent and inverted (z → −z).
 
-**Обозначения.**
-- Δ = MSE(X) − MSE(P4), где P4 — ridge по пунктам.
-- C — контраст привязки (настоящая история против переставленной).
-- «Без когорты» — подход, которому не нужны ответы обучающих людей на целевые пункты.
+**Notation.**
+- Δ = MSE(X) − MSE(P4), where P4 is ridge on items.
+- C — pairing contrast (true story vs. permuted).
+- "Without cohort" — an approach that does not require responses from training people on target items.
 
-## Сводка решений
+## Summary of decisions
 
-| Гипотеза | Решение | Главная причина |
+| Hypothesis | Decision | Main reason |
 |---|---|---|
-| H1 точность | **оставить и заострить** | Δ ≥ +0,24 у всех X; старый порог −0,02 проходит тривиально → добавлена H1+ (нижняя граница Δ > +0,10) и технический допуск |
-| H2 привязка | **изменить** | У R5 C ≈ 0, поэтому C(P4) > C(X) тривиально. Главной становится H2b: знак C(X) (T1 > 0; R5 эквивалентно 0) |
-| H3 подмножество | **изменить (условная)** | S1 по шуму неинформативен. Проверяется только для X с C(X) > 0 |
-| H4 цена в людях | **изменить** | Для подходов с когортой N\* — артефакт. Подтверждающая только для R5, по огибающей min(P1, P4), порог заострён до N\* ≤ 50 |
-| H5 VLM без обучения | **изменить** | Только лицо даёт эффект. Все картинки хуже среднего по пункту. Форма нарисована неверно. Допуск по читаемости со знаком; Holm |
-| H6 VLM после обучения | **в разведочные** | Ветка дообучения VLM на Adaption, по всей видимости, невыполнима; пред-теста нет |
-| H7 типы на картинках | **оставить** | Выбор лишнего: все 6 нижних границ > 1/3 |
-| H8 kNN по картинкам | **переформулировать** | Даже идеальный kNN на шести числах хуже kNN по ответам на 0,024–0,031. Проверяем верность вложения картинки, а не победу над P5 |
-| H9 новые пункты без когорты | **добавить (вторичная)** | Лучшего соперника без когорты обходит только glm. Прогноз смешанный — честный риск |
+| H1 accuracy | **keep and sharpen** | Δ ≥ +0.24 for all X; old threshold −0.02 passes trivially → added H1+ (lower bound Δ > +0.10) and technical gate |
+| H2 pairing | **modify** | For R5 C ≈ 0, therefore C(P4) > C(X) trivially. H2b becomes primary: sign of C(X) (T1 > 0; R5 equivalent to 0) |
+| H3 subset | **modify (conditional)** | S1 is uninformative by noise. Tested only for X with C(X) > 0 |
+| H4 cost in people | **modify** | For approaches with cohort N\* — artifact. Confirming only for R5, by envelope min(P1, P4), threshold sharpened to N\* ≤ 50 |
+| H5 VLM without training | **modify** | Only face gives effect. All images worse than item average. Shape drawn incorrectly. Tolerance by readability with sign; Holm |
+| H6 VLM after training | **to exploration** | Branch for fine-tuning VLM on Adaption, apparently, infeasible; no pre-test |
+| H7 types on images | **keep** | Choice redundant: all 6 lower bounds > 1/3 |
+| H8 kNN on images | **reformulate** | Even ideal kNN on six numbers worse than kNN on answers by 0.024–0.031. Testing correctness of image embedding, not victory over P5 |
+| H9 new items without cohort | **add (secondary)** | Only glm outperforms best competitor without cohort. Forecast mixed — honest risk |
 
-Ниже по каждой гипотезе приведены тесты, числа и решение.
+Below for each hypothesis are tests, numbers, and decision.
 
 ---
 
-## H1. Точность
+## H1. Accuracy
 
-**Что проверили.**
-- T1 на 1 600 тестовых людях IPIP‑4.
-- R5 с четырьмя моделями на 60 обучающих людях (ridge переобучен без них).
+**What was tested.**
+- T1 on 1,600 test people IPIP‑4.
+- R5 with four models on 60 training people (ridge overfitted without them).
 
-| X | MSE | Δ к P4 | 95 % ИИ | Δ к «без истории» | 95 % ИИ |
+| X | MSE | Δ vs P4 | 95 % CI | Δ vs "no history" | 95 % CI |
 |---|---|---|---|---|---|
-| T1 персональная LoRA | 1,883 | +0,567 | [0,532; 0,603] | — | — |
-| R5 gemma‑4‑31b | 1,642 | +0,350 | [0,245; 0,458] | −0,009 | [−0,113; 0,095] |
-| R5 qwen3.5‑397b | 1,689 | +0,397 | [0,239; 0,560] | +0,125 | [−0,027; 0,285] |
-| R5 glm‑5.2 | 1,530 | +0,238 | [0,152; 0,331] | −0,068 | [−0,133; 0,000] |
-| R5 deepseek‑v4‑flash | 1,647 | +0,355 | [0,252; 0,456] | +0,071 | [0,024; 0,118] |
+| T1 personal LoRA | 1.883 | +0.567 | [0.532; 0.603] | — | — |
+| R5 gemma‑4‑31b | 1.642 | +0.350 | [0.245; 0.458] | −0.009 | [−0.113; 0.095] |
+| R5 qwen3.5‑397b | 1.689 | +0.397 | [0.239; 0.560] | +0.125 | [−0.027; 0.285] |
+| R5 glm‑5.2 | 1.530 | +0.238 | [0.152; 0.331] | −0.068 | [−0.133; 0.000] |
+| R5 deepseek‑v4‑flash | 1.647 | +0.355 | [0.252; 0.456] | +0.071 | [0.024; 0.118] |
 
-Для сравнения: P4 даёт 1,316 на тесте и 1,292 на выборке R5; среднее по пункту — 1,402 и 1,378.
+For comparison: P4 gives 1.316 on test and 1.292 on R5 sample; item average — 1.402 and 1.378.
 
-**Что ещё выяснилось.**
-- **Рассуждение ломает вывод.** С включённым рассуждением glm и deepseek тратили весь лимит в 1 500 токенов. Невалидными оказались 648 из 660 ответов glm и 365 из 365 ответов deepseek. С `reasoning none` невалидных 0 из 660 у каждой модели.
-- **Использование истории слабое.** Корреляция отклонений прогноза X с отклонениями ridge: T1 0,44; R5 0,06–0,31.
-- **Разброс прогнозов между людьми.** Стандартное отклонение — 0,14–0,29.
-- **deepseek становится хуже от истории.**
+**What else was found.**
+- **Reasoning breaks the conclusion.** With reasoning enabled, glm and deepseek exhausted the entire limit of 1,500 tokens. 648 out of 660 glm responses and 365 out of 365 deepseek responses were invalid. With `reasoning none`, there were 0 invalid responses out of 660 for each model.
+- **Weak use of history.** Correlation of forecast deviations of X with ridge deviations: T1 0.44; R5 0.06–0.31.
+- **Spread of forecasts between people.** Standard deviation — 0.14–0.29.
+- **deepseek gets worse with history.**
 
-**Решение: оставить и заострить.**
-1. Исходная H1 (нижняя граница Δ > −0,02) остаётся минимальной, но по пред-тесту проходит с запасом 0,25+. Она почти ничего не проверяет.
-2. **Добавить H1+:** для каждого X нижняя граница Δ > +0,10, то есть X хуже P4 минимум на 0,10.
-   - Это рискованный прогноз: у glm нижняя граница на 60 людях равна 0,152.
-   - Опровержение: у какого-либо X нижняя граница Δ ≤ +0,10.
-3. **Технический допуск вместо допуска по пользе.** X входит в подтверждающий анализ, если выполнены три условия:
-   - ≥ 95 % валидных ответов при фиксированном декодировании (рассуждение выключено, лимит 1 500 токенов);
-   - стандартное отклонение прогнозов между людьми > 0,05;
-   - всё это проверено на обучающих людях до IPIP‑5.
+**Decision: keep and sharpen.**
+1. The original H1 (lower bound Δ > −0.02) remains minimal, but passes the pre-test with a margin of 0.25+. It tests almost nothing.
+2. **Add H1+:** for each X, the lower bound Δ > +0.10, meaning X is worse than P4 by at least 0.10.
+   - This is a risky prediction: for glm, the lower bound on 60 people is 0.152.
+   - Refutation: for any X, the lower bound Δ ≤ +0.10.
+3. **Technical gate instead of utility tolerance.** X enters the confirming analysis if three conditions are met:
+   - ≥ 95 % valid responses with fixed decoding (reasoning disabled, limit 1,500 tokens);
+   - standard deviation of forecasts between people > 0.05;
+   - all this is tested on training people before IPIP‑5.
 
-   Допуск «X лучше, чем без истории» отброшен: он исключил бы T1 и половину R5 и подменил бы вопрос.
-4. **Вторично, описательно:** Δ(real − none) по каждой модели — помогает ли история вообще.
+   The tolerance "X is better than without history" is discarded: it would exclude T1 and half of R5 and substitute the question.
+4. **Secondarily, descriptively:** Δ(real − none) for each model — whether history helps at all.
 
-**T2 (R3).** Не прошла пред-тест из-за известного дефекта формата (`digit_mass ≈ 0`). Допуск для неё проверяется после исправления формата (задача 4).
+**T2 (R3).** Did not pass the pre-test due to a known format defect (`digit_mass ≈ 0`). Its tolerance is checked after fixing the format (task 4).
 
-## H2. Привязка к собственной истории
+## H2. Pairing to own history
 
-| X | C(X) | 95 % ИИ | C(P4) − C(X) | 95 % ИИ |
+| X | C(X) | 95 % CI | C(P4) − C(X) | 95 % CI |
 |---|---|---|---|---|
-| P4 | 0,090 | — | — | — |
-| T1 | 0,037 | [0,019; 0,056] при 800 парах; [0,010; 0,065] при 400 | 0,053 | [0,031; 0,075] при 800 парах; [0,016; 0,080] при 400 |
-| R5, 4 модели | −0,028 … −0,009 | все включают 0 | — | — |
+| P4 | 0.090 | — | — | — |
+| T1 | 0.037 | [0.019; 0.056] at 800 pairs; [0.010; 0.065] at 400 | 0.053 | [0.031; 0.075] at 800 pairs; [0.016; 0.080] at 400 |
+| R5, 4 models | −0.028 … −0.009 | all include 0 | — | — |
 
-Для R5 это не C, а его заменитель: MSE на переставленной минус MSE на настоящей истории, 60 человек. Интервалы:
-- gemma: [−0,045; 0,026];
-- qwen: [−0,093; 0,035];
-- glm: [−0,053; 0,026];
-- deepseek: [−0,045; 0,002].
+For R5 this is not C, but its substitute: MSE on permuted minus MSE on real history, 60 people. Intervals:
+- gemma: [−0.045; 0.026];
+- qwen: [−0.093; 0.035];
+- glm: [−0.053; 0.026];
+- deepseek: [−0.045; 0.002].
 
-**Вывод.** R5 по пред-тесту вообще не использует, кому принадлежит история. Поэтому C(P4) − C(X) > 0 для R5 подтвердится тривиально.
+**Conclusion.** R5, according to the pre-test, does not use at all whose history it is. Therefore, C(P4) − C(X) > 0 for R5 will be confirmed trivially.
 
-**Решение: изменить.**
-- **H2a** (как была): C(P4) − C(X), нижняя граница > 0 для каждого X. Оставить, но сообщать как ожидаемую.
-- **H2b** (главная, новая) — знак C(X):
-  - T1 и T2: прогноз C(X) > 0 (нижняя граница > 0).
-  - Каждая R5: прогноз «C(X) эквивалентно 0», 90 % ИИ внутри [−0,02; 0,02] (TOST).
-  - Опровержение для R5: нижняя граница C(X) > 0, то есть модель использует историю как свою.
-  - Ширина ИИ при 400 парах ≈ ±0,03 (у T1) — эквивалентность достижима только при 800 парах. Если первичны 400 пар (правило остановки), H2b для R5 объявляется недостаточно точной, а не подтверждённой.
+**Decision: change.**
+- **H2a** (as was): C(P4) − C(X), lower bound > 0 for each X. Keep, but report as expected.
+- **H2b** (main, new) — sign of C(X):
+  - T1 and T2: prediction C(X) > 0 (lower bound > 0).
+  - Each R5: prediction "C(X) equivalent to 0", 90 % CI within [−0.02; 0.02] (TOST).
+  - Refutation for R5: lower bound of C(X) > 0, i.e., the model uses history as its own.
+  - CI width at 400 pairs ≈ ±0.03 (at T1) — equivalence is achievable only at 800 pairs. If 400 pairs are primary (stopping rule), H2b for R5 is declared to have insufficient precision, not confirmed.
 
-## H3. Подмножество (S1)
+## H3. Subset (S1)
 
-**Пред-тест (T1).**
-- S1 = 0,002 [−0,010; 0,015] при n = 1 600, вердикт «subset within precision».
-- При n = 800: −0,006 [−0,026; 0,012] — вердикт тот же, но верхняя граница ближе к порогу 0,02.
+**Pre-test (T1).**
+- S1 = 0.002 [−0.010; 0.015] at n = 1,600, verdict "subset within precision".
+- At n = 800: −0.006 [−0.026; 0.012] — verdict the same, but upper bound closer to threshold 0.02.
 
-**Проблема.** S1 = corr(d_X, остаток P4), где d_X = настоящая − переставленная. Если C(X) ≈ 0 (R5), d_X — шум, и S1 ≈ 0 «подтвердит подмножество» без всякого содержания.
+**Problem.** S1 = corr(d_X, residual P4), where d_X = actual − permuted. If C(X) ≈ 0 (R5), d_X is noise, and S1 ≈ 0 will "confirm subset" without any substance.
 
-**Решение: изменить (условная).** H3 проверяется только для X, у которых в H2b нижняя граница C(X) > 0. Для остальных вердикт — «не применимо: нет сигнала привязки». Порог и правила R4 не меняются.
+**Decision: change (conditional).** H3 is tested only for X where in H2b the lower bound of C(X) > 0. For others, verdict — "not applicable: no pairing signal". Threshold and rules R4 do not change.
 
-## H4. Цена в людях (N\*)
+## H4. Cost in people (N\*)
 
-Кривая медианной MSE P4 по N: 10 → 1,569; 20 → 1,572; 50 → 1,495; 100 → 1,445; 200 → 1,406. Среднее по пункту (P1) при N = 10 → 1,486.
+Median MSE P4 curve by N: 10 → 1.569; 20 → 1.572; 50 → 1.495; 100 → 1.445; 200 → 1.406. Mean by item (P1) at N = 10 → 1.486.
 
-| X | MSE | N\* по P4 | N\* по огибающей min(P1, P4) | p10–p90 |
+| X | MSE | N\* by P4 | N\* by envelope min(P1, P4) | p10–p90 |
 |---|---|---|---|---|
-| T1 персональная | 1,883 | 10 | 10 | 10 |
-| T1 общая LoRA | 1,496 | 50 | 10 | 50–100 |
-| T4 семантическая | 1,389 | 500 | 500 | 200–500 |
-| R5 (4 модели) | 1,53–1,69 | 10–50 | 10 | — |
+| T1 personal | 1.883 | 10 | 10 | 10 |
+| T1 general LoRA | 1.496 | 50 | 10 | 50–100 |
+| T4 semantic | 1.389 | 500 | 500 | 200–500 |
+| R5 (4 models) | 1.53–1.69 | 10–50 | 10 | — |
 
-**Проблемы.**
-- **N\* только по P4 противоречит P1.** P4 при N = 200 (1,406) ещё хуже среднего по пункту, посчитанного на всей когорте (1,402). Значит, любой подход, откалиброванный на всей когорте (T1 общая, T4), получает N\* в сотни людей лишь за то, что знает средние.
-- **N\* для подходов с когортой** меряет не текст, а когорту.
+**Problems.**
+- **N\* by P4 only contradicts P1.** P4 at N = 200 (1.406) is still worse than the mean by item, calculated on the entire cohort (1.402). Hence, any approach calibrated on the entire cohort (T1 general, T4) obtains N\* in hundreds of people merely because it knows the means.
+- **N\* for approaches with cohort** measures not text, but cohort.
 
-**Решение: изменить.**
-- Подтверждающая H4 только для подходов без когорты (R5): N\* по огибающей min(P1, P4) с p10–p90 по 200 подвыборкам.
-- Прогноз заострён до **N\* ≤ 50** для каждой R5; по пред-тесту у всех 10. Опровержение: N\* > 200.
-- Для T1/T2/T4 N\* сообщается описательно, с пометкой «включает калибровку на когорте».
+**Decision: change.**
+- Confirming H4 only for approaches without cohort (R5): N\* by envelope min(P1, P4) with p10–p90 over 200 subsamples.
+- Prediction sharpened to **N\* ≤ 50** for each R5; by pre-test all have 10. Refutation: N\* > 200.
+- For T1/T2/T4 N\* is reported descriptively, with note "includes calibration on cohort".
 
-## H5. VLM без обучения: согласованное против перевёрнутого отображения
+## H5. VLM without training: consistent versus inverted mapping
 
-**Пилот:** 120 человек × 2 истории = 240 картинок на отображение.
+**Pilot:** 120 people × 2 stories = 240 images per mapping.
 
-| Отображение | VLM | Считывание (r, согл. / перев.) | Δ_V согл. − перев. | 95 % ИИ | Согл. − среднее по пункту |
+| Display | VLM | Reading (r, congruent / inverted) | Δ_V congruent − inverted | 95 % CI | Congruent − item mean |
 |---|---|---|---|---|---|
-| Лицо | gemma | A 0,86 / −0,62 | −0,772 | [−0,949; −0,602] | +0,769 |
-| Лицо | qwen | A 0,83 / −0,65 | −0,043 | [−0,124; 0,036] | +0,218 |
-| Цвет | gemma | E 0,68 / −0,65; O 0,48 / 0,24 | +0,028 | [−0,040; 0,099] | +0,192 |
-| Цвет | qwen | E 0,86 / −0,74; O 0,56 / 0,42 | +0,005 | [−0,038; 0,048] | +0,288 |
-| Форма | gemma | A −0,75 / 0,65 | −0,007 | [−0,043; 0,029] | +0,136 |
-| Форма | qwen | A −0,82 / 0,51 | +0,003 | [−0,017; 0,022] | +0,260 |
+| Face | gemma | A 0.86 / −0.62 | −0.772 | [−0.949; −0.602] | +0.769 |
+| Face | qwen | A 0.83 / −0.65 | −0.043 | [−0.124; 0.036] | +0.218 |
+| Color | gemma | E 0.68 / −0.65; O 0.48 / 0.24 | +0.028 | [−0.040; 0.099] | +0.192 |
+| Color | qwen | E 0.86 / −0.74; O 0.56 / 0.42 | +0.005 | [−0.038; 0.048] | +0.288 |
+| Shape | gemma | A −0.75 / 0.65 | −0.007 | [−0.043; 0.029] | +0.136 |
+| Shape | qwen | A −0.82 / 0.51 | +0.003 | [−0.017; 0.022] | +0.260 |
 
-Информационная граница (ridge на шести числах картинки) лучше среднего по пункту на 0,019 [0,009; 0,029] (E+A) и 0,058 [0,041; 0,075] (ES+O).
+Informational boundary (ridge on six numbers of the image) is better than the item mean by 0.019 [0.009; 0.029] (E+A) and 0.058 [0.041; 0.075] (ES+O).
 
-**Что это значит.**
-1. **Картинки читаются.** Каждый метод даёт хотя бы один домен с |r| ≥ 0,5 в обоих отображениях.
-2. **Все картинки ухудшают прогноз** относительно среднего по пункту (+0,14 … +0,77). Ни одна VLM не извлекает даже ту малую информацию, что есть (≤ 0,06).
-3. **Большой Δ_V у лица в gemma — смещение считывания, а не информация.** Перевёрнутое лицо (хмурое у приятного человека) сдвигает прогноз C сильнее, чем согласованное. Это «ореол» на C.
-4. **Форма нарисована неверно.** «Приятный» образ получился треугольником с рваным краем, «неприятный» — гладкой звездой-цветком (проверено глазами). Поэтому знак считывания A обратный. Это дефект рендерера (`ladder_render.l4_shape`: база `cos 3θ`, рваный край от ES), а не довод против боуба‑кики.
+**What this means.**
+1. **Images are readable.** Each method yields at least one domain with |r| ≥ 0.5 in both displays.
+2. **All images worsen prediction** relative to the item mean (+0.14 … +0.77). No VLM extracts even the small amount of information that exists (≤ 0.06).
+3. **Large Δ_V for face in gemma is a reading bias, not information.** An inverted face (frowning on a pleasant person) shifts the C prediction more strongly than a congruent one. This is a "halo" on C.
+4. **Shape is rendered incorrectly.** The "pleasant" image turned out to be a triangle with a jagged edge, the "unpleasant" one—a smooth star-flower (verified visually). Therefore, the sign of reading A is reversed. This is a renderer defect (`ladder_render.l4_shape`: base `cos 3θ`, jagged edge from ES), not an argument against bouba-kiki.
 
-**Решение: изменить.**
-- **Допуск читаемости со знаком.** Метод допускается к H5, если в согласованном отображении хотя бы один домен считывается с r ≥ 0,5 *ожидаемого знака*, а в перевёрнутом — с r ≤ −0,5. Проверка на обучающих людях до IPIP‑5.
-  - Лицо и цвет проходят.
-  - Форма в текущем виде не проходит. Её исправление (круг при высоком A, рваность отдельно) — новая версия метода с повторным аудитом.
-- **Тест H5** — по каждой паре метод × VLM, Holm по всем допущенным парам.
-  - Прогноз: верхняя граница Δ_V < 0 хотя бы у одной пары. Ожидается лицо в gemma.
-  - Опровержение: нижняя граница > 0 у какой-либо пары.
-- **H5b** (обязательная оговорка интерпретации, описательно): MSE(согласованное) − MSE(среднее по пункту) по каждой паре.
-  - Если она > 0 (как в пилоте), выигрыш согласованного отображения формулируется как «меньшее смещение считывания», а не «картинка несёт информацию».
-- **Связь с текстом.** Добавить сравнение той же VLM на текстовой истории (R5-формат) — сколько теряется при переходе к картинке.
+**Decision: modify.**
+- **Readability tolerance with sign.** A method is admitted to H5 if, in the congruent display, at least one domain is read with r ≥ 0.5 of the *expected sign*, and in the inverted display—with r ≤ −0.5. Verification on training people before IPIP-5.
+  - Face and color pass.
+  - Shape in its current form does not pass. Its correction (circle for high A, jaggedness separately) is a new method version requiring re-audit.
+- **Test H5**—for each method × VLM pair, Holm correction across all admitted pairs.
+  - Prediction: upper bound of Δ_V < 0 for at least one pair. Expected for face in gemma.
+  - Refutation: lower bound > 0 for any pair.
+- **H5b** (mandatory interpretive caveat, descriptive): MSE(congruent) − MSE(item mean) for each pair.
+  - If it is > 0 (as in the pilot), the advantage of the congruent display is formulated as "smaller reading bias," not "the image carries information."
+- **Link to text.** Add a comparison of the same VLM on a textual story (R5 format)—how much is lost when switching to an image.
 
-## H6. VLM после обучения
+## H6. VLM after training
 
-Пред-тест невозможен. Дообучение VLM на Adaption, по всей видимости, недоступно (задача 11).
+Pre-test impossible. Further training of VLM on Adaption appears unavailable (task 11).
 
-**Решение: в разведочные.** Формулировка сохраняется, но в рукописи она помечена «разведочная» и не участвует в выводах.
+**Decision: move to exploration.** The formulation is preserved, but in the manuscript it is marked "exploratory" and does not participate in conclusions.
 
-## H7. Типы на картинках (выбор лишнего из трёх)
+## H7. Types in images (selecting the odd one out of three)
 
-Типы: 4 класса смеси гауссиан на шести числах (по BIC), 60 троек на метод. Шанс — 1/3.
+Types: 4 classes of Gaussian mixture on six numbers (by BIC), 60 triples per method. Chance — 1/3.
 
-| Метод | gemma | qwen |
+| Method | gemma | qwen |
 |---|---|---|
-| Лицо | 0,53 [0,40; 0,67] | 0,57 [0,43; 0,68] |
-| Цвет | 0,62 [0,48; 0,73] | 0,65 [0,52; 0,77] |
-| Форма | 0,48 [0,35; 0,60] | 0,55 [0,43; 0,67] |
+| Face | 0.53 [0.40; 0.67] | 0.57 [0.43; 0.68] |
+| Color | 0.62 [0.48; 0.73] | 0.65 [0.52; 0.77] |
+| Shape | 0.48 [0.35; 0.60] | 0.55 [0.43; 0.67] |
 
-Все 6 нижних границ > 1/3. Самая низкая (форма, gemma) — 0,35.
+All 6 lower bounds > 1/3. The lowest (shape, gemma) — 0.35.
 
-**Решение: оставить.**
-- Подтверждающая версия: 200 троек на метод, типы — из повтора B10 (Gerlach 2018) на обучающей когорте.
-- Критерий: нижняя граница точности > 1/3 для каждой пары метод × VLM, Holm.
-- ARI кластеров картинок с типами > 0 — вторичный показатель (в пилоте не проверялся).
+**Decision: keep.**
+- Confirmatory version: 200 triples per method, types — from repetition of B10 (Gerlach 2018) on the training cohort.
+- Criterion: lower bound of accuracy > 1/3 for each method × VLM pair, Holm.
+- ARI of image clusters with types > 0 — secondary metric (not tested in the pilot).
 
-## H8. kNN по картинкам (U6) против kNN по ответам (P5)
+## H8. kNN on images (U6) vs kNN on responses (P5)
 
-**Что проверили.** Потолок для U6: kNN на тех же шести числах, из которых рисуется картинка. Евклидово расстояние, стандартизация, k выбран 5-кратной CV на обучающей когорте из {10, 20, 50, 100, 200}.
+**What was tested.** Ceiling for U6: kNN on the same six numbers from which the image is drawn. Euclidean distance, standardization, k selected via 5-fold CV on the training cohort from {10, 20, 50, 100, 200}.
 
-| История | P4 | kNN по ответам (k = 100) − P4 | kNN по шести числам (k = 200) − P4 | шесть − ответы |
+| History | P4 | kNN on responses (k = 100) − P4 | kNN on six numbers (k = 200) − P4 | six − responses |
 |---|---|---|---|---|
-| E+A | 1,346 | +0,011 [−0,003; 0,026] | +0,035 [0,016; 0,055] | +0,024 |
-| ES+O | 1,285 | +0,033 [0,019; 0,048] | +0,064 [0,046; 0,083] | +0,031 |
+| E+A | 1.346 | +0.011 [−0.003; 0.026] | +0.035 [0.016; 0.055] | +0.024 |
+| ES+O | 1.285 | +0.033 [0.019; 0.048] | +0.064 [0.046; 0.083] | +0.031 |
 
-**Проблема.** По построению картинка несёт не больше шести чисел. Значит, U6 уступает P5 почти наверняка, и «U6 против P5» — предрешённая проверка.
+**Problem.** By construction, the image carries no more than the six numbers. Therefore, U6 almost certainly underperforms P5, and "U6 vs P5" is a predetermined test.
 
-**Решение: переформулировать.**
-- **H8 (новая):** вложение картинки сохраняет информацию шести чисел. Δ = MSE(U6) − MSE(kNN на шести числах), тот же выбор k. Подтверждение: верхняя граница Δ < 0,02 (не хуже потолка на практически значимую величину).
-- P5 против P4 и U6 против P5 сообщаются описательно.
+**Decision: reformulate.**
+- **H8 (new):** image embedding preserves the information of the six numbers. Δ = MSE(U6) − MSE(kNN on six numbers), same k selection. Confirmation: upper bound of Δ < 0.02 (no worse than the ceiling by a practically significant amount).
+- P5 vs P4 and U6 vs P5 are reported descriptively.
 
-## H9 (новая). Новые пункты без когорты
+## H9 (new). New items without a cohort
 
-**Вопрос.** Когда у когорты нет ответов на целевые пункты, лучше ли LLM, чем простейшие правила без когорты?
+**Question.** When the cohort has no responses to target items, is LLM better than simplest rules without a cohort?
 
-**Соперники** (на тех же 60 людях):
-- середина шкалы — 1,670;
-- текстовое правило с наклоном 0,5 — 1,622.
+**Competitors** (on the same 60 people):
+- scale midpoint — 1.670;
+- text rule with slope 0.5 — 1.622.
 
-Наклон зафиксирован заранее; по сетке 0,25 и 0,5 лучшие на тесте, выбор на тесте не делался.
+Slope fixed in advance; on grid 0.25 and 0.5 the best on test, no selection made on test.
 
-| R5 | MSE | минус лучший соперник | 95 % ИИ |
+| R5 | MSE | minus best competitor | 95 % CI |
 |---|---|---|---|
-| gemma | 1,642 | +0,021 | [−0,047; 0,086] |
-| qwen | 1,689 | +0,067 | [−0,074; 0,212] |
-| glm | 1,530 | −0,091 | [−0,183; −0,003] |
-| deepseek | 1,647 | +0,025 | [−0,049; 0,095] |
+| gemma | 1.642 | +0.021 | [−0.047; 0.086] |
+| qwen | 1.689 | +0.067 | [−0.074; 0.212] |
+| glm | 1.530 | −0.091 | [−0.183; −0.003] |
+| deepseek | 1.647 | +0.025 | [−0.049; 0.095] |
 
-**Решение: добавить как вторичную.**
-- **Формулировка.** Для каждой R5 считаем Δ9 = MSE(R5) − MSE(лучший из двух соперников без когорты). Лучший выбирается на обучающих людях, не на тесте.
-- **Подтверждение:** верхняя граница Δ9 < 0.
-- **Опровержение:** нижняя граница Δ9 > 0.
-- **Честный прогноз:** подтверждение только у glm; у остальных — неразличимо. Это реальный риск, а не формальность.
+**Decision: add as secondary.**
+- **Formulation.** For each R5, calculate Δ9 = MSE(R5) − MSE(best of two competitors without cohort). The best is selected on training people, not on the test.
+- **Confirmation:** upper bound of Δ9 < 0.
+- **Refutation:** lower bound of Δ9 > 0.
+- **Honest forecast:** confirmation only for glm; for the others — not distinguished. This is a real risk, not a formality.
 
 ---
 
-## Что меняется в плане
+## What changes in the plan
 
-Все изменения внесены в `input/ideas/text-vs-cohort-plan.md`, раздел «Гипотезы», как версия v2 до заморозки. Старая версия остаётся в истории git (коммит до этого отчёта). Запись добавлена в журнал отклонений.
+All changes have been made to `input/ideas/text-vs-cohort-plan.md`, section "Hypotheses", as version v2 before freezing. The old version remains in the git history (commit prior to this report). An entry has been added to the deviation log.
 
-Дополнительные задачи до IPIP‑5:
-- исправить рендерер формы и повторить для него аудит и допуск читаемости;
-- зафиксировать `reasoning none` и лимит токенов для всех R5;
-- проверить технический допуск для T2 после исправления формата R3.
+Additional tasks before IPIP‑5:
+- fix the form renderer and repeat the audit and readability clearance for it;
+- fix `reasoning none` and the token limit for all R5;
+- check the technical gate for T2 after correcting the R3 format.
 
-## Ограничения пред-тестов
+## Pre-test limitations
 
-- **Малые выборки.** R5 — 60 человек, VLM — 120. Интервалы на IPIP‑5 будут уже примерно в √(1600/60) ≈ 5 раз для R5.
-- **Заменитель C.** C в R5 оценён через разность MSE, а не через парный контраст. Определение C на IPIP‑5 — как в плане.
-- **Отбор порогов.** Пред-тесты сделаны на открытых данных, и пороги (+0,10, N\* ≤ 50, допуск со знаком) выбраны после них. Поэтому независимым подтверждением будет только IPIP‑5.
-- **Не протестированы:** T2 и типы из B10.
+- **Small samples.** R5 — 60 people, VLM — 120. Intervals on IPIP‑5 will be narrower by approximately √(1600/60) ≈ 5 times for R5.
+- **C surrogate.** C in R5 is estimated via the difference in MSE, not via a paired contrast. Definition of C on IPIP‑5 — as in the plan.
+- **Threshold selection.** Pre-tests were performed on open data, and thresholds (+0.10, N* ≤ 50, clearance with sign) were chosen after them. Therefore, only IPIP‑5 will serve as independent confirmation.
+- **Not tested:** T2 and types from B10.

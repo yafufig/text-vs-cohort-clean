@@ -1,112 +1,113 @@
-# R5. Крупные модели с историей человека в промпте: точнее ли они ridge и нужна ли им привязка ответов к пунктам?
+<!-- English translation (machine-assisted, numbers and code checked against the source) of the Russian original in originals-ru/. The original is the registered text. -->
+# R5. Large models with human history in the prompt: are they more accurate than ridge and do they need pairing of responses to items?
 
-Версия 1.0, зафиксирована 4 декабря 2026 года. На момент фиксации к хостовым моделям отправлен только один технический запрос без данных анкет. Тестовые ответы IPIP‑4 моделям не отправлялись. Результаты R3 и R4 на IPIP‑4 не получены.
+Version 1.0, fixed on December 4, 2026. At the time of fixing, only one technical request without questionnaire data was sent to the host models. Test responses for IPIP‑4 were not sent to the models. Results for R3 and R4 on IPIP‑4 have not been obtained.
 
-## Зачем
+## Why
 
-Персональная LoRA на 0,6–1,5B проигрывает ridge. Промпт с историей проверен только у Qwen3‑0.6B на 100NP. Общая модель 4B, дообученная читать историю (R3), ещё обучается. Главное возражение к статье: все проверенные модели малы. R5 проверяет тот же вопрос на моделях от 31B до 397B из четырёх семейств, без обучения. Метрики, люди и соперники те же.
+A personal LoRA on 0.6–1.5B loses to ridge. A prompt with history was tested only on Qwen3‑0.6B on 100NP. A general 4B model fine-tuned to read history (R3) is still training. The main objection to the article: all tested models are small. R5 tests the same question on models from 31B to 397B from four families, without training. Metrics, people, and competitors are the same.
 
-**Заявка.** Крупная языковая модель, которой в промпте дают 20 ответов человека на IPIP‑50, предсказывает его ответы на 10 пунктов добросовестности:
+**Claim.** A large language model given 20 human responses to IPIP‑50 in the prompt predicts their responses to 10 conscientiousness items:
 
-- не точнее ridge, обученного на 2 000 других людей по тем же 20 пунктам;
-- выигрыш в различении людей у неё зависит от подлинной привязки ответов к пунктам.
+- no more accurately than ridge trained on 2,000 other people on the same 20 items;
+- its gain in distinguishing people depends on the genuine pairing of responses to items.
 
-**Решение читателя:** нужна ли для персонализации анкетных прогнозов LLM на сотни миллиардов параметров, если доступна обучающая когорта.
+**Reader's decision:** is an LLM with hundreds of billions of parameters needed for personalized questionnaire predictions if a training cohort is available.
 
-## Данные
+## Data
 
-IPIP‑4 из [протокола R3](adapter-identity-r3-protocol.md): записи 10800–14399, 2 000 обучающих и 1 600 тестовых человек. Истории E+A и ES+O (по 20 пунктов), цель — 10 пунктов C.
+IPIP‑4 from the [R3 protocol](adapter-identity-r3-protocol.md): records 10800–14399, 2,000 training and 1,600 test people. Histories E+A and ES+O (20 items each), target — 10 items C.
 
-Первичный анализ — на всех 1 600 тестовых людях, это 800 пар. Отдельно сообщаем первые 800 людей, на которых оценивается R3. Обучающие люди служат только для ridge, среднего по пункту и пробного прогона формата.
+Primary analysis — on all 1,600 test people, this is 800 pairs. Separately, we report the first 800 people on which R3 is evaluated. Training people serve only for ridge, item mean, and a trial format run.
 
-Данные — открытый анонимный архив Open Psychometrics. Ответы тестовых людей уходят на хостовые модели Adaption с `store=false`, по поручению пользователя на расходы Adaption. Ответы не сохраняются в репозитории.
+Data — an open anonymous archive from Open Psychometrics. Responses of test people are sent to Adaption host models with `store=false`, at the user's instruction and expense to Adaption. Responses are not saved in the repository.
 
-## Модели
+## Models
 
-Хостовые модели Adaption, по одной на семейство:
+Adaption host models, one per family:
 
-| ID | Модель |
+| ID | Model |
 |---|---|
 | `qwen3.5-397b` | Qwen3.5‑397B‑A17B |
 | `deepseek-v4-flash` | DeepSeek‑V4‑Flash |
 | `glm-5.2` | GLM‑5.2 |
 | `gemma-4-31b-it` | Gemma‑4‑31B‑it |
 
-Вызов: Chat Completions с параметрами `temperature=0`, `seed=0`, `response_format={"type": "json_object"}`, `store=false`. Минимальный уровень рассуждения подбирается на пробном прогоне (см. ниже).
+Call: Chat Completions with parameters `temperature=0`, `seed=0`, `response_format={"type": "json_object"}`, `store=false`. The minimum reasoning level is selected on a trial run (see below).
 
-## Промпт и прогноз
+## Prompt and prediction
 
-Один вызов на человека, историю и условие. Промпт состоит из трёх частей:
+One call per person, history, and condition. The prompt consists of three parts:
 
-- инструкция;
-- 20 утверждений истории с оценками человека в порядке кодбука;
-- 10 целевых утверждений, пронумерованных 1–10.
+- instruction;
+- 20 history statements with the person's ratings in codebook order;
+- 10 target statements, numbered 1–10.
 
-Модель возвращает JSON `{"predictions": [{"item": k, "probabilities": [p1, p2, p3, p4, p5]}, ...]}`. Это вероятности того, что человек выбрал 1…5. Прогноз — ожидание по нормированному распределению.
+The model returns JSON `{"predictions": [{"item": k, "probabilities": [p1, p2, p3, p4, p5]}, ...]}`. These are the probabilities that a person chose 1…5. The forecast is the expectation over the normalized distribution.
 
-Ответ считается невалидным, если JSON не разбирается, нет всех 10 пунктов или есть отрицательные значения. Тогда делается до двух повторов с `seed=1`, `2`. Если и они невалидны, прогноз по пункту заменяется средним по пункту у обучающих людей, а случай учитывается. Модель с долей невалидных ответов выше 2% сообщается, но выводов по ней не делаем.
+A response is considered invalid if the JSON does not parse, not all 10 items are present, or there are negative values. Then up to two retries are made with `seed=1`, `2`. If those are also invalid, the forecast for the item is replaced by the item mean among training people, and the case is recorded. A model with a proportion of invalid responses above 2% is reported, but no conclusions are drawn about it.
 
-Точный шаблон промпта лежит в `adapter_identity_r5.py`.
+The exact prompt template is in `adapter_identity_r5.py`.
 
-## Условия
+## Conditions
 
-- **LLM‑real** — настоящая история.
-- **LLM‑perm** — история, переставленная внутри шкалы и направления (`shuffle_within_key`, зерно 1974, как в R3). Четыре перестановки на историю, прогнозы усредняются.
-- **LLM‑none** — тот же промпт без истории: модель знает только тексты пунктов. Один вызов на человека.
-- **Ridge**: `alpha=30`, стандартизация, обучен на 2 000 обучающих людях.
-- **Pooled** — среднее по пункту у обучающих людей.
+- **LLM‑real** — real history.
+- **LLM‑perm** — history permuted within scale and direction (`shuffle_within_key`, seed 1974, as in R3). Four permutations per history, forecasts are averaged.
+- **LLM‑none** — same prompt without history: the model knows only the item texts. One call per person.
+- **Ridge**: `alpha=30`, standardization, trained on 2,000 training people.
+- **Pooled** — item mean among training people.
 
-## Статистики и решения (для каждой модели отдельно)
+## Statistics and decisions (for each model separately)
 
-Бутстрэп — 10 000 выборок, по людям для MSE (зерно 42) или по парам для назначения. Пары строятся по гистограммам историй (`pairs_and_draws`), как в R1–R3.
+Bootstrap — 10,000 samples, by people for MSE (seed 42) or by pairs for assignment. Pairs are built from history histograms (`pairs_and_draws`), as in R1–R3.
 
-- **Q1, первичная.** MSE(LLM‑real) − MSE(ridge), усреднение по двум историям внутри человека. Порог 0,02 и четыре исхода — как в R3:
-  - верхняя граница < −0,02 — LLM точнее ridge;
-  - нижняя граница > 0,02 — LLM хуже;
-  - интервал внутри ±0,02 — эквивалентность;
-  - иначе — недостаточная точность.
-- **Q2.** Центрированный выигрыш назначения LLM‑real минус LLM‑perm. Критерий повторения тот же: обе истории положительны и нижняя граница выше нуля. Рядом — та же величина для ridge (R1a на тех же людях).
-- **Вторичные.**
-  - MSE(LLM‑real) − MSE(LLM‑perm): нужна ли привязка для точности.
-  - MSE(LLM‑real) − MSE(LLM‑none): использует ли модель историю вообще.
+- **Q1, primary.** MSE(LLM‑real) − MSE(ridge), averaging over two histories within a person. Threshold 0.02 and four outcomes — as in R3:
+  - upper bound < −0.02 — LLM is more accurate than ridge;
+  - lower bound > 0.02 — LLM is worse;
+  - interval within ±0.02 — equivalence;
+  - otherwise — insufficient precision.
+- **Q2.** Centered assignment gain of LLM‑real minus LLM‑perm. The replication criterion is the same: both histories are positive and the lower bound is above zero. Alongside — the same quantity for ridge (R1a on the same people).
+- **Secondary.**
+  - MSE(LLM‑real) − MSE(LLM‑perm): whether pairing is needed for accuracy.
+  - MSE(LLM‑real) − MSE(LLM‑none): whether the model uses history at all.
   - MSE(LLM‑real) − MSE(pooled).
-  - Стэкинг `y ~ ridge + LLM‑real` по пункту с перекрёстной подгонкой 5 фолдов на тестовых людях (зерно 1221), разность MSE с ridge. Это разведочный анализ: обучающих людей модели не видели.
-  - Доля невалидных ответов и потраченные токены.
+  - Stacking `y ~ ridge + LLM‑real` by item with 5-fold cross-fitting on test people (seed 1221), MSE difference with ridge. This is an exploration: the models did not see training people.
+  - Proportion of invalid responses and tokens spent.
 
-**Общий вывод по семейству моделей:**
+**Overall conclusion for the model family:**
 
-- если ни одна из четырёх моделей не «точнее ridge» по Q1, в статье пишем: «модели до 397B с историей в промпте не превзошли ridge»;
-- если хотя бы одна «точнее» — сообщаем это как главный контрпример к выводу статьи.
+- if none of the four models is "more accurate than ridge" on Q1, in the article we write: "models up to 397B with history in the prompt did not surpass ridge";
+- if at least one is "more accurate" — we report this as the main counterexample to the article's conclusion.
 
-Число моделей, давших Q2 по критерию, сообщается как есть. Поправки на множественность для Q2 нет. Каждая модель — отдельное наблюдение, интерпретируем только согласие между ними.
+The number of models that yielded Q2 by criterion is reported as is. There are no corrections for multiplicity for Q2. Each model is a separate observation; we interpret only the agreement between them.
 
-## Пробный прогон (до тестовых людей)
+## Trial run (before test people)
 
-На 20 обучающих людях, обе истории, только LLM‑real. Разрешено менять только технические параметры:
+On 20 training people, both stories, only LLM‑real. Only technical parameters are allowed to be changed:
 
 - `max_tokens`;
-- уровень рассуждения (`reasoning_effort`, от минимального доступного);
-- разметку JSON в инструкции — если доля невалидных ответов выше 5%.
+- reasoning level (`reasoning_effort`, from the minimum available);
+- JSON markup in the instruction — if the share of invalid responses exceeds 5%.
 
-Смысл инструкции, условия и правила решения не меняются. Все изменения записываются как поправка с номером версии до первого запроса с тестовыми людьми. MSE на пробных людях не используется ни для какого выбора.
+The meaning of the instruction, conditions, and solution rules do not change. All changes are recorded as an amendment with a version number before the first request with test people. MSE on trial people is not used for any selection.
 
-## Премортем
+## Premortem
 
-| Причина провала | Последствие | Защита |
+| Cause of failure | Consequence | Protection |
 |---|---|---|
-| Модель плохо выдаёт вероятности | Сжатые к середине или вырожденные распределения, лишняя ошибка | Отдельно сообщаем MSE ожидания и MSE моды распределения. Вывод делаем по первичному ожиданию |
-| Рассуждение съедает бюджет токенов, ответ обрезан | Невалидные ответы | Пробный прогон, порог 2%, повторы |
-| Модель видела архив IPIP при обучении | Завышение точности у LLM | Направление смещения в пользу LLM. Отрицательный результат остаётся консервативным |
-| Недетерминированность хостового инференса | Небольшой шум | `temperature=0`, `seed`. Записываем повторный вызов для 50 запросов |
-| Невозможность различать ожидание и сэмпл | Нет `logprobs` | Распределение запрашивается явно. Это отличие от R3 указывается в ограничениях |
+| Model poorly outputs probabilities | Distributions compressed toward the center or degenerate, extra error | We separately report MSE of expectation and MSE of the distribution mode. Conclusion is drawn based on the primary expectation |
+| Reasoning consumes token budget, response truncated | Invalid responses | Trial run, 2% threshold, retries |
+| Model saw the IPIP archive during training | Overestimation of accuracy for LLM | Direction of bias favors LLM. A negative result remains conservative |
+| Non-determinism of host inference | Small noise | `temperature=0`, `seed`. We log a repeated call for 50 requests |
+| Inability to distinguish expectation and sample | No `logprobs` | Distribution is requested explicitly. This difference from R3 is stated in the limitations |
 
-## Расход
+## Consumption
 
-По прайсу Adaption ожидается порядка 20–40 млн входных токенов на все модели. Это десятки кредитов. Фиксируем фактические токены по каждой модели. Ключи — слоты 2 и 3, слот 1 занят R3.
+According to Adaption pricing, approximately 20–40 million input tokens are expected for all models. This amounts to tens of credits. We record actual tokens for each model. Keys are slots 2 and 3; slot 1 is occupied by R3.
 
-## Поправка v1.1 (2026‑12‑04, план v3, задача 6′; до IPIP‑5)
+## Amendment v1.1 (2026‑12‑04, plan v3, task 6′; before IPIP‑5)
 
-- Для всех моделей `reasoning_effort=none`, `max_tokens=1500` (пред-тест: с рассуждением glm и deepseek не выдают ответа).
-- Добавлена подкоманда `train`: обучающие люди IPIP‑4 (ключи `100000 + индекс`), условия real, 4 perm (зерно 1974 внутри блока), none, и повтор real (`|rep`) для первых 100 людей — для `Var_повтора` в техническом допуске v3.
-- Прогнозы на обучающих людях используются только для оценки параметров R5‑mc, R5‑cal, R5‑stack, масштаба `k` нормированного C̃ и допуска (план v3, §2–§5). Ни один параметр не подбирается по тестовым людям.
-- Пилот: 20 обучающих людей (индексы 0–19), затем полный блок 0–2000. Строки 20–79 уже использованы в пред-тесте; их повторный вызов допустим, кэш пред-теста не смешивается с кэшем v1.1.
+- For all models `reasoning_effort=none`, `max_tokens=1500` (pre-test: with reasoning, glm and deepseek do not output a response).
+- Added subcommand `train`: training people IPIP‑4 (keys `100000 + index`), real conditions, 4 perm (seed 1974 within block), none, and repeated real (`|rep`) for the first 100 people — for `Var_repeat` in technical gate v3.
+- Predictions on training people are used only to estimate parameters R5‑mc, R5‑cal, R5‑stack, scale `k` of normalized C̃, and tolerance (plan v3, §2–§5). No parameter is tuned on test people.
+- Pilot: 20 training people (indices 0–19), then full block 0–2000. Rows 20–79 were already used in the pre-test; their repeated call is permitted; the pre-test cache is not mixed with the v1.1 cache.

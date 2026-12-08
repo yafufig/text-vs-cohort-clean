@@ -1,4 +1,4 @@
-<!-- Moved from S4 §4.6 on 2026-12-06 by user decision ("картинки сразу в приложение"). Revised 2026-12-06 after reviews (M7, M8): caveats on pooling, resolution and Gemma replacements; within-model wording; E11f raw-answer reference reader (e11f-platos-key.md, v3.19 §6); CKA to C as share of the ceiling (e11e-crossmodal.json, v319_cka_C_over_ceiling). -->
+<!-- Moved from S4 §4.6 on 2026-12-06 by user decision (move the pictures straight to an appendix). Revised 2026-12-06 after reviews (M7, M8): caveats on pooling, resolution and Gemma replacements; within-model wording; E11f raw-answer reference reader (e11f-platos-key.md, v3.19 §6); CKA to C as share of the ceiling (e11e-crossmodal.json, v319_cka_C_over_ceiling). -->
 
 ## Appendix B Images, cross-modal kernels and Plato's key (exploratory, open IPIP-4)
 

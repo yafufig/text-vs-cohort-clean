@@ -1,12 +1,13 @@
-# H16-G: гибрид Gemma-4-31B-cal_N против огибающей когорты на резерве IPIP-5
+<!-- English translation (machine-assisted, numbers and code checked against the source) of the Russian original in originals-ru/. The original is the registered text. -->
+# H16-G: hybrid Gemma-4-31B-cal_N versus cohort envelope on reserve IPIP-5
 
-Корпус: **reserve**, людей 800; X = R5:gemma-4-31b-it (base); план v3.21.
+Corpus: **reserve**, people 800; X = R5:gemma-4-31b-it (base); plan v3.21.
 
-## H16-G: вердикт **подтверждена**
+## H16-G: verdict **confirmed**
 
-Основное правило: N = 100; Δ100 = -0.0186 [-0.0319; -0.0039]. N_x = 5.
+Main rule: N = 100; Δ100 = -0.0186 [-0.0319; -0.0039]. N_x = 5.
 
-| N | Δ_N (медиана) | 95 % ИИ | Δ_N (среднее) | MSE X-cal_N | MSE огибающей |
+| N | Δ_N (median) | 95 % CI | Δ_N (mean) | MSE X-cal_N | MSE envelope |
 |---|---|---|---|---|---|
 | 2 | -0.0068 | [-0.1157; +0.0947] | -0.0239 | 2.0158 | 2.0226 |
 | 5 | +0.0386 | [-0.0085; +0.0696] | +0.0220 | 1.6871 | 1.6485 |
@@ -16,7 +17,7 @@
 | 100 | -0.0186 | [-0.0319; -0.0039] | -0.0190 | 1.4051 | 1.4237 |
 | 200 | -0.0200 | [-0.0302; -0.0064] | -0.0189 | 1.3953 | 1.4154 |
 
-## Вторично (описательно)
+## Secondarily (descriptive)
 
 - MSE(Gemma) = 1.6155; MSE(P4) = 1.3373; MSE(P4-CV) = 1.3312; MSE(P1) = 1.4117
 - MSE − MSE(P4) = +0.2782 [+0.2473; +0.3099]

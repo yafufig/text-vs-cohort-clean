@@ -1,5 +1,5 @@
 ---
-title: "Текст против когорты — поправка v3.1 (IPIP‑5: дубликаты, резерв, раздельный доступ)"
+title: "Text vs. Cohort — Amendment v3.1 (IPIP‑5: Duplicates, Reserve, Separate Access)"
 type: plan-amendment
 created: 2026-12-04
 status: pre-registered
@@ -8,49 +8,50 @@ amends: "[[text-vs-cohort-plan-v3]]"
 methodology: quantitative
 ipip5_seen: false
 ---
+<!-- English translation (machine-assisted, numbers and code checked against the source) of the Russian original in originals-ru/. The original is the registered text. -->
 
-# Поправка v3.1 к плану v3
+# Amendment v3.1 to Plan v3
 
-**Когда и почему.** Поправка внесена 2026‑12‑04 после того, как построен слепой манифест IPIP‑5 (`ipip5-manifest.json`, коммит `b634c4b`). Ответы IPIP‑5 не читались, ни одного прогноза на IPIP‑5 нет. Основание — рецензии задачи 0′: на соответствие спецификации и на методику.
-- В манифесте 3 тестовых человека IPIP‑5 из 1 600, у которых 50-вектор ответов точно совпадает с кем-то из IPIP‑1…4. Строки архива при этом не пересекаются (пересечение индексов = 0).
-- В плане v3 правила для такого случая нет.
+**When and why.** The amendment was made on 2026‑12‑04 after the blind IPIP‑5 manifest was built (`ipip5-manifest.json`, commit `b634c4b`). IPIP‑5 responses were not read, and there are no predictions for IPIP‑5. The basis is the reviews of task 0′: for compliance with the specification and for methodology.
+- The manifest contains 3 test people from IPIP‑5 out of 1,600 whose 50‑vector of responses exactly matches someone from IPIP‑1…4. The archive rows do not intersect in this case (index intersection = 0).
+- Plan v3 has no rule for such a case.
 
-Остальные части v3 не меняются. Метод V (картинки и кластеризация) будет зарегистрирован отдельной версией v3.2.
+The other parts of v3 remain unchanged. Method V (images and clustering) will be registered as a separate version v3.2.
 
-## 1. Дубликаты ответов
+## 1. Duplicate Responses
 
-- **Основной анализ — все 1 600 тестовых людей**, как заморожено в §6 v3.
-  - Причина: строки архива разные. Совпадение — свойство ответов, например стереотипный шаблон, и в свежей выборке из той же популяции такие шаблоны встречались бы с той же частотой.
-  - Замену на людей 1 601+ не делаем.
-- **Предрегистрированная чувствительность S‑dup.** Исключение выполняет код по хэшам. Кто эти люди и какие у них ответы, никто не смотрит.
-  - **S‑dup(а):** исключить тестовых людей IPIP‑5, у которых 50-вектор или любой 30-вектор «история + C» (EXT+AGR+CSN или EST+OPN+CSN) точно совпадает с кем-либо из 2 000 обучающих IPIP‑4. Только эта когорта участвует в обучении X.
-  - **S‑dup(б):** исключить всех тестовых людей с точным 50-совпадением с IPIP‑1…4.
-- **Правило решения.** Вердикт выносится по основному анализу. Гипотеза, исход которой (подтверждена / опровергнута / недостаточная точность) меняется в S‑dup(а) или S‑dup(б), помечается в статье как «неустойчивая к дубликатам». Особенно это касается H10b и H11b с порогом −0,005.
-- Для S‑dup пары C строятся заново на оставшихся людях тем же алгоритмом, зерно 8149.
+- **Main analysis — all 1,600 test people**, as frozen in §6 of v3.
+  - Reason: the archive rows are different. The match is a property of the responses, for example a stereotypical pattern, and in a fresh sample from the same population such patterns would occur with the same frequency.
+  - We do not replace them with people 1,601+.
+- **Pre‑registered sensitivity S‑dup.** The exclusion is performed by code based on hashes. No one looks at who these people are or what their responses are.
+  - **S‑dup(a):** exclude test people from IPIP‑5 whose 50‑vector or any 30‑vector "history + C" (EXT+AGR+CSN or EST+OPN+CSN) exactly matches anyone from the 2,000 training people of IPIP‑4. Only this cohort participates in training X.
+  - **S‑dup(b):** exclude all test people with an exact 50‑match with IPIP‑1…4.
+- **Decision rule.** The verdict is issued based on the main analysis. A hypothesis whose outcome (confirmed / refuted / insufficient precision) changes in S‑dup(a) or S‑dup(b) is marked in the article as "unstable to duplicates". This especially concerns H10b and H11b with the threshold −0.005.
+- For S‑dup, the C pairs are rebuilt on the remaining people using the same algorithm, seed 8149.
 
-## 2. Резерв IPIP‑5
+## 2. IPIP‑5 Reserve
 
-Пригодные строки IPIP‑5 после первых 1 600 (4 317 строк по манифесту) — неприкосновенный резерв. Они не используются ни для обучения, ни для настройки, ни для чувствительности. Использовать их можно только отдельной будущей версией плана, до прочтения.
+Eligible IPIP‑5 rows after the first 1,600 (4,317 rows according to the manifest) are an inviolable reserve. They are not used for training, tuning, or sensitivity. They can only be used by a separate future version of the plan, prior to reading.
 
-## 3. Раздельный доступ к IPIP‑5
+## 3. Separate Access to IPIP‑5
 
-- Прогнозы задачи 7 используют только функцию, которая отдаёт 40 столбцов истории без целевых пунктов C (`ipip5_access.load_ipip5_inputs`).
-- Целевые столбцы отдаёт `load_ipip5_targets`. Она отказывается работать, пока не закоммичен манифест прогнозов `ipip5-predictions-manifest.json` с хэшами всех файлов `work/ipip5/pred-*.npy`.
-- `adapter_identity_ipip.load_ipip5` остаётся для манифеста (её хэш заморожен). Для прогнозов она не используется.
-- Хэши прогнозов пишутся в новый файл. `ipip5-manifest.json` не переписывается.
+- Task 7 predictions use only the function that returns 40 history columns without target items C (`ipip5_access.load_ipip5_inputs`).
+- Target columns are returned by `load_ipip5_targets`. It refuses to work until the prediction manifest `ipip5-predictions-manifest.json` with hashes of all files `work/ipip5/pred-*.npy` is committed.
+- `adapter_identity_ipip.load_ipip5` remains for the manifest (its hash is frozen). It is not used for predictions.
+- Prediction hashes are written to a new file. `ipip5-manifest.json` is not rewritten.
 
-## 4. Метаданные манифеста
+## 4. Manifest metadata
 
-- Дополнение `ipip5-manifest-addendum.json` содержит:
-  - версии Python и NumPy;
-  - диалект CSV-парсера;
-  - число записей и SHA‑256 члена `data-final.csv`;
-  - хэши отсортированных списков индексов;
-  - слепые счётчики для S‑dup;
-  - обязательство-хэш матрицы целей 1 600 × 10.
-- Лишние служебные числа в исходном манифесте (`rows_passed_second_lottery` = 9 920, размер пула первой лотереи, разбивка совпадений по блокам) признаются допустимыми. Это агрегаты отбора, а не ответов на цели.
+- The supplement `ipip5-manifest-addendum.json` contains:
+  - Python and NumPy versions;
+  - CSV parser dialect;
+  - number of records and SHA‑256 of the `data-final.csv` member;
+  - hashes of sorted index lists;
+  - blind counters for S‑dup;
+  - commitment hash of the 1,600 × 10 target matrix.
+- Extra service numbers in the original manifest (`rows_passed_second_lottery` = 9,920, first lottery pool size, breakdown of matches by blocks) are recognized as acceptable. These are selection aggregates, not responses to targets.
 
-## 5. Ограничения (для S7 рукописи)
+## 5. Constraints (for S7 manuscript)
 
-- Архив IPIP‑FFM публичный, поэтому «запечатанность» IPIP‑5 процедурная. Хостовые модели могли видеть архив при предобучении. Это одинаково касается IPIP‑1…5 и проверяется при сценарии D′ на 100NP и HEXACO.
-- Внешняя метка времени: при регистрации плана во внешнем реестре (OSF или AsPredicted) туда же записываются SHA‑256 файлов `ipip5-manifest.json`, `ipip5-manifest-addendum.json`, планов v3 и v3.1.
+- The IPIP‑FFM archive is public, so the "sealed" nature of IPIP‑5 is procedural. Host models could have seen the archive during pretraining. This equally applies to IPIP‑1…5 and is checked under scenario D′ on 100NP and HEXACO.
+- External timestamp: upon registering the plan in an external registry (OSF or AsPredicted), SHA‑256 hashes of files `ipip5-manifest.json`, `ipip5-manifest-addendum.json`, plans v3 and v3.1 are also recorded there.

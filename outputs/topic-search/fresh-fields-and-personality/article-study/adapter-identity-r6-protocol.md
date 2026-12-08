@@ -1,76 +1,77 @@
-# R6. Текстовый и психологический подходы к прогнозу ответов: лестница соперников и кривая когорты
+<!-- English translation (machine-assisted, numbers and code checked against the source) of the Russian original in originals-ru/. The original is the registered text. -->
+# R6. Textual and psychological approaches to predicting responses: the ladder of competitors and the cohort curve
 
-Версия 1.0, зафиксирована 4 декабря 2026 года. На момент фиксации тестовые ответы IPIP‑4 не читались. R4 на IPIP‑4 стоит в очереди, R3 и R5 не оценены. На IPIP‑1…3 описанные здесь модели P2, P3 и T4 не запускались.
+Version 1.0, fixed on December 4, 2026. At the time of fixing, test responses for IPIP‑4 had not been read. R4 on IPIP‑4 is in the queue; R3 and R5 have not been evaluated. On IPIP‑1…3, the P2, P3, and T4 models described here were not run.
 
-## Вопрос
+## Question
 
-Персонализированная LLM знает о связях между пунктами анкеты из их формулировок. Психологические модели знают о них из ответов когорты. Возникают три вопроса:
+A personalized LLM knows about the connections between questionnaire items from their wording. Psychological models know about them from the responses of the cohort. Three questions arise:
 
-1. Сколько людей в обучающей когорте нужно психологической модели, чтобы предсказывать ответы нового человека так же точно, как текстовый подход, которому когорта не нужна?
-2. На каком уровне описания личности работает каждый подход: манера ответа, черты Big Five или отдельные пункты (нюансы)?
-3. Насколько хорошо текст сам по себе воспроизводит эмпирическую структуру связей между пунктами?
+1. How many people in the training cohort does a psychological model need to predict a new person's responses as accurately as the textual approach, which does not need a cohort?
+2. At what level of personality description does each approach operate: response style, Big Five traits, or individual items (nuances)?
+3. How well does text alone reproduce the empirical structure of connections between items?
 
-## Данные
+## Data
 
-IPIP‑50, выборка IPIP‑4 по [протоколу R3](adapter-identity-r3-protocol.md): обучающие 2 000 человек, тестовые 1 600. Истории E+A и ES+O, цель — 10 пунктов C, как во всей статье. Для повторения пункты A и C (без LLM) считаются также на IPIP‑1, IPIP‑2 и IPIP‑3. Эти выборки уже открыты, поэтому результат на них — повторение, не подтверждение.
+IPIP‑50, IPIP‑4 sample according to the [R3 protocol](adapter-identity-r3-protocol.md): 2,000 training people, 1,600 test people. Histories E+A and ES+O, target — 10 items C, as in the entire article. For replication, items A and C (without LLM) are also calculated on IPIP‑1, IPIP‑2, and IPIP‑3. These samples are already unsealed, so the result on them is replication, not confirmation.
 
-## Соперники
+## Competitors
 
-**Психологический подход** — использует обучающих людей:
+**Psychological approach** — uses training people:
 
-| ID | Модель | Уровень |
+| ID | Model | Level |
 |---|---|---|
-| P1 | Среднее по пункту | популяция |
-| PS | Ridge по гистограммам ответов в группах «домен × ключ» (как в статье) | манера ответа |
-| P2 | Линейная регрессия целевого пункта на баллы двух доменов истории. Балл — среднее по пунктам домена с учётом ключа | черты Big Five |
-| P3 | Факторная модель: `FactorAnalysis(n_components=5)` по всем 50 пунктам обучающих людей. Прогноз — условное среднее целевых пунктов при наблюдённых пунктах истории по гауссовой модели факторного анализа | психометрическая модель с латентными чертами |
-| P4 | Ridge по пунктам (`alpha=30`, стандартизация, как в статье) | нюансы |
+| P1 | Item mean | population |
+| PS | Ridge on histograms of responses in "domain × key" groups (as in the article) | response style |
+| P2 | Linear regression of the target item on scores of two history domains. Score — mean across items of the domain taking the key into account | Big Five traits |
+| P3 | Factor model: `FactorAnalysis(n_components=5)` on all 50 items of training people. Prediction — conditional mean of target items given observed history items under a Gaussian factor analysis model | psychometric model with latent traits |
+| P4 | Ridge on items (`alpha=30`, standardization, as in the article) | nuances |
 
-**Текстовый подход** — когорта используется только для среднего и масштаба:
+**Textual approach** — the cohort is used only for the mean and scale:
 
-| ID | Модель |
+| ID | Model |
 |---|---|
-| T4 | Семантическая модель. Эмбеддинги утверждений — `Qwen/Qwen3-Embedding-0.6B`, ревизия `97b0c614`. Для пункта истории h и цели t вес равен `w_ht = max(cos(h, t), 0)^2`, со знаком «ключ h × ключ t». Прогноз: `ȳ_t + s_t · Σ_h w_ht · z_h / Σ_h |w_ht|`. Здесь z_h — ответ человека, стандартизированный по средним и стандартным отклонениям пунктов у обучающих; ȳ_t и s_t — среднее и стандартное отклонение цели у обучающих; `s_t` умножается на один общий коэффициент сжатия, подогнанный на обучающих людях. Когорта даёт только маргинальные моменты и одно число. Связи между пунктами берутся из текста. |
-| T1–T3, T5 | Персональная LoRA (R4 на IPIP‑4), дообученная модель (R3), промпт крупных моделей (R5). Берутся их итоговые MSE на тех же тестовых людях |
+| T4 | Semantic model. Statement embeddings — `Qwen/Qwen3-Embedding-0.6B`, revision `97b0c614`. For history item h and target item t, the weight is `w_ht = max(cos(h, t), 0)^2`, with the sign "key h × key t". Prediction: `ȳ_t + s_t · Σ_h w_ht · z_h / Σ_h |w_ht|`. Here z_h is the person's response, standardized by the means and standard deviations of items across training people; ȳ_t and s_t are the mean and standard deviation of the target across training people; `s_t` is multiplied by one global shrinkage coefficient fitted on training people. The cohort provides only marginal moments and a single number. Connections between items are taken from the text. |
+| T1–T3, T5 | Personal LoRA (R4 on IPIP‑4), fine-tuned model (R3), prompt of large models (R5). Their final MSEs on the same test people are used |
 
-## А. Кривая когорты
+## A. Cohort curve
 
-Для N ∈ {10, 20, 50, 100, 200, 500, 1 000, 2 000} берём 20 случайных подвыборок обучающих людей (зерно 6060; при N = 2 000 одна выборка). На каждой подвыборке обучаем P1, PS, P2, P3, P4 и коэффициент сжатия T4. Модели P3 при N < 50 и P4 при N < 20 могут быть неустойчивы; результат сообщаем как есть.
+For N ∈ {10, 20, 50, 100, 200, 500, 1,000, 2,000}, we take 20 random subsamples of training people (seed 6060; for N = 2,000, one sample). On each subsample, we train P1, PS, P2, P3, P4 and the shrinkage coefficient for T4. Models P3 at N < 50 and P4 at N < 20 may be unstable; we report the result as is.
 
-**Метрика** — MSE на 1 600 тестовых людях, среднее по двум историям. По каждому N сообщаем медиану по подвыборкам и 10–90-й процентили.
+**Metric** — MSE on 1,600 test people, averaged over two histories. For each N, we report the median across subsamples and the 10th–90th percentiles.
 
-**Точка пересечения N\*(M, X)** — наименьшее N из сетки, при котором медианная MSE психологической модели M (P2, P3, P4) не выше MSE текстового подхода X (T1, T3‑модели, T4, T5). Интервал для N\* получаем бутстрэпом по тестовым людям (1 000 выборок, зерно 42) поверх медиан по подвыборкам. Если M не догоняет X даже при N = 2 000, пишем «> 2 000». Если M лучше X уже при N = 10, пишем «≤ 10».
+**Intersection point N\*(M, X)** — the smallest N from the grid at which the median MSE of psychological model M (P2, P3, P4) is not higher than the MSE of text-based approach X (T1, T3 models, T4, T5). The interval for N\* is obtained by bootstrapping over test people (1,000 samples, seed 42) on top of the medians across subsamples. If M does not catch up to X even at N = 2,000, we write "> 2,000". If M is already better than X at N = 10, we write "≤ 10".
 
-Решающего порога здесь нет. Это описательная оценка, и в статье она подаётся именно так. Заранее зафиксированы только сетка, зёрна и определение N\*.
+There is no decisive threshold here. This is a descriptive estimate, and in the article it is presented exactly as such. Only the grid, seeds, and definition of N\* were preregistered.
 
-## Б. Лестница уровней
+## B. Ladder of levels
 
-На полной когорте (N = 2 000) для каждой модели P1–P4 и T4:
+On the full cohort (N = 2,000) for each model P1–P4 and T4:
 
-- MSE против P4, парный бутстрэп по людям;
-- центрированный контраст «настоящая минус переставленная история», 4 перестановки (`shuffle_within_key`, зерно 1974), бутстрэп по парам. Это та же величина, что R1a.
+- MSE versus P4, paired bootstrap over people;
+- centered contrast "real minus shuffled history", 4 permutations (`shuffle_within_key`, seed 1974), bootstrap over pairs. This is the same quantity as R1a.
 
-**Ожидание, проверяемое по построению.** У P2 контраст равен нулю: доменный балл не меняется при перестановке внутри домена и ключа. Это проверка кода, а не результат.
+**Expectation, verified by construction.** For P2, the contrast equals zero: the domain score does not change upon permutation within domain and key. This is a code check, not a result.
 
-**Первичное сравнение уровней:** MSE(P2) − MSE(P4), то есть сколько точности даёт уровень пунктов сверх черт. Интерпретируем вместе с контрастом привязки текстовых подходов: сколько этой «нюансной» информации извлекает текст.
+**Primary comparison of levels:** MSE(P2) − MSE(P4), i.e., how much precision the item level provides beyond traits. We interpret this together with the pairing contrast of text-based approaches: how much of this "nuanced" information the text extracts.
 
-## В. Знает ли текст структуру анкеты
+## C. Does the text know the questionnaire structure
 
-Все 1 225 пар из 50 пунктов IPIP. Сравниваем со знаковой эмпирической корреляцией пунктов у 2 000 обучающих людей IPIP‑4. Источники оценки пар:
+All 1,225 pairs from 50 items of IPIP. We compare with the signed empirical correlation of items among 2,000 training people of IPIP‑4. Sources of pair evaluation:
 
-- (а) знаковое косинусное сходство эмбеддингов, знак ключа учтён;
-- (б) косинус без учёта ключа;
-- (в) оценка крупной модели: хостовые `qwen3.5-397b` и `deepseek-v4-flash` получают два утверждения и возвращают ожидаемую корреляцию ответов людей от −1 до 1. Параметры: `temperature=0`, `seed=0`, JSON. Отправляются только тексты пунктов.
+- (a) signed cosine similarity of embeddings, with key sign accounted for;
+- (b) cosine without accounting for the key;
+- (c) large model evaluation: host models `qwen3.5-397b` and `deepseek-v4-flash` receive two statements and return the expected correlation of people's responses from −1 to 1. Parameters: `temperature=0`, `seed=0`, JSON. Only item texts are sent.
 
-**Метрики:**
+**Metrics:**
 
-- корреляция Пирсона и Спирмена с эмпирической матрицей по 1 225 парам, бутстрэп по пунктам (1 000, зерно 42);
-- отдельно для пар внутри одного домена и для пар из разных доменов.
+- Pearson and Spearman correlation with the empirical matrix across 1,225 pairs, bootstrap over items (1,000, seed 42);
+- separately for pairs within one domain and for pairs from different domains.
 
-## Что не меняется
+## What does not change
 
-Ни один результат R6 не меняет решения R1–R5. Отбор моделей после просмотра не делается: в статье сообщаются все перечисленные соперники.
+No R6 result changes the decisions of R1–R5. Model selection after unsealing is not performed: the article reports all listed competitors.
 
-## Расход
+## Cost
 
-Части А и Б и эмбеддинги (а, б) считаются локально, без затрат. Часть (в) — около 2 500 коротких вызовов, меньше одного доллара.
+Parts A and B and embeddings (a, b) are computed locally, at no cost. Part (c) — about 2,500 short calls, less than one dollar.

@@ -1,224 +1,225 @@
 ---
-title: "Текст против когорты — спецификация экспериментов, данных, метрик и бенчмарков"
+title: "Text vs. Cohort — specification of experiments, data, metrics and benchmarks"
 type: spec
 created: 2026-12-04
 plan: "[[text-vs-cohort-plan-v3]]"
 status: working
 ipip5_seen: false
 ---
+<!-- English translation (machine-assisted, numbers and code checked against the source) of the Russian original in originals-ru/. The original is the registered text. -->
 
-# Спецификация экспериментов
+# Experiment Specification
 
-**Что это.** Рабочая спецификация к плану v3: какой эксперимент, на каких данных, с какими соперниками и метриками и по какому критерию решается. Гипотезы и пороги задаёт **только** `text-vs-cohort-plan-v3.md`. Если файлы расходятся, прав план. Эксперименты с пометкой «проект» не начинаются до решения пользователя.
+**What this is.** Working specification for plan v3: which experiment, on which data, with which opponents and metrics, and by which criterion it is decided. Hypotheses and thresholds are set **only** by `text-vs-cohort-plan-v3.md`. If files diverge, the plan takes precedence. Experiments marked "project" do not start until user decision.
 
-Пути даны от `outputs/topic-search/fresh-fields-and-personality/article-study/`. Индивидуальные ответы и прогнозы лежат только в `work/`. В git попадают только агрегаты JSON.
+Paths are given from `outputs/topic-search/fresh-fields-and-personality/article-study/`. Individual responses and predictions reside only in `work/`. Only JSON aggregates go into git.
 
 ---
 
-## 1. Данные
+## 1. Data
 
-| Код | Корпус | Люди (обучение / тест) | История → цель | Роль | Где |
+| Code | Corpus | People (training / test) | History → target | Role | Where |
 |---|---|---|---|---|---|
-| IPIP‑1…3 | IPIP‑FFM, Open Psychometrics 2018; лотерея `Random(28477)` < 0,025, `IPC == 1`, полные ответы; блоки по 3 600 со сдвигом | 2 000 / 1 600 в каждом блоке | E+A (20) → C (10); ES+O (20) → C (10) | разработка (открыты) | `work/adapter-evidence/ipip50.zip` |
-| IPIP‑4 | тот же архив, offset 10 800 | 2 000 / 1 600 | то же | разведка, пред-тесты; **когорта для всех соперников на IPIP‑5** | там же |
-| **IPIP‑5** | строки с первой лотереей ≥ 0,025; вторая `Random(50505)` < 0,01 (план v3 §6) | — / 1 600 (обучение — IPIP‑4) | то же | **подтверждение, закрыта** | там же |
-| Twin | Twin‑2K‑500, BFI‑44, волна 1 | 1 655 / 208 / 195 | две истории BFI → целевая шкала BFI | перенос (вторично) | `work/twin-bfi-wave1_3.csv`; нужен архив Brockbank (облако его не отдаёт) |
-| HEXACO | HEXACO‑100 T1/T2 (Henry et al. 2022), CC BY 4.0 | 208 / 104 / 104 | 2 × 32 пункта → 32 пункта; T1 → T2 | ретест (вторично) | `work/adapter-evidence/hexaco100-*.{xlsx,csv}` |
-| 100NP | 100 Nuances of Personality T1/T2; HEXACO-люди исключены | 433 полных; 122 тестовые пары | 3 домена × 3 пункта → целевые; T1 → T2 | ретест (вторично) | `work/adapter-evidence/100np.RData` |
-| Синт | Факторная модель на обучающих IPIP‑4, условия N0/N1/N2 | 200 наборов × (2 000 / 1 600) | как IPIP | калибровка инструмента | генерируется |
+| IPIP‑1…3 | IPIP‑FFM, Open Psychometrics 2018; lottery `Random(28477)` < 0.025, `IPC == 1`, complete responses; blocks of 3,600 with shift | 2,000 / 1,600 in each block | E+A (20) → C (10); ES+O (20) → C (10) | development (open) | `work/adapter-evidence/ipip50.zip` |
+| IPIP‑4 | same archive, offset 10,800 | 2,000 / 1,600 | same | exploration, pre-tests; **cohort for all opponents on IPIP‑5** | same location |
+| **IPIP‑5** | rows with first lottery ≥ 0.025; second `Random(50505)` < 0.01 (plan v3 §6) | — / 1,600 (training — IPIP‑4) | same | **confirmation, closed** | same location |
+| Twin | Twin‑2K‑500, BFI‑44, wave 1 | 1,655 / 208 / 195 | two BFI histories → target BFI scale | transfer (secondary) | `work/twin-bfi-wave1_3.csv`; Brockbank archive needed (cloud does not provide it) |
+| HEXACO | HEXACO‑100 T1/T2 (Henry et al. 2022), CC BY 4.0 | 208 / 104 / 104 | 2 × 32 items → 32 items; T1 → T2 | retest (secondary) | `work/adapter-evidence/hexaco100-*.{xlsx,csv}` |
+| 100NP | 100 Nuances of Personality T1/T2; HEXACO people excluded | 433 complete; 122 test pairs | 3 domains × 3 items → targets; T1 → T2 | retest (secondary) | `work/adapter-evidence/100np.RData` |
+| Synth | Factor model on training IPIP‑4, conditions N0/N1/N2 | 200 sets × (2,000 / 1,600) | as IPIP | instrument calibration | generated |
 
-**Единица наблюдения:** человек (MSE) и пара людей, подобранная по гистограмме истории (C).
+**Unit of observation:** person (MSE) and pair of people, paired by history histogram (C).
 
-**Независимость:** IPIP‑1…5 — одна популяция. Перенос проверяется только на Twin, HEXACO и 100NP.
+**Independence:** IPIP‑1…5 — one population. Transfer is checked only on Twin, HEXACO and 100NP.
 
 ---
 
-## 2. Метрики (единые для всех экспериментов)
+## 2. Metrics (unified for all experiments)
 
-| Метрика | Определение | Код |
+| Metric | Definition | Code |
 |---|---|---|
-| **MSE** | Среднее по 10 целевым пунктам и двум историям внутри человека: (прогноз − ответ)². Прогноз — ожидание по вероятностям 1–5 | `adapter_identity_audit.summary` |
-| **Δ** | MSE(X) − MSE(P4), парный бутстрэп по людям, 10 000 выборок, зерно 42 | там же |
-| **L, D** | Уровень `L = MSE(X) − MSE(X‑mc)`; отклонения `D = MSE(X‑mc) − MSE(P1)`. X‑mc — прогноз X с заменой его средних по пункту на средние когорты | новое, задача 2′ |
-| **C** | Центрированный выигрыш назначения (adjusted): настоящая история минус среднее по 4 перестановкам внутри домена и ключа (зерно 1974) | `adapter_identity_lora.scores` |
-| **C̃** | C на прогнозах, отмасштабированных к межличностному SD ridge (k оценивается на обучающих) | новое |
-| **S1** | corr(d_X, остаток P4), d_X = real − perm; вердикты R4, порог 0,02 | `adapter_identity_r4.py` |
-| **N\*** | Наименьшее N из {1, 2, 5, 10, 20, 50, 100, 200, 500, 1 000, 2 000}, при котором медианная MSE огибающей min(P1, P4) ≤ MSE(X); 200 подвыборок, p10–p90 | R6 |
-| Точность варианта | Доля людей и пунктов, где round(прогноз) = ответ; для распределений — argmax | вторично |
-| Де-центрированный R² | 1 − Σ(ошибки²)/Σ(ответ − среднее по пункту)²; как у Ahn et al. | вторично (B1) |
-| r профиля | Корреляция прогнозного и истинного балла C по людям | вторично |
-| Сигнальное SD | √max(0, Var между людьми(real) − Var повтора) | технический допуск |
+| **MSE** | Mean across 10 target items and two histories within a person: (prediction − answer)². Prediction — expectation based on probabilities 1–5 | `adapter_identity_audit.summary` |
+| **Δ** | MSE(X) − MSE(P4), paired bootstrap across people, 10,000 samples, seed 42 | same as above |
+| **L, D** | Level `L = MSE(X) − MSE(X‑mc)`; deviations `D = MSE(X‑mc) − MSE(P1)`. X‑mc — prediction of X with its item means replaced by cohort means | new, task 2′ |
+| **C** | Centered assignment gain (adjusted): actual history minus mean across 4 permutations within domain and key (seed 1974) | `adapter_identity_lora.scores` |
+| **C̃** | C on predictions rescaled to interpersonal SD ridge (k estimated on training people) | new |
+| **S1** | corr(d_X, residual P4), d_X = real − perm; R4 verdicts, threshold 0.02 | `adapter_identity_r4.py` |
+| **N\*** | Smallest N from {1, 2, 5, 10, 20, 50, 100, 200, 500, 1,000, 2,000} at which median MSE of the envelope min(P1, P4) ≤ MSE(X); 200 subsamples, p10–p90 | R6 |
+| Option accuracy | Proportion of people and items where round(prediction) = answer; for distributions — argmax | secondary |
+| De-centered R² | 1 − Σ(errors²)/Σ(answer − item mean)²; as in Ahn et al. | secondary (B1) |
+| Profile r | Correlation of predicted and true C scores across people | secondary |
+| Signal SD | √max(0, Var between people(real) − Var repeat) | technical gate |
 
-**Правила решений** — по плану v3 §5: три исхода, Holm для опровержений.
+**Decision rules** — per plan v3 §5: three outcomes, Holm for refutations.
 
 ---
 
-## 3. Соперники (лестница на одном входе)
+## 3. Competitors (ladder on a single input)
 
-| Код | Соперник | Когорта | Настройка |
+| Code | Competitor | Cohort | Tuning |
 |---|---|---|---|
-| P0 | Середина шкалы (3) | нет | — |
-| P1 | Среднее по пункту | да | — |
-| PS | Манера ответа: гистограмма 1–5 и среднее истории → ridge | да | alpha=30 |
-| P2 | Баллы доменов истории → ridge | да | alpha=30 |
-| P3 | Факторная модель (5 факторов), условное ожидание цели | да | — |
-| **P4** | **Ridge по 20 пунктам, стандартизация, alpha=30 — эталон** | да | заморожено |
-| P5 | kNN, евклидово расстояние | да | k ∈ {10, 20, 50, 100, 200} по 5-кратной CV на обучающих |
-| P6 | Soft-impute (MF) | да | ранг по CV |
-| P7 | HistGradientBoosting на каждый целевой пункт | да | параметры по умолчанию, early stopping |
-| T0 | Эмбеддинги пунктов (Qwen3‑Embedding‑0.6B) → ridge | да | как R6 T4 |
-| H9‑a | Текстовое правило: середина + 0,5 × знаковое сходство с ответами истории | нет | наклон 0,5 заморожен |
-| **H9‑b** | **Abdurahman et al. 2023:** персональный прогноз по сходству эмбеддингов текстов пунктов | нет | спецификация из первоисточника; варианты выбираются на обучающих |
+| P0 | Scale midpoint (3) | no | — |
+| P1 | Item mean | yes | — |
+| PS | Response style: histogram 1–5 and history mean → ridge | yes | alpha=30 |
+| P2 | History domain scores → ridge | yes | alpha=30 |
+| P3 | Factor model (5 factors), conditional expectation of target | yes | — |
+| **P4** | **Ridge on 20 items, standardization, alpha=30 — reference** | yes | frozen |
+| P5 | kNN, Euclidean distance | yes | k ∈ {10, 20, 50, 100, 200} via 5-fold CV on training people |
+| P6 | Soft-impute (MF) | yes | rank by CV |
+| P7 | HistGradientBoosting per target item | yes | default parameters, early stopping |
+| T0 | Item embeddings (Qwen3‑Embedding‑0.6B) → ridge | yes | as R6 T4 |
+| H9‑a | Text rule: midpoint + 0.5 × sign similarity with history answers | no | slope 0.5 frozen |
+| **H9‑b** | **Abdurahman et al. 2023:** personal prediction by similarity of item text embeddings | no | specification from original source; variants selected on training people |
 
 ---
 
-## 4. Эксперименты
+## 4. Experiments
 
-Формат каждого: вопрос → данные → процедура → метрики → критерий → ресурс → статус.
+Format of each: question → data → procedure → metrics → criterion → resource → status.
 
-### E1. Калибровка инструмента C (план v3 §4)
-- **Вопрос.** Даёт ли перестановка внутри ключа C(P4) ≈ 0 там, где привязки нет по построению?
-- **Данные.** Синт N0 (равные нагрузки и пороги в группе «домен × ключ»), N1 (эмпирическая факторная модель, λ = 0), N2 (λ ∈ {0,5; 1; 2}). По 200 наборов.
-- **Процедура.** P2 и P4, 4 перестановки, пары по гистограмме, тот же код C и S1.
-- **Метрики.** Доля наборов с нижней границей 95 % ИИ C(P4) > 0; среднее C под N1.
-- **Критерий.** N0 ≤ 7,5 %; N2 при λ = 1 ≥ 80 %. Иначе сценарий G: H2 и H3 становятся разведочными.
-- **Ресурс.** CPU, около 2–4 ч. **Статус:** не начато. **Файлы:** `synthetic_control.py`, `synthetic-control.json`.
+### E1. Calibration of instrument C (plan v3 §4)
+- **Question.** Does permutation within key C(P4) ≈ 0 where there is no pairing by construction?
+- **Data.** Synth N0 (equal loads and thresholds in the "domain × key" group), N1 (empirical factor model, λ = 0), N2 (λ ∈ {0.5; 1; 2}). 200 sets each.
+- **Procedure.** P2 and P4, 4 permutations, pairs by histogram, same code C and S1.
+- **Metrics.** Proportion of sets with lower bound of 95 % CI C(P4) > 0; mean C under N1.
+- **Criterion.** N0 ≤ 7.5 %; N2 at λ = 1 ≥ 80 %. Otherwise scenario G: H2 and H3 become exploratory.
+- **Resource.** CPU, about 2–4 h. **Status:** not started. **Files:** `synthetic_control.py`, `synthetic-control.json`.
 
-### E2. Лестница соперников R7 и отрицательная контрольная цель (разработка)
-- **Данные.** IPIP‑1 — проверка кода; IPIP‑4 — разведка.
-- **Процедура.**
+### E2. Ladder of rivals R7 and negative control target (development)
+- **Data.** IPIP‑1 — code check; IPIP‑4 — exploration.
+- **Procedure.**
   - P0–P7, T0, H9‑a, H9‑b.
-  - Ротация цели: каждый домен по очереди, истории — оставшиеся домены в порядке кодбука, пары (1, 3) и (2, 4).
-  - Отрицательная цель: ответы C переставлены между людьми (зерно 4040).
-- **Метрики.** MSE, L/D, C̃, точность варианта, де-центрированный R².
-- **Критерий.** На отрицательной цели C̃ всех X эквивалентен нулю. Порядок соперников — описательно.
-- **Ресурс.** CPU. **Статус:** не начато. **Файлы:** `adapter_identity_r7.py`, `adapter-identity-r7-protocol.md`.
+  - Target rotation: each domain in turn, histories — remaining domains in codebook order, pairs (1, 3) and (2, 4).
+  - Negative target: C responses permuted between people (seed 4040).
+- **Metrics.** MSE, L/D, C̃, variant accuracy, de-centered R².
+- **Criterion.** On negative target C̃ of all X equivalent to zero. Order of rivals — descriptive.
+- **Resource.** CPU. **Status:** not started. **Files:** `adapter_identity_r7.py`, `adapter-identity-r7-protocol.md`.
 
-### E3. R5 — промпт четырёх хостовых моделей (Adaption, платно)
-- **Модели.** qwen3.5‑397b, deepseek‑v4‑flash, glm‑5.2, gemma‑4‑31b‑it; `reasoning_effort=none`, `max_tokens=1500`, `temperature=0`, `seed=0`, `store=false`, JSON с вероятностями 1–5.
-- **Данные и условия.**
+### E3. R5 — prompt of four host models (Adaption, paid)
+- **Models.** qwen3.5‑397b, deepseek‑v4‑flash, glm‑5.2, gemma‑4‑31b‑it; `reasoning_effort=none`, `max_tokens=1500`, `temperature=0`, `seed=0`, `store=false`, JSON with probabilities 1–5.
+- **Data and conditions.**
 
-| Блок | Люди | Условия | Вызовов на модель |
+| Block | People | Conditions | Calls per model |
 |---|---|---|---|
-| E3a, пилот | обучающие IPIP‑4, 0–19 | real, 4 perm, none, повтор real | 240 |
-| E3b, обучающие | обучающие IPIP‑4, 0–1 999 | real, 4 perm, none; повтор real для 0–99 | ≈ 22 200 |
-| E3c, тестовые | тестовые IPIP‑4, 1 600 | real, 4 perm, none | ≈ 17 600 |
-| E3d, подтверждение | IPIP‑5, 1 600 | то же; ответы не читаются | ≈ 17 600 (в E7) |
+| E3a, pilot | training people IPIP‑4, 0–19 | real, 4 perm, none, repeat real | 240 |
+| E3b, training people | training people IPIP‑4, 0–1 999 | real, 4 perm, none; repeat real for 0–99 | ≈ 22,200 |
+| E3c, test people | test people IPIP‑4, 1,600 | real, 4 perm, none | ≈ 17,600 |
+| E3d, confirmation | IPIP‑5, 1,600 | same; answers not read | ≈ 17,600 (in E7) |
 
-- **Что берётся из E3b.**
-  - Параметры R5‑mc (средние прогноза по пункту), R5‑cal (a_j + b_j·R5, МНК), R5‑stack (β_j, 5-кратный кросс-фит).
-  - Масштаб k для C̃.
-  - Технический допуск: ≥ 95 % валидных ответов и сигнальное SD > 0,05.
-- **Метрики на E3c (разведка).** MSE, Δ, L/D, C̃, Δ(real − none), N\*.
-- **Ресурс.** Около 440 входных и 370 выходных токенов на вызов. Блок E3b — примерно 34 кредита для qwen, 48 для glm, 4 для gemma, 1,5 для deepseek, всего около 90 кредитов. Предел блока — 1 500 USD.
-- **Статус.** Пилот прерван на 50 вызовах gemma. Подкоманда `train` готова.
+- **What is taken from E3b.**
+  - Parameters R5‑mc (item-wise forecast means), R5‑cal (a_j + b_j·R5, OLS), R5‑stack (β_j, 5-fold cross-fit).
+  - Scale k for C̃.
+  - Technical gate: ≥ 95 % valid responses and signal SD > 0.05.
+- **Metrics on E3c (exploration).** MSE, Δ, L/D, C̃, Δ(real − none), N\*.
+- **Resource.** About 440 input and 370 output tokens per call. Block E3b — approximately 34 credits for qwen, 48 for glm, 4 for gemma, 1.5 for deepseek, total about 90 credits. Block limit — 1,500 USD.
+- **Status.** Pilot interrupted at 50 calls of gemma. Subcommand `train` is ready.
 
-### E4. T2 — R3, дообученный читатель Qwen3‑4B‑Base
-- **Данные.** Обучение: 2 000 обучающих IPIP‑4 × 2 истории (4 000 строк). Оценка: тестовые IPIP‑4, затем IPIP‑5.
-- **Процедура.**
-  - Скачать адаптер (run `c81dfb43…`).
-  - Исправить чтение формата: сейчас `digit_mass ≈ 0`.
-  - Ожидание по вероятностям цифр 1–5.
-  - R3b: два повтора (SD между запусками) и R3‑perm (перестановка в обучении, зерно 7070).
-- **Метрики.** Технический допуск, MSE, Δ, C̃, S1.
-- **Ресурс.** Оценка 4B на CPU: первые 800 человек. R3b — 3 обучения на Adaption.
-- **Статус.** Ждёт исправления формата.
+### E4. T2 — R3, fine-tuned reader Qwen3‑4B‑Base
+- **Data.** Training: 2,000 training people IPIP‑4 × 2 histories (4,000 lines). Evaluation: test IPIP‑4, then IPIP‑5.
+- **Procedure.**
+  - Download adapter (run `c81dfb43…`).
+  - Fix format reading: currently `digit_mass ≈ 0`.
+  - Expectation over probabilities of digits 1–5.
+  - R3b: two repeats (SD between runs) and R3‑perm (permutation in training, seed 7070).
+- **Metrics.** Technical gate, MSE, Δ, C̃, S1.
+- **Resource.** Evaluation of 4B on CPU: first 800 people. R3b — 3 trainings on Adaption.
+- **Status.** Awaiting format fix.
 
-### E5. T5 — сильный амортизированный адаптер (решающий; Adaption, затем GPU)
-- **Вопрос.** Обгоняет ли дообученная LLM класса 7–9B ridge на той же когорте и том же входе? Добавляет ли она к нему что-то?
-- **База.** `Qwen/Qwen3.5-9B`, LoRA. T5‑L: `Qwen/Qwen3.6-27B`, вторично.
-- **Строки обучения.** Промпт — тексты 20 пунктов истории с ответами и тексты 10 целевых пунктов; ответ — 10 цифр. 2 000 обучающих IPIP‑4 × 2 истории = 4 000 строк, выше минимума 1 000. Рецепт фиксирован, `max_iterations=1`.
-- **Варианты.**
-  - **T5** — настоящие истории;
-  - **T5‑perm** — истории переставлены внутри домена и ключа (зерно 7070), цели те же;
-  - **T5‑rep** — повтор T5 для оценки шума рецепта.
-- **Оценка.** Локально по скачанным весам: вероятности цифр 1–5 → ожидание. Тестовые IPIP‑4 и IPIP‑5 × (real, 4 perm) × 2 истории — около 16 000 прямых проходов на блок. На обучающих — для T5‑stack (кросс-фит).
-- **Метрики.** MSE, Δ5, T5‑stack − P4, C̃(T5) − C̃(T5‑perm), S1, L/D.
-- **Критерий.** План v3, H11. Исход (а): «подмножество ridge» распространяется на класс 7–9B. Исход (б): сценарий D′ с повтором на 100NP и HEXACO.
-- **Ресурс.** Обучение — по смете с экрана подтверждения Adaption, предел 3 000 USD на T5, T5‑perm, T5‑rep и R3b. Для оценки нужен GPU пользователя: 9B на CPU с 15 ГБ невыполнимо.
-- **Статус.** Протокол `adapter-identity-t5-protocol.md` не написан.
+### E5. T5 — strong amortized adapter (decisive; Adaption, then GPU)
+- **Question.** Does a fine-tuned LLM of class 7–9B outperform ridge on the same cohort and same input? Does it add anything to it?
+- **Base.** `Qwen/Qwen3.5-9B`, LoRA. T5‑L: `Qwen/Qwen3.6-27B`, secondarily.
+- **Training lines.** Prompt — texts of 20 history items with answers and texts of 10 target items; answer — 10 digits. 2,000 training people IPIP‑4 × 2 histories = 4,000 lines, above the minimum of 1,000. Recipe fixed, `max_iterations=1`.
+- **Variants.**
+  - **T5** — real histories;
+  - **T5‑perm** — histories permuted within domain and key (seed 7070), targets same;
+  - **T5‑rep** — repeat of T5 to estimate recipe noise.
+- **Evaluation.** Locally on downloaded weights: probabilities of digits 1–5 → expectation. Test IPIP‑4 and IPIP‑5 × (real, 4 perm) × 2 histories — about 16,000 forward passes per block. On training data — for T5‑stack (cross-fit).
+- **Metrics.** MSE, Δ5, T5‑stack − P4, C̃(T5) − C̃(T5‑perm), S1, L/D.
+- **Criterion.** Plan v3, H11. Outcome (a): "ridge subset" extends to class 7–9B. Outcome (b): scenario D′ with repeat on 100NP and HEXACO.
+- **Resource.** Training — per estimate from Adaption confirmation screen, limit 3,000 USD for T5, T5‑perm, T5‑rep and R3b. Evaluation requires user GPU: 9B on CPU with 15 GB is infeasible.
+- **Status.** Protocol `adapter-identity-t5-protocol.md` not written.
 
-### E6. Персональные адаптеры 7–8B по рецепту OPPU/Aplaud (вторично, GPU)
-- **Вопрос.** Сохраняется ли «персональный шаг хуже пулового» и «привязка — подмножество ridge» на рецепте, принятом в этой линии работ?
-- **Данные.** Тестовые IPIP‑4: первые 400 человек × 2 истории. Ретест 100NP: 122 пары.
-- **Процедура.** Общий LoRA на обучающих, затем персональный LoRA на 20 ответах каждого человека (рецепт из первоисточника). Контроль — та же процедура на переставленной истории.
-- **Метрики.** MSE против общего адаптера и P4, C, S1, стэкинг на P4.
-- **Ресурс.** Только GPU. **Статус:** ждёт GPU; протокол до запуска.
+### E6. Personal adapters 7–8B per OPPU/Aplaud recipe (secondarily, GPU)
+- **Question.** Does "personal step worse than pooled" and "pairing — subset of ridge" hold on the recipe adopted in this line of work?
+- **Data.** Test IPIP‑4: first 400 people × 2 histories. Retest 100NP: 122 pairs.
+- **Procedure.** General LoRA on training people, then personal LoRA on 20 responses of each person (recipe from the primary source). Control — same procedure on shuffled history.
+- **Metrics.** MSE against general adapter and P4, C, S1, stacking on P4.
+- **Resource.** GPU only. **Status:** awaiting GPU; protocol prior to launch.
 
-### E7. Подтверждающий блок IPIP‑5 (задачи 0′, 7, 8, 15)
-- **Порядок.**
-  1. `load_ipip5()` и манифест (число строк, SHA списка индексов, число дубликатов с IPIP‑1…4).
-  2. Все прогнозы: P0–P7, T0, H9‑a/b, T1, T2, R5 × 4, T5, T5‑perm — real и 4 perm — плюс кривая когорты (20 подвыборок × сетка N).
-  3. Хэши прогнозов в манифест.
-  4. Анализ одной командой `adapter_identity_confirm5.py`.
-- **Гипотезы.** H1/H1+, H2a/H2b, H3, H4, H9, H10, H11 (план v3).
-- **Выход.** `adapter-identity-ipip5.json`, табл. 6, рис. 3.
-- **Ресурс.** R5 около 70 000 вызовов; LoRA T1 на CPU (правило 800); T2 и T5 — по E4 и E5.
+### E7. Confirmatory block IPIP‑5 (tasks 0′, 7, 8, 15)
+- **Order.**
+  1. `load_ipip5()` and manifest (number of lines, SHA of index list, number of duplicates with IPIP‑1…4).
+  2. All predictions: P0–P7, T0, H9‑a/b, T1, T2, R5 × 4, T5, T5‑perm — real and 4 perm — plus cohort curve (20 subsamples × N grid).
+  3. Prediction hashes in manifest.
+  4. Analysis by single command `adapter_identity_confirm5.py`.
+- **Hypotheses.** H1/H1+, H2a/H2b, H3, H4, H9, H10, H11 (plan v3).
+- **Output.** `adapter-identity-ipip5.json`, Table 6, Fig. 3.
+- **Resource.** R5 about 70,000 calls; LoRA T1 on CPU (rule 800); T2 and T5 — per E4 and E5.
 
-### E8. Перенос и ретест (вторично)
-- **Данные.** 100NP T1 → T2, HEXACO T1 → T2, Twin (если будет архив).
-- **Процедура.** Лестница P0–P7 и T0; R5 одной моделью (qwen3.5‑397b) на 100NP; T5 на 100NP и HEXACO при сценарии D′.
-- **Метрики.** MSE, C, разложение по G-теории: доля дисперсии «человек × пункт», стабильная между волнами (как у Ahn et al.).
-- **Статус.** Лестница частично посчитана в R6; G-разложения нет.
+### E8. Transfer and retest (secondarily)
+- **Data.** 100NP T1 → T2, HEXACO T1 → T2, Twin (if archive available).
+- **Procedure.** Ladder P0–P7 and T0; R5 by one model (qwen3.5‑397b) on 100NP; T5 on 100NP and HEXACO under scenario D′.
+- **Metrics.** MSE, C, decomposition by G‑theory: proportion of variance "person × item", stable between waves (as in Ahn et al.).
+- **Status.** Ladder partially computed in R6; no G‑decomposition.
 
-### E9. Метод V — проект, ждёт решения пользователя, регистрируется как v3.1
-Обоснование — `manuscript/reviews/2026-12-04-clustering-search.md`.
+### E9. Method V — project, awaiting user decision, registered as v3.1
+Rationale — `manuscript/reviews/2026-12-04-clustering-search.md`.
 
-- **E9‑M1. Смесь манер ответа.**
-  - GMM-условное ожидание цели при известной истории и смесь регрессий. Число компонент — по 5-кратной CV на обучающих IPIP‑4 из {1, 2, 3, 4, 6, 8, 12}; один компонент — линейная модель.
-  - Соперники: P4, PS + P4, P5, Grimmond 2025.
-  - Метрика: MSE, Δ к P4.
-  - Отказ: выигрыш < 0,01 или CV выбирает 1 компонент.
-- **E9‑M2. Тип как носитель априорного знания.**
-  - Человек → компонент смеси → картинка (исправленный рендер) или текстовое описание типа → VLM / LLM прогнозирует цель.
-  - Сетка когорты N ∈ {25, 50, 100, 200}.
-  - Соперники: P1 и P4 при том же N, R5 на сырой истории, тот же тип текстом без картинки.
-  - Отказ: проигрыш P4 при N = 50, или текст не хуже картинки (тогда картинка — лишнее звено).
-  - Модели: qwen3.5‑397b и gemma‑4‑31b‑it (принимают изображения).
-- **Сопутствующее.** Исправить `l4_shape` в `prototypes/ladder_render.py` новой версией и повторить аудит C1–K5 и допуск читаемости.
-- **Ресурс.** M1 — CPU. M2 — около 20 000 вызовов с картинками, предел 1 000 USD.
+- **E9‑M1. Mixture of response styles.**
+  - GMM-conditional expectation of the target given known history and mixture of regressions. Number of components — by 5-fold CV on training IPIP‑4 from {1, 2, 3, 4, 6, 8, 12}; one component — linear model.
+  - Competitors: P4, PS + P4, P5, Grimmond 2025.
+  - Metric: MSE, Δ to P4.
+  - Rejection: gain < 0.01 or CV selects 1 component.
+- **E9‑M2. Type as carrier of prior knowledge.**
+  - Person → mixture component → image (corrected render) or textual description of type → VLM / LLM predicts target.
+  - Cohort grid N ∈ {25, 50, 100, 200}.
+  - Competitors: P1 and P4 at same N, R5 on raw history, same type as text without image.
+  - Rejection: loss to P4 at N = 50, or text not worse than image (then image is redundant link).
+  - Models: qwen3.5‑397b and gemma‑4‑31b‑it (accept images).
+- **Associated.** Fix `l4_shape` in `prototypes/ladder_render.py` with new version and repeat audit C1–K5 and readability tolerance.
+- **Resource.** M1 — CPU. M2 — about 20,000 calls with images, limit 1,000 USD.
 
-### E10. Знание структуры (R6‑C с LLM, разведочно)
-- 1 225 пар пунктов IPIP‑50 → qwen3.5‑397b и deepseek‑v4‑flash оценивают корреляцию. Метрика — корреляция с эмпирической матрицей IPIP‑4. Сопоставляется с C̃ по пунктам-целям.
+### E10. Knowledge of structure (R6‑C with LLM, exploratory)
+- 1,225 pairs of IPIP‑50 items → qwen3.5‑397b and deepseek‑v4‑flash estimate correlation. Metric — correlation with empirical IPIP‑4 matrix. Compared to C̃ by target items.
 
 ---
 
-## 5. Бенчмарки — повторы опубликованных результатов
+## 5. Benchmarks — replication of published results
 
-Общие правила:
-- Протокол каждого повтора фиксируется до запуска.
-- «Повторилось» = знак и порядок как в оригинале плюс 95 % ИИ по людям.
-- На IPIP‑5 — только после E7.
+General rules:
+- Protocol of each replication fixed before launch.
+- "Replicated" = sign and order as in original plus 95 % CI on people.
+- On IPIP‑5 — only after E7.
 
-**Основной текст (S5).**
+**Main text (S5).**
 
-| Код | Оригинал (что повторяем) | Данные | Процедура и метрика | Наше добавление |
+| Code | Original (what we replicate) | Data | Procedure and metric | Our addition |
 |---|---|---|---|---|
-| **B1** | Ahn, Mao, Lee 2026, arXiv 2608.29455v2: среднее по пункту ≥ LLM во всех 4 наборах (табл. 2A); ridge на других людях 15,35 % против 5,28 % де-центрированного R² на Twin (SI 1.1.7) | Twin, IPIP‑4, 100NP, HEXACO | Де-центрированный R², перестановка прогнозов между людьми, G-разложение на ретесте | Равный вход, C̃, L/D |
-| **B2** | Grimmond, Brown, Hawkins, PNAS 2025: манера ответа предсказывает скрытый домен (рис. 4B) | IPIP‑4 (тот же архив), Twin, HEXACO, 100NP | Скрыть один домен; PS против PS + 4 домена; MSE | Сравнение с P4 и C |
-| **B4** | Suh et al., ACL 2026 (GEMS): few-shot FT LLM 7–8B 66,36 % против MF 62,77 % точности выбора варианта, импутация 60 % (табл. 1, 5) | Twin (прямой повтор), IPIP‑4 | Setting 1: MF, kNN, LLM; точность варианта | Ridge и P1 на том же входе; T5 как наш аналог |
-| **B5** | Aplaud/OPPU, arXiv 2609.04738v1: персональная PEFT лучше общей на опросах | IPIP‑4 (T1 — есть), E6 на GPU | Общий против персонального LoRA; MSE | P1, P4, перестановка; наш результат противоположен |
-| **B10** | Gerlach et al. 2018, Nat Hum Behav: 4 типа по GMM с обогащением против нуля (рис. 2b); критика Katahira 2020, Freudenstein 2019 | IPIP‑4, Twin, HEXACO, 100NP | GMM на 5 баллах, BIC, обогащение против перемешанного нуля | Сколько типов переживают 20-пунктовую историю; вход для E9 |
+| **B1** | Ahn, Mao, Lee 2026, arXiv 2608.29455v2: item mean ≥ LLM in all 4 sets (Table 2A); ridge on other people 15.35 % vs 5.28 % de-centered R² on Twin (SI 1.1.7) | Twin, IPIP‑4, 100NP, HEXACO | De-centered R², permutation of predictions between people, G-decomposition on retest | Equal input, C̃, L/D |
+| **B2** | Grimmond, Brown, Hawkins, PNAS 2025: response style predicts hidden domain (Fig. 4B) | IPIP‑4 (same archive), Twin, HEXACO, 100NP | Hide one domain; PS vs PS + 4 domains; MSE | Comparison with P4 and C |
+| **B4** | Suh et al., ACL 2026 (GEMS): few-shot FT LLM 7–8B 66.36 % vs MF 62.77 % option selection accuracy, imputation 60 % (Table 1, 5) | Twin (direct replication), IPIP‑4 | Setting 1: MF, kNN, LLM; option accuracy | Ridge and P1 on the same input; T5 as our analog |
+| **B5** | Aplaud/OPPU, arXiv 2609.04738v1: personal PEFT better than general on surveys | IPIP‑4 (T1 — available), E6 on GPU | General vs personal LoRA; MSE | P1, P4, permutation; our result is opposite |
+| **B10** | Gerlach et al. 2018, Nat Hum Behav: 4 types by GMM with enrichment vs zero (Fig. 2b); criticism Katahira 2020, Freudenstein 2019 | IPIP‑4, Twin, HEXACO, 100NP | GMM on 5 points, BIC, enrichment vs shuffled zero | How many types survive 20-item history; input for E9 |
 
-**Приложение F** (вторично, по остаточному принципу):
-- **B3** — Mõttus 2017/2019, стабильность остатков пунктов (медиана 0,23–0,34): 100NP, HEXACO.
-- **B6** — Sui 2026, энергия обновлений LoRA против псевдопользователей: IPIP‑1…3.
-- **B7** — Xu 2026 (VISTA), контроль «латент чужого человека» (+8,7 п.п.): все корпуса.
-- **B8** — Toubia 2025 / Park 2024, нормировка потолком ретеста: Twin W1–W4, 100NP, HEXACO.
-- **B9** — семантическая предсказуемость корреляций пунктов: = E10.
-- **B11–B13** — нормы визуального кодирования (Cleveland & McGill, Valdez & Mehrabian, Ćwiek): только при E9‑M2.
+**Appendix F** (secondary, by residual principle):
+- **B3** — Mõttus 2017/2019, stability of item residuals (median 0.23–0.34): 100NP, HEXACO.
+- **B6** — Sui 2026, LoRA update energy vs pseudo-users: IPIP‑1…3.
+- **B7** — Xu 2026 (VISTA), control "latent stranger" (+8.7 p.p.): all corpora.
+- **B8** — Toubia 2025 / Park 2024, normalization by retest ceiling: Twin W1–W4, 100NP, HEXACO.
+- **B9** — semantic predictability of item correlations: = E10.
+- **B11–B13** — norms of visual encoding (Cleveland & McGill, Valdez & Mehrabian, Ćwiek): only with E9‑M2.
 
 ---
 
-## 6. Сводка ресурсов и очередь
+## 6. Resource summary and queue
 
-| Очередь | Эксперимент | Чем | Блокер |
+| Queue | Experiment | With | Blocker |
 |---|---|---|---|
-| 1 | E1, E2, задача 0′ | CPU | — |
-| 2 | E3a → E3b → E3c | Adaption, слоты 1–3 | разрешение продолжить пилот |
-| 3 | E4 (формат R3), протокол T5 | CPU и Adaption (скачивание) | — |
-| 4 | E5: обучение T5, T5‑perm, T5‑rep | Adaption | протокол T5 |
-| 5 | E5: оценка; E6 | GPU пользователя | GPU |
-| 6 | E9 (после решения), регистрация v3.1 | CPU и Adaption | решение пользователя |
-| 7 | E7: все прогнозы на IPIP‑5, анализ | всё вышеперечисленное | E1–E5 |
-| 8 | E8, B1–B10 | CPU и Adaption | после E7 для IPIP‑5 |
+| 1 | E1, E2, task 0′ | CPU | — |
+| 2 | E3a → E3b → E3c | Adaption, slots 1–3 | permission to continue pilot |
+| 3 | E4 (format R3), protocol T5 | CPU and Adaption (download) | — |
+| 4 | E5: training T5, T5‑perm, T5‑rep | Adaption | protocol T5 |
+| 5 | E5: evaluation; E6 | User GPU | GPU |
+| 6 | E9 (after solution), registration v3.1 | CPU and Adaption | user solution |
+| 7 | E7: all predictions on IPIP‑5, analysis | all of the above | E1–E5 |
+| 8 | E8, B1–B10 | CPU and Adaption | after E7 for IPIP‑5 |

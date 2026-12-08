@@ -1,5 +1,5 @@
 ---
-title: "Текст против когорты — поправка v3.12 (H17: развилка PRH против позиции Лекуна — что улучшается с масштабом: структура или уровень)"
+title: "Text vs. Cohort — Amendment v3.12 (H17: PRH Fork vs. LeCun's Position — What Improves with Scale: Structure or Level)"
 type: plan-amendment
 created: 2026-12-05
 status: pre-registered
@@ -8,21 +8,22 @@ amends: "[[text-vs-cohort-plan-v3.8]] (E11), [[text-vs-cohort-plan-v3.10]] (H14,
 methodology: quantitative
 ipip5_seen: false
 ---
+<!-- English translation (machine-assisted, numbers and code checked against the source) of the Russian original in originals-ru/. The original is the registered text. -->
 
-# Поправка v3.12 — H17 (описательная, без новых вызовов)
+# Amendment v3.12 — H17 (Descriptive, No New Challenges)
 
-**Когда.** 2026‑12‑05, до результатов E11 на скрытых состояниях (GPU ещё не считал) и до вскрытия IPIP‑5. Видны только ядра двух моделей эмбеддингов (E11 local).
+**When.** 2026-12-05, before E11 results on hidden states (GPU has not yet computed) and before unsealing IPIP-5. Only the cores of two embedding models are visible (E11 local).
 
-**Две позиции.** (а) Huh, Cheung, Wang, Isola (2024, ICML; PRH): с ростом масштаба представления сходятся к общей статистической модели реальности. (б) LeCun (2022, «A Path Towards Autonomous Machine Intelligence»): модели, обученные только на тексте, получают лишь ту часть мира, что выражена в языке; масштаб этого не исправляет. В нашей задаче «реальность» измерена прямо: ядро совместных ответов людей (структура) и средние/распределения ответов по пунктам (уровень, калибровка).
+**Two Positions.** (a) Huh, Cheung, Wang, Isola (2024, ICML; PRH): as scale increases, representations converge to a common statistical model of reality. (b) LeCun (2022, "A Path Towards Autonomous Machine Intelligence"): models trained only on text acquire only that part of the world expressed in language; scale does not correct this. In our task, "reality" is measured directly: the core of joint human responses (structure) and means/distributions of responses across items (level, calibration).
 
-**H17.** По ряду LLM‑X, упорядоченному по числу параметров (T5 2B/4B/9B/27B; базы для ядер; R5 — по полному числу параметров, где известно), оцениваются два наклона (Спирмен ρ с log‑размером, бутстрэп по людям):
-- **структура:** сходство ядра пунктов с K_ref (E11a, mutual‑kNN k=5) и C̃(X);
-- **уровень:** L(X) из разложения MSE.
+**H17.** Across a series of LLM-X, ordered by number of parameters (T5 2B/4B/9B/27B; bases for cores; R5 — by total number of parameters, where known), two slopes are estimated (Spearman ρ with log-size, bootstrap over people):
+- **structure:** similarity of the item core with K_ref (E11a, mutual-kNN k=5) and C̃(X);
+- **level:** L(X) from MSE decomposition.
 
-**Чтение (записано заранее).**
-- ρ_структура > 0 и ρ_уровень < 0 (оба значимы на 5 %) → согласуется с PRH;
-- ρ_структура > 0 и ρ_уровень не отличим от 0 или > 0 → согласуется с позицией Лекуна («форма, но не мера»);
-- оба не отличимы от 0 → потолок знания о людях в этой области; ни одна позиция не подтверждается масштабом.
-Число точек мало (4–8), поэтому вывод — описательный, с явной оговоркой о мощности.
+**Interpretation (recorded in advance).**
+- ρ_structure > 0 and ρ_level < 0 (both significant at 5%) → consistent with PRH;
+- ρ_structure > 0 and ρ_level not distinguished from 0 or > 0 → consistent with LeCun's position ("form, but not measure");
+- both not distinguished from 0 → ceiling of knowledge about people in this domain; neither position is confirmed by scale.
+The number of points is small (4–8), therefore the conclusion is descriptive, with an explicit caveat about power.
 
-**Прогноз автора:** второй исход (структура растёт, уровень — нет).
+**Author's forecast:** the second outcome (structure increases, level does not).

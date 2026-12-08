@@ -1,113 +1,114 @@
-# R7. Лестница соперников, разложение MSE, нормированный C и отрицательная контрольная цель
+<!-- English translation (machine-assisted, numbers and code checked against the source) of the Russian original in originals-ru/. The original is the registered text. -->
+# R7. Ladder of rivals, MSE decomposition, normalized C, and negative control target
 
-Версия 1.0, 4 декабря 2026 года; поправки **v1.1** и **v1.2** (там же, ниже; раскрытие порядка событий — в v1.2). Задача 2′ плана v3 (`input/ideas/text-vs-cohort-plan-v3.md`, §2–§5, §10) и E2 спецификации (`input/ideas/text-vs-cohort-experiments.md`, §2–§4). Статус — **разработка**: IPIP‑1 — проверка кода, IPIP‑4 — разведка (обе выборки открыты). IPIP‑5 этот протокол не трогает. Код — `adapter_identity_r7.py`.
+Version 1.0, December 4, 2026; amendments **v1.1** and **v1.2** (same location, below; disclosure of the sequence of events — in v1.2). Task 2′ of plan v3 (`input/ideas/text-vs-cohort-plan-v3.md`, §2–§5, §10) and E2 of the specification (`input/ideas/text-vs-cohort-experiments.md`, §2–§4). Status — **development**: IPIP‑1 — code verification, IPIP‑4 — exploration (both samples unsealed). IPIP‑5 does not affect this protocol. Code — `adapter_identity_r7.py`.
 
-## Данные и цели
+## Data and targets
 
-- IPIP‑50 по `load_ipip`: IPIP‑1 (offset 0) и IPIP‑4 (offset 10 800); обучающие 2 000, тестовые 1 600.
-- **Главная цель** — 10 пунктов C, истории E+A и ES+O (как во всей статье).
-- **Ротация цели** (описательно): каждый домен по очереди. Истории — оставшиеся четыре домена в порядке кодбука (E, ES, A, C, O), пары (1, 3) и (2, 4). Для цели C это E+A и ES+O; группы «домен × ключ» строятся как в `load_ipip`.
-  | Цель | История 1 | История 2 |
+- IPIP‑50 via `load_ipip`: IPIP‑1 (offset 0) and IPIP‑4 (offset 10,800); training 2,000, testing 1,600.
+- **Main target** — 10 items of C, histories E+A and ES+O (as throughout the article).
+- **Target rotation** (descriptive): each domain in turn. Histories — the remaining four domains in codebook order (E, ES, A, C, O), pairs (1, 3) and (2, 4). For target C these are E+A and ES+O; "domain × key" groups are constructed as in `load_ipip`.
+  | Target | History 1 | History 2 |
   |---|---|---|
   | E | ES+C | A+O |
   | ES | E+C | A+O |
   | A | E+C | ES+O |
   | C | E+A | ES+O |
   | O | E+A | ES+C |
-- Единица наблюдения: человек (MSE, L, D) и пара людей, подобранная по гистограмме истории (C), как в `pairs_and_draws`.
+- Unit of observation: person (MSE, L, D) and a pair of people, paired by the history histogram (C), as in `pairs_and_draws`.
 
-## Соперники (одинаковый вход: 20 ответов истории; когорта — обучающие 2 000)
+## Rivals (identical input: 20 history responses; cohort — training 2,000)
 
-| Код | Модель |
+| Code | Model |
 |---|---|
-| P0 | 3 (середина шкалы) |
-| P1 | Среднее по пункту у обучающих |
-| PS | Гистограммы 1–5 в группах «домен × ключ» → ridge (`alpha=30`, стандартизация) |
-| P2 | Баллы двух доменов истории (с учётом ключа) → ridge `alpha=30` (в R6 была МНК-регрессия) |
-| P3 | `FactorAnalysis(5)` по 50 пунктам обучающих, условное ожидание цели (как R6) |
-| **P4** | **Ridge по 20 пунктам, стандартизация, `alpha=30` — эталон** |
-| P5 | kNN (евклидово, стандартизованные ответы), k ∈ {10, 20, 50, 100, 200} по 5-кратной CV на обучающих (`KFold(5, shuffle, random_state=0)`) |
-| P6 | Soft-impute (Mazumder et al. 2010) на матрице «обучающие (история + цель) ∪ оцениваемые (история, цель пропущена)», столбцы стандартизованы по обучающим; сжатие λ = f·σ_max, не более 200 итераций, допуск 1e‑5 (в смысле `fancyimpute`, v1.1); ранг ∈ {1, 2, 3, 4, 5, 6, 8, 10, 15, 20} и **f ∈ {0,02 (по умолчанию `fancyimpute`; единственное значение в v1.0), 0,05, 0,1, 0,2, 0,3}** совместно по 5-кратной CV на обучающих (v1.1) |
-| P7 | `HistGradientBoostingRegressor` на каждый целевой пункт, параметры по умолчанию, `early_stopping=True`, `random_state=0` |
-| T0 | Как T4 в R6 (Qwen3‑Embedding‑0.6B, ревизия `97b0c614`). **Если весов и сохранённых эмбеддингов нет на диске — «не посчитан: нет весов»; не скачивается** |
-| H9‑a | Текстовое правило `3 + 0,5·Σ_h w_ht(x_h − 3)/Σ_h|w_ht|`, `w = max(cos,0)²·ключ_h·ключ_t`, эмбеддинги Qwen3‑Embedding (как `pretest_extra.text_rule`). При отсутствии весов — «не посчитан: нет весов» |
-| H9‑b | Abdurahman et al., 2024 (online 2023) (ниже) |
+| P0 | 3 (middle of the scale) |
+| P1 | Mean per item among training people |
+| PS | Histograms 1–5 in "domain × key" groups → ridge (`alpha=30`, standardization) |
+| P2 | Scores of two history domains (accounting for key) → ridge `alpha=30` (in R6 it was OLS regression) |
+| P3 | `FactorAnalysis(5)` on 50 items of training people, conditional expectation of target (as in R6) |
+| **P4** | **Ridge on 20 items, standardization, `alpha=30` — reference** |
+| P5 | kNN (Euclidean, standardized responses), k ∈ {10, 20, 50, 100, 200} via 5-fold CV on training people (`KFold(5, shuffle, random_state=0)`) |
+| P6 | Soft-impute (Mazumder et al. 2010) on the matrix "training people (history + target) ∪ evaluated people (history, target missing)", columns standardized by training people; shrinkage λ = f·σ_max, no more than 200 iterations, tolerance 1e‑5 (in the sense of `fancyimpute`, v1.1); rank ∈ {1, 2, 3, 4, 5, 6, 8, 10, 15, 20} and **f ∈ {0.02 (default `fancyimpute`; the only value in v1.0), 0.05, 0.1, 0.2, 0.3}** jointly via 5-fold CV on training people (v1.1) |
+| P7 | `HistGradientBoostingRegressor` for each target item, default parameters, `early_stopping=True`, `random_state=0` |
+| T0 | As T4 in R6 (Qwen3‑Embedding‑0.6B, revision `97b0c614`). **If weights and saved embeddings are not on disk — "not computed: no weights"; not downloaded** |
+| H9‑a | Text rule `3 + 0.5·Σ_h w_ht(x_h − 3)/Σ_h|w_ht|`, `w = max(cos,0)²·key_h·key_t`, embeddings Qwen3‑Embedding (as `pretest_extra.text_rule`). In the absence of weights — "not computed: no weights" |
+| H9‑b | Abdurahman et al., 2024 (online 2023) (below) |
 
-### H9‑b: спецификация из первоисточника
+### H9‑b: specification from the primary source
 
-Abdurahman, S., Vu, H., Zou, W., Ungar, L., & Bhatia, S. A deep learning approach to personality assessment: Generalizing across items and expanding the reach of survey-based research. *JPSP*, 126(2), 312–331 (online 7.09.2023), doi:10.1037/pspp0000480. Источник: PDF лаборатории CBS Penn (`web.sas.upenn.edu/cbs-lab/files/2023/11/Abdurahman-et-al-2023-JPSP.pdf`), разделы «Computational Methods» (подразделы *SBERT Embeddings*, *Predictive Models*, *Cross-Validation*), «Study 1 → Results → Model Performance», рис. 1, табл. A1. Уравнений в статье нет; процедура задана текстом.
+Abdurahman, S., Vu, H., Zou, W., Ungar, L., & Bhatia, S. A deep learning approach to personality assessment: Generalizing across items and expanding the reach of survey-based research. *JPSP*, 126(2), 312–331 (online 7.09.2023), doi:10.1037/pspp0000480. Source: PDF of the CBS Penn lab (`web.sas.upenn.edu/cbs-lab/files/2023/11/Abdurahman-et-al-2023-JPSP.pdf`), sections "Computational Methods" (subsections *SBERT Embeddings*, *Predictive Models*, *Cross-Validation*), "Study 1 → Results → Model Performance", Fig. 1, Table A1. There are no equations in the article; the procedure is defined by text.
 
-- **Эмбеддинги:** SBERT `nli-roberta-large` (RoBERTa‑Large, 24 слоя, 1 024 измерения, обучена на MultiNLI) через `sentence-transformers`; эмбеддинг пункта — среднее по токенам последнего слоя («averaging the embeddings in the last layer across the whole sentence»). Мы используем `sentence-transformers/nli-roberta-large`, ревизия `f8af28fc…`, тот же конвейер (`do_lower_case=true`, `max_seq_length=128`, mean pooling с маской, без нормировки), реализованный через `transformers`.
-- **Модель:** для **каждого участника отдельно** регрессия «эмбеддинг пункта → ответ участника» по его известным пунктам; прогноз нового пункта — по его эмбеддингу. Лучшая модель Study 1 и единственная в Studies 2–3 — **K‑NN регрессия, K = 5**: среднее ответов человека на 5 пунктах с ближайшими эмбеддингами (sklearn `KNeighborsRegressor`, по умолчанию евклидово расстояние и равные веса).
-- **Ключ:** ответы **не перекодируются**, ни конструкт, ни направление пункта модели не сообщаются («no information about items' construct or direction … was provided to the model»).
-- **Варианты в первоисточнике** (табл. A1, регрессионные): K‑NN K ∈ {1, 5, 10, 15, 50}, ridge α ∈ {1, 10, 100, 1 000, 10 000}. Классификаторы (ridge‑, K‑NN‑, SVC‑классификация) не берём: метрика здесь — MSE ожидания. K = 50 > 20 пунктов истории невозможен. **H9‑b** = вариант с наименьшей MSE на 2 000 обучающих людях (для каждой цели); **H9‑b‑K5** — фиксированный вариант статьи, сообщается всегда.
-- Отличия от статьи: у них 90 % пунктов анкеты известны (10-кратная CV по пунктам), у нас 20 известных и 10 новых пунктов другого домена; метрика у них — корреляция по пунктам внутри человека, у нас — MSE.
+- **Embeddings:** SBERT `nli-roberta-large` (RoBERTa‑Large, 24 layers, 1,024 dimensions, trained on MultiNLI) via `sentence-transformers`; item embedding is the mean across tokens of the last layer ("averaging the embeddings in the last layer across the whole sentence"). We use `sentence-transformers/nli-roberta-large`, revision `f8af28fc…`, the same pipeline (`do_lower_case=true`, `max_seq_length=128`, mean pooling with mask, without normalization), implemented via `transformers`.
+- **Model:** for **each participant separately**, regression "item embedding → participant response" based on their known items; prediction for a new item is based on its embedding. The best model in Study 1 and the only one in Studies 2–3 is **K‑NN regression, K = 5**: the mean of the person's responses on the 5 items with the nearest embeddings (sklearn `KNeighborsRegressor`, default Euclidean distance and equal weights).
+- **Key:** responses are **not recoded**; neither the item's construct nor its direction is provided to the model ("no information about items' construct or direction … was provided to the model").
+- **Options in the original source** (Table A1, regression-based): K‑NN K ∈ {1, 5, 10, 15, 50}, ridge α ∈ {1, 10, 100, 1,000, 10,000}. Classifiers (ridge-, K‑NN-, SVC-classification) are not used: the metric here is expected MSE. K = 50 > 20 items in history is impossible. **H9‑b** = the option with the lowest MSE on 2,000 training people (for each target); **H9‑b‑K5** — the fixed option from the article, always reported.
+- Differences from the article: they have 90% of questionnaire items known (10-fold CV across items), we have 20 known and 10 new items from another domain; their metric is correlation across items within a person, ours is MSE.
 
-Лучший соперник без когорты (H9 плана v3) выбирается на обучающих из {P0, H9‑a, H9‑b} по MSE.
+The best competitor without a cohort (H9 plan v3) is selected from the training set among {P0, H9‑a, H9‑b} by MSE.
 
-## Метрики
+## Metrics
 
-Для каждого соперника X на тестовых, среднее по двум историям:
+For each competitor X on the test set, mean across two histories:
 
-- **MSE**, **Δ = MSE(X) − MSE(P4)** — парный бутстрэп по людям, 10 000, зерно 42.
-- **Разложение:** X‑mc = X − m_j(X) + P1_j, где m_j(X) — среднее прогноза X по пункту j на обучающих (кросс-фит, см. ниже). **L = MSE(X) − MSE(X‑mc)**, **D = MSE(X‑mc) − MSE(P1)**; L + D = MSE(X) − MSE(P1) тождественно.
-- **C** — `adapter_identity_lora.scores` (adjusted), настоящая история минус среднее по 4 перестановкам внутри домена и ключа (`shuffle_within_key`, одно `default_rng(1974)` на цель, по историям по порядку), пары `pairs_and_draws`, бутстрэп по парам 10 000, зерно 42. Для цели C совпадает с R6.
-- **C̃** = k·C (C инвариантен к сдвигу по пункту, поэтому C на X̃ = m_j + k(X − m_j) равен k·C). k = SD(P4)/SD(X), SD — межличностное SD прогноза на обучающих, усреднённое по пунктам и историям. Прогнозы на обучающих: для соперников с когортой — 5-кратный кросс-фит (`KFold(5, shuffle, random_state=0)`, гиперпараметры из полной CV); для соперников без когорты — прямой прогноз. k(P4) = 1. Для констант (P0, P1) k не определён, C = C̃ = 0.
-- Описательно: S — центрированный счёт на настоящей истории, C/S.
-- **Точность варианта** — доля (человек, пункт) с clip(round(прогноз), 1, 5) = ответ.
-- **Де-центрированный R²** = 1 − Σ(ошибка²)/Σ(ответ − среднее по пункту в тестовой выборке)².
+- **MSE**, **Δ = MSE(X) − MSE(P4)** — paired bootstrap over people, 10,000, seed 42.
+- **Decomposition:** X‑mc = X − m_j(X) + P1_j, where m_j(X) is the mean forecast of X over item j on the training people (cross-fit, see below). **L = MSE(X) − MSE(X‑mc)**, **D = MSE(X‑mc) − MSE(P1)**; L + D = MSE(X) − MSE(P1) identically.
+- **C** — `adapter_identity_lora.scores` (adjusted), true history minus the mean over 4 permutations within domain and key (`shuffle_within_key`, one `default_rng(1974)` per target, histories in order), pairs `pairs_and_draws`, bootstrap over pairs 10,000, seed 42. For target C, it coincides with R6.
+- **C̃** = k·C (C is invariant to shift by item, therefore C on X̃ = m_j + k(X − m_j) equals k·C). k = SD(P4)/SD(X), SD is the inter-personal SD of the forecast on the training people, averaged over items and histories. Forecasts on training people: for competitors with a cohort — 5-fold cross-fit (`KFold(5, shuffle, random_state=0)`, hyperparameters from full CV); for competitors without a cohort — direct forecast. k(P4) = 1. For constants (P0, P1) k is undefined, C = C̃ = 0.
+- Descriptive: S — centered score on the true history, C/S.
+- **Variant accuracy** — proportion (people, item) with clip(round(forecast), 1, 5) = response.
+- **De-centered R²** = 1 − Σ(error²)/Σ(response − mean over item in the test sample)².
 
-## Отрицательная контрольная цель
+## Negative control target
 
-Ответы на 10 пунктов C переставлены между тестовыми людьми целыми векторами (`default_rng(4040).permutation(1600)`). Модели, прогнозы, перестановки историй и пары — те же, что на настоящей цели. **Критерий:** для каждого X 90 % ИИ C̃ (квантили 0,05 и 0,95 бутстрэпа по парам) внутри ±0,25·C(P4), где C(P4) — точечная оценка на настоящей цели C той же выборки. Нарушение — дефект кода или конвейера; анализ останавливается до разбора.
+Responses to 10 items of C are permuted among test people as whole vectors (`default_rng(4040).permutation(1600)`). Models, forecasts, history permutations, and pairs are the same as for the true target. **Criterion:** for each X, 90 % CI of C̃ (quantiles 0.05 and 0.95 of the bootstrap over pairs) lies within ±0.25·C(P4), where C(P4) is the point estimate on the true target C for the same sample. A violation indicates a code or pipeline defect; analysis stops before unsealing.
 
-## Проверки кода
+## Code checks
 
-- MSE(P4), MSE(P1), C(P4) на IPIP‑4 совпадают с R6 (1,3155; 1,4016; 0,0902); на IPIP‑1 — с `adapter-identity-r6-ipip1.json`.
-- C(P1) = C(P2) = 0 точно (инвариантность к перестановке внутри ключа).
-- L + D = MSE(X) − MSE(P1) с точностью 1e‑10; C̃(P4) = C(P4).
-- H9‑b, ridge-вариант: совпадение линейного сглаживателя со `sklearn.Ridge` на одном человеке.
+- MSE(P4), MSE(P1), C(P4) on IPIP‑4 match R6 (1.3155; 1.4016; 0.0902); on IPIP‑1 — match `adapter-identity-r6-ipip1.json`.
+- C(P1) = C(P2) = 0 exactly (invariance to permutation within key).
+- L + D = MSE(X) − MSE(P1) with precision 1e‑10; C̃(P4) = C(P4).
+- H9‑b, ridge variant: coincidence of the linear smoother with `sklearn.Ridge` on one person.
 
-## Что не меняется
+## What does not change
 
-Порядок соперников — описательный. Решение по отрицательной цели — единственный критерий R7. Выводы R1–R6 не пересматриваются. Индивидуальные прогнозы — только в `work/r7/` (v1.1: путь относительно корня репозитория); в репозитории — агрегаты `adapter-identity-r7-ipip{1,4}.json`.
+Competitor order is descriptive. The decision on the negative target is the sole criterion for R7. Conclusions R1–R6 are not revised. Individual forecasts are only in `work/r7/` (v1.1: path relative to the repository root); the repository contains aggregates `adapter-identity-r7-ipip{1,4}.json`.
 
-## Поправка v1.1 (4 декабря 2026 года, до полного прогона IPIP‑4)
+## Amendment v1.1 (December 4, 2026, before full run of IPIP‑4)
 
-Записана после чтения кода v1.0 и пробного прогона на подвыборке IPIP‑4 (500 обучающих, 300 тестовых, **случайные** эмбеддинги вместо SBERT; цель C). Результатов полного IPIP‑4 у автора v1.1 на момент записи не было (но см. раскрытие в v1.2). Файла IPIP‑1 (`adapter-identity-r7-ipip1.json`) в рабочем дереве не было. *[Исправлено в v1.2: облачная версия этого файла есть в истории git, коммит `eec377c`; в рабочее дерево она не попала из-за слияния `-s ours`.]* Проверка кода на IPIP‑1 выполняется заново кодом v1.1.
+Recorded after reading code v1.0 and a trial run on the IPIP‑4 subsample (500 training people, 300 test people, **random** embeddings instead of SBERT; target C). The author of v1.1 had no results for the full IPIP‑4 at the time of recording (but see unsealing in v1.2). The IPIP‑1 file (`adapter-identity-r7-ipip1.json`) was not in the working tree. *[Corrected in v1.2: the cloud version of this file exists in the git history, commit `eec377c`; it did not reach the working tree due to the `-s ours` merge.]* Code verification on IPIP‑1 is performed anew by code v1.1.
 
-1. **Ошибка: k для P1.** Код v1.0 считал k по кросс-фит прогнозам P1 на обучающих. Средние по фолдам различаются, межличностное SD не равно нулю, и k(P1) выходил ≈ 19 вместо «не определён». На C̃ это не влияло (C(P1) = 0 точно), но значение k в JSON было неверным. Исправлено: для P0 и P1 k = None по определению протокола (`CONSTANT`).
-2. **Ошибка: допуск soft-impute.** Протокол ссылается на `fancyimpute`, где сходимость — √SSD / ‖старые пропуски‖ < допуска. Код v1.0 сравнивал с допуском квадрат этого отношения (фактический допуск ≈ 3,2·10⁻³). Исправлено на семантику `fancyimpute` с допуском 1e‑5 (не более 200 итераций, как в v1.0).
-3. **Проверки кода автоматизированы** (`checks_global`): C(P1), C(PS), C(P2) — точный ноль; |MSE − R6| и |C − R6| для P1, PS, P3, P4 по `adapter-identity-r6-{ipip1,ipip4}.json`. P2 с R6 не сравнивается: в R7 это ridge, в R6 — МНК.
-4. **Уточнение H9‑b.** Вариант Abdurahman (K‑NN K ∈ {1, 5, 10, 15}, ridge α ∈ {1…10 000}) выбирается по MSE на 2 000 обучающих **для каждой пары (цель, история)**, как и было в коде v1.0.
-5. **Заменители вне протокола.** Код v1.0 сообщает `T0_sub_roberta` (формула R6 T4) и `H9a_sub_roberta` (правило `pretest_extra`, наклон 0,5) на эмбеддингах nli-roberta-large. Весов Qwen3‑Embedding‑0.6B на диске нет, поэтому T0 и H9‑a по протоколу — «не посчитан: нет весов». Заменители сообщаются описательно, отдельно, в выборе лучшего соперника без когорты не участвуют (выбор — из {P0, H9‑b}).
-6. **Мощность критерия отрицательной цели (замечание к дизайну, критерий не меняется).** По R6 на IPIP‑4 SE(C(P4)) ≈ 0,0104 (из 95 % ИИ [0,0704; 0,1110]). Полуширина 90 % ИИ ≈ 1,645·0,0104 = 0,0170, граница эквивалентности 0,25·0,0902 = 0,0226. При точном нуле критерий проходит только при |Ĉ̃| < 0,0055, то есть с вероятностью ≈ 2Φ(0,53) − 1 ≈ 0,41 для соперника с таким SE. Для «все X эквивалентны нулю» вероятность ещё ниже. Поэтому провал критерия на одной перестановке (зерно 4040) сам по себе не отличает дефект кода от недостатка мощности. **Добавлено описательно:** нулевое распределение C̃ по 200 дополнительным перестановкам цели между тестовыми людьми (`default_rng(4041)`): среднее, SD, квантили 5–95 % и доля прохождения критерия для каждого X, а также доля прохождения «все сразу». Дефект кода проявился бы как сдвиг среднего C̃ от нуля на величину, сравнимую с SD/√200. Критерий v1.0 и его вердикт сообщаются без изменений.
-7. **P6: сжатие выбирается по CV.** При фиксированном λ = σ_max/50 soft-impute почти не регуляризован. Компоненты, нагруженные почти только на целевые пункты, по истории не определяются, а прогноз их усиливает. При ранге ≥ 2 MSE по CV растёт до 2,0–2,5 при ≈ 1,45 у ранга 1, SD прогноза ≈ 1,1. Это видно на IPIP‑1 (облачная сессия, коммит `eec377c`) и на пробной подвыборке IPIP‑4. В таком виде P6 — соломенный соперник. Поэтому (r, f) выбираются совместно по 5-кратной CV на обучающих, f ∈ {0,02; 0,05; 0,1; 0,2; 0,3}. Это изменение сделала облачная сессия до любого прогона на IPIP‑4; оно перенесено сюда без изменений.
-8. **История версий.** Облачная сессия независимо записала свою v1.1 (`eec377c`, прервана; IPIP‑1 посчитан её кодом, файл есть только в истории git). Её пункты: P6 с CV по λ, k(P1) не определён, диагностика отрицательной цели по 100 зёрнам 4041–4140. Здесь они объединены с пунктами 1–6. Диагностика заменена на 200 перестановок из `default_rng(4041)` — по смыслу то же самое. IPIP‑1 пересчитывается кодом этой версии.
+1. **Error: k for P1.** Code v1.0 calculated k from cross-fit predictions of P1 on the training people. Means across folds differ, interpersonal SD is not zero, and k(P1) came out ≈ 19 instead of "not defined". This did not affect C̃ (C(P1) = 0 exactly), but the k value in the JSON was incorrect. Corrected: for P0 and P1, k = None by protocol definition (`CONSTANT`).
+2. **Error: soft-impute tolerance.** The protocol refers to `fancyimpute`, where convergence is √SSD / ‖old missing values‖ < tolerance. Code v1.0 compared the square of this ratio to the tolerance (actual tolerance ≈ 3.2·10⁻³). Corrected to the `fancyimpute` semantics with a tolerance of 1e‑5 (no more than 200 iterations, as in v1.0).
+3. **Code checks automated** (`checks_global`): C(P1), C(PS), C(P2) — exact zero; |MSE − R6| and |C − R6| for P1, PS, P3, P4 from `adapter-identity-r6-{ipip1,ipip4}.json`. P2 is not compared with R6: in R7 it is ridge, in R6 it is OLS.
+4. **Clarification of H9‑b.** The Abdurahman variant (K‑NN K ∈ {1, 5, 10, 15}, ridge α ∈ {1…10,000}) is selected by MSE on 2,000 training people **for each (target, history) pair**, as it was in code v1.0.
+5. **Substitutes outside the protocol.** Code v1.0 reports `T0_sub_roberta` (formula R6 T4) and `H9a_sub_roberta` (rule `pretest_extra`, slope 0.5) on nli-roberta-large embeddings. Qwen3‑Embedding‑0.6B weights are not on disk, so T0 and H9‑a per protocol are "not calculated: no weights". Substitutes are reported descriptively, separately, and do not participate in the selection of the best competitor without a cohort (selection is from {P0, H9‑b}).
+6. **Power of the negative goal criterion (note on design, the criterion does not change).** According to R6 on IPIP‑4 SE(C(P4)) ≈ 0.0104 (from 95 % CI [0.0704; 0.1110]). Half-width of 90 % CI ≈ 1.645·0.0104 = 0.0170, equivalence boundary 0.25·0.0902 = 0.0226. At exact zero, the criterion passes only if |Ĉ̃| < 0.0055, i.e., with probability ≈ 2Φ(0.53) − 1 ≈ 0.41 for an opponent with such SE. For "all X are equivalent to zero," the probability is even lower. Therefore, the failure of the criterion on one permutation (seed 4040) alone does not distinguish a code defect from insufficient power. **Added descriptively:** null distribution of C̃ over 200 additional permutations of the goal among test people (`default_rng(4041)`): mean, SD, 5–95 % quantiles, and pass rate of the criterion for each X, as well as the pass rate for "all at once." A code defect would manifest as a shift of the mean C̃ from zero by an amount comparable to SD/√200. Criterion v1.0 and its verdict are reported without changes.
+7. **P6: compression is selected by CV.** With fixed λ = σ_max/50, soft-impute is barely regularized. Components loaded almost exclusively on target items are not identified by history, and prediction amplifies them. At rank ≥ 2, MSE by CV grows to 2.0–2.5 compared to ≈ 1.45 at rank 1, SD of prediction ≈ 1.1. This is visible on IPIP‑1 (cloud session, commit `eec377c`) and on a pilot subsample of IPIP‑4. In this form, P6 is a straw-man opponent. Therefore, (r, f) are selected jointly by 5-fold CV on training people, f ∈ {0.02; 0.05; 0.1; 0.2; 0.3}. This change was made by the cloud session before any run on IPIP‑4; it is transferred here without changes.
+8. **Version history.** The cloud session independently recorded its v1.1 (`eec377c`, interrupted; IPIP‑1 was calculated by its code, the file exists only in git history). Its items: P6 with CV by λ, k(P1) undefined, negative goal diagnostics by 100 seeds 4041–4140. Here they are merged with items 1–6. Diagnostics are replaced by 200 permutations from `default_rng(4041)`—semantically the same. IPIP‑1 is recalculated by the code of this version.
 
-## Поправка v1.2 (4 декабря 2026 года, после рецензии E2; раскрытие и доработка)
+## Amendment v1.2 (December 4, 2026, after review E2; unsealing and refinement)
 
-**Раскрытие порядка событий (к v1.1).**
-- v1.1 записана в рабочем дереве, но **не закоммичена** до прогона IPIP‑4. Её независимость от данных IPIP‑4 подтвердить коммитом нельзя.
-- К моменту записи v1.1 расчёт V‑M1 уже получил результаты отрицательной цели на полном IPIP‑4: импортом `adapter_identity_r7`, 90 % ИИ C̃(P4) ≈ [−0,023; 0,010]. Автор v1.1 этих чисел не видел, но они были в проекте. Расчёт мощности в п. 6 v1.1 опирается только на R6. Тем не менее v1.1 нельзя считать записанной до знакомства проекта с результатом.
-- Проверка кода на IPIP‑1 кодом v1.1 выполнена **после** полного прогона IPIP‑4, а не до него. Прогон IPIP‑1 облачной сессии (`eec377c`, код с λ‑CV и с прежним допуском soft-impute) закоммичен в 17:22 UTC, до прогона IPIP‑4 этой сессии (≈ 17:28 UTC).
-- Утверждение v1.1 «файла IPIP‑1 нет в истории git» неверно и исправлено выше.
+**Unsealing the sequence of events (to v1.1).**
+- v1.1 is recorded in the working tree but **not committed** before the IPIP‑4 run. Its independence from the IPIP‑4 data cannot be confirmed by a commit.
+- At the time v1.1 was recorded, the V‑M1 calculation had already obtained results for the negative target on the full IPIP‑4: via import of `adapter_identity_r7`, 90 % CI C̃(P4) ≈ [−0.023; 0.010]. The author of v1.1 did not see these numbers, but they were in the project. The power calculation in section 6 of v1.1 relies only on R6. Nevertheless, v1.1 cannot be considered recorded before the project became familiar with the result.
+- Code verification on IPIP‑1 using code v1.1 was performed **after** the full IPIP‑4 run, not before it. The IPIP‑1 run of the cloud session (`eec377c`, code with λ‑CV and the previous soft-impute tolerance) was committed at 17:22 UTC, before the IPIP‑4 run of this session (≈ 17:28 UTC).
+- The statement in v1.1 that "the IPIP‑1 file is not in the git history" is incorrect and has been corrected above.
 
-**Изменения расчёта (на открытом IPIP‑4 и IPIP‑1; описательно, разведка).**
-1. **T0 и H9‑a посчитаны** на `Qwen/Qwen3-Embedding-0.6B`, ревизия `97b0c614`. Эмбеддинги делает `adapter_identity_r6.py embed`: последний токен, левое выравнивание, L2‑нормировка — ровно конвейер R6. Заменители на roberta (`*_sub_roberta`) удалены. **Проверка:** T0 на цели C воспроизводит R6 T4 (IPIP‑4: MSE 1,3887, C −0,0009); автоматически в `checks_global`. Лучший соперник без когорты выбирается по MSE на обучающих из {P0, H9‑a, H9‑b}, как в плане v3 (H9).
-2. **r профиля** (вторичная метрика плана v2/v3 §3): корреляция по тестовым людям прогнозного и истинного балла целевого домена (среднее по 10 пунктам с учётом ключа). Среднее по двум историям, 95 % ИИ — бутстрэп по людям (тот же, что для Δ). Для прогнозов, постоянных по людям (P0, P1), не определена.
-3. **Родная метрика Abdurahman:** корреляция Пирсона внутри человека по 10 целевым пунктам. Среднее по людям; люди с постоянным прогнозом или ответом исключаются, их число сообщается. Затем среднее по историям. Считается для всех соперников.
-4. **Позитивный контроль реализации H9‑b в режиме первоисточника** (обучающие люди, тестовые не используются):
-   - (i) все 50 пунктов, 10-кратная CV по пунктам (90 % известны), K‑NN K = 5, сырые ответы, r внутри человека по 50 пунктам. Ориентир: Study 1 — 0,45, Study 3 — 0,37.
-   - (ii) скрыты 2–3 пункта C (4 фолда по пунктам); известны остальные пункты C и одна 20-пунктовая история; r по 10 пунктам C.
-   - Как нормативный ориентир сообщается r профиля средних по пунктам на тех же людях.
-5. **Калибровка отрицательной цели.** Аргумент v1.1 «среднее C̃ по нулевым перестановкам ≈ 0, значит дефекта нет» снят: при перестановочной симметрии это среднее ≈ 0 почти при любом коде. Вместо него по 200 нулевым перестановкам (`default_rng(4041)`) сообщаются **покрытие нуля 90 % ИИ** и среднее бутстрэп‑SD против SD нулевого распределения. Покрытие около 90 % и SD бутстрэпа ≈ SD нуля означают, что ИИ откалиброваны, и тогда провал критерия ±0,25·C(P4) объясняется мощностью. Новый критерий задаёт поправка плана v3.4 (`input/ideas/text-vs-cohort-plan-v3.4.md`, §4); в R7 критерий v1.0 сообщается как зарегистрированный, без замены.
-6. **Чувствительность C к разбиению на пары** (описательно): точечный C каждого соперника на цели C по 30 случайным разбиениям на половины (`default_rng(9000…9029)`; R6 использует 8149). Сообщаются среднее, SD, минимум и максимум.
-7. **Справочный CV‑ridge:** α ∈ {1, 3, 10, 30, 100, 300, 1 000, 3 000} по той же 5-кратной CV на обучающих. MSE и Δ к P4 — описательно. P4 остаётся замороженным эталоном с α = 30 **без настройки**, тогда как у P5, P6 и H9‑b гиперпараметры выбираются по CV. Порядок соперников — «при заданных настройках».
-8. **Воспроизводимость:** в JSON записываются версии Python, numpy, scipy, sklearn и torch, хэш коммита и список изменённых r7-файлов рабочего дерева.
-9. **Ссылка:** Abdurahman et al., 2024 (online 2023).
+**Changes to the calculation (on open IPIP‑4 and IPIP‑1; descriptive, exploration).**
+1. **T0 and H9‑a calculated** on `Qwen/Qwen3-Embedding-0.6B`, revision `97b0c614`. Embeddings are generated by `adapter_identity_r6.py embed`: last token, left alignment, L2‑normalization — exactly the R6 pipeline. Substitutes based on roberta (`*_sub_roberta`) have been removed. **Verification:** T0 on target C reproduces R6 T4 (IPIP‑4: MSE 1.3887, C −0.0009); automatically in `checks_global`. The best competitor without a cohort is selected by MSE on training people from {P0, H9‑a, H9‑b}, as in plan v3 (H9).
+2. **r of the profile** (secondary metric of plan v2/v3 §3): correlation across test people between the predicted and true score of the target domain (average over 10 items accounting for the key). Average over two histories, 95 % CI — bootstrap over people (the same as for Δ). Not defined for predictions that are constant across people (P0, P1).
+3. **Abdurahman's native metric:** Pearson correlation within a person across 10 target items. Average over people; people with constant prediction or response are excluded, and their count is reported. Then averaged over histories. Calculated for all competitors.
+4. **Positive control of the H9‑b implementation in source mode** (training people, test people not used):
+   - (i) all 50 items, 10‑fold CV over items (90 % known), K‑NN K = 5, raw responses, r within a person over 50 items. Benchmark: Study 1 — 0.45, Study 3 — 0.37.
+   - (ii) 2–3 items of C hidden (4 folds over items); the remaining items of C and one 20‑item history are known; r over 10 items of C.
+   - As a normative benchmark, r of the profile of averages over items on the same people is reported.
+5. **Calibration of the negative target.** Argument v1.1 "mean C̃ over zero permutations ≈ 0, therefore no defect" is withdrawn: under permutation symmetry, this mean is ≈ 0 for almost any code. Instead, based on 200 zero permutations (`default_rng(4041)`), **90% CI zero coverage** and mean bootstrap-SD versus SD of the null distribution are reported. Coverage around 90% and bootstrap-SD ≈ null-SD indicate that CIs are calibrated, and then the failure of the ±0.25·C(P4) criterion is explained by power. The new criterion is specified by amendment v3.4 of the plan (`input/ideas/text-vs-cohort-plan-v3.4.md`, §4); in R7, criterion v1.0 is reported as registered, without replacement.
+6. **Sensitivity of C to pairing** (descriptive): point C of each competitor on target C over 30 random splits into halves (`default_rng(9000…9029)`; R6 uses 8149). Mean, SD, minimum, and maximum are reported.
+7. **Reference CV-ridge:** α ∈ {1, 3, 10, 30, 100, 300, 1,000, 3,000} using the same 5-fold CV on training people. MSE and Δ to P4 are descriptive. P4 remains a frozen benchmark with α = 30 **without tuning**, whereas for P5, P6, and H9-b hyperparameters are selected by CV. The order of competitors is "given the specified settings".
+8. **Reproducibility:** JSON records versions of Python, numpy, scipy, sklearn, and torch, the commit hash, and the list of modified r7 files in the working tree.
+9. **Reference:** Abdurahman et al., 2024 (online 2023).
 
-**Оговорки к H9‑b.**
-- Наш режим не совпадает с режимом статьи. У них известны 90 % пунктов той же анкеты, включая пункты того же конструкта; у нас — 20 пунктов двух других доменов.
-- Метрика тоже другая: у них корреляция внутри человека по пунктам, у нас главная — MSE.
-- Выбор варианта H9‑b по MSE на 2 000 обучающих — небольшая когортная информация: один дискретный выбор из 9 вариантов на пару «цель, история». Строго «без когорты» только H9‑b‑K5.
+**Caveats regarding H9-b.**
+- Our mode does not match the mode of the article. In their case, 90% of items of the same questionnaire are known, including items of the same construct; in ours, 20 items from two other domains.
+- The metric is also different: in their case, it is within-person correlation across items; in ours, the primary one is MSE.
+- Selection of variant H9-b by MSE on 2,000 training people constitutes small cohort information: one discrete choice out of 9 variants per "target, history" pair. Strictly "without cohort" is only H9-b-K5.
