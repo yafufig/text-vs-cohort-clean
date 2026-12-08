@@ -27,8 +27,8 @@ BIB = HERE / "references-preprint-v3.bib"
 CHROME = os.environ.get("CHROME", "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome")
 
 TITLE = ("How many people is a language model worth? Exchange rates between "
-         "pretrained knowledge and survey data, their scaling, and the crossover point")
-STATUS = "Preprint v1.4 — 2026-12-07"
+         "pretrained knowledge and survey data")
+STATUS = "Preprint v1.5 — 2026-12-09"
 
 # Ordered parts: ("file", path) or ("md", literal markdown)
 PARTS = [

@@ -1,9 +1,9 @@
 # Text vs Cohort
 
-Companion repository for the preprint **“How many people is a language model worth? Exchange rates between pretrained knowledge and survey data, their scaling, and the crossover point.”**
+Companion repository for the preprint **“How many people is a language model worth? Exchange rates between pretrained knowledge and survey data.”**
 
-**Version:** Preprint v1.3, 6 December 2026
-**Article:** [Read the 67-page PDF](outputs/topic-search/fresh-fields-and-personality/article-study/manuscript/build/preprint-v3-draft.pdf)
+**Version:** Preprint v1.5, 9 December 2026
+**Article:** [Read the PDF](outputs/topic-search/fresh-fields-and-personality/article-study/manuscript/build/preprint-v1.5.pdf)
 **Materials guide:** [MATERIALS.md](MATERIALS.md)
 **Primary data and model sources:** [DATA_SOURCES.md](DATA_SOURCES.md)
 **Visual gallery:** [All 17 figures and renders](GALLERY.md)
@@ -16,7 +16,7 @@ Given 20 answers from a person, how many surveyed people is a language model wor
 
 - On the sealed 1,600-person IPIP-5 sample, no tested language-model approach beat ridge regression fitted on the same input and 2,000-person cohort.
 - Prompted hosted models without a cohort were worth approximately 10–20 surveyed people on this task.
-- A post-unsealing finding was independently checked on 800 reserve people: Gemma-4-31B recalibrated on 100 people beat the original item-mean/ridge envelope at the same cohort size, ΔMSE = −0.0186 [−0.0319, −0.0039].
+- A post-unsealing finding was independently checked on 800 reserve people: Gemma-4-31B recalibrated on 100 people beat the original item-mean/ridge envelope at the same cohort size, ΔMSE = −0.0186 [−0.0319, −0.0039]. **This gain does not survive a tuned rival:** against a cohort envelope with a cross-validated ridge penalty the cohort wins on the same people, +0.0126 [+0.0032, +0.0226] (post hoc, v3.23).
 - A separately registered external test on 245 100NP retest respondents replicated that original-envelope result, Δ = −0.0338 [−0.0487, −0.0100]. However, the pre-registered tuned and wider envelope reversed the point estimate, +0.0147 [−0.0003, +0.0309]. **A general advantage over tuned classical models is not established.**
 
 The paper reports negative and positive results, their exact evidence status, and all material protocol deviations. See the [final rigor review](outputs/topic-search/fresh-fields-and-personality/article-study/manuscript/reviews/2026-12-06-final-rigor-v12.md).
