@@ -422,4 +422,45 @@ Three hypotheses were registered. **H19:** the means prompt is more accurate tha
 
 **Gemma's forecasts do not help a small cohort.** H21 is refuted: at N = 50 the ridge with Gemma's forecasts is slightly less accurate, by +0.0052 [+0.0002, +0.0134]. The harm is small and its lower bound is close to zero, so the safe reading is that there is no gain. The small gain of our first exploratory script (Section 5.11) did not reappear. None of the other 19 cells shows a gain either; in 18 of them the interval lies above zero.
 
+**Scoring the whole distribution (post hoc).** The models return a probability for each of the five answers, and the registered metric scores only the mean of that distribution. A reviewer may suspect that this favours the ridge. We therefore scored the full distributions on the same 800 people with the ranked probability score (RPS) and the log score, against two cohort distributions fitted on the 2,000 cohort members: the item marginals (D1) and a per-item multinomial logistic regression on the 20 history answers with its penalty chosen by cohort cross-validation (D4). D4 has RPS 0.622 and D1 0.653. The four models under the means prompt reach 0.679–0.698, and Gemma under the original prompt 0.720. Every model is worse than D4 by +0.057 to +0.099 and worse than D1 by +0.026 to +0.068, all intervals above zero. The log score gives the same order. The conclusion does not depend on scoring the mean (file `reserve2-proper-scores.json`).
+
 The result covers one wording, without reasoning, at temperature 0. It does not exclude that another way of presenting the averages, or a model fine-tuned to use them, would do better. The people come from the same public archive as IPIP-5, so this is a new sample and not a new population.
+
+### 5.13 Anchoring the averages, without and with reasoning (v3.26, registered)
+
+Section 5.12 left one question open: would the models use the averages if told plainly to start from them, or if allowed to reason first? Amendment v3.26 was written after v3.25 was known and tested a sharper wording on reserve rows 1600–2399. The prompt said that the printed average is the best forecast for someone one knows nothing about, and that the model should move away from it only as far as the person's ratings justify. Arm A used the four models without reasoning on 800 people (H22: model minus P1 < 0, Holm over four). Arm R gave the same prompt to Qwen3.5-397B, GLM-5.2 and Gemma-4-31B with reasoning (effort "low", up to 24,000 tokens) on the first 400 of these people (H23, Holm over three). DeepSeek-V4-Flash was excluded from arm R before any accuracy data, because in the pilot its reasoning ran into the token limit. All arms passed the gate; GLM-5.2 with reasoning returned 31 invalid answers of 800, all after three generations that hit the token limit.
+
+**Table 23.** Anchored means prompt, without reasoning (A, 800 people; P1 1.4439, P4-CV 1.3545) and with reasoning (R, first 400 of them; P1 1.4225, P4-CV 1.3459). Differences above zero mean that the model is less accurate. Shift: mean absolute distance between the model's mean forecast for an item and the printed average.
+
+| Arm | Model | MSE | Minus P1 [95% CI] | Minus P4-CV [95% CI] | Shift |
+|---|---|---:|---:|---:|---:|
+| A | GLM-5.2 | 1.4606 | +0.0167 [+0.0074, +0.0259] | +0.1060 [+0.0828, +0.1303] | 0.104 |
+| A | DeepSeek-V4-Flash | 1.4828 | +0.0389 [+0.0269, +0.0511] | +0.1282 [+0.1029, +0.1537] | 0.149 |
+| A | Qwen3.5-397B | 1.4981 | +0.0542 [+0.0375, +0.0706] | +0.1436 [+0.1181, +0.1691] | 0.211 |
+| A | Gemma-4-31B | 1.5627 | +0.1188 [+0.1000, +0.1369] | +0.2082 [+0.1814, +0.2352] | 0.275 |
+| R | Qwen3.5-397B | 1.4065 | −0.0160 [−0.0374, +0.0045] | +0.0606 [+0.0329, +0.0888] | 0.021 |
+| R | Gemma-4-31B | 1.4276 | +0.0051 [−0.0023, +0.0133] | +0.0817 [+0.0499, +0.1131] | 0.022 |
+| R | GLM-5.2 | 1.4290 | +0.0065 [−0.0121, +0.0257] | +0.0831 [+0.0509, +0.1144] | 0.013 |
+
+**Without reasoning, the models still miss the averages.** H22 is refuted for all four models: even when told that the printed average is the best forecast, each was less accurate than that average, by +0.017 to +0.119. Their mean forecasts still lay 0.10 to 0.28 scale points from the printed numbers.
+
+**With reasoning, the models copy the averages.** H23 ended with insufficient precision for all three models. Their mean forecasts sit within 0.013 to 0.022 of the printed averages, so their level error is almost gone. Reasoning improved Qwen (−0.0545 [−0.0818, −0.0279] against arm A on the same people) and Gemma (−0.1051 [−0.1287, −0.0816]), but not GLM (+0.0004). What remains is close to the item mean itself: no model is distinguishable from P1, and each is behind the tuned ridge by +0.061 to +0.083. Once the level is right, the models add nothing measurable about the person. Our forecasts were that H22 would be confirmed for at most two models (it was confirmed for none), that H23 would be confirmed for at least one (it was not), and that the ridge would be ahead everywhere (it was).
+
+### 5.14 Other target traits, on 800 new people (v3.28, registered)
+
+Every test above predicts the same ten Conscientiousness items, and Conscientiousness has the smallest person signal in our setting. Amendment v3.28 asks the main question once more, on reserve rows 2400–3199, for two other traits. *AGR*: the ten Extraversion and ten Conscientiousness answers predict the ten Agreeableness items. *EST*: the ten Conscientiousness and ten Openness answers predict the ten Emotional-stability items. Neither history contains either target trait, so no target answer entered a prompt, and target columns were read only after the forecasts were committed. The four hosted models used the original prompt (Section 3.4) without reasoning; all 6,400 answers were valid. H24 holds that each model is less accurate than P4-CV, with Holm over the eight cells. H25 compares each model with the item means P1.
+
+**Table 24.** Other target traits on 800 new people (v3.28). Differences above zero mean that the model is less accurate. Intervals: 10,000 person bootstraps.
+
+| Task | Model | MSE | Minus P4-CV [95% CI] | Minus P1 [95% CI] |
+|---|---|---:|---:|---:|
+| AGR (P1 1.3005, P4-CV 1.1575) | Qwen3.5-397B | 1.4509 | +0.2935 [+0.2570, +0.3311] | +0.1505 [+0.1186, +0.1830] |
+| | DeepSeek-V4-Flash | 1.5007 | +0.3432 [+0.2912, +0.3949] | +0.2002 [+0.1496, +0.2506] |
+| | GLM-5.2 | 1.4621 | +0.3046 [+0.2648, +0.3451] | +0.1616 [+0.1179, +0.2050] |
+| | Gemma-4-31B | 1.6052 | +0.4477 [+0.3921, +0.5026] | +0.3047 [+0.2394, +0.3711] |
+| EST (P1 1.5836, P4-CV 1.3921) | Qwen3.5-397B | 1.7022 | +0.3101 [+0.2633, +0.3578] | +0.1187 [+0.0922, +0.1454] |
+| | DeepSeek-V4-Flash | 1.6976 | +0.3054 [+0.2625, +0.3490] | +0.1140 [+0.0952, +0.1325] |
+| | GLM-5.2 | 1.7739 | +0.3818 [+0.3227, +0.4409] | +0.1903 [+0.1398, +0.2410] |
+| | Gemma-4-31B | 1.6962 | +0.3040 [+0.2560, +0.3520] | +0.1126 [+0.0636, +0.1611] |
+
+**The result transfers.** H24 is confirmed in all eight cells: the ridge is ahead by +0.29 to +0.45. Every model is also behind the item means, by +0.11 to +0.30. The person signal is larger here than for Conscientiousness: P4-CV improves on P1 by 0.143 [0.112, 0.174] for AGR and 0.191 [0.148, 0.235] for EST, against about 0.09 for C. The models do not capture it. Their squared item bias (0.10–0.33) alone is comparable to the whole gap between P1 and P4-CV. Our forecasts (H24 in all eight cells, models behind P1 in at least five) were correct. The two tasks use one history each and one prompt; they extend the result across traits within the same archive, not across instruments.

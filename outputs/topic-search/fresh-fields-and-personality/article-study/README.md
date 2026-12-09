@@ -4,7 +4,7 @@
 
 | What | Where |
 |---|---|
-| Current preprint v1.6 (PDF/HTML) | `manuscript/build/preprint-v1.6.pdf`, `.html`; canonical draft also in `preprint-v3-draft.pdf`, `.html` |
+| Current preprint v1.7 (PDF/HTML) | `manuscript/build/preprint-v1.7.pdf`, `.html`; short version `manuscript/build/short-paper.pdf`; canonical draft also in `preprint-v3-draft.pdf`, `.html` |
 | Preprint sections | `manuscript/preprint-v3-{abstract,S1-S2,S3-design,S4-exploratory,S5-confirmatory,S6-discussion,appendix-B-images,appendix-C-direct-english}.md` |
 | Direct English Adaptive Data (v1.4) | `manuscript/preprint-v3-appendix-C-direct-english.md`, `figures/direct-english-four-runs.png`, `direct-english-scores.json` |
 | Preprint builder | `manuscript/build_preprint.py` |
@@ -12,6 +12,10 @@
 | Active main plan before IPIP‑5 | `input/ideas/text-vs-cohort-plan-v3.md` + separate amendments via v3.20 |
 | Independent reserve IPIP‑5 / H16‑G | `input/ideas/text-vs-cohort-plan-v3.21.md`, `h16g_reserve.py`, `h16g-reserve.{json,md}` |
 | Means prompt and extra predictors, reserve rows 800–1599 (v3.25) | `input/ideas/text-vs-cohort-plan-v3.25.md`, `reserve2.py`, `ipip5-reserve2-predictions-manifest.json`, `reserve2-results.json`; descriptive level split `reserve2_level.py`, `reserve2-level.json` |
+| Proper scoring rules for v3.25 (post hoc) | `reserve2_proper.py`, `reserve2-proper-scores.json` |
+| Anchored means prompt with/without reasoning, reserve rows 1600–2399 (v3.26) | `input/ideas/text-vs-cohort-plan-v3.26.md`, `reserve3.py`, `ipip5-reserve3-predictions-manifest.json`, `reserve3-results.json` |
+| Other target traits, reserve rows 2400–3199 (v3.28) | `input/ideas/text-vs-cohort-plan-v3.28.md`, `reserve4.py`, `ipip5-reserve4-predictions-manifest.json`, `reserve4-results.json` |
+| Table-to-picture encodings, independent vision readers, JEPA (v3.27, exploratory) | `input/ideas/text-vs-cohort-plan-v3.27.md`, `v327_pictures.py`, `v327_controls.py`, `v327-pictures.json`, `v327-controls.json` |
 | External test 100NP | `input/ideas/text-vs-cohort-plan-v3.22.md`, `h16g_100np.py`, `h16g-100np-selftest.json` |
 | Specification of experiments, data, metrics, benchmarks | `input/ideas/text-vs-cohort-experiments.md` |
 | Preregistered plan v2 and early manuscript (history) | `input/ideas/text-vs-cohort-plan.md`, `manuscript/manuscript.md` |

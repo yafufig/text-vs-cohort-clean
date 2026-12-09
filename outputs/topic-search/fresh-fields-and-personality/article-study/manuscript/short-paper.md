@@ -1,11 +1,10 @@
 <!--
 Short version of the preprint. Every number is taken from the full version (S5 Tables 9, 12, 13, 18-22) and its result files.
-@@...@@ are placeholders for v3.26; build_short.py refuses to build while they are present.
 -->
 
 ## Abstract
 
-Can a language model replace part of a survey sample? We predicted ten Conscientiousness answers of a person from 20 of their other questionnaire answers, and compared language models with a ridge regression fitted on 2,000 respondents. Hypotheses and forecasts for 1,600 people were committed before their answers were read. No language-model approach beat the ridge. Four prompted models were worth 10–20 surveyed people, and models fine-tuned on the 2,000 respondents came close without passing it. One combination then seemed to win. Gemma-4-31B, recalibrated on 100 people, beat a cohort model of the same size in a registered test on 800 new people (−0.019 [−0.032, −0.004] in mean squared error) and again on a second questionnaire. The win came from our baseline. Its ridge penalty had been frozen at a value too weak for 100 people, and with a cross-validated penalty the cohort model won on the same 800 people (+0.013 [+0.003, +0.023], post hoc). We then gave prompted models the averages they misjudge. On 800 further sealed people, all four were less accurate than the averages printed in their prompt. @@ABS326@@ Replication on new people protects against chance, but not against a weak rival. We recommend that claims about simulated respondents be tested against the item mean and a tuned regression on the same input.
+Can a language model replace part of a survey sample? We predicted ten Conscientiousness answers of a person from 20 other answers, and compared language models with a ridge regression fitted on 2,000 respondents. Hypotheses and forecasts for 1,600 people were committed before their answers were read. No language-model approach beat the ridge. Four prompted models were worth 10–20 surveyed people, and models fine-tuned on the 2,000 respondents came close without passing it. One combination then seemed to win. Gemma-4-31B, recalibrated on 100 people, beat a cohort model of the same size in a registered test on 800 new people (−0.019 [−0.032, −0.004] in mean squared error) and again on a second questionnaire. The win came from our baseline: its penalty was frozen at a value too weak for 100 people, and with a cross-validated penalty the cohort model won (+0.013 [+0.003, +0.023], post hoc). We then gave prompted models the averages they misjudge. On 800 further sealed people, all four were less accurate than the averages printed in their prompt. With a firmer instruction they still were; with reasoning they copied the averages and added nothing about the person. For Agreeableness and Emotional stability, on 800 more people, the ridge won all eight comparisons. Replication on new people protects against chance, but not against a weak rival. We recommend that claims about simulated respondents be tested against the item mean and a tuned regression on the same input.
 
 ## 1 Introduction
 
@@ -13,13 +12,13 @@ Language models are used as stand-ins for survey respondents, as "silicon sample
 
 The closest earlier study found that the plain average answer to an item is more accurate than the released language-model predictions in four data sets, and reported ridge only as a reference [@ahn2026itemmean]. Others compare fine-tuned models with matrix factorisation and graph models [@suh2026graph], in-context models with multiple imputation [@holtdirk2026imputation], or personal adapters with other language models only [@li2026aplaud]. We ask a narrower question under stricter conditions: with the same 20 answers as input, how many surveyed people is a language model worth?
 
-This paper reports three results. First, in a sealed test, no language-model approach beat a ridge regression on the same input. Second, one hybrid did appear to beat the cohort, in a registered test that replicated, and the advantage disappeared when we tuned the baseline. Third, prompted models stay less accurate than the averages of the cohort even when these averages are in the prompt. The full version of the preprint documents all 18 original hypotheses, the calibration of the instruments, the exploratory analyses and every plan amendment.
+This paper reports three results. First, in a sealed test, no language-model approach beat a ridge regression on the same input. Second, one hybrid did appear to beat the cohort, in a registered test that replicated, and the advantage disappeared when we tuned the baseline. Third, prompted models stay less accurate than the averages of the cohort even when these averages are in the prompt. The first result also holds for two other target traits. The full version of the preprint documents all 18 original hypotheses, the calibration of the instruments, the exploratory analyses and every plan amendment.
 
 ## 2 Design
 
 **Data and task.** The data are public answers to the 50-item IPIP Big Five markers [@goldberg1992markers], on a scale from 1 to 5. The input is a person's 20 answers on two domains, either Extraversion and Agreeableness or Emotional Stability and Openness (Intellect); each person is scored with both histories. The target is the ten Conscientiousness items. The cohort is 2,000 other people who answered all items.
 
-**Sealed samples.** The first sealed sample has 1,600 people. A reserve of 4,317 people was drawn at the same time. We used three blocks of 800 of them, in a fixed order, for later registered tests. For every block, the code refused to load target answers until a file with the hashes of all forecasts had been committed. The plan, its amendments and the forecasts are git commits, not entries in an external registry.
+**Sealed samples.** The first sealed sample has 1,600 people. A reserve of 4,317 people was drawn at the same time. We used four blocks of 800 of them, in a fixed order, for later registered tests. For every block, the code refused to load target answers until a file with the hashes of all forecasts had been committed. The plan, its amendments and the forecasts are git commits, not entries in an external registry.
 
 **Language-model approaches.** (a) *Prompted*: Qwen3.5-397B, DeepSeek-V4-Flash, GLM-5.2 and Gemma-4-31B receive the 20 answers as text and return probabilities for the ratings 1 to 5 of each target item; the forecast is their mean. (b) *In context*: the same models also see 50 complete cohort rows. (c) *Fine-tuned*: Qwen models of 2B to 27B parameters, trained with LoRA on the 2,000 cohort members. (d) *Personal adapter*: a LoRA trained on one person's answers on top of a shared one. (e) *Recalibrated hybrid*: the prompted forecast, linearly recalibrated on N cohort members with a shrunken slope.
 
@@ -61,17 +60,17 @@ The second test also contained a registered sensitivity analysis with a stronger
 
 **Figure 1.** The apparent win depends on the baseline. MSE (median over 200 cohort subsamples) at cohort sizes 50, 100 and 200. Recalibrated Gemma is below the item mean and the ridge with the frozen penalty, and above the ridge with a tuned penalty. The first sealed sample is where the effect was found. The vertical axis does not start at zero.
 
-**Table 2.** Recalibrated Gemma-4-31B minus the cohort model on the reserve sample (800 people). The tuned comparison takes the best of five cohort models, including the tuned ridge.
+**Table 2.** Recalibrated Gemma-4-31B minus the cohort model on the reserve sample (800 people). The tuned comparison takes the best of five cohort models, including the tuned ridge; it was computed post hoc, after the registered verdict, with its rule fixed before the calculation.
 
 | Cohort size N | Minus original baseline [95% CI] | Minus tuned baseline [95% CI] |
 |---:|---:|---:|
-| 50 | −0.0097 [−0.0244, +0.0054] | +0.0073 [−0.0021, +0.0187] |
-| 100 | −0.0186 [−0.0319, −0.0043] | +0.0126 [+0.0032, +0.0226] |
-| 200 | −0.0200 [−0.0298, −0.0064] | +0.0250 [+0.0147, +0.0350] |
+| 50 | −0.0097 [−0.0250, +0.0054] | +0.0073 [−0.0021, +0.0187] |
+| 100 | −0.0186 [−0.0319, −0.0039] | +0.0126 [+0.0032, +0.0226] |
+| 200 | −0.0200 [−0.0302, −0.0064] | +0.0250 [+0.0147, +0.0350] |
 
-With the tuned baseline, the gain reversed (Table 2, Figure 1). With 100 people and 20 predictors, a penalty of 30 is far too weak. The frozen ridge (MSE 1.468) is then worse than ignoring the person altogether (1.424), so the original baseline amounted to little more than the item mean. Cross-validation brings the ridge to 1.392, below the hybrid's 1.405. The same penalty had done almost no harm with 2,000 people, where tuning gains about 0.005, and this is why we had not questioned it.
+With the tuned baseline, the gain reversed (Table 2, Figure 1). With 100 people and 20 predictors, a penalty of 30 is far too weak. The frozen ridge (MSE 1.468) is then worse than ignoring the person altogether (1.424), so the original baseline amounted to little more than the item mean. Cross-validation brings the ridge to 1.392, below the hybrid's 1.405. The same penalty had done almost no harm with 2,000 people, where tuning gains about 0.005. We knew from exploration that it was under-regularised there, kept it as the registered benchmark and reported the tuned ridge beside it. We did not ask what the same penalty does with 100 people, which is where the hybrid test was run.
 
-Nothing in the procedure would have caught the error. The hypothesis was registered, the people were new, the forecasts were sealed, the effect was confirmed, and it carried over to another questionnaire. All these steps ask whether a difference is real. None asks whether the rival was a fair one.
+Replication alone did not catch the error. The hypothesis was registered, the people were new, the forecasts were sealed, the effect was confirmed, and it carried over to another questionnaire. All these steps ask whether a difference is real. What caught it was the one registered step that asked whether the rival was fair: a sensitivity analysis with a stronger cohort model. The lesson is familiar from information retrieval, recommender systems and language modelling [@armstrong2009improvements; @lin2019neuralhype; @dacrema2019progress; @melis2018state]; what is new is that it survived sealing and replication.
 
 Might the model still add something to a tuned regression? We registered this question for 800 further people. With a cohort of 50, we gave the tuned ridge Gemma's ten forecasts as additional predictors. The ridge became slightly less accurate, by +0.0052 [+0.0002, +0.0134].
 
@@ -88,11 +87,24 @@ If prompted models fail mainly on averages, the remedy seems obvious: put the av
 | Gemma-4-31B | 1.5456 | +0.1393 [+0.1114, +0.1661] | +0.2451 [+0.2180, +0.2723] |
 | Qwen3.5-397B | 1.5595 | +0.1533 [+0.1241, +0.1832] | +0.2590 [+0.2211, +0.2979] |
 
-None did (Table 3). A respondent-blind copy of the numbers in the prompt would have been more accurate than any of the four models. The averages were not ignored: Gemma improved on its original prompt (−0.0734 [−0.0890, −0.0582]). But the models' mean forecasts still lay 0.20 to 0.31 scale points away from the printed averages. When we corrected the level afterwards by arithmetic, three models remained behind the item mean, and Gemma passed it by 0.022.
+None did (Table 3). A respondent-blind copy of the numbers in the prompt would have been more accurate than any of the four models. The averages were not ignored: Gemma improved on its original prompt (−0.0734 [−0.0890, −0.0582]). But the models' mean forecasts still lay 0.20 to 0.31 scale points away from the printed averages. When we corrected the level afterwards by arithmetic, three models remained behind the item mean, and Gemma passed it by 0.022. Scoring the full predicted distributions instead of their means changes nothing: on the ranked probability score every model is behind both the item distribution of the cohort and a logistic regression on the same 20 answers, by 0.026 to 0.099 (post hoc).
 
-@@S326@@
+On the next 800 sealed people we told the models that the printed average is the best forecast for someone they know nothing about, and that they should move away from it only as far as the person's ratings justify. Without reasoning, all four were again less accurate than the averages, by 0.017 to 0.119. With reasoning (three models, 400 people), their mean forecasts came within 0.02 of the printed averages, and their error came close to the item mean: none was distinguishable from it (Qwen −0.016 [−0.037, +0.004]), and each remained behind the tuned ridge by 0.061 to 0.083. Once the models get the level right, they add nothing measurable about the person.
 
-### 3.4 What the models do know
+### 3.4 Other traits
+
+Every test so far predicted Conscientiousness, the trait with the smallest person signal here. On the next 800 sealed people we asked the four prompted models, with the original prompt, to predict the ten Agreeableness items from the Extraversion and Conscientiousness answers, and the ten Emotional-stability items from the Conscientiousness and Openness answers. Neither history contains a target trait. The tuned ridge improves on the item mean by 0.143 and 0.191 here, against about 0.09 for Conscientiousness, so there is more to gain.
+
+**Table 4.** Other target traits, 800 sealed people. Ranges over the four models.
+
+| Target | Item mean MSE | Tuned ridge MSE | Models minus tuned ridge | Models minus item mean |
+|---|---:|---:|---:|---:|
+| Agreeableness | 1.3005 | 1.1575 | +0.294 to +0.448 | +0.151 to +0.305 |
+| Emotional stability | 1.5836 | 1.3921 | +0.304 to +0.382 | +0.113 to +0.190 |
+
+The registered hypothesis that the ridge is ahead was confirmed in all eight cells (every 95% lower bound above +0.25, Holm over eight), and every model was also behind the item mean, as we had forecast. A larger person signal did not help the models; their error in the item averages alone was about as large as the whole advantage of the ridge.
+
+### 3.5 What the models do know
 
 The failure concerns the person, not the questionnaire. In an exploratory analysis we asked the four hosted models to judge how each of the 1,225 pairs of items correlates in the population. Their judgments agreed with human data better than the published scoring key did, on all three similarity measures we used, and the key alone already matched the information in about 40 to 110 respondents, depending on the measure. Recovering item correlations from text has been shown before [@hommel2025surveybot]. Knowing how items hang together did not turn into an accurate forecast of where a given person stands.
 
@@ -104,7 +116,7 @@ We think the second result travels further than the first. Frozen analysis plans
 
 The third result has a practical side. A prompt is a poor place to enforce a known average. If the population averages are known, correcting the output by arithmetic is more reliable than asking the model to respect them.
 
-**Limitations.** The main results concern one questionnaire, one target domain and volunteers from one public archive, which the models may have seen in training. The second questionnaire tests only the hybrid. The models were run with a small number of prompts; other wordings could score differently. The tuned comparison on the first two samples is post hoc. At cohort sizes below 50 we did not fit a tuned rival, so we make no claim there. Stronger tabular or item-response models were not run; any that beat our ridge would widen the gap. Plan, code and text were produced with AI coding agents, and the internal reviews are not independent peer review.
+**Limitations.** The main results concern one questionnaire, three target domains (two of them in a single registered test of prompted models) and volunteers from one public archive, which the models may have seen in training. The second questionnaire tests only the hybrid. The models were run with a small number of prompts; other wordings could score differently. The tuned comparison on the first two samples is post hoc. At cohort sizes below 50 we did not fit a tuned rival, so we make no claim there. Stronger tabular or item-response models were not run; any that beat our ridge would widen the gap. Drawing the answers as pictures for eight independent vision models did not help either (full version, Appendix B.0). Plan, code and text were produced with AI coding agents, and the internal reviews are not independent peer review.
 
 ## Data, code and disclosure
 

@@ -1,0 +1,275 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>A weak baseline made a language model look useful: sealed tests of survey prediction from 20 answers</title><style>
+@page { size: A4; margin: 2cm; }
+:root { color-scheme: light; }
+html { background: #fff; }
+body { font-family: "Charter", "Georgia", "Times New Roman", "Noto Serif", serif;
+       font-size: 11pt; line-height: 1.38; color: #111; background: #fff; margin: 0;
+       text-align: justify; hyphens: auto; -webkit-hyphens: auto; }
+.titleblock { text-align: center; margin: 0 0 1.6em; }
+.titleblock h1 { font-size: 17pt; line-height: 1.25; margin: 0 0 .5em; text-align: center; }
+.titleblock .status { font-style: italic; color: #8a1c1c; margin: .3em 0; }
+.titleblock .date { color: #444; }
+h1, h2, h3, h4 { font-family: inherit; text-align: left; line-height: 1.25;
+       break-after: avoid; page-break-after: avoid; break-inside: avoid; }
+h2 { font-size: 14pt; margin: 1.4em 0 .5em; }
+h3 { font-size: 12pt; margin: 1.1em 0 .4em; }
+h4 { font-size: 11pt; margin: 1em 0 .3em; font-style: italic; }
+p { margin: 0 0 .6em; orphans: 3; widows: 3; }
+a { color: #1a4c8b; text-decoration: none; word-break: break-all; }
+code { font-family: "Menlo", "Consolas", monospace; font-size: 9pt; }
+pre { font-size: 8.5pt; white-space: pre-wrap; break-inside: avoid; }
+table { border-collapse: collapse; margin: .3em auto 1em; font-size: 8.5pt; line-height: 1.22;
+        border-top: 1.2pt solid #000; border-bottom: 1.2pt solid #000;
+        break-inside: avoid; page-break-inside: avoid; text-align: left; max-width: 100%;
+        hyphens: manual; -webkit-hyphens: manual; }
+thead { display: table-header-group; }
+thead th { border-bottom: .7pt solid #000; }
+th, td { padding: 2pt 4pt; vertical-align: top; }
+tr { break-inside: avoid; page-break-inside: avoid; }
+tbody tr + tr td { border-top: .3pt solid #ccc; }
+.tblock, .fblock { break-inside: avoid; page-break-inside: avoid; margin: 1em 0; }
+.fblock { display: inline-block; width: 100%; }
+.tblock.long, .tblock.long table { break-inside: auto; page-break-inside: auto; }
+p.caption { font-size: 9.5pt; line-height: 1.3; margin: 0 0 .3em; text-align: left;
+        break-after: avoid; page-break-after: avoid; }
+.fblock p.caption { margin-top: .3em; }
+img { max-width: 100%; height: auto; display: block; margin: .6em auto; }
+.fblock p:first-child { text-align: center; margin: 0; }
+figure { break-inside: avoid; page-break-inside: avoid; margin: 1em 0; }
+blockquote { margin: .6em 1.5em; color: #333; }
+ul, ol { margin: 0 0 .6em; padding-left: 1.6em; }
+li { margin: .15em 0; }
+.references p.ref { padding-left: 2em; text-indent: -2em; margin: 0 0 .45em;
+        text-align: left; font-size: 10pt; break-inside: avoid; }
+.placeholder { color: #8a1c1c; }
+</style></head><body><div class="titleblock"><h1>A weak baseline made a language model look useful: sealed tests of survey prediction from 20 answers</h1><p class="status">Short version of preprint v1.7 — 2026-12-09</p></div>
+<h2>Abstract</h2>
+<p>Can a language model replace part of a survey sample? We predicted ten Conscientiousness answers of a person from 20 other answers, and compared language models with a ridge regression fitted on 2,000 respondents. Hypotheses and forecasts for 1,600 people were committed before their answers were read. No language-model approach beat the ridge. Four prompted models were worth 10–20 surveyed people, and models fine-tuned on the 2,000 respondents came close without passing it. One combination then seemed to win. Gemma-4-31B, recalibrated on 100 people, beat a cohort model of the same size in a registered test on 800 new people (−0.019 [−0.032, −0.004] in mean squared error) and again on a second questionnaire. The win came from our baseline: its penalty was frozen at a value too weak for 100 people, and with a cross-validated penalty the cohort model won (+0.013 [+0.003, +0.023], post hoc). We then gave prompted models the averages they misjudge. On 800 further sealed people, all four were less accurate than the averages printed in their prompt. With a firmer instruction they still were; with reasoning they copied the averages and added nothing about the person. For Agreeableness and Emotional stability, on 800 more people, the ridge won all eight comparisons. Replication on new people protects against chance, but not against a weak rival. We recommend that claims about simulated respondents be tested against the item mean and a tuned regression on the same input.</p>
+<h2>1 Introduction</h2>
+<p>Language models are used as stand-ins for survey respondents, as "silicon samples" (Argyle et al. 2023), as agents built from interviews (Park et al. 2024) and as digital twins built from earlier answers (Toubia et al. 2025). Critics show that such samples vary too little and depend on wording and configuration (Bisbee et al. 2024; Cummins 2026). Both sides often leave out the alternative that a survey researcher already has. Someone who holds a person's answers to some items, and other people's answers to all items, can fit a regression.</p>
+<p>The closest earlier study found that the plain average answer to an item is more accurate than the released language-model predictions in four data sets, and reported ridge only as a reference (Ahn et al. 2026). Others compare fine-tuned models with matrix factorisation and graph models (Suh et al. 2026), in-context models with multiple imputation (Holtdirk et al. 2026), or personal adapters with other language models only (Li et al. 2026). We ask a narrower question under stricter conditions: with the same 20 answers as input, how many surveyed people is a language model worth?</p>
+<p>This paper reports three results. First, in a sealed test, no language-model approach beat a ridge regression on the same input. Second, one hybrid did appear to beat the cohort, in a registered test that replicated, and the advantage disappeared when we tuned the baseline. Third, prompted models stay less accurate than the averages of the cohort even when these averages are in the prompt. The first result also holds for two other target traits. The full version of the preprint documents all 18 original hypotheses, the calibration of the instruments, the exploratory analyses and every plan amendment.</p>
+<h2>2 Design</h2>
+<p><strong>Data and task.</strong> The data are public answers to the 50-item IPIP Big Five markers (Goldberg 1992), on a scale from 1 to 5. The input is a person's 20 answers on two domains, either Extraversion and Agreeableness or Emotional Stability and Openness (Intellect); each person is scored with both histories. The target is the ten Conscientiousness items. The cohort is 2,000 other people who answered all items.</p>
+<p><strong>Sealed samples.</strong> The first sealed sample has 1,600 people. A reserve of 4,317 people was drawn at the same time. We used four blocks of 800 of them, in a fixed order, for later registered tests. For every block, the code refused to load target answers until a file with the hashes of all forecasts had been committed. The plan, its amendments and the forecasts are git commits, not entries in an external registry.</p>
+<p><strong>Language-model approaches.</strong> (a) <em>Prompted</em>: Qwen3.5-397B, DeepSeek-V4-Flash, GLM-5.2 and Gemma-4-31B receive the 20 answers as text and return probabilities for the ratings 1 to 5 of each target item; the forecast is their mean. (b) <em>In context</em>: the same models also see 50 complete cohort rows. (c) <em>Fine-tuned</em>: Qwen models of 2B to 27B parameters, trained with LoRA on the 2,000 cohort members. (d) <em>Personal adapter</em>: a LoRA trained on one person's answers on top of a shared one. (e) <em>Recalibrated hybrid</em>: the prompted forecast, linearly recalibrated on N cohort members with a shrunken slope.</p>
+<p><strong>Cohort rivals.</strong> The <em>item mean</em> ignores the person. The <em>frozen ridge</em> predicts each target item from the 20 answers with penalty α = 30, a value fixed in the plan without tuning. The <em>tuned ridge</em> chooses the penalty by five-fold cross-validation within the cohort it is fitted on. With 2,000 people it selects α = 300.</p>
+<p><strong>Measures.</strong> The error is the mean squared error (MSE) over ten items and two histories, with the person as the unit. Differences above zero mean that the language model is less accurate. Intervals are 95% bootstrap intervals over people, and over cohort subsamples where these are drawn. The <em>worth in people</em> of an approach is the cohort size at which the best cohort rival reaches its error. <em>Level</em> is the part of the error that disappears when the approach's average forecast for each item is replaced by the cohort average.</p>
+<h2>3 Results</h2>
+<h3>3.1 No approach beat the ridge</h3>
+<div class="tblock"><p class="caption"><strong>Table 1.</strong> Sealed sample of 1,600 people (800 for the in-context models and the 27B model). Differences in MSE to the frozen and to the tuned ridge, both fitted on 2,000 people. Worth in people: interpolated, against the best of five cohort rivals including the tuned ridge. For models trained on the cohort, this number is bounded by its 2,000 people.</p>
+<table>
+<thead>
+<tr>
+<th>Approach</th>
+<th style="text-align: right;">Minus frozen ridge [95% CI]</th>
+<th style="text-align: right;">Minus tuned ridge</th>
+<th style="text-align: right;">Worth in people</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Prompted GLM-5.2</td>
+<td style="text-align: right;">+0.1622 [+0.1427, +0.1816]</td>
+<td style="text-align: right;">+0.1667</td>
+<td style="text-align: right;">17</td>
+</tr>
+<tr>
+<td>Prompted Qwen3.5-397B</td>
+<td style="text-align: right;">+0.2758 [+0.2450, +0.3066]</td>
+<td style="text-align: right;">+0.2803</td>
+<td style="text-align: right;">7</td>
+</tr>
+<tr>
+<td>Prompted DeepSeek-V4-Flash</td>
+<td style="text-align: right;">+0.2922 [+0.2696, +0.3151]</td>
+<td style="text-align: right;">+0.2967</td>
+<td style="text-align: right;">6</td>
+</tr>
+<tr>
+<td>Prompted Gemma-4-31B</td>
+<td style="text-align: right;">+0.3004 [+0.2795, +0.3214]</td>
+<td style="text-align: right;">+0.3049</td>
+<td style="text-align: right;">6</td>
+</tr>
+<tr>
+<td>In context, Gemma-4-31B</td>
+<td style="text-align: right;">+0.1717 [+0.1455, +0.1984]</td>
+<td style="text-align: right;">+0.1777</td>
+<td style="text-align: right;">15</td>
+</tr>
+<tr>
+<td>In context, GLM-5.2</td>
+<td style="text-align: right;">+0.2755 [+0.2344, +0.3164]</td>
+<td style="text-align: right;">+0.2816</td>
+<td style="text-align: right;">7</td>
+</tr>
+<tr>
+<td>In context, Qwen3.5-397B</td>
+<td style="text-align: right;">+0.2782 [+0.2393, +0.3176]</td>
+<td style="text-align: right;">+0.2843</td>
+<td style="text-align: right;">7</td>
+</tr>
+<tr>
+<td>In context, DeepSeek-V4-Flash</td>
+<td style="text-align: right;">+0.2853 [+0.2524, +0.3192]</td>
+<td style="text-align: right;">+0.2914</td>
+<td style="text-align: right;">6</td>
+</tr>
+<tr>
+<td>Fine-tuned 27B</td>
+<td style="text-align: right;">+0.0098 [−0.0035, +0.0231]</td>
+<td style="text-align: right;">+0.0159</td>
+<td style="text-align: right;">552</td>
+</tr>
+<tr>
+<td>Fine-tuned 9B</td>
+<td style="text-align: right;">+0.0177 [+0.0076, +0.0276]</td>
+<td style="text-align: right;">+0.0222</td>
+<td style="text-align: right;">448</td>
+</tr>
+<tr>
+<td>Personal adapter</td>
+<td style="text-align: right;">+0.5760 [+0.5419, +0.6115]</td>
+<td style="text-align: right;">+0.5805</td>
+<td style="text-align: right;">3</td>
+</tr>
+</tbody>
+</table></div>
+<p>Every registered comparison with the ridge went against the language model (Table 1). Prompted models were worth about as much as the first 6 to 17 respondents. On the coarser grid of cohort sizes that the plan had registered, this is 10 to 20. Between 44% and 73% of their loss to the frozen ridge is level: they misjudge the average answer to an item, whatever the person. Fifty complete rows from other respondents in the prompt did not bring any model near the ridge.</p>
+<p>Fine-tuning on the cohort removes the level error and nearly closes the gap, but the models did not pass a regression on the same people. They learned which answer goes with which item only from histories and targets that belonged to the same person. A twin of the 9B model trained on permuted histories had much weaker item pairing (difference +0.0535 [+0.0412, +0.0661]). Whether stacking the fine-tuned 9B model onto the ridge helps remained open (−0.0023 [−0.0076, +0.0028]).</p>
+<h3>3.2 A win that replicated, and why it was not one</h3>
+<p>After unsealing, one row in a descriptive table stood out. Gemma-4-31B, recalibrated on 50 to 200 people, was more accurate than the better of the item mean and the frozen ridge fitted on as many people. We had found this row after seeing the data, so we registered one test on 800 reserve people, with N = 100 as the primary size. It was confirmed: −0.0186 [−0.0319, −0.0039]. A second registered test used another questionnaire corpus, with 245 test people and targets from a retest. It was confirmed as well: −0.0338 [−0.0487, −0.0100].</p>
+<p>The second test also contained a registered sensitivity analysis with a stronger cohort model, and there the sign changed: +0.0147 [−0.0003, +0.0309]. We then ran the same comparison on the first two samples. It is post hoc, but its rule was fixed before the calculation.</p>
+<div class="fblock"><p><img alt="Cohort curves with frozen and tuned penalty" src="../../figures/short-fig1-weak-rival.png" /></p><p class="caption"><strong>Figure 1.</strong> The apparent win depends on the baseline. MSE (median over 200 cohort subsamples) at cohort sizes 50, 100 and 200. Recalibrated Gemma is below the item mean and the ridge with the frozen penalty, and above the ridge with a tuned penalty. The first sealed sample is where the effect was found. The vertical axis does not start at zero.</p></div>
+<div class="tblock"><p class="caption"><strong>Table 2.</strong> Recalibrated Gemma-4-31B minus the cohort model on the reserve sample (800 people). The tuned comparison takes the best of five cohort models, including the tuned ridge; it was computed post hoc, after the registered verdict, with its rule fixed before the calculation.</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: right;">Cohort size N</th>
+<th style="text-align: right;">Minus original baseline [95% CI]</th>
+<th style="text-align: right;">Minus tuned baseline [95% CI]</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">50</td>
+<td style="text-align: right;">−0.0097 [−0.0250, +0.0054]</td>
+<td style="text-align: right;">+0.0073 [−0.0021, +0.0187]</td>
+</tr>
+<tr>
+<td style="text-align: right;">100</td>
+<td style="text-align: right;">−0.0186 [−0.0319, −0.0039]</td>
+<td style="text-align: right;">+0.0126 [+0.0032, +0.0226]</td>
+</tr>
+<tr>
+<td style="text-align: right;">200</td>
+<td style="text-align: right;">−0.0200 [−0.0302, −0.0064]</td>
+<td style="text-align: right;">+0.0250 [+0.0147, +0.0350]</td>
+</tr>
+</tbody>
+</table></div>
+<p>With the tuned baseline, the gain reversed (Table 2, Figure 1). With 100 people and 20 predictors, a penalty of 30 is far too weak. The frozen ridge (MSE 1.468) is then worse than ignoring the person altogether (1.424), so the original baseline amounted to little more than the item mean. Cross-validation brings the ridge to 1.392, below the hybrid's 1.405. The same penalty had done almost no harm with 2,000 people, where tuning gains about 0.005. We knew from exploration that it was under-regularised there, kept it as the registered benchmark and reported the tuned ridge beside it. We did not ask what the same penalty does with 100 people, which is where the hybrid test was run.</p>
+<p>Replication alone did not catch the error. The hypothesis was registered, the people were new, the forecasts were sealed, the effect was confirmed, and it carried over to another questionnaire. All these steps ask whether a difference is real. What caught it was the one registered step that asked whether the rival was fair: a sensitivity analysis with a stronger cohort model. The lesson is familiar from information retrieval, recommender systems and language modelling (Armstrong et al. 2009; Lin 2019; Ferrari Dacrema et al. 2019; Melis et al. 2018); what is new is that it survived sealing and replication.</p>
+<p>Might the model still add something to a tuned regression? We registered this question for 800 further people. With a cohort of 50, we gave the tuned ridge Gemma's ten forecasts as additional predictors. The ridge became slightly less accurate, by +0.0052 [+0.0002, +0.0134].</p>
+<h3>3.3 Telling the model the averages</h3>
+<p>If prompted models fail mainly on averages, the remedy seems obvious: put the averages in the prompt. On the same 800 further people, we added to each history and target statement its average rating among the 2,000 cohort members. Before the test we expected at least two of the four models to become more accurate than these averages.</p>
+<div class="tblock"><p class="caption"><strong>Table 3.</strong> Cohort averages in the prompt, 800 sealed people. The item mean has MSE 1.4062 and the tuned ridge 1.3005.</p>
+<table>
+<thead>
+<tr>
+<th>Model</th>
+<th style="text-align: right;">MSE</th>
+<th style="text-align: right;">Minus the averages it was shown [95% CI]</th>
+<th style="text-align: right;">Minus tuned ridge [95% CI]</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>DeepSeek-V4-Flash</td>
+<td style="text-align: right;">1.4885</td>
+<td style="text-align: right;">+0.0822 [+0.0666, +0.0978]</td>
+<td style="text-align: right;">+0.1880 [+0.1603, +0.2162]</td>
+</tr>
+<tr>
+<td>GLM-5.2</td>
+<td style="text-align: right;">1.5058</td>
+<td style="text-align: right;">+0.0996 [+0.0719, +0.1288]</td>
+<td style="text-align: right;">+0.2053 [+0.1711, +0.2416]</td>
+</tr>
+<tr>
+<td>Gemma-4-31B</td>
+<td style="text-align: right;">1.5456</td>
+<td style="text-align: right;">+0.1393 [+0.1114, +0.1661]</td>
+<td style="text-align: right;">+0.2451 [+0.2180, +0.2723]</td>
+</tr>
+<tr>
+<td>Qwen3.5-397B</td>
+<td style="text-align: right;">1.5595</td>
+<td style="text-align: right;">+0.1533 [+0.1241, +0.1832]</td>
+<td style="text-align: right;">+0.2590 [+0.2211, +0.2979]</td>
+</tr>
+</tbody>
+</table></div>
+<p>None did (Table 3). A respondent-blind copy of the numbers in the prompt would have been more accurate than any of the four models. The averages were not ignored: Gemma improved on its original prompt (−0.0734 [−0.0890, −0.0582]). But the models' mean forecasts still lay 0.20 to 0.31 scale points away from the printed averages. When we corrected the level afterwards by arithmetic, three models remained behind the item mean, and Gemma passed it by 0.022. Scoring the full predicted distributions instead of their means changes nothing: on the ranked probability score every model is behind both the item distribution of the cohort and a logistic regression on the same 20 answers, by 0.026 to 0.099 (post hoc).</p>
+<p>On the next 800 sealed people we told the models that the printed average is the best forecast for someone they know nothing about, and that they should move away from it only as far as the person's ratings justify. Without reasoning, all four were again less accurate than the averages, by 0.017 to 0.119. With reasoning (three models, 400 people), their mean forecasts came within 0.02 of the printed averages, and their error came close to the item mean: none was distinguishable from it (Qwen −0.016 [−0.037, +0.004]), and each remained behind the tuned ridge by 0.061 to 0.083. Once the models get the level right, they add nothing measurable about the person.</p>
+<h3>3.4 Other traits</h3>
+<p>Every test so far predicted Conscientiousness, the trait with the smallest person signal here. On the next 800 sealed people we asked the four prompted models, with the original prompt, to predict the ten Agreeableness items from the Extraversion and Conscientiousness answers, and the ten Emotional-stability items from the Conscientiousness and Openness answers. Neither history contains a target trait. The tuned ridge improves on the item mean by 0.143 and 0.191 here, against about 0.09 for Conscientiousness, so there is more to gain.</p>
+<div class="tblock"><p class="caption"><strong>Table 4.</strong> Other target traits, 800 sealed people. Ranges over the four models.</p>
+<table>
+<thead>
+<tr>
+<th>Target</th>
+<th style="text-align: right;">Item mean MSE</th>
+<th style="text-align: right;">Tuned ridge MSE</th>
+<th style="text-align: right;">Models minus tuned ridge</th>
+<th style="text-align: right;">Models minus item mean</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Agreeableness</td>
+<td style="text-align: right;">1.3005</td>
+<td style="text-align: right;">1.1575</td>
+<td style="text-align: right;">+0.294 to +0.448</td>
+<td style="text-align: right;">+0.151 to +0.305</td>
+</tr>
+<tr>
+<td>Emotional stability</td>
+<td style="text-align: right;">1.5836</td>
+<td style="text-align: right;">1.3921</td>
+<td style="text-align: right;">+0.304 to +0.382</td>
+<td style="text-align: right;">+0.113 to +0.190</td>
+</tr>
+</tbody>
+</table></div>
+<p>The registered hypothesis that the ridge is ahead was confirmed in all eight cells (every 95% lower bound above +0.25, Holm over eight), and every model was also behind the item mean, as we had forecast. A larger person signal did not help the models; their error in the item averages alone was about as large as the whole advantage of the ridge.</p>
+<h3>3.5 What the models do know</h3>
+<p>The failure concerns the person, not the questionnaire. In an exploratory analysis we asked the four hosted models to judge how each of the 1,225 pairs of items correlates in the population. Their judgments agreed with human data better than the published scoring key did, on all three similarity measures we used, and the key alone already matched the information in about 40 to 110 respondents, depending on the measure. Recovering item correlations from text has been shown before (Hommel &amp; Arslan 2025). Knowing how items hang together did not turn into an accurate forecast of where a given person stands.</p>
+<h2>4 Discussion</h2>
+<p>On this task, we found no cohort size from 50 people up at which a language model was the better choice. With a cohort, a tuned regression was more accurate and cheaper. Without one, a prompted model gave what roughly ten to twenty respondents would give.</p>
+<p>We think the second result travels further than the first. Frozen analysis plans are meant to prevent researchers from adjusting an analysis until it works. In our case the plan also froze a weak rival, and later tests inherited it. Sealed data and replication then made a misleading claim look better supported. Three practices would have prevented this. First, tune the baseline at every sample size at which it is used, inside the training data, and register the tuning procedure and not a constant. Second, plot the baseline against the trivial predictor. A regression that is worse than the item mean is a warning about the regression. Third, when a language model wins, spend the next test on a stronger rival before spending it on more people.</p>
+<p>The third result has a practical side. A prompt is a poor place to enforce a known average. If the population averages are known, correcting the output by arithmetic is more reliable than asking the model to respect them.</p>
+<p><strong>Limitations.</strong> The main results concern one questionnaire, three target domains (two of them in a single registered test of prompted models) and volunteers from one public archive, which the models may have seen in training. The second questionnaire tests only the hybrid. The models were run with a small number of prompts; other wordings could score differently. The tuned comparison on the first two samples is post hoc. At cohort sizes below 50 we did not fit a tuned rival, so we make no claim there. Stronger tabular or item-response models were not run; any that beat our ridge would widen the gap. Drawing the answers as pictures for eight independent vision models did not help either (full version, Appendix B.0). Plan, code and text were produced with AI coding agents, and the internal reviews are not independent peer review.</p>
+<h2>Data, code and disclosure</h2>
+<p>The study uses public, anonymous archives; no new data were collected from people. Prompts contained questionnaire answers without names or other identifiers. Code, plan amendments, forecast hashes and aggregate results are in the companion repository, https://github.com/yafufig/text-vs-cohort-clean, with the full version of this preprint. Individual predictions and model outputs are not public. The commit history that shows the order of registration is in a private working repository, so readers cannot verify that order from the public files alone. AI coding agents, including Claude Code, wrote most of the code, drafted the text and operated the sealing procedure under the author's direction.</p>
+<h2>References</h2>
+<div class="references">
+<p class="ref" id="ref-ahn2026itemmean">Ahn, D., Mao, C., &amp; Lee, D. (2026). <i>Item-Mean Surrogates: Why Richer Personas Fail to Deliver Individual Fidelity in LLMs as Human Surrogates</i>. arXiv:2608.29455. <a href="https://arxiv.org/abs/2608.29455v2">https://arxiv.org/abs/2608.29455v2</a></p>
+<p class="ref" id="ref-argyle2023silicon">Argyle, L. P., Busby, E. C., Fulda, N., Gubler, J. R., Rytting, C., &amp; Wingate, D. (2023). Out of One, Many: Using Language Models to Simulate Human Samples. <i>Political Analysis</i>, <i>31</i>(3), 337–351. <a href="https://doi.org/10.1017/pan.2023.2">https://doi.org/10.1017/pan.2023.2</a></p>
+<p class="ref" id="ref-armstrong2009improvements">Armstrong, T. G., Moffat, A., Webber, W., &amp; Zobel, J. (2009). Improvements That Don&#x27;t Add Up: Ad-Hoc Retrieval Results Since 1998. In <i>Proceedings of the 18th ACM Conference on Information and Knowledge Management (CIKM)</i> (pp. 601–610). <a href="https://doi.org/10.1145/1645953.1646031">https://doi.org/10.1145/1645953.1646031</a></p>
+<p class="ref" id="ref-bisbee2024synthetic">Bisbee, J., Clinton, J. D., Dorff, C., Kenkel, B., &amp; Larson, J. M. (2024). Synthetic Replacements for Human Survey Data? The Perils of Large Language Models. <i>Political Analysis</i>, <i>32</i>(4), 401–416. <a href="https://doi.org/10.1017/pan.2024.5">https://doi.org/10.1017/pan.2024.5</a></p>
+<p class="ref" id="ref-cummins2026flexibility">Cummins, J. (2026). The Threat of Analytic Flexibility in Using Large Language Models to Simulate Human Data. <i>Advances in Methods and Practices in Psychological Science</i>, <i>9</i>(3), 25152459261461505. <a href="https://doi.org/10.1177/25152459261461505">https://doi.org/10.1177/25152459261461505</a></p>
+<p class="ref" id="ref-dacrema2019progress">Ferrari Dacrema, M., Cremonesi, P., &amp; Jannach, D. (2019). Are We Really Making Much Progress? A Worrying Analysis of Recent Neural Recommendation Approaches. In <i>Proceedings of the 13th ACM Conference on Recommender Systems (RecSys)</i> (pp. 101–109). <a href="https://doi.org/10.1145/3298689.3347058">https://doi.org/10.1145/3298689.3347058</a></p>
+<p class="ref" id="ref-goldberg1992markers">Goldberg, L. R. (1992). The development of markers for the Big-Five factor structure. <i>Psychological Assessment</i>, <i>4</i>(1), 26–42. <a href="https://doi.org/10.1037/1040-3590.4.1.26">https://doi.org/10.1037/1040-3590.4.1.26</a></p>
+<p class="ref" id="ref-holtdirk2026imputation">Holtdirk, T., Ahnert, G., Sakshaug, J. W., &amp; Haensch, A.-C. (2026). <i>Imputation of Public Opinion Data with Large Language Models</i>. arXiv:2606.09351. <a href="https://arxiv.org/abs/2606.09351">https://arxiv.org/abs/2606.09351</a></p>
+<p class="ref" id="ref-hommel2025surveybot">Hommel, B. E., &amp; Arslan, R. C. (2025). Language Models Accurately Infer Correlations Between Psychological Items and Scales From Text Alone. <i>Advances in Methods and Practices in Psychological Science</i>, <i>8</i>(4), 25152459251377093. <a href="https://doi.org/10.1177/25152459251377093">https://doi.org/10.1177/25152459251377093</a></p>
+<p class="ref" id="ref-li2026aplaud">Li, X., Jin, R., Zhu, J., Guo, R., &amp; Liu, Z. (2026). <i>Aplaud: Adaptive Personalized Low-Rank Decomposition for User-Specific LLM</i>. arXiv:2609.04738. <a href="https://arxiv.org/abs/2609.04738v1">https://arxiv.org/abs/2609.04738v1</a></p>
+<p class="ref" id="ref-lin2019neuralhype">Lin, J. (2019). The Neural Hype and Comparisons Against Weak Baselines. <i>ACM SIGIR Forum</i>, <i>52</i>(2), 40–51.</p>
+<p class="ref" id="ref-melis2018state">Melis, G., Dyer, C., &amp; Blunsom, P. (2018). On the State of the Art of Evaluation in Neural Language Models. In <i>International Conference on Learning Representations</i>.</p>
+<p class="ref" id="ref-park2024generative">Park, J. S., Zou, C. Q., Shaw, A., Hill, B. M., Cai, C., Morris, M. R., Willer, R., Liang, P., &amp; Bernstein, M. S. (2024). <i>Generative Agent Simulations of 1,000 People</i>. arXiv:2411.10109. <a href="https://arxiv.org/abs/2411.10109v1">https://arxiv.org/abs/2411.10109v1</a></p>
+<p class="ref" id="ref-suh2026graph">Suh, J., Moon, S., &amp; Chang, S. (2026). Graph-Based Alternatives to LLMs for Human Simulation. In <i>Proceedings of the 64th Annual Meeting of the Association for Computational Linguistics (Volume 1: Long Papers)</i> (pp. 46479–46506). Association for Computational Linguistics. <a href="https://doi.org/10.18653/v1/2026.acl-long.2157">https://doi.org/10.18653/v1/2026.acl-long.2157</a></p>
+<p class="ref" id="ref-toubia2025twin">Toubia, O., Gui, G. Z., Peng, T., Merlau, D. J., Li, A., &amp; Chen, H. (2025). Database Report: Twin-2K-500: A Data Set for Building Digital Twins of over 2,000 People Based on Their Answers to over 500 Questions. <i>Marketing Science</i>, <i>44</i>(6), 1446–1455. <a href="https://doi.org/10.1287/mksc.2025.0262">https://doi.org/10.1287/mksc.2025.0262</a></p>
+</div>
+</body></html>
