@@ -4,13 +4,14 @@
 
 | What | Where |
 |---|---|
-| Current preprint v1.5 (PDF/HTML) | `manuscript/build/preprint-v1.5.pdf`, `.html`; canonical draft also in `preprint-v3-draft.pdf`, `.html` |
+| Current preprint v1.6 (PDF/HTML) | `manuscript/build/preprint-v1.6.pdf`, `.html`; canonical draft also in `preprint-v3-draft.pdf`, `.html` |
 | Preprint sections | `manuscript/preprint-v3-{abstract,S1-S2,S3-design,S4-exploratory,S5-confirmatory,S6-discussion,appendix-B-images,appendix-C-direct-english}.md` |
 | Direct English Adaptive Data (v1.4) | `manuscript/preprint-v3-appendix-C-direct-english.md`, `figures/direct-english-four-runs.png`, `direct-english-scores.json` |
 | Preprint builder | `manuscript/build_preprint.py` |
 | Final architecture | `manuscript/outline/preprint-v3.md` |
 | Active main plan before IPIP‑5 | `input/ideas/text-vs-cohort-plan-v3.md` + separate amendments via v3.20 |
 | Independent reserve IPIP‑5 / H16‑G | `input/ideas/text-vs-cohort-plan-v3.21.md`, `h16g_reserve.py`, `h16g-reserve.{json,md}` |
+| Means prompt and extra predictors, reserve rows 800–1599 (v3.25) | `input/ideas/text-vs-cohort-plan-v3.25.md`, `reserve2.py`, `ipip5-reserve2-predictions-manifest.json`, `reserve2-results.json`; descriptive level split `reserve2_level.py`, `reserve2-level.json` |
 | External test 100NP | `input/ideas/text-vs-cohort-plan-v3.22.md`, `h16g_100np.py`, `h16g-100np-selftest.json` |
 | Specification of experiments, data, metrics, benchmarks | `input/ideas/text-vs-cohort-experiments.md` |
 | Preregistered plan v2 and early manuscript (history) | `input/ideas/text-vs-cohort-plan.md`, `manuscript/manuscript.md` |

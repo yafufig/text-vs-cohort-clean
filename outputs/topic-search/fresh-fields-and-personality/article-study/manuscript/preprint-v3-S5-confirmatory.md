@@ -392,4 +392,34 @@ H16-G keeps its registered verdict, because its rule named the original envelope
 
 **A recheck, and Gemma as an extra predictor (exploratory).** We repeated the reserve comparison with separate code for the ridge, its cross-validation and the calibration, and with every model fitted on the same N people, drawn from the 400 training people with Gemma forecasts. These intervals resample people only. The hybrid was again worse than the tuned ridge: +0.018 [+0.009, +0.026] at N = 100 and +0.027 [+0.017, +0.037] at N = 200. We also gave the tuned ridge Gemma's ten forecasts as additional predictors. A first script showed a small gain at N = 50 (−0.0039), but it used different cross-validation folds for the two ridges and an interval that ignored the variation between draws. With equal folds and both sources of variation, the differences are −0.0001 [−0.0037, +0.0042] at N = 50, −0.0014 [−0.0043, +0.0015] at 100 and −0.0001 [−0.0030, +0.0027] at 200. On these people, Gemma's forecasts add nothing that we can detect. Section 5.12 tests this on new people.
 
-@@S512@@
+### 5.12 Telling the model the averages, on 800 new people (v3.25, registered)
+
+Prompted models lose largely by level: they misjudge the average answer to an item (H15). A practitioner with a cohort has an obvious remedy, which is to write the averages into the prompt. Amendment v3.25 tests it. It was committed before any of its model calls and before any row of its sample was read: 800 further reserve people of IPIP-5 (reserve rows 800–1599). Their target answers stayed closed in code until a manifest of all forecasts had been committed, and the analysis was run once. The *means prompt* is the R5 prompt with one sentence added and, after each history and target statement, its average rating among the 2,000 cohort members to two decimals. There was one wording, not tuned. All 11,200 calls returned a valid answer, one of them after two retries.
+
+Three hypotheses were registered. **H19:** the means prompt is more accurate than P1, that is, than repeating the averages it was shown (Holm over four models). **H20:** the means prompt against P4-CV on the same 2,000 people. **H21:** at N = 50, adding Gemma's ten forecasts (original prompt) as predictors improves a tuned ridge. We forecast that H19 would be confirmed for at least two models, that ridge would be ahead of all four, and that H21 would end close to zero with insufficient precision.
+
+**Table 21.** Means prompt on 800 new people (v3.25). P1 has MSE 1.4062, P4 1.3034 and P4-CV 1.3005. Differences above zero mean that the model is less accurate. L and D split the difference to P1 into level and deviations (Section 3.5); this split was planned as descriptive, but its script was written after the registered run.
+
+| Model | MSE | H19: minus P1 [95% CI] | H19 | H20: minus P4-CV [95% CI] | H20 | L | D |
+|---|---:|---:|---|---:|---|---:|---:|
+| Qwen3.5-397B | 1.5595 | +0.1533 [+0.1241, +0.1832] | refuted | +0.2590 [+0.2211, +0.2979] | ridge ahead | +0.1251 [+0.0981, +0.1527] | +0.0282 [+0.0172, +0.0388] |
+| DeepSeek-V4-Flash | 1.4885 | +0.0822 [+0.0666, +0.0978] | refuted | +0.1880 [+0.1603, +0.2162] | ridge ahead | +0.0691 [+0.0557, +0.0827] | +0.0132 [+0.0061, +0.0204] |
+| GLM-5.2 | 1.5058 | +0.0996 [+0.0719, +0.1288] | refuted | +0.2053 [+0.1711, +0.2416] | ridge ahead | +0.0603 [+0.0393, +0.0820] | +0.0393 [+0.0223, +0.0566] |
+| Gemma-4-31B | 1.5456 | +0.1393 [+0.1114, +0.1661] | refuted | +0.2451 [+0.2180, +0.2723] | ridge ahead | +0.1613 [+0.1410, +0.1814] | −0.0220 [−0.0406, −0.0047] |
+
+**A model that is told the averages does worse than the averages.** H19 is refuted for all four models, and our forecast was wrong. Each is less accurate than P1 by 0.08 to 0.15, and ridge is ahead of all four by 0.19 to 0.26 (H20). The averages do help. For Gemma-4-31B, the one model that also received the original prompt on these people, they change MSE by −0.0734 [−0.0890, −0.0582], from 1.6190 to 1.5456. But the models do not stay near the numbers in front of them. On the 400 training people, whose averages should be close to those of the cohort, the mean forecast for an item lies 0.20 to 0.31 scale points from the printed average (mean absolute shift over the ten items), and for Gemma's worst item 0.86. Level is therefore still the larger part of the loss to P1 for every model. Correcting it afterwards with the cohort means leaves three models behind P1 (D > 0). Only Gemma then passes it, by −0.0220 [−0.0406, −0.0047], and it still trails P4-CV by +0.0838 [+0.0633, +0.1042].
+
+**Table 22.** A tuned ridge with a model's ten forecasts as extra predictors, minus the same ridge without them (v3.25). The N people are drawn from the 400 training people with forecasts (200 draws; one at N = 400); both ridges use the same people and folds. Intervals resample people and draws. Only the first cell is a registered test.
+
+| Extra predictors | N = 50 | N = 100 | N = 200 | N = 400 |
+|---|---:|---:|---:|---:|
+| *MSE of the ridge alone* | 1.4094 | 1.3811 | 1.3521 | 1.3324 |
+| Gemma-4-31B, original prompt (H21 at N = 50) | +0.0052 [+0.0002, +0.0134] | +0.0036 [+0.0006, +0.0070] | +0.0051 [+0.0020, +0.0085] | +0.0026 [−0.0004, +0.0054] |
+| Qwen3.5-397B, means prompt | +0.0103 [+0.0072, +0.0136] | +0.0101 [+0.0066, +0.0138] | +0.0135 [+0.0091, +0.0182] | +0.0155 [+0.0098, +0.0215] |
+| DeepSeek-V4-Flash, means prompt | +0.0068 [+0.0042, +0.0094] | +0.0069 [+0.0041, +0.0098] | +0.0072 [+0.0040, +0.0104] | +0.0053 [+0.0017, +0.0090] |
+| GLM-5.2, means prompt | +0.0100 [+0.0070, +0.0134] | +0.0097 [+0.0063, +0.0133] | +0.0117 [+0.0078, +0.0158] | +0.0113 [+0.0070, +0.0159] |
+| Gemma-4-31B, means prompt | +0.0042 [+0.0008, +0.0084] | +0.0055 [+0.0020, +0.0095] | +0.0055 [+0.0027, +0.0086] | +0.0052 [+0.0006, +0.0095] |
+
+**Gemma's forecasts do not help a small cohort.** H21 is refuted: at N = 50 the ridge with Gemma's forecasts is slightly less accurate, by +0.0052 [+0.0002, +0.0134]. The harm is small and its lower bound is close to zero, so the safe reading is that there is no gain. The small gain of our first exploratory script (Section 5.11) did not reappear. None of the other 19 cells shows a gain either; in 18 of them the interval lies above zero.
+
+The result covers one wording, without reasoning, at temperature 0. It does not exclude that another way of presenting the averages, or a model fine-tuned to use them, would do better. The people come from the same public archive as IPIP-5, so this is a new sample and not a new population.
