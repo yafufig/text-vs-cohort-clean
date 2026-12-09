@@ -28,6 +28,7 @@ CHROME = os.environ.get("CHROME", "/Applications/Google Chrome.app/Contents/MacO
 
 TITLE = ("How many people is a language model worth? Exchange rates between "
          "pretrained knowledge and survey data")
+STEM = "preprint-v3-draft"
 STATUS = "Preprint v1.6 — 2026-12-09"
 
 # Ordered parts: ("file", path) or ("md", literal markdown)
@@ -456,8 +457,8 @@ def build(make_pdf: bool = True) -> dict:
            f"<body>{head}\n{body_html}\n</body></html>\n")
 
     BUILD.mkdir(exist_ok=True)
-    out_html = BUILD / "preprint-v3-draft.html"
-    out_pdf = BUILD / "preprint-v3-draft.pdf"
+    out_html = BUILD / f"{STEM}.html"
+    out_pdf = BUILD / f"{STEM}.pdf"
     out_html.write_text(doc, encoding="utf-8")
 
     report = {"html": str(out_html), "cited": len(bib.cited), "unknown_keys": bib.unknown,
