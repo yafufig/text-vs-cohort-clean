@@ -4,7 +4,7 @@
 
 | What | Where |
 |---|---|
-| Current preprint v1.7 (PDF/HTML) | `manuscript/build/preprint-v1.7.pdf`, `.html`; short version `manuscript/build/short-paper.pdf`; canonical draft also in `preprint-v3-draft.pdf`, `.html` |
+| Current preprint v1.8 (PDF/HTML) | `manuscript/build/preprint-v1.8.pdf`, `.html`; short version `manuscript/build/short-paper.pdf`; canonical draft also in `preprint-v3-draft.pdf`, `.html` |
 | Preprint sections | `manuscript/preprint-v3-{abstract,S1-S2,S3-design,S4-exploratory,S5-confirmatory,S6-discussion,appendix-B-images,appendix-C-direct-english}.md` |
 | Direct English Adaptive Data (v1.4) | `manuscript/preprint-v3-appendix-C-direct-english.md`, `figures/direct-english-four-runs.png`, `direct-english-scores.json` |
 | Preprint builder | `manuscript/build_preprint.py` |
@@ -16,6 +16,8 @@
 | Anchored means prompt with/without reasoning, reserve rows 1600–2399 (v3.26) | `input/ideas/text-vs-cohort-plan-v3.26.md`, `reserve3.py`, `ipip5-reserve3-predictions-manifest.json`, `reserve3-results.json` |
 | Other target traits, reserve rows 2400–3199 (v3.28) | `input/ideas/text-vs-cohort-plan-v3.28.md`, `reserve4.py`, `ipip5-reserve4-predictions-manifest.json`, `reserve4-results.json` |
 | Table-to-picture encodings, independent vision readers, JEPA (v3.27, exploratory) | `input/ideas/text-vs-cohort-plan-v3.27.md`, `v327_pictures.py`, `v327_controls.py`, `v327-pictures.json`, `v327-controls.json` |
+| Trained CNNs, hosted readers on new encodings, PRH by layer and scale (v3.29, exploratory) | `input/ideas/text-vs-cohort-plan-v3.29.md`, `v329.py`, `v329-cnn.json`, `v329-hosted.json`, `v329-layers.json` |
+| Re-analysis of the Twin-2K-500 digital twins (v3.30) | `input/ideas/text-vs-cohort-plan-v3.30.md`, `twin2k_audit.py`, `twin2k-audit.json`; robustness `twin2k_robust.py`, `twin2k-robust.json`; data: Hugging Face `LLM-Digital-Twin/Twin-2K-500` (CC BY 4.0), not redistributed |
 | External test 100NP | `input/ideas/text-vs-cohort-plan-v3.22.md`, `h16g_100np.py`, `h16g-100np-selftest.json` |
 | Specification of experiments, data, metrics, benchmarks | `input/ideas/text-vs-cohort-experiments.md` |
 | Preregistered plan v2 and early manuscript (history) | `input/ideas/text-vs-cohort-plan.md`, `manuscript/manuscript.md` |
