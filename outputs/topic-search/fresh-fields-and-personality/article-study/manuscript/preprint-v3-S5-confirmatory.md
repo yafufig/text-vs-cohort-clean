@@ -534,3 +534,17 @@ Sections 4 and 5 show that the models misjudge persons but judge the questionnai
 | 200 | 1.4047 | 1.3528 | 1.3545 | +0.0017 [-0.0071, +0.0119] | 0.40 | +0.0002 [-0.0093, +0.0101] | +0.0134 [+0.0047, +0.0227] | +0.0201 [+0.0114, +0.0299] |
 
 **H26 is confirmed:** at N = 50 the prior is ahead of P4-CV by -0.0265 [-0.0378, -0.0160]. Fifty people with the prior forecast about as well as P4-CV on 100 (1.3746 against 1.3760). The gain is largest at N = 10–20, shrinks with N and is gone at N = 200 (not distinguished), as forecast. Every single-model prior is also ahead at N ≤ 50; DeepSeek-V4-Flash, whose judged correlations agree least with the human ones (r = 0.90 over item pairs, against 0.91–0.92 for the others), gains least. The published scoring key relates items only within a domain and therefore adds nothing to P1 in this cross-domain task. Two limits apply. The method, the attenuation and the primary size were chosen on open data, so this single sealed test is the only confirmation. And IPIP-50 items are public and well studied, so their correlations may be in the models' training data.
+
+### 5.17 The prior on a second, less public questionnaire (v3.32, registered)
+
+IPIP-50 items and their correlations are widely published, so the models might recall rather than infer them. Amendment v3.32 transferred the v3.31 method unchanged to 100NP [@henry2025nuances; @henry2021nuancesdata]. It used the 50 items, two histories and ten Conscientiousness targets built for v3.22, with 188 cohort and 245 test people. These answers had been analysed before with other methods, but never with this one. The same four models judged the 1,225 item pairs, with the response scale of the prompt adapted to 100NP; 4,898 of 4,900 judgements were valid. As on IPIP, the judged correlations are inflated (mean |r| 0.19–0.23 against 0.15 in the cohort), and they correlate 0.82–0.84 with the cohort's own correlations (0.86 for the four-model mean).
+
+**Table 28.** The language-model prior on 100NP (v3.32; 245 test people; 200 cohort subsamples per N, `default_rng(3232)`). Columns as in Table 27.
+
+| N | P1 | P4-CV | Prior (four-model mean) | Prior minus P4-CV | Better | Qwen3.5-397B only | Gemma-4-31B only |
+|---:|---:|---:|---:|---:|---:|---:|---:|
+| 20 | 0.9259 | 0.9043 | 0.8462 | -0.0605 [-0.0804, -0.0423] | 0.98 | -0.0552 [-0.0727, -0.0387] | -0.0484 [-0.0667, -0.0327] |
+| 50 | 0.9076 | 0.8592 | 0.8212 | -0.0380 [-0.0532, -0.0226] | 0.99 | -0.0303 [-0.0451, -0.0163] | -0.0211 [-0.0361, -0.0056] |
+| 100 | 0.8989 | 0.8362 | 0.8102 | -0.0265 [-0.0397, -0.0135] | 1.00 | -0.0171 [-0.0313, -0.0033] | -0.0046 [-0.0209, +0.0101] |
+
+**H27 is confirmed:** at N = 50 the prior is ahead of P4-CV by -0.0380 [-0.0532, -0.0226], in 99% of subsamples. It is ahead at N = 20 and 100 as well. We had forecast a smaller gain than on IPIP because the items are less familiar; it was larger. The result argues against simple recall of published IPIP correlations. It does not exclude that the models have seen text close to the 100NP items, and it rests on one small test sample.

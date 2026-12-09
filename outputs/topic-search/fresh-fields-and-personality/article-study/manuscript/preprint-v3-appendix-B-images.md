@@ -90,6 +90,22 @@ Both models read the charts almost perfectly. Writing the ratings down first cut
 
 Amendment v3.29 closes three gaps left by B.0. It was written and committed before any part was computed; everything is exploratory on open IPIP-4.
 
+**Trained CNNs, as in the source papers.** DeepInsight, IGTD, SuperTML and Tab2Visual train a convolutional network on the pictures, rather than reading them with a frozen model. For each encoding and history we trained a four-block CNN on the 2,000 cohort members (112 × 112 px, Adam, early stopping on a fixed 10% of the cohort, three seeds averaged). The control was an MLP on the 20 standardised answers with exactly the same training.
+
+**Table B5.** Trained networks on the 1,600 test people (P1 1.4016, P4-CV 1.3116). MSE minus P4-CV and minus the answer-MLP, with 95% CI.
+
+| Network | MSE | Minus P4-CV | Minus answer-MLP |
+|---|---:|---:|---:|
+| MLP on the 20 answers | 1.3118 | +0.0002 [−0.0042, +0.0045] | — |
+| CNN, IGTD cells | 1.3265 | +0.0149 [+0.0068, +0.0231] | +0.0147 [+0.0062, +0.0233] |
+| CNN, bars | 1.3267 | +0.0151 [+0.0077, +0.0226] | +0.0149 [+0.0075, +0.0225] |
+| CNN, DeepInsight | 1.3399 | +0.0284 [+0.0198, +0.0370] | +0.0282 [+0.0195, +0.0369] |
+| CNN, Gramian field | 1.3403 | +0.0287 [+0.0180, +0.0395] | +0.0285 [+0.0179, +0.0394] |
+| CNN, digits | 1.3452 | +0.0336 [+0.0234, +0.0436] | +0.0334 [+0.0228, +0.0440] |
+| CNN, star | 1.3541 | +0.0425 [+0.0323, +0.0529] | +0.0423 [+0.0321, +0.0527] |
+
+The trained network on the raw answers matches the tuned ridge, so neural training itself costs nothing here. Every CNN on a picture of the same answers is worse, by 0.015 to 0.042. The encodings that keep each answer in a fixed, simple place (IGTD cells, bars) lose least. Drawing a table as a picture, the step these methods add, is what costs accuracy on this task.
+
 **Hosted vision–language models on the new encodings.** Gemma-4-31B and Qwen3.5-397B received four of the encodings, the ones whose layout can be described in a sentence: unlabelled bars, digits in a 4 × 5 grid, IGTD grey cells with the cell of each statement given, and the star. Each prompt listed the 20 statements and where each sits in the picture. The models had two tasks: transcribe the 20 ratings, and forecast the ten Conscientiousness targets. The test set was the first 200 test people with both histories, 6,400 calls in all.
 
 **Table B4.** Hosted readers on four encodings (400 pictures per cell). Reading: share of the 20 ratings transcribed exactly. Forecast: MSE minus the same model's forecast from the history as text, with 95% CI. On these people P1 has MSE 1.398, P4-CV 1.302, and the text forecasts 1.600 (Gemma) and 1.582 (Qwen).
