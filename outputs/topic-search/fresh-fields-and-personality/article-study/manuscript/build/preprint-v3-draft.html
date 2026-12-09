@@ -45,7 +45,7 @@ li { margin: .15em 0; }
 .placeholder { color: #8a1c1c; }
 </style></head><body><div class="titleblock"><h1>How many people is a language model worth? Exchange rates between pretrained knowledge and survey data</h1><p class="status">Preprint v1.9 — 2026-12-09</p></div>
 <h2>Abstract</h2>
-<p>How many surveyed people is a language model worth? We predicted ten Conscientiousness answers from 20 answers on other IPIP-50 scales, comparing prompted hosted models, fine-tuned 2B–27B models, a personal adapter and item-text methods with a ridge regression fitted on 2,000 respondents. Predictions for 1,600 sealed people were committed before their answers were read. No language-model approach beat the ridge. Prompted models were worth about 6–17 respondents, mainly because they misjudge average answers; shown the cohort's averages, they stayed less accurate than those averages, and with reasoning they copied them. Fine-tuned models came close (0.010–0.021 behind) without passing it. On further sealed people the ridge also won for Agreeableness and Emotional stability. In the published Twin-2K-500 digital twins, including GPT-4.1 and Gemini-2.5-Flash, every one of 13 specifications was less accurate than copying the person's earlier answer, which was in its own prompt. One result first favoured a language model: recalibrated Gemma-4-31B beat a 100-person cohort model on 800 sealed people (−0.019 [−0.032, −0.004]) and on a second questionnaire, but only against an under-regularised ridge; with a tuned penalty it reversed (+0.013 [+0.003, +0.023], post hoc). The models do know the questionnaire. Their judged item correlations, used as a prior, let 50 people forecast as well as a tuned ridge on about 100, in a registered test on 800 sealed people (−0.026 [−0.038, −0.016]), and did so again on a second, less public questionnaire. Language models are poor respondents but useful priors.</p>
+<p>How many surveyed people is a language model worth? We predicted ten Conscientiousness answers from 20 answers on other IPIP-50 scales, comparing prompted hosted models, fine-tuned 2B–27B models, a personal adapter and item-text methods with a ridge regression fitted on 2,000 respondents. Predictions for 1,600 sealed people were committed before their answers were read. No language-model approach beat the ridge. Prompted models were worth about 6–17 respondents, mainly because they misjudge average answers; shown the cohort's averages, they stayed less accurate than those averages, and with reasoning they copied them. Fine-tuned models came close (0.010–0.021 behind) without passing it. On further sealed people the ridge also won for Agreeableness and Emotional stability. In the published Twin-2K-500 digital twins, including GPT-4.1 and Gemini-2.5-Flash, every one of 13 specifications was less accurate than copying the person's earlier answer, which was in its own prompt. One result first favoured a language model: recalibrated Gemma-4-31B beat a 100-person cohort model on 800 sealed people (−0.019 [−0.032, −0.004]) and on a second questionnaire, but only against an under-regularised ridge; with a tuned penalty it reversed (+0.013 [+0.003, +0.023], post hoc). The models do know the questionnaire. Their judged item correlations, used as a prior, let 50 people forecast as well as a tuned ridge on about 100, in a registered test on 800 sealed people (−0.026 [−0.038, −0.016]), and did so again, on open data, on a second, less public questionnaire. Language models are poor respondents but useful priors.</p>
 <h2>1 Introduction</h2>
 <p>Large language models are increasingly asked to stand in for survey respondents. Persona-prompted models serve as "silicon samples" (Argyle et al. 2023), although several studies question whether such samples reproduce real respondents (Bisbee et al. 2024; Santurkar et al. 2023; Dominguez-Olmedo et al. 2024; Wang et al. 2025). Interview-conditioned agents simulate a thousand individual people (Park et al. 2024), and purpose-built corpora of over 2,000 people support digital twins (Toubia et al. 2025). Three further routes use more data. Pooled and few-shot fine-tuning teach a 7–8B model to answer as a respondent whose other answers appear in the prompt; in the same study, a graph model without a language model does as well (Suh et al. 2026). Personalised parameter-efficient fine-tuning (PEFT) gives each user an adapter on top of a shared one (Tan et al. 2024) and has been applied to individual survey responses (Li et al. 2026). In-context imputation shows the model other respondents' rows and asks it to fill missing cells (Holtdirk et al. 2026). An older line from psychology predicts answers to unseen items from the text embeddings of answered ones (Abdurahman et al. 2024). All address one task: given some of a person's answers, predict the rest.</p>
 <p>That task already has a solution that reads no text. A regression fitted on a cohort that answered both the known and the target items uses exactly the answers the language model receives; for personality items, ridge on item-level answers is the natural linear choice (Elleman et al. 2020). The strongest claims for language models are rarely tested against such a rival on the same input. The closest precedent finds that the plain item mean scores higher than the released LLM predictions in all four data sets studied (Ahn et al. 2026). It reports a ridge on the person's records, trained on other participants' answers to the target item, as stronger still, but explicitly "as a reference for the signal in the records when such answers are available, not as a competitor on the same information" (Ahn et al. 2026). In-context imputation is at best competitive with multiple imputation and TabPFN, in a comparison of imputers over a shared table (Holtdirk et al. 2026). In the GEMS study, fine-tuned 7–8B models beat matrix factorisation, but a graph model that reads no text matches the best of them; neither the item mean nor ridge on the answers is among the rivals (Suh et al. 2026). Personalised PEFT for surveys is compared only with other language-model variants (Li et al. 2026).</p>
@@ -3954,6 +3954,56 @@ li { margin: .15em 0; }
 </tbody>
 </table></div>
 <p><strong>H27 is confirmed:</strong> at N = 50 the prior is ahead of P4-CV by -0.0380 [-0.0532, -0.0226], in 99% of subsamples. It is ahead at N = 20 and 100 as well. We had forecast a smaller gain than on IPIP because the items are less familiar; it was larger. The result argues against simple recall of published IPIP correlations. It does not exclude that the models have seen text close to the 100NP items, and it rests on one small test sample.</p>
+<h3>5.18 Is it the language model, or just structure? (post hoc controls)</h3>
+<p>An internal review asked whether any structured covariance estimated from the same N people would do as well. The priors labelled "key" and "identity" in the exploration have no cross-domain entries and so reduce to P1. After both registered runs, we therefore compared the language-model prior with data-only and text-only priors. All use the same Gaussian conditional, the same attenuation κ chosen by CV inside N, and the same people and subsamples (<code>llm_prior_controls2.py</code>; a first version without attenuation for the data-only rivals is in <code>llm_prior_controls.py</code>).</p>
+<div class="tblock"><p class="caption"><strong>Table 29.</strong> Priors at N = 50 (median MSE over 200 subsamples; in brackets, the prior minus the language-model prior, median paired difference with 95% interval). The cohort pool is 2,000 people for IPIP and 188 for 100NP.</p>
+<table>
+<thead>
+<tr>
+<th>Prior</th>
+<th style="text-align: right;">IPIP-5 reserve 3200–3999</th>
+<th style="text-align: right;">100NP</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Tuned ridge (P4-CV)</td>
+<td style="text-align: right;">1.4046</td>
+<td style="text-align: right;">0.8592</td>
+</tr>
+<tr>
+<td>Language-model prior (registered)</td>
+<td style="text-align: right;">1.3757</td>
+<td style="text-align: right;">0.8212</td>
+</tr>
+<tr>
+<td>Keyed block correlations from the N people</td>
+<td style="text-align: right;">1.4248 (+0.048 [+0.033, +0.062])</td>
+<td style="text-align: right;">0.8938 (+0.073 [+0.047, +0.101])</td>
+</tr>
+<tr>
+<td>Two-factor correlations from the N people</td>
+<td style="text-align: right;">1.4579 (+0.078 [+0.067, +0.091])</td>
+<td style="text-align: right;">0.8838 (+0.060 [+0.045, +0.078])</td>
+</tr>
+<tr>
+<td>Ledoit–Wolf correlations from the N people</td>
+<td style="text-align: right;">1.5458 (+0.169 [+0.153, +0.184])</td>
+<td style="text-align: right;">0.9034 (+0.081 [+0.067, +0.096])</td>
+</tr>
+<tr>
+<td>Item-text embeddings (all-mpnet-base-v2)</td>
+<td style="text-align: right;">1.4240 (+0.048 [+0.034, +0.063])</td>
+<td style="text-align: right;">0.8709 (+0.052 [+0.028, +0.078])</td>
+</tr>
+<tr>
+<td>Correlations of the whole cohort pool (upper reference)</td>
+<td style="text-align: right;">1.3459 (-0.031 [-0.045, -0.016])</td>
+<td style="text-align: right;">0.9036 (+0.081 [+0.055, +0.110])</td>
+</tr>
+</tbody>
+</table></div>
+<p>Every data-only prior and the text-embedding prior lost to the language-model prior on both questionnaires and at all three cohort sizes (N = 20, 50, 100; all intervals exclude zero). Most of them also lost to the tuned ridge. Correlations estimated from 2,000 IPIP people beat the language-model prior by 0.03. The language-model prior thus closed about half the gap between the tuned ridge on 50 people and correlations from 2,000 people. On 100NP the pool has only 188 people, and the language-model prior beat their correlations as well. The gain is therefore not generic structured shrinkage and not similarity of item wording. It depends on what the models judge about how items co-vary, including across domains, where 50 people cannot estimate it and the scoring key says nothing. These controls were run after the registered tests and are exploratory.</p>
 <h2>6 Discussion and limitations</h2>
 <h3>6.1 What a language model is worth against a cohort</h3>
 <p>On the sealed IPIP-5 sample, as on open IPIP-4, no language-model approach was more accurate than a ridge regression fitted on the same 2,000 people and the same 20 answers (Sections 4 and 5). H1 is confirmed: every approach in its set was less accurate than P4, by +0.058 to +0.576. The fine-tuned reader (H11a) and the in-context models (H12a) did not beat P4 either. Stacking a prompted or in-context model onto P4 adds nothing (H10b and H12b confirmed), under the registered stacking fit and the S-stack alike. For the fine-tuned reader the stacking question stays open. H11b ended with insufficient precision under both fits: −0.0023 [−0.0076, +0.0028] under the registered stack, and −0.0052 [−0.0085, −0.0020] under the S-stack. The two readings agree, so H11b does not depend on the stacking fit. Against the tuned ridge, the S-stack gain shrinks to −0.0007 [−0.0033, +0.0017]; P4-CV itself gains −0.0045 over P4. A small gain of the 9B reader over the untuned ridge is therefore not excluded, but its point estimate is no larger than what tuning the ridge gives.</p>

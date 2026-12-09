@@ -548,3 +548,21 @@ IPIP-50 items and their correlations are widely published, so the models might r
 | 100 | 0.8989 | 0.8362 | 0.8102 | -0.0265 [-0.0397, -0.0135] | 1.00 | -0.0171 [-0.0313, -0.0033] | -0.0046 [-0.0209, +0.0101] |
 
 **H27 is confirmed:** at N = 50 the prior is ahead of P4-CV by -0.0380 [-0.0532, -0.0226], in 99% of subsamples. It is ahead at N = 20 and 100 as well. We had forecast a smaller gain than on IPIP because the items are less familiar; it was larger. The result argues against simple recall of published IPIP correlations. It does not exclude that the models have seen text close to the 100NP items, and it rests on one small test sample.
+
+### 5.18 Is it the language model, or just structure? (post hoc controls)
+
+An internal review asked whether any structured covariance estimated from the same N people would do as well. The priors labelled "key" and "identity" in the exploration have no cross-domain entries and so reduce to P1. After both registered runs, we therefore compared the language-model prior with data-only and text-only priors. All use the same Gaussian conditional, the same attenuation κ chosen by CV inside N, and the same people and subsamples (`llm_prior_controls2.py`; a first version without attenuation for the data-only rivals is in `llm_prior_controls.py`).
+
+**Table 29.** Priors at N = 50 (median MSE over 200 subsamples; in brackets, the prior minus the language-model prior, median paired difference with 95% interval). The cohort pool is 2,000 people for IPIP and 188 for 100NP.
+
+| Prior | IPIP-5 reserve 3200–3999 | 100NP |
+|---|---:|---:|
+| Tuned ridge (P4-CV) | 1.4046 | 0.8592 |
+| Language-model prior (registered) | 1.3757 | 0.8212 |
+| Keyed block correlations from the N people | 1.4248 (+0.048 [+0.033, +0.062]) | 0.8938 (+0.073 [+0.047, +0.101]) |
+| Two-factor correlations from the N people | 1.4579 (+0.078 [+0.067, +0.091]) | 0.8838 (+0.060 [+0.045, +0.078]) |
+| Ledoit–Wolf correlations from the N people | 1.5458 (+0.169 [+0.153, +0.184]) | 0.9034 (+0.081 [+0.067, +0.096]) |
+| Item-text embeddings (all-mpnet-base-v2) | 1.4240 (+0.048 [+0.034, +0.063]) | 0.8709 (+0.052 [+0.028, +0.078]) |
+| Correlations of the whole cohort pool (upper reference) | 1.3459 (-0.031 [-0.045, -0.016]) | 0.9036 (+0.081 [+0.055, +0.110]) |
+
+Every data-only prior and the text-embedding prior lost to the language-model prior on both questionnaires and at all three cohort sizes (N = 20, 50, 100; all intervals exclude zero). Most of them also lost to the tuned ridge. Correlations estimated from 2,000 IPIP people beat the language-model prior by 0.03. The language-model prior thus closed about half the gap between the tuned ridge on 50 people and correlations from 2,000 people. On 100NP the pool has only 188 people, and the language-model prior beat their correlations as well. The gain is therefore not generic structured shrinkage and not similarity of item wording. It depends on what the models judge about how items co-vary, including across domains, where 50 people cannot estimate it and the scoring key says nothing. These controls were run after the registered tests and are exploratory.
