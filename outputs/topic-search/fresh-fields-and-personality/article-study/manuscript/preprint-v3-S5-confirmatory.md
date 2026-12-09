@@ -489,6 +489,48 @@ The plan was committed after the files were downloaded and their structure inspe
 | Persona Summary - JSON Persona - GPT4.1-mini | 0.631 | 0.308 | +0.003 [-0.004, +0.011] | +0.140 [+0.133, +0.148] | +0.148 [+0.140, +0.156] | +0.212 [+0.204, +0.220] | +0.200 [+0.192, +0.208] | 2056 |
 | LLM Finetuning (500 training samples) - GPT4.1-mini | 0.623 | 0.321 | +0.012 [+0.003, +0.021] | +0.153 [+0.144, +0.162] | +0.156 [+0.147, +0.166] | +0.225 [+0.215, +0.234] | +0.213 [+0.204, +0.222] | 1556 |
 
-**Every twin loses to a regression toward the mean.** RS and RR are ahead of all 13 specifications on both absolute and squared error, and so is R0. On squared error the population mean M4 is ahead of all 13 as well. On absolute error, eleven of the 13 twins beat M4, and only the fine-tuned and the summary-JSON twins do not. Comparing with random guessing on the accuracy scale therefore makes the twins look useful, while a mean or a two-parameter regression on the same persona is more accurate. The post-hoc check on each specification's full sample (999 to 2,056 people) gives the same readings in all 13. The ranking of specifications agrees with the original paper: GPT-4.1 with a JSON persona is best and the persona adds to demographics alone. The fine-tuned twin is worst, contrary to our forecast that it would come closest to RS; our other forecasts (RS and RR ahead of every twin, M4 ahead of most on squared error, R0 ahead) were correct.
+**Every twin loses to a regression toward the mean.** RS and RR are ahead of all 13 specifications on both absolute and squared error, and so is R0. On squared error the population mean M4 is ahead of all 13 as well, but see the block-wise comparison below. On absolute error, eleven of the 13 twins beat M4, and only the fine-tuned and the summary-JSON twins do not. Comparing with random guessing on the accuracy scale therefore makes the twins look useful, while a mean or a two-parameter regression on the same persona is more accurate. The post-hoc check on each specification's full sample (999 to 2,056 people) gives the same readings in all 13. The ranking of specifications agrees with the original paper: GPT-4.1 with a JSON persona is best and the persona adds to demographics alone. The fine-tuned twin is worst, contrary to our forecast that it would come closest to RS; our other forecasts (RS and RR ahead of every twin, M4 ahead of most on squared error, R0 ahead) were correct.
+
+**Block-wise comparison with hard rivals (post hoc).** An internal review pointed out that 44 of the 78 columns are binary choices, on which the squared error of a hard twin answer against the population mean is a Brier-type comparison that favours the mean by construction. We therefore scored each block separately and compared the twins with rivals that also give one allowed answer: the most common answer (binary, ordinal) or the median (continuous) of the other folds, the person's own wave 1–3 answer (R0), and the regression toward the mean rounded to the nearest observed value (RSH). Each specification is scored on all of its own people (`twin2k_blocks.py`, `twin2k-blocks.json`). Three ordinal columns (Q158, Q161, Omission bias) may be nominal codes, so the ordinal block is also shown without them.
+
+**Table 26.** Twin-2K-500 by block. Binary: share of exact matches (higher is better). Ordinal and continuous: mean absolute error on the [0, 1] scale (lower is better).
+
+| Specification or rival | N | Binary (44) | Ordinal (21) | Ordinal without possibly nominal (18) | Continuous (13) |
+|---|---:|---:|---:|---:|---:|
+| JSON Persona - GPT4.1 | 2056 | 0.712 | 0.226 | 0.225 | 0.197 |
+| JSON Persona (Predicted Output) - GPT4.1 | 2048 | 0.696 | 0.214 | 0.211 | 0.181 |
+| Text Persona - Gemini-Flash2.5 | 2056 | 0.673 | 0.260 | 0.250 | 0.188 |
+| Text Persona - GPT4.1-mini | 2056 | 0.671 | 0.232 | 0.230 | 0.232 |
+| Text Persona (Repeating Questions) - GPT4.1-mini | 2056 | 0.665 | 0.228 | 0.224 | 0.213 |
+| Text Persona (Default Temperature) - GPT4.1-mini | 2056 | 0.664 | 0.236 | 0.234 | 0.231 |
+| JSON Persona - GPT4.1-mini | 999 | 0.661 | 0.229 | 0.223 | 0.203 |
+| Text Persona (Reasoning) - GPT4.1-mini | 2056 | 0.651 | 0.234 | 0.231 | 0.214 |
+| Persona Summary - GPT4.1-mini | 2056 | 0.621 | 0.253 | 0.253 | 0.269 |
+| JSON Persona (Predicted Output) - GPT4.1-mini | 2056 | 0.614 | 0.242 | 0.235 | 0.191 |
+| Demographics Only - GPT4.1-mini | 2056 | 0.585 | 0.256 | 0.258 | 0.244 |
+| Persona Summary - JSON Persona - GPT4.1-mini | 2056 | 0.542 | 0.272 | 0.273 | 0.246 |
+| LLM Finetuning (500 training samples) - GPT4.1-mini | 1556 | 0.520 | 0.262 | 0.262 | 0.190 |
+| *Rival: MODE/MEDIAN* | — | 0.570 | 0.229 | 0.232 | 0.165 |
+| *Rival: MEAN* | — | 0.570 | 0.222 | 0.222 | 0.165 |
+| *Rival: R0* | — | 0.837 | 0.135 | 0.131 | 0.143 |
+| *Rival: RSH* | — | 0.837 | 0.139 | 0.135 | 0.134 |
+
+R0 and RSH are ahead of all 13 specifications in every block, with all 95% intervals excluding zero. On binary choices, 11 of 13 twins beat the most common answer; the fine-tuned and summary-JSON twins do not. On ordinal ratings the most common answer is ahead of or tied with most twins. On continuous estimates and prices the median of other people is ahead of all 13. The squared-error comparison with M4 in Table 25 should therefore not be read as a headline result: on hard answers, the robust finding is that the twins are less accurate than the earlier answers that were in their own persona.
 
 Two caveats. Wave 4 repeats wave 1–3 questions, so a person's earlier answer to the same question is a strong predictor; the twins had this answer in their persona and could have used it. And we score the authors' released answers; we did not build twins ourselves.
+
+### 5.16 Language-model item correlations as a prior for a small cohort (v3.31, registered)
+
+Sections 4 and 5 show that the models misjudge persons but judge the questionnaire's item correlations well. Amendment v3.31 tests the judged correlations in another role: as a prior for a regression on a small cohort. An internal review proposed the idea. Exploration on open IPIP-4 (`llm_prior_explore.py`) first failed: shrinking the sample covariance toward the judged correlations lost to the tuned ridge at every N. The judged correlations are too strong (mean |r| 0.19 against 0.135 in people; calibration slope 0.68–0.71), and single-model matrices are nearly singular. A second version used the judged correlations, attenuated by a factor κ ∈ {0.25, 0.5, 0.75, 1} chosen by five-fold CV inside the N people, as the correlation matrix. The means and standard deviations come from the N people, and the forecast is the Gaussian conditional mean of the targets given the 20 history answers. On open test people this version beat the tuned ridge at N = 10 to 100. It and the primary size N = 50 were chosen after seeing those people. The registered test (H26) used the last 800 sealed reserve rows (3200–3999), the four-model mean prior, and P4-CV fitted on the same N people as the rival, with 200 cohort subsamples per N. No model was called; the judged correlations were collected on 2026-12-05/06.
+
+**Table 27.** Language-model correlations as a prior (v3.31; 800 sealed people). Median MSE over 200 subsamples; differences are the prior minus P4-CV on the same N people (median over subsamples), with 95% intervals from 2,000 joint bootstraps of people and subsamples. "Better" is the share of subsamples in which the prior beats P4-CV. P4-CV on all 2,000 cohort members reaches 1.3158.
+
+| N | P1 | P4-CV | Prior (four-model mean) | Prior minus P4-CV | Better | κ fixed at 0.5 | Qwen3.5-397B only | DeepSeek-V4-Flash only |
+|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| 10 | 1.5288 | 1.5523 | 1.4904 | -0.0485 [-0.0623, -0.0340] | 0.89 | -0.0556 [-0.0706, -0.0384] | -0.0403 [-0.0518, -0.0278] | -0.0317 [-0.0452, -0.0197] |
+| 20 | 1.4559 | 1.4583 | 1.4151 | -0.0416 [-0.0560, -0.0304] | 0.94 | -0.0491 [-0.0641, -0.0347] | -0.0348 [-0.0460, -0.0245] | -0.0269 [-0.0380, -0.0170] |
+| 50 | 1.4212 | 1.4045 | 1.3746 | -0.0265 [-0.0378, -0.0160] | 0.98 | -0.0308 [-0.0424, -0.0193] | -0.0171 [-0.0261, -0.0085] | -0.0079 [-0.0179, -0.0001] |
+| 100 | 1.4108 | 1.3760 | 1.3625 | -0.0128 [-0.0229, -0.0034] | 0.95 | -0.0167 [-0.0265, -0.0060] | -0.0036 [-0.0116, +0.0042] | +0.0051 [-0.0039, +0.0126] |
+| 200 | 1.4047 | 1.3528 | 1.3545 | +0.0017 [-0.0071, +0.0119] | 0.40 | +0.0002 [-0.0093, +0.0101] | +0.0134 [+0.0047, +0.0227] | +0.0201 [+0.0114, +0.0299] |
+
+**H26 is confirmed:** at N = 50 the prior is ahead of P4-CV by -0.0265 [-0.0378, -0.0160]. Fifty people with the prior forecast about as well as P4-CV on 100 (1.3746 against 1.3760). The gain is largest at N = 10–20, shrinks with N and is gone at N = 200 (not distinguished), as forecast. Every single-model prior is also ahead at N ≤ 50; DeepSeek-V4-Flash, whose judged correlations agree least with the human ones (r = 0.90 over item pairs, against 0.91–0.92 for the others), gains least. The published scoring key relates items only within a domain and therefore adds nothing to P1 in this cross-domain task. Two limits apply. The method, the attenuation and the primary size were chosen on open data, so this single sealed test is the only confirmation. And IPIP-50 items are public and well studied, so their correlations may be in the models' training data.

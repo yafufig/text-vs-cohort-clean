@@ -86,6 +86,23 @@ Both models read the charts almost perfectly. Writing the ratings down first cut
 
 **PRH (Q4).** Trained readers agree with one another: CKA above the permutation mean averages 0.60. Pairs that include the untrained network still reach 0.45, so most of this agreement is inherited from the input, and training adds only part of it. Whatever convergence there is concerns how the pictures look. Every reader's agreement with the kernel of the unseen C answers is 0.019–0.028, against 0.049 for the kernel of the 20 answers themselves (also minus its permutation mean); for the sentence encoder it is 0.020. Readers thus reach about half of what their own input carries about C. From DINOv2 small to large, agreement with C stays flat (0.020, 0.020, 0.021), and agreement with the history falls (0.28, 0.26, 0.26). Across readers, error broadly tracks how much of the history survives. The two readers that keep the most pixels, MAE (grid R² 0.98) and the untrained network (0.99), have the lowest error. Semantic pretraining (DINOv2, CLIP, the sentence encoder) costs accuracy. Because every picture is a deterministic function of the 20 answers, no reader can add information the answers lack; the testable question is whether a reader's inductive bias extracts it better than ridge does. None does beyond what a nonlinear kernel on the answers achieves, and the readers closest to a lossless copy of the numbers do best.
 
+### B.0b The picture route as the source papers ran it, hosted readers, and PRH by layer (amendment v3.29)
+
+Amendment v3.29 closes three gaps left by B.0. It was written and committed before any part was computed; everything is exploratory on open IPIP-4.
+
+**Hosted vision–language models on the new encodings.** Gemma-4-31B and Qwen3.5-397B received four of the encodings, the ones whose layout can be described in a sentence: unlabelled bars, digits in a 4 × 5 grid, IGTD grey cells with the cell of each statement given, and the star. Each prompt listed the 20 statements and where each sits in the picture. The models had two tasks: transcribe the 20 ratings, and forecast the ten Conscientiousness targets. The test set was the first 200 test people with both histories, 6,400 calls in all.
+
+**Table B4.** Hosted readers on four encodings (400 pictures per cell). Reading: share of the 20 ratings transcribed exactly. Forecast: MSE minus the same model's forecast from the history as text, with 95% CI. On these people P1 has MSE 1.398, P4-CV 1.302, and the text forecasts 1.600 (Gemma) and 1.582 (Qwen).
+
+| Encoding | Gemma: reading | Gemma: forecast minus text | Qwen: reading | Qwen: forecast minus text |
+|---|---:|---:|---:|---:|
+| Digits | 0.999 | +0.133 [+0.010, +0.270] | 1.000 | +0.064 [+0.009, +0.122] |
+| IGTD cells | 0.721 | +0.044 [−0.022, +0.114] | 0.316 | +0.029 [−0.031, +0.090] |
+| Bars | 0.618 | +0.815 [+0.599, +1.042] | 0.515 | +0.107 [+0.047, +0.172] |
+| Star | 0.326 | +0.720 [+0.545, +0.896] | 0.301 | +0.075 [+0.011, +0.143] |
+
+Both models read printed digits without error, so the picture carried all 20 answers to the model. Even so, their forecasts from those pictures were worse than from the same answers as text. Every encoding was behind P4-CV by +0.31 to +1.11 and behind P1. Gemma returned no valid forecast for 171 of 400 bar charts and 34 of 400 stars; these were replaced by the item means, as everywhere, and they explain its large losses on those two encodings. Reading fidelity does not decide the forecast. In six of the eight cells the forecast from the picture is worse than from text, and in the two IGTD cells it is not distinguished from it; no encoding brings a hosted model closer to the ridge.
+
 ### B.1 Visual atlas of renderer diagnostics
 
 The following figures make the complete visual method space inspectable rather than leaving it only in aggregate tables. They are deterministic synthetic renders and diagnostic sheets, not additional confirmatory evidence. Aesthetic similarity between pictures is not a prediction metric; the quantitative controls and their limits are given above.

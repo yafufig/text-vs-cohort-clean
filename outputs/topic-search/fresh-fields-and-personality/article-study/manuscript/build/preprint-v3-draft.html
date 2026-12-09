@@ -43,9 +43,9 @@ li { margin: .15em 0; }
 .references p.ref { padding-left: 2em; text-indent: -2em; margin: 0 0 .45em;
         text-align: left; font-size: 10pt; break-inside: avoid; }
 .placeholder { color: #8a1c1c; }
-</style></head><body><div class="titleblock"><h1>How many people is a language model worth? Exchange rates between pretrained knowledge and survey data</h1><p class="status">Preprint v1.7 — 2026-12-09</p></div>
+</style></head><body><div class="titleblock"><h1>How many people is a language model worth? Exchange rates between pretrained knowledge and survey data</h1><p class="status">Preprint v1.9 — 2026-12-09</p></div>
 <h2>Abstract</h2>
-<p>How many surveyed people is a language model worth? We predicted ten Conscientiousness answers from 20 answers on other IPIP-50 scales, and compared prompted hosted models, fine-tuned 2B–27B models, a personal adapter and item-text methods with a ridge regression fitted on 2,000 respondents. Hypotheses and predictions for 1,600 sealed people were committed before their answers were read. No language-model approach beat the ridge. Prompted models were worth 10–20 respondents: they trailed by 0.16–0.30 in mean squared error, largely because they misjudge average answers. Printing the cohort's averages in the prompt did not fix this: on 800 further sealed people, all four models were less accurate than the averages they had been shown (by 0.08–0.15). With reasoning, models copied the averages and added nothing measurable about the person. For Agreeableness and Emotional stability, on 800 more sealed people, the ridge won all eight comparisons with prompted models. Models fine-tuned on the 2,000 respondents came close (0.010–0.021 behind) but did not pass it. One result first seemed to favour a language model: Gemma-4-31B, recalibrated on 100 people, beat a cohort model of that size on 800 untouched people (−0.019 [−0.032, −0.004]) and on a second questionnaire. The advantage came from an under-regularised rival: against a ridge with a cross-validated penalty it reversed (+0.013 [+0.003, +0.023], post hoc). In exploratory analyses, large models judged how items correlate more accurately than the published scoring key: the knowledge they show is about the questionnaire, not the person. Among the cohort sizes we tested, no language model we tested beat a tuned regression.</p>
+<p>How many surveyed people is a language model worth? We predicted ten Conscientiousness answers from 20 answers on other IPIP-50 scales, comparing prompted hosted models, fine-tuned 2B–27B models, a personal adapter and item-text methods with a ridge regression fitted on 2,000 respondents. Predictions for 1,600 sealed people were committed before their answers were read. No language-model approach beat the ridge. Prompted models were worth about 6–17 respondents, mainly because they misjudge average answers; shown the cohort's averages, they stayed less accurate than those averages, and with reasoning they copied them. Fine-tuned models came close (0.010–0.021 behind) without passing it. On further sealed people the ridge also won for Agreeableness and Emotional stability. In the published Twin-2K-500 digital twins, including GPT-4.1 and Gemini-2.5-Flash, every one of 13 specifications was less accurate than copying the person's earlier answer, which was in its own prompt. One result first favoured a language model: recalibrated Gemma-4-31B beat a 100-person cohort model on 800 sealed people (−0.019 [−0.032, −0.004]) and on a second questionnaire, but only against an under-regularised ridge; with a tuned penalty it reversed (+0.013 [+0.003, +0.023], post hoc). The models do know the questionnaire. Their judged item correlations, used as a prior, let 50 people forecast as well as a tuned ridge on about 100, in a registered test on 800 sealed people (−0.026 [−0.038, −0.016]). Language models are poor respondents but useful priors.</p>
 <h2>1 Introduction</h2>
 <p>Large language models are increasingly asked to stand in for survey respondents. Persona-prompted models serve as "silicon samples" (Argyle et al. 2023), although several studies question whether such samples reproduce real respondents (Bisbee et al. 2024; Santurkar et al. 2023; Dominguez-Olmedo et al. 2024; Wang et al. 2025). Interview-conditioned agents simulate a thousand individual people (Park et al. 2024), and purpose-built corpora of over 2,000 people support digital twins (Toubia et al. 2025). Three further routes use more data. Pooled and few-shot fine-tuning teach a 7–8B model to answer as a respondent whose other answers appear in the prompt; in the same study, a graph model without a language model does as well (Suh et al. 2026). Personalised parameter-efficient fine-tuning (PEFT) gives each user an adapter on top of a shared one (Tan et al. 2024) and has been applied to individual survey responses (Li et al. 2026). In-context imputation shows the model other respondents' rows and asks it to fill missing cells (Holtdirk et al. 2026). An older line from psychology predicts answers to unseen items from the text embeddings of answered ones (Abdurahman et al. 2024). All address one task: given some of a person's answers, predict the rest.</p>
 <p>That task already has a solution that reads no text. A regression fitted on a cohort that answered both the known and the target items uses exactly the answers the language model receives; for personality items, ridge on item-level answers is the natural linear choice (Elleman et al. 2020). The strongest claims for language models are rarely tested against such a rival on the same input. The closest precedent finds that the plain item mean scores higher than the released LLM predictions in all four data sets studied (Ahn et al. 2026). It reports a ridge on the person's records, trained on other participants' answers to the target item, as stronger still, but explicitly "as a reference for the signal in the records when such answers are available, not as a competitor on the same information" (Ahn et al. 2026). In-context imputation is at best competitive with multiple imputation and TabPFN, in a comparison of imputers over a shared table (Holtdirk et al. 2026). In the GEMS study, fine-tuned 7–8B models beat matrix factorisation, but a graph model that reads no text matches the best of them; neither the item mean nor ridge on the answers is among the rivals (Suh et al. 2026). Personalised PEFT for surveys is compared only with other language-model variants (Li et al. 2026).</p>
@@ -60,7 +60,7 @@ li { margin: .15em 0; }
 <li><strong>Exploratory: exchange rates in people.</strong> The value of a language model for individual survey prediction is expressed as the number of surveyed people that matches it. These are three different quantities, not one currency. N*₀ is the worth of an approach that uses no cohort answers. N*_trained, for readers fine-tuned on the cohort, is bounded by that cohort and measures cohort efficiency. N_eq measures how close an item kernel lies to the human one, not prediction. Their size trends are descriptive (H14, H15). On IPIP-5, prompted hosted models are worth N*₀ = 10–20 people, and the fine-tuned 2B–27B readers N*_trained = 1,000–2,000 on the grid (Section 5.4).</li>
 <li><strong>Exploratory: implications of the Platonic Representation Hypothesis and its world-model critique, tested on behavioural data from real respondents</strong>, with the human kernel read through text, vision–language and vision-only models and against the published scoring key. With four sizes per series, these comparisons describe; they do not discriminate between the positions (H17, H18, E11). On IPIP-5, the level error of the four hosted models falls with size, while their pairing does not change (Section 5.8).</li>
 </ol>
-<p>Version 1.4 adds Appendix C, a separate applied evaluation of four direct English Adaptive Data runs with an English language audit of the personal-adapter, pooled-reader, image and instruction-data pipelines. It reports new instruction-data results without changing any registered analysis or verdict in the main article. Version 1.5 adds the tuned-envelope check that withdrew the small-cohort gain (Section 5.11). Version 1.6 adds the means-prompt test (Section 5.12) and the chart-reading experiment (Table B2). Version 1.7 adds the anchored means prompt with and without reasoning (Section 5.13), two further target traits (Section 5.14), proper scoring rules for the means prompt (Section 5.12), and published table-to-picture encodings read by independent vision models (Appendix B.0).</p>
+<p>Version 1.4 adds Appendix C, a separate applied evaluation of four direct English Adaptive Data runs with an English language audit of the personal-adapter, pooled-reader, image and instruction-data pipelines. It reports new instruction-data results without changing any registered analysis or verdict in the main article. Version 1.5 adds the tuned-envelope check that withdrew the small-cohort gain (Section 5.11). Version 1.6 adds the means-prompt test (Section 5.12) and the chart-reading experiment (Table B2). Version 1.7 adds the anchored means prompt with and without reasoning (Section 5.13), two further target traits (Section 5.14), proper scoring rules for the means prompt (Section 5.12), and published table-to-picture encodings read by independent vision models (Appendix B.0). Version 1.8 adds a registered re-analysis of the 13 published Twin-2K-500 digital-twin specifications against the population mean and a regression toward the mean (Section 5.15). Version 1.9 adds a registered test of the models' judged item correlations as a prior for small cohorts (Section 5.16).</p>
 <h2>2 Related work</h2>
 <p><strong>LLM simulation of people, digital twins and item-mean surrogates.</strong> Language models have been used to simulate large panels of individuals, with agents conditioned on qualitative interviews rather than on answer histories (Park et al. 2024). Purpose-built corpora such as Twin-2K-500 make individual-level evaluation possible (Toubia et al. 2025). A separate literature criticises silicon sampling. Simulated answers vary too little and depend on prompt wording and answer order (Bisbee et al. 2024; Boelaert et al. 2025; Dominguez-Olmedo et al. 2024). They diverge from the opinions of demographic groups and flatten them (Santurkar et al. 2023; Wang et al. 2025), and results depend on how the simulation is configured (Cummins 2026). The closest precedent is Ahn et al. (Ahn et al. 2026). Across four data sets, the item mean scores higher than the released LLM predictions. On Twin, the stable person-by-item signal is about 8.5 times the person-level signal. Earlier answers to the same items recover 58% of it, LLMs about 10%. A permutation of predictions across people serves as their null. We take from them the item-mean rival (P1), the de-meaned R² as a secondary metric and the distinction between level and individual information. They report ridge only as a reference. We test what they leave open: whether the loss persists when ridge on identical input is a registered rival, and whether it lies in level (L) or in deviations (D).</p>
 <p><strong>Personalised PEFT and fine-tuned simulators.</strong> OPPU trains a per-user PEFT module on top of a shared adapter fitted to other users, and evaluates it on the LaMP text-personalisation tasks rather than on questionnaires (Tan et al. 2024). Aplaud extends this to personalised survey-response prediction on Pew and GSS panels of about 200 respondents per topic, and reports that personal adapters generally beat the shared one (Li et al. 2026). Its rivals are only language models; collaborative filtering is called inapplicable, and no control shuffles a user's history. The personal gain could therefore reflect scale use and answer frequencies. Suh et al. compare pooled and few-shot fine-tuned LLMs with GEMS, a graph model that uses no language model, with 40% of a test person's answers visible. On Twin-2K-500, few-shot fine-tuned Mistral-7B reaches 66.36% option accuracy, matrix factorisation 62.77% and GEMS 66.62% (Suh et al. 2026). A model that reads no text thus matches the best fine-tuned LLM. That is the pattern our thesis predicts, on a different metric and without ridge or the item mean as rivals. In predicting German vote choice, LoRA-fine-tuned LLMs match CatBoost and other tabular classifiers when trained on the full representative sample, beat them on random subsamples of about 5–40% and on two small biased samples, but not on the smallest one (2% of respondents) (Holtdirk et al. 2025). We take the pooled fine-tuned reader evaluated in that study, add a permuted-history twin of it, and ask whether the pooled reader beats ridge at sizes from 2B to 27B (H11, H14). The personal LoRA is set against the pooled step, ridge and a within-key permutation. The small-cohort regime is the subject of H16; like their random-subsample analysis, ours uses random cohort subsamples, but we have no biased samples.</p>
@@ -471,7 +471,7 @@ li { margin: .15em 0; }
 </tbody>
 </table></div>
 <p>Three disclosures follow. First, S1p and the new negative-control criterion were chosen after their values had been seen on the open IPIP-4 and IPIP-1. Their confirmatory force therefore rests entirely on IPIP-5 having remained closed, and the originally registered versions are reported alongside. The H3 refutation on IPIP-4 (Section 4.3) shows that this change did not favour our thesis. Second, the amendments marked "after exploration" were not blind to IPIP-4. v3.10 introduced the exchange-rate framing and our forecasts after the void T5 numbers had been seen. v3.14 made "refuted" require both the bound and the Holm p. This makes refutation harder for every hypothesis, including those whose refutation would go against our thesis (H10b, H11b); by its own record, the change was not tried against outcomes on IPIP-4. v3.17 added a variant that had looked favourable on 400 people. v3.19 adds only sensitivities and descriptive blocks and leaves every registered rule unchanged. Third, some operational choices were made outside the amendments and are logged with the analyses: for H17, the significance method, the primary kernel metric and the reading of two structure measures (D1–D5); for E11f, PCA to k = 199 components, pooled-ratio group shares and the rule that a share is undefined when the receiving reader's gain includes zero; for v3.19, the implementation details of P8 and of the S-stack. IPIP-4 has been analysed repeatedly, so Section 4 is exploration, not confirmation.</p>
-<p>Eight amendments were written after unsealing and are not part of Table 3a. v3.21 (Section 5.9), v3.25 (Section 5.12), v3.26 (Section 5.13) and v3.28 (Section 5.14) are registered tests on reserve people whose targets stayed closed until the forecasts had been committed. v3.22 (Section 5.10) is a registered test on the already open 100NP corpus. v3.23 (Section 5.11) is a post-hoc sensitivity on open targets, v3.24 (Appendix B, Table B2) and v3.27 (Appendix B.0) are exploratory picture experiments on open IPIP-4. Section 5.12 also reports a post-hoc rescoring of v3.25 with proper scoring rules. Across the registered post-unsealing tests we did not apply a family-wise correction; each is reported with its own registered rule. The comparisons with the ridge are far from zero; the borderline intervals (H16-G and H21) are read as such.</p>
+<p>Eleven amendments were written after unsealing and are not part of Table 3a. v3.21 (Section 5.9), v3.25 (Section 5.12), v3.26 (Section 5.13), v3.28 (Section 5.14) and v3.31 (Section 5.16) are registered tests on reserve people whose targets stayed closed until the forecasts had been committed. v3.22 (Section 5.10) is a registered test on the already open 100NP corpus. v3.23 (Section 5.11) is a post-hoc sensitivity on open targets, v3.24 (Appendix B, Table B2), v3.27 (Appendix B.0) and v3.29 (Appendix B.0) are exploratory picture experiments on open IPIP-4. v3.30 (Section 5.15) is a registered re-analysis of the public Twin-2K-500 digital twins. Section 5.12 also reports a post-hoc rescoring of v3.25 with proper scoring rules. Across the registered post-unsealing tests we did not apply a family-wise correction; each is reported with its own registered rule. The comparisons with the ridge are far from zero; the borderline intervals (H16-G and H21) are read as such.</p>
 <h2>4 Exploratory results on open IPIP-4</h2>
 <p>Every number in this section comes from the open IPIP-4 test block of 1,600 people; only the reference kernel in Section 4.5 uses IPIP-1. These people were used in pre-tests, in the v3.4 repairs and in choosing which adapter variants to score, so nothing here has confirmatory force. Where we read a number against a registered rule, the reading comes from a dry run of the confirmatory code (version with the v3.19 blocks) and is labelled "as if IPIP-4 were confirmatory". The dry run passed all 52 of its self-checks. Every Δ to P4 is given with the Δ to P4-CV, and "parity" always names its reference. Table 4 summarises the section.</p>
 <div class="tblock"><p class="caption"><strong>Table 4.</strong> Questions, experiments and answers on open IPIP-4 (exploratory). Where Section 5 tests the same question on the sealed IPIP-5 sample, its answer is added in brief.</p>
@@ -3509,6 +3509,401 @@ li { margin: .15em 0; }
 </tbody>
 </table></div>
 <p><strong>The result transfers.</strong> H24 is confirmed in all eight cells: the ridge is ahead by +0.29 to +0.45. Every model is also behind the item means, by +0.11 to +0.30. The person signal is larger here than for Conscientiousness: P4-CV improves on P1 by 0.143 [0.112, 0.174] for AGR and 0.191 [0.148, 0.235] for EST, against about 0.09 for C. The models do not capture it. Their squared item bias (0.10–0.33) alone is comparable to the whole gap between P1 and P4-CV. Our forecasts (H24 in all eight cells, models behind P1 in at least five) were correct. The two tasks use one history each and one prompt; they extend the result across traits within the same archive, not across instruments.</p>
+<h3>5.15 The published Twin-2K-500 digital twins (v3.30, registered re-analysis)</h3>
+<p>All tests above use one questionnaire and open-weight models. Amendment v3.30 asks whether the main finding transfers to the most widely used public benchmark of LLM digital twins. Twin-2K-500 (Toubia et al. 2025) surveyed 2,058 people in four waves. Wave 4 repeated heuristics-and-biases experiments and a pricing study from waves 1–3. The authors released the wave-4 answers of twins built from each person's wave 1–3 answers in 13 specifications: GPT-4.1 and GPT-4.1-mini with text, JSON or summarised personas, with and without "predicted output", reasoning, default temperature or repeated questions; Gemini-2.5-Flash with a text persona; a twin from demographics only; and a GPT-4.1-mini fine-tuned on 500 people. The paper compares the twins with random guessing (59%) and human test–retest (82%) and reports 72% for the twins. It does not compare them with the population mean or with a regression on the persona.</p>
+<p>The plan was committed after the files were downloaded and their structure inspected, and before any twin was compared with any rival. Targets are the wave-4 human answers on the 78 formatted columns (54 questions) that are numeric and at least half complete in every file. Each column is scaled to [0, 1] with the range of the wave 1–3 answers. The rivals never use a person's own wave-4 answer and are cross-fitted over five folds of people. M4 is the wave-4 column mean of the other folds. M13 is the wave 1–3 column mean. R0 is the person's own wave 1–3 answer. RS is a + b · own wave 1–3 answer, fitted per column on the other folds (regression toward the mean). RR is a ridge per column on all 78 wave 1–3 columns, with the penalty chosen by inner CV. The main comparison uses the 500 people present in all 13 specifications; a post-hoc check scores each specification on all of its own people. Our accuracy for the text-persona GPT-4.1-mini twin, 0.710 (0.712 on all 2,056 of its people), is close to the published 0.717.</p>
+<div class="tblock"><p class="caption"><strong>Table 25.</strong> Twin-2K-500 twins against cohort rivals (500 people; error differences, twin minus rival; above zero means the twin is less accurate). Rivals: M4 accuracy 0.635, MSE 0.168; M13 0.636, 0.167; RS 0.779, 0.096; RR 0.751, 0.108; R0 0.844, 0.117. Last column: people of that specification in the robustness check.</p>
+<table>
+<thead>
+<tr>
+<th>Specification</th>
+<th style="text-align: right;">Accuracy</th>
+<th style="text-align: right;">MSE</th>
+<th style="text-align: right;">Minus M4, abs.</th>
+<th style="text-align: right;">Minus M4, sq.</th>
+<th style="text-align: right;">Minus RS, abs.</th>
+<th style="text-align: right;">Minus RS, sq.</th>
+<th style="text-align: right;">Minus RR, sq.</th>
+<th style="text-align: right;">N (all)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>JSON Persona - GPT4.1</td>
+<td style="text-align: right;">0.742</td>
+<td style="text-align: right;">0.203</td>
+<td style="text-align: right;">-0.108 [-0.114, -0.102]</td>
+<td style="text-align: right;">+0.035 [+0.029, +0.041]</td>
+<td style="text-align: right;">+0.037 [+0.031, +0.043]</td>
+<td style="text-align: right;">+0.107 [+0.101, +0.112]</td>
+<td style="text-align: right;">+0.095 [+0.089, +0.101]</td>
+<td style="text-align: right;">2056</td>
+</tr>
+<tr>
+<td>JSON Persona (Predicted Output) - GPT4.1</td>
+<td style="text-align: right;">0.740</td>
+<td style="text-align: right;">0.204</td>
+<td style="text-align: right;">-0.106 [-0.111, -0.100]</td>
+<td style="text-align: right;">+0.036 [+0.031, +0.042]</td>
+<td style="text-align: right;">+0.039 [+0.034, +0.044]</td>
+<td style="text-align: right;">+0.108 [+0.103, +0.113]</td>
+<td style="text-align: right;">+0.096 [+0.091, +0.101]</td>
+<td style="text-align: right;">2048</td>
+</tr>
+<tr>
+<td>JSON Persona - GPT4.1-mini</td>
+<td style="text-align: right;">0.713</td>
+<td style="text-align: right;">0.231</td>
+<td style="text-align: right;">-0.078 [-0.084, -0.072]</td>
+<td style="text-align: right;">+0.063 [+0.057, +0.070]</td>
+<td style="text-align: right;">+0.066 [+0.060, +0.073]</td>
+<td style="text-align: right;">+0.135 [+0.128, +0.142]</td>
+<td style="text-align: right;">+0.123 [+0.117, +0.130]</td>
+<td style="text-align: right;">999</td>
+</tr>
+<tr>
+<td>Text Persona - GPT4.1-mini</td>
+<td style="text-align: right;">0.710</td>
+<td style="text-align: right;">0.232</td>
+<td style="text-align: right;">-0.076 [-0.081, -0.070]</td>
+<td style="text-align: right;">+0.065 [+0.059, +0.070]</td>
+<td style="text-align: right;">+0.069 [+0.063, +0.074]</td>
+<td style="text-align: right;">+0.136 [+0.131, +0.142]</td>
+<td style="text-align: right;">+0.124 [+0.119, +0.130]</td>
+<td style="text-align: right;">2056</td>
+</tr>
+<tr>
+<td>Text Persona - Gemini-Flash2.5</td>
+<td style="text-align: right;">0.712</td>
+<td style="text-align: right;">0.233</td>
+<td style="text-align: right;">-0.077 [-0.083, -0.071]</td>
+<td style="text-align: right;">+0.065 [+0.059, +0.071]</td>
+<td style="text-align: right;">+0.067 [+0.061, +0.074]</td>
+<td style="text-align: right;">+0.137 [+0.131, +0.143]</td>
+<td style="text-align: right;">+0.125 [+0.119, +0.131]</td>
+<td style="text-align: right;">2056</td>
+</tr>
+<tr>
+<td>Text Persona (Repeating Questions) - GPT4.1-mini</td>
+<td style="text-align: right;">0.708</td>
+<td style="text-align: right;">0.234</td>
+<td style="text-align: right;">-0.074 [-0.079, -0.068]</td>
+<td style="text-align: right;">+0.067 [+0.061, +0.072]</td>
+<td style="text-align: right;">+0.071 [+0.065, +0.077]</td>
+<td style="text-align: right;">+0.138 [+0.133, +0.144]</td>
+<td style="text-align: right;">+0.126 [+0.121, +0.132]</td>
+<td style="text-align: right;">2056</td>
+</tr>
+<tr>
+<td>Text Persona (Default Temperature) - GPT4.1-mini</td>
+<td style="text-align: right;">0.704</td>
+<td style="text-align: right;">0.238</td>
+<td style="text-align: right;">-0.070 [-0.075, -0.064]</td>
+<td style="text-align: right;">+0.070 [+0.065, +0.075]</td>
+<td style="text-align: right;">+0.075 [+0.069, +0.080]</td>
+<td style="text-align: right;">+0.142 [+0.136, +0.147]</td>
+<td style="text-align: right;">+0.130 [+0.124, +0.135]</td>
+<td style="text-align: right;">2056</td>
+</tr>
+<tr>
+<td>Text Persona (Reasoning) - GPT4.1-mini</td>
+<td style="text-align: right;">0.701</td>
+<td style="text-align: right;">0.241</td>
+<td style="text-align: right;">-0.066 [-0.072, -0.060]</td>
+<td style="text-align: right;">+0.074 [+0.068, +0.080]</td>
+<td style="text-align: right;">+0.078 [+0.072, +0.085]</td>
+<td style="text-align: right;">+0.145 [+0.139, +0.152]</td>
+<td style="text-align: right;">+0.134 [+0.128, +0.140]</td>
+<td style="text-align: right;">2056</td>
+</tr>
+<tr>
+<td>JSON Persona (Predicted Output) - GPT4.1-mini</td>
+<td style="text-align: right;">0.687</td>
+<td style="text-align: right;">0.251</td>
+<td style="text-align: right;">-0.053 [-0.059, -0.046]</td>
+<td style="text-align: right;">+0.083 [+0.076, +0.090]</td>
+<td style="text-align: right;">+0.092 [+0.085, +0.099]</td>
+<td style="text-align: right;">+0.155 [+0.147, +0.162]</td>
+<td style="text-align: right;">+0.143 [+0.136, +0.150]</td>
+<td style="text-align: right;">2056</td>
+</tr>
+<tr>
+<td>Persona Summary - GPT4.1-mini</td>
+<td style="text-align: right;">0.679</td>
+<td style="text-align: right;">0.261</td>
+<td style="text-align: right;">-0.044 [-0.051, -0.037]</td>
+<td style="text-align: right;">+0.093 [+0.087, +0.100]</td>
+<td style="text-align: right;">+0.100 [+0.093, +0.108]</td>
+<td style="text-align: right;">+0.165 [+0.158, +0.172]</td>
+<td style="text-align: right;">+0.153 [+0.146, +0.160]</td>
+<td style="text-align: right;">2056</td>
+</tr>
+<tr>
+<td>Demographics Only - GPT4.1-mini</td>
+<td style="text-align: right;">0.660</td>
+<td style="text-align: right;">0.280</td>
+<td style="text-align: right;">-0.025 [-0.032, -0.018]</td>
+<td style="text-align: right;">+0.112 [+0.105, +0.120]</td>
+<td style="text-align: right;">+0.119 [+0.111, +0.127]</td>
+<td style="text-align: right;">+0.184 [+0.176, +0.192]</td>
+<td style="text-align: right;">+0.172 [+0.165, +0.180]</td>
+<td style="text-align: right;">2056</td>
+</tr>
+<tr>
+<td>Persona Summary - JSON Persona - GPT4.1-mini</td>
+<td style="text-align: right;">0.631</td>
+<td style="text-align: right;">0.308</td>
+<td style="text-align: right;">+0.003 [-0.004, +0.011]</td>
+<td style="text-align: right;">+0.140 [+0.133, +0.148]</td>
+<td style="text-align: right;">+0.148 [+0.140, +0.156]</td>
+<td style="text-align: right;">+0.212 [+0.204, +0.220]</td>
+<td style="text-align: right;">+0.200 [+0.192, +0.208]</td>
+<td style="text-align: right;">2056</td>
+</tr>
+<tr>
+<td>LLM Finetuning (500 training samples) - GPT4.1-mini</td>
+<td style="text-align: right;">0.623</td>
+<td style="text-align: right;">0.321</td>
+<td style="text-align: right;">+0.012 [+0.003, +0.021]</td>
+<td style="text-align: right;">+0.153 [+0.144, +0.162]</td>
+<td style="text-align: right;">+0.156 [+0.147, +0.166]</td>
+<td style="text-align: right;">+0.225 [+0.215, +0.234]</td>
+<td style="text-align: right;">+0.213 [+0.204, +0.222]</td>
+<td style="text-align: right;">1556</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Every twin loses to a regression toward the mean.</strong> RS and RR are ahead of all 13 specifications on both absolute and squared error, and so is R0. On squared error the population mean M4 is ahead of all 13 as well, but see the block-wise comparison below. On absolute error, eleven of the 13 twins beat M4, and only the fine-tuned and the summary-JSON twins do not. Comparing with random guessing on the accuracy scale therefore makes the twins look useful, while a mean or a two-parameter regression on the same persona is more accurate. The post-hoc check on each specification's full sample (999 to 2,056 people) gives the same readings in all 13. The ranking of specifications agrees with the original paper: GPT-4.1 with a JSON persona is best and the persona adds to demographics alone. The fine-tuned twin is worst, contrary to our forecast that it would come closest to RS; our other forecasts (RS and RR ahead of every twin, M4 ahead of most on squared error, R0 ahead) were correct.</p>
+<p><strong>Block-wise comparison with hard rivals (post hoc).</strong> An internal review pointed out that 44 of the 78 columns are binary choices, on which the squared error of a hard twin answer against the population mean is a Brier-type comparison that favours the mean by construction. We therefore scored each block separately and compared the twins with rivals that also give one allowed answer: the most common answer (binary, ordinal) or the median (continuous) of the other folds, the person's own wave 1–3 answer (R0), and the regression toward the mean rounded to the nearest observed value (RSH). Each specification is scored on all of its own people (<code>twin2k_blocks.py</code>, <code>twin2k-blocks.json</code>). Three ordinal columns (Q158, Q161, Omission bias) may be nominal codes, so the ordinal block is also shown without them.</p>
+<div class="tblock long"><p class="caption"><strong>Table 26.</strong> Twin-2K-500 by block. Binary: share of exact matches (higher is better). Ordinal and continuous: mean absolute error on the [0, 1] scale (lower is better).</p>
+<table>
+<thead>
+<tr>
+<th>Specification or rival</th>
+<th style="text-align: right;">N</th>
+<th style="text-align: right;">Binary (44)</th>
+<th style="text-align: right;">Ordinal (21)</th>
+<th style="text-align: right;">Ordinal without possibly nominal (18)</th>
+<th style="text-align: right;">Continuous (13)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>JSON Persona - GPT4.1</td>
+<td style="text-align: right;">2056</td>
+<td style="text-align: right;">0.712</td>
+<td style="text-align: right;">0.226</td>
+<td style="text-align: right;">0.225</td>
+<td style="text-align: right;">0.197</td>
+</tr>
+<tr>
+<td>JSON Persona (Predicted Output) - GPT4.1</td>
+<td style="text-align: right;">2048</td>
+<td style="text-align: right;">0.696</td>
+<td style="text-align: right;">0.214</td>
+<td style="text-align: right;">0.211</td>
+<td style="text-align: right;">0.181</td>
+</tr>
+<tr>
+<td>Text Persona - Gemini-Flash2.5</td>
+<td style="text-align: right;">2056</td>
+<td style="text-align: right;">0.673</td>
+<td style="text-align: right;">0.260</td>
+<td style="text-align: right;">0.250</td>
+<td style="text-align: right;">0.188</td>
+</tr>
+<tr>
+<td>Text Persona - GPT4.1-mini</td>
+<td style="text-align: right;">2056</td>
+<td style="text-align: right;">0.671</td>
+<td style="text-align: right;">0.232</td>
+<td style="text-align: right;">0.230</td>
+<td style="text-align: right;">0.232</td>
+</tr>
+<tr>
+<td>Text Persona (Repeating Questions) - GPT4.1-mini</td>
+<td style="text-align: right;">2056</td>
+<td style="text-align: right;">0.665</td>
+<td style="text-align: right;">0.228</td>
+<td style="text-align: right;">0.224</td>
+<td style="text-align: right;">0.213</td>
+</tr>
+<tr>
+<td>Text Persona (Default Temperature) - GPT4.1-mini</td>
+<td style="text-align: right;">2056</td>
+<td style="text-align: right;">0.664</td>
+<td style="text-align: right;">0.236</td>
+<td style="text-align: right;">0.234</td>
+<td style="text-align: right;">0.231</td>
+</tr>
+<tr>
+<td>JSON Persona - GPT4.1-mini</td>
+<td style="text-align: right;">999</td>
+<td style="text-align: right;">0.661</td>
+<td style="text-align: right;">0.229</td>
+<td style="text-align: right;">0.223</td>
+<td style="text-align: right;">0.203</td>
+</tr>
+<tr>
+<td>Text Persona (Reasoning) - GPT4.1-mini</td>
+<td style="text-align: right;">2056</td>
+<td style="text-align: right;">0.651</td>
+<td style="text-align: right;">0.234</td>
+<td style="text-align: right;">0.231</td>
+<td style="text-align: right;">0.214</td>
+</tr>
+<tr>
+<td>Persona Summary - GPT4.1-mini</td>
+<td style="text-align: right;">2056</td>
+<td style="text-align: right;">0.621</td>
+<td style="text-align: right;">0.253</td>
+<td style="text-align: right;">0.253</td>
+<td style="text-align: right;">0.269</td>
+</tr>
+<tr>
+<td>JSON Persona (Predicted Output) - GPT4.1-mini</td>
+<td style="text-align: right;">2056</td>
+<td style="text-align: right;">0.614</td>
+<td style="text-align: right;">0.242</td>
+<td style="text-align: right;">0.235</td>
+<td style="text-align: right;">0.191</td>
+</tr>
+<tr>
+<td>Demographics Only - GPT4.1-mini</td>
+<td style="text-align: right;">2056</td>
+<td style="text-align: right;">0.585</td>
+<td style="text-align: right;">0.256</td>
+<td style="text-align: right;">0.258</td>
+<td style="text-align: right;">0.244</td>
+</tr>
+<tr>
+<td>Persona Summary - JSON Persona - GPT4.1-mini</td>
+<td style="text-align: right;">2056</td>
+<td style="text-align: right;">0.542</td>
+<td style="text-align: right;">0.272</td>
+<td style="text-align: right;">0.273</td>
+<td style="text-align: right;">0.246</td>
+</tr>
+<tr>
+<td>LLM Finetuning (500 training samples) - GPT4.1-mini</td>
+<td style="text-align: right;">1556</td>
+<td style="text-align: right;">0.520</td>
+<td style="text-align: right;">0.262</td>
+<td style="text-align: right;">0.262</td>
+<td style="text-align: right;">0.190</td>
+</tr>
+<tr>
+<td><em>Rival: MODE/MEDIAN</em></td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">0.570</td>
+<td style="text-align: right;">0.229</td>
+<td style="text-align: right;">0.232</td>
+<td style="text-align: right;">0.165</td>
+</tr>
+<tr>
+<td><em>Rival: MEAN</em></td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">0.570</td>
+<td style="text-align: right;">0.222</td>
+<td style="text-align: right;">0.222</td>
+<td style="text-align: right;">0.165</td>
+</tr>
+<tr>
+<td><em>Rival: R0</em></td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">0.837</td>
+<td style="text-align: right;">0.135</td>
+<td style="text-align: right;">0.131</td>
+<td style="text-align: right;">0.143</td>
+</tr>
+<tr>
+<td><em>Rival: RSH</em></td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">0.837</td>
+<td style="text-align: right;">0.139</td>
+<td style="text-align: right;">0.135</td>
+<td style="text-align: right;">0.134</td>
+</tr>
+</tbody>
+</table></div>
+<p>R0 and RSH are ahead of all 13 specifications in every block, with all 95% intervals excluding zero. On binary choices, 11 of 13 twins beat the most common answer; the fine-tuned and summary-JSON twins do not. On ordinal ratings the most common answer is ahead of or tied with most twins. On continuous estimates and prices the median of other people is ahead of all 13. The squared-error comparison with M4 in Table 25 should therefore not be read as a headline result: on hard answers, the robust finding is that the twins are less accurate than the earlier answers that were in their own persona.</p>
+<p>Two caveats. Wave 4 repeats wave 1–3 questions, so a person's earlier answer to the same question is a strong predictor; the twins had this answer in their persona and could have used it. And we score the authors' released answers; we did not build twins ourselves.</p>
+<h3>5.16 Language-model item correlations as a prior for a small cohort (v3.31, registered)</h3>
+<p>Sections 4 and 5 show that the models misjudge persons but judge the questionnaire's item correlations well. Amendment v3.31 tests the judged correlations in another role: as a prior for a regression on a small cohort. An internal review proposed the idea. Exploration on open IPIP-4 (<code>llm_prior_explore.py</code>) first failed: shrinking the sample covariance toward the judged correlations lost to the tuned ridge at every N. The judged correlations are too strong (mean |r| 0.19 against 0.135 in people; calibration slope 0.68–0.71), and single-model matrices are nearly singular. A second version used the judged correlations, attenuated by a factor κ ∈ {0.25, 0.5, 0.75, 1} chosen by five-fold CV inside the N people, as the correlation matrix. The means and standard deviations come from the N people, and the forecast is the Gaussian conditional mean of the targets given the 20 history answers. On open test people this version beat the tuned ridge at N = 10 to 100. It and the primary size N = 50 were chosen after seeing those people. The registered test (H26) used the last 800 sealed reserve rows (3200–3999), the four-model mean prior, and P4-CV fitted on the same N people as the rival, with 200 cohort subsamples per N. No model was called; the judged correlations were collected on 2026-12-05/06.</p>
+<div class="tblock"><p class="caption"><strong>Table 27.</strong> Language-model correlations as a prior (v3.31; 800 sealed people). Median MSE over 200 subsamples; differences are the prior minus P4-CV on the same N people (median over subsamples), with 95% intervals from 2,000 joint bootstraps of people and subsamples. "Better" is the share of subsamples in which the prior beats P4-CV. P4-CV on all 2,000 cohort members reaches 1.3158.</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: right;">N</th>
+<th style="text-align: right;">P1</th>
+<th style="text-align: right;">P4-CV</th>
+<th style="text-align: right;">Prior (four-model mean)</th>
+<th style="text-align: right;">Prior minus P4-CV</th>
+<th style="text-align: right;">Better</th>
+<th style="text-align: right;">κ fixed at 0.5</th>
+<th style="text-align: right;">Qwen3.5-397B only</th>
+<th style="text-align: right;">DeepSeek-V4-Flash only</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">10</td>
+<td style="text-align: right;">1.5288</td>
+<td style="text-align: right;">1.5523</td>
+<td style="text-align: right;">1.4904</td>
+<td style="text-align: right;">-0.0485 [-0.0623, -0.0340]</td>
+<td style="text-align: right;">0.89</td>
+<td style="text-align: right;">-0.0556 [-0.0706, -0.0384]</td>
+<td style="text-align: right;">-0.0403 [-0.0518, -0.0278]</td>
+<td style="text-align: right;">-0.0317 [-0.0452, -0.0197]</td>
+</tr>
+<tr>
+<td style="text-align: right;">20</td>
+<td style="text-align: right;">1.4559</td>
+<td style="text-align: right;">1.4583</td>
+<td style="text-align: right;">1.4151</td>
+<td style="text-align: right;">-0.0416 [-0.0560, -0.0304]</td>
+<td style="text-align: right;">0.94</td>
+<td style="text-align: right;">-0.0491 [-0.0641, -0.0347]</td>
+<td style="text-align: right;">-0.0348 [-0.0460, -0.0245]</td>
+<td style="text-align: right;">-0.0269 [-0.0380, -0.0170]</td>
+</tr>
+<tr>
+<td style="text-align: right;">50</td>
+<td style="text-align: right;">1.4212</td>
+<td style="text-align: right;">1.4045</td>
+<td style="text-align: right;">1.3746</td>
+<td style="text-align: right;">-0.0265 [-0.0378, -0.0160]</td>
+<td style="text-align: right;">0.98</td>
+<td style="text-align: right;">-0.0308 [-0.0424, -0.0193]</td>
+<td style="text-align: right;">-0.0171 [-0.0261, -0.0085]</td>
+<td style="text-align: right;">-0.0079 [-0.0179, -0.0001]</td>
+</tr>
+<tr>
+<td style="text-align: right;">100</td>
+<td style="text-align: right;">1.4108</td>
+<td style="text-align: right;">1.3760</td>
+<td style="text-align: right;">1.3625</td>
+<td style="text-align: right;">-0.0128 [-0.0229, -0.0034]</td>
+<td style="text-align: right;">0.95</td>
+<td style="text-align: right;">-0.0167 [-0.0265, -0.0060]</td>
+<td style="text-align: right;">-0.0036 [-0.0116, +0.0042]</td>
+<td style="text-align: right;">+0.0051 [-0.0039, +0.0126]</td>
+</tr>
+<tr>
+<td style="text-align: right;">200</td>
+<td style="text-align: right;">1.4047</td>
+<td style="text-align: right;">1.3528</td>
+<td style="text-align: right;">1.3545</td>
+<td style="text-align: right;">+0.0017 [-0.0071, +0.0119]</td>
+<td style="text-align: right;">0.40</td>
+<td style="text-align: right;">+0.0002 [-0.0093, +0.0101]</td>
+<td style="text-align: right;">+0.0134 [+0.0047, +0.0227]</td>
+<td style="text-align: right;">+0.0201 [+0.0114, +0.0299]</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>H26 is confirmed:</strong> at N = 50 the prior is ahead of P4-CV by -0.0265 [-0.0378, -0.0160]. Fifty people with the prior forecast about as well as P4-CV on 100 (1.3746 against 1.3760). The gain is largest at N = 10–20, shrinks with N and is gone at N = 200 (not distinguished), as forecast. Every single-model prior is also ahead at N ≤ 50; DeepSeek-V4-Flash, whose judged correlations agree least with the human ones (r = 0.90 over item pairs, against 0.91–0.92 for the others), gains least. The published scoring key relates items only within a domain and therefore adds nothing to P1 in this cross-domain task. Two limits apply. The method, the attenuation and the primary size were chosen on open data, so this single sealed test is the only confirmation. And IPIP-50 items are public and well studied, so their correlations may be in the models' training data.</p>
 <h2>6 Discussion and limitations</h2>
 <h3>6.1 What a language model is worth against a cohort</h3>
 <p>On the sealed IPIP-5 sample, as on open IPIP-4, no language-model approach was more accurate than a ridge regression fitted on the same 2,000 people and the same 20 answers (Sections 4 and 5). H1 is confirmed: every approach in its set was less accurate than P4, by +0.058 to +0.576. The fine-tuned reader (H11a) and the in-context models (H12a) did not beat P4 either. Stacking a prompted or in-context model onto P4 adds nothing (H10b and H12b confirmed), under the registered stacking fit and the S-stack alike. For the fine-tuned reader the stacking question stays open. H11b ended with insufficient precision under both fits: −0.0023 [−0.0076, +0.0028] under the registered stack, and −0.0052 [−0.0085, −0.0020] under the S-stack. The two readings agree, so H11b does not depend on the stacking fit. Against the tuned ridge, the S-stack gain shrinks to −0.0007 [−0.0033, +0.0017]; P4-CV itself gains −0.0045 over P4. A small gain of the 9B reader over the untuned ridge is therefore not excluded, but its point estimate is no larger than what tuning the ridge gives.</p>
@@ -3523,6 +3918,8 @@ li { margin: .15em 0; }
 <p><strong>The gain does not survive tuning.</strong> We then applied the tuned envelope to the reserve itself, post hoc (v3.23; Section 5.11). The sign reversed: at N = 100 the tuned cohort was more accurate than the hybrid by +0.0126 [+0.0032, +0.0226], at N = 200 by +0.0250 [+0.0147, +0.0350]. IPIP-5 shows the same (+0.0146 [+0.0072, +0.0209] at N = 100). What looked like a place where the language model wins was a place where our benchmark was weak: with 100 people, a ridge with α = 30 is worse than the item mean, and choosing the penalty by cross-validation is worth more than Gemma's prior. Two independent samples had confirmed a registered hypothesis whose comparator was too easy. Replication protects against chance, not against a weak rival. We had known since exploration that α = 30 was under-regularised at N = 2,000, where it cost about 0.005, and kept it as the registered benchmark with P4-CV beside it; we did not check what it does at N = 100, where H16-G was run. What exposed the problem was the registered stronger-comparator sensitivity on 100NP, not replication. The pattern is familiar from information retrieval, recommender systems and language modelling (Armstrong et al. 2009; Lin 2019; Ferrari Dacrema et al. 2019; Melis et al. 2018).</p>
 <p><strong>Printing the averages in the prompt is not enough.</strong> If level is the main weakness of prompted models, giving them the cohort's item means should remove it. We registered that test on 800 new reserve people (v3.25; Section 5.12) and expected at least two of four models to beat the averages they were shown. None did: they were less accurate than those averages by 0.08 to 0.15, and than the tuned ridge by 0.19 to 0.26. Gemma-4-31B improved on its original prompt (−0.0734 [−0.0890, −0.0582]), so the averages are used, but only in part. The prompted models thus fail in two ways at once. They move away from averages that they can read, and for three of the four what they add about the person makes the forecast worse, not better. A sharper instruction to start from the averages (v3.26; Section 5.13) did not change this without reasoning: all four remained behind P1, by 0.017 to 0.119. With reasoning, three models put their mean forecasts within 0.02 of the printed averages and reached the level of P1, but not beyond it, and stayed behind the tuned ridge by 0.061 to 0.083. Getting the level right is therefore not the same as reading the person.</p>
 <p><strong>The result is not specific to Conscientiousness.</strong> On another 800 sealed people (v3.28; Section 5.14), the same four models predicted Agreeableness and Emotional stability, two traits with a larger person signal (P4-CV improves on P1 by 0.14 and 0.19, against about 0.09 for Conscientiousness). The ridge was ahead in all eight cells, by +0.29 to +0.45, and every model was behind the item means. The registered evidence for prompted models now spans three target traits.</p>
+<p><strong>The same holds for published digital twins built with closed models.</strong> In Twin-2K-500 (Section 5.15), a regression toward the mean on each person's earlier answer to the same question beat all 13 released twin specifications, including GPT-4.1 and Gemini-2.5-Flash, on the benchmark's own accuracy measure. Scored block by block against rivals that also give one hard answer (Table 26, post hoc), copying the earlier answer that was in the twin's own persona beat every twin on binary choices, ordinal ratings and continuous estimates, and on continuous estimates even the median of other people beat all 13. On binary choices most twins beat the most common answer, so the squared-error comparison with the population mean in Table 25 partly reflects the scoring of hard answers and is not a headline result. The benchmark had treated test–retest as a ceiling for twins. Against random guessing the twins look useful; against the answers already in their own prompt they do not. This is the weak-rival problem of Section 5.11 in a published, widely used benchmark, with other data, other questions and frontier models.</p>
+<p><strong>Poor respondents, useful priors.</strong> The models' failure concerns persons, not the questionnaire. Used as a prior on the questionnaire's correlations instead of as respondents, the same four models let a cohort of 50 people forecast as well as a tuned ridge on about 100, in a registered test on sealed people (Section 5.16). As respondents they were worth about 6 to 17 people; as a prior, about 50. This suggests a division of labour for small samples: people supply levels and the person's own answers, and the model supplies structure, attenuated and checked by cross-validation inside the sample.</p>
 <h3>6.2 Where the knowledge lives</h3>
 <p>The representation results separate two kinds of knowledge. The first is knowledge of the items: how they hang together in the population. Much of it is in the published scoring key, which needs no respondents. A kernel built from the key alone matches the human item kernel at mutual-kNN 0.724, worth about 107 people by that metric and about 38–39 by RSA and CKA. Hidden states of open 2B–27B models and two sentence-embedding models fall below the key on every metric. They do not improve with size, and fine-tuning on real rather than permuted histories does not move them (9B: −0.004 [−0.020, +0.016]). The explicit judgments of four hosted models about 1,225 item-pair correlations do better. All four exceed the key, by +0.096 to +0.115 in CKA and +0.142 to +0.194 in RSA, and their partial RSA with the human kernel, holding the key fixed, is 0.65–0.74. They know the published structure of these items and somewhat more. On mutual-kNN this extra is small (+0.060 to +0.064), and it does not grow from 31B to 753B parameters (ρ = 0.45 [−0.80, 0.95], four points). Recovering item correlations from text is not new: a fine-tuned encoder does so for new items (Hommel &amp; Arslan 2025), and item embeddings predict unsigned item correlations (Wulff &amp; Mata 2025). Our addition is the scoring-key baseline and the comparison of explicit judgments of untuned hosted models with the key and with hidden states. The metrics differ, so their accuracies and our alignments are not directly comparable. Their observation that untuned encoders give few negative cosines may explain why our embedders fall below the key on the signed kernel.</p>
 <p>The second kind is knowledge of the person: where a given respondent sits. Here we find little outside the cohort, but the checks are weak. Kernels over people built from text and picture representations lie near the visible history. Against the unseen Conscientiousness answers they reach CKA 0.013–0.046. The ceiling is low, however: the history answers themselves reach only 0.039 and 0.064, and the representations reach 0.33–0.81 of that ceiling in the last layer. A linear reader on untrained hidden states gains at most 0.014 MSE over item means. A reader on the 20 raw answers, fitted on the same 200 people, gains 0.053 [0.027, 0.080], and the best hidden-state reader reaches 0.26 of that. The null is therefore partly expected at n = 200. What we can say is that a linear reader trained on 200 people finds less in the hidden states than in the answers themselves. A model can know how the items hang together without our being able to read from it where a given person sits.</p>
@@ -3553,7 +3950,7 @@ li { margin: .15em 0; }
 <p><em>Images.</em> The renders carry different amounts of information: the bar chart all 20 answers, the glyphs six numbers. Picture features are means over image-token positions, which discard the position of each bar. Renders were 256 px, while the readers resize their input (I-JEPA at 224 px), and legibility after that preprocessing was not checked. Gemma-4-31B returned 2,020 invalid picture answers, replaced by a fallback (2,020 of 2,100 picture calls, 96%), in the one-step format; a two-step format removed the problem (Table B2), but the face rendering was not repeated in it. Claims about hosted models reading pictures therefore rest on Qwen3.5-397B. Amendment v3.27 removes the pooling, resolution, six-number and same-model caveats for frozen open readers; it does not test hosted models, and its encodings are our re-implementations of published methods for 20 ordinal items, not the authors' code.</p>
 <p><em>Cutoff.</em> R5 on the IPIP-4 test block covers only 200 people, so H4, H9, H10 and H12 were untested in exploration, and the hosted points of H17's behavioural series exist only on IPIP-5. The user moved the cutoff forward to 11:26 on 6 December. By then R5 on IPIP-5 covered all 1,600 people and R5-icl the 800 the fallback rule names, for all four models. T5-27B was scored on 800 people and the relabelling control on the first 400. The secondary replicate T5-4B-rep was not scored: its predictions were lost with the GPU machine that computed them. The secondary R5 models were not scored on IPIP-5.</p>
 <h3>6.5 What would change the conclusions</h3>
-<p>The sealed results support the main claim: on this task, no language-model approach beats a cohort ridge on the same input. None of H10b, H11b and H12b was refuted, so scenario D′, which would have required replication on external retest data before submission, was not triggered. The additional external test has now been run under v3.22 on 100NP retest data. The single Gemma hybrid again beat the original P1/P4 envelope at N = 100, but did not beat the pre-registered tuned, wider envelope (Section 5.10). This is an external transport and qualification of H16-G, not an external replication of the other model classes or exchange rates, and 100NP was already open. H11b and H3 still have insufficient precision, and H2b and H10a change when duplicates are excluded. More external instruments and a sealed new sample would be needed for broader claims. Amendment v3.21 used the first 800 of the 4,317 reserve rows of IPIP-5 (Section 5.9). Amendments v3.25, v3.26 and v3.28 used the next three blocks of 800 (Sections 5.12–5.14). The remaining 1,117 allow further sealed tests, under plans written before they are read. More size points, with hosted-model behaviour on full blocks and fine-tuning recipes that vary the number of steps alone, would turn the four-point series into estimates. A data-efficiency curve, fine-tuning the same reader on N cohort members and comparing it with ridge on the same N, would give fine-tuned readers an exchange rate not bounded by their own training cohort. Until then, the conclusion is narrow. On this task, a language model's explicit knowledge of the items is real and goes somewhat beyond the published scoring key. In predicting a person, item-text methods and prompted hosted models without a cohort were worth about ten to twenty people. A model fine-tuned on the cohort came close to an untuned ridge on that cohort, at best reaching parity, and did not reach a tuned one. Recalibrating a prompted model on 100–200 people beat an untuned cohort model on two new samples, but not a tuned one (Sections 5.9 to 5.11). Showing four hosted models the averages of the 2,000 people left them less accurate than those averages (Section 5.12). From 50 people up, we found no cohort size at which the language model was the better choice; below that we did not test a tuned rival.</p>
+<p>The sealed results support the main claim: on this task, no language-model approach beats a cohort ridge on the same input. None of H10b, H11b and H12b was refuted, so scenario D′, which would have required replication on external retest data before submission, was not triggered. The additional external test has now been run under v3.22 on 100NP retest data. The single Gemma hybrid again beat the original P1/P4 envelope at N = 100, but did not beat the pre-registered tuned, wider envelope (Section 5.10). This is an external transport and qualification of H16-G, not an external replication of the other model classes or exchange rates, and 100NP was already open. H11b and H3 still have insufficient precision, and H2b and H10a change when duplicates are excluded. More external instruments and a sealed new sample would be needed for broader claims. Amendment v3.21 used the first 800 of the 4,317 reserve rows of IPIP-5 (Section 5.9). Amendments v3.25, v3.26, v3.28 and v3.31 used the next four blocks of 800 (Sections 5.12–5.14, 5.16). The remaining 317 allow a further small sealed test, under plans written before they are read. More size points, with hosted-model behaviour on full blocks and fine-tuning recipes that vary the number of steps alone, would turn the four-point series into estimates. A data-efficiency curve, fine-tuning the same reader on N cohort members and comparing it with ridge on the same N, would give fine-tuned readers an exchange rate not bounded by their own training cohort. Until then, the conclusion is narrow. On this task, a language model's explicit knowledge of the items is real and goes somewhat beyond the published scoring key. In predicting a person, item-text methods and prompted hosted models without a cohort were worth about ten to twenty people. A model fine-tuned on the cohort came close to an untuned ridge on that cohort, at best reaching parity, and did not reach a tuned one. Recalibrating a prompted model on 100–200 people beat an untuned cohort model on two new samples, but not a tuned one (Sections 5.9 to 5.11). Showing four hosted models the averages of the 2,000 people left them less accurate than those averages (Section 5.12). From 50 people up, we found no cohort size at which the language model was the better choice; below that we did not test a tuned rival.</p>
 <h2>Data, code and disclosure</h2>
 <p><strong>Data.</strong> The study analyses public, anonymous archives: the IPIP-FFM release of the Open-Source Psychometrics Project, the 100 Nuances of Personality corpus, the HEXACO-100 retest data and Twin-2K-500. No new data were collected from people and no attempt was made to identify respondents. Prompts sent to hosted models contained questionnaire answers without names, demographics or other identifiers. Respondent-level files are not redistributed; scripts download them from the original providers and check their SHA-256.</p>
 <p><strong>Code and results.</strong> Analysis code, plan amendments, prediction manifests, aggregate results and the figure scripts are in the companion repository, https://github.com/yafufig/text-vs-cohort-clean. Individual predictions, API caches and model weights are not public, so the hosted-model calls can be repeated but not replayed. The registration is a sequence of git commits, not an entry in an external registry; commit times were not certified by a third party. The commit hashes cited in this paper belong to the working repository, whose full history is private; the companion repository holds the files in their final state, so readers cannot verify the order of registration from it alone.</p>
@@ -3886,6 +4283,52 @@ li { margin: .15em 0; }
 <p><strong>Does a picture predict better than the numbers (Q2)?</strong> Over all trained readers, the cell with the lowest cohort CV error is MAE on the IGTD layout with grid pooling. Against P4-CV it gives −0.0027 [−0.0064, +0.0009], not distinguished; we had forecast the ridge ahead. Adding this picture kernel to a kernel on the raw answers gives −0.0039 [−0.0057, −0.0020]; we had forecast no difference. A control written after seeing this number replaces the picture by a kernel that involves no picture at all. A Gaussian (RBF) kernel on the same standardised answers gives −0.0033 [−0.0056, −0.0010]. For comparison, a degree-2 polynomial kernel gives −0.0025, the untrained network's picture −0.0022 and DINOv2-L bars −0.0025. MAE blend minus RBF blend is −0.0006 [−0.0024, +0.0013]. So the small gain comes from adding any mildly nonlinear second kernel on the same 20 answers, not from drawing them. It is about 4% of the gap between P1 and P4-CV.</p>
 <p><strong>A JEPA objective (Q3).</strong> This is a narrow probe related to the world-model position, not a test of it: the readers were trained on natural images, not on the domain. Averaged over encodings, I-JEPA is behind MAE: +0.0049 [+0.0025, +0.0075]; we had forecast the reverse. Both are ViT-H models trained on ImageNet without language, so the difference lies in the objective. Here the pixel-reconstruction objective keeps more of the answers. The JEPA trained on the cohort's own answers is behind P4-CV by +0.0085 [+0.0019, +0.0151] and ahead of P1 by 0.082. A self-supervised model of the questionnaire, learned from the same 2,000 people, does not beat ridge on them.</p>
 <p><strong>PRH (Q4).</strong> Trained readers agree with one another: CKA above the permutation mean averages 0.60. Pairs that include the untrained network still reach 0.45, so most of this agreement is inherited from the input, and training adds only part of it. Whatever convergence there is concerns how the pictures look. Every reader's agreement with the kernel of the unseen C answers is 0.019–0.028, against 0.049 for the kernel of the 20 answers themselves (also minus its permutation mean); for the sentence encoder it is 0.020. Readers thus reach about half of what their own input carries about C. From DINOv2 small to large, agreement with C stays flat (0.020, 0.020, 0.021), and agreement with the history falls (0.28, 0.26, 0.26). Across readers, error broadly tracks how much of the history survives. The two readers that keep the most pixels, MAE (grid R² 0.98) and the untrained network (0.99), have the lowest error. Semantic pretraining (DINOv2, CLIP, the sentence encoder) costs accuracy. Because every picture is a deterministic function of the 20 answers, no reader can add information the answers lack; the testable question is whether a reader's inductive bias extracts it better than ridge does. None does beyond what a nonlinear kernel on the answers achieves, and the readers closest to a lossless copy of the numbers do best.</p>
+<h3>B.0b The picture route as the source papers ran it, hosted readers, and PRH by layer (amendment v3.29)</h3>
+<p>Amendment v3.29 closes three gaps left by B.0. It was written and committed before any part was computed; everything is exploratory on open IPIP-4.</p>
+<p><strong>Hosted vision–language models on the new encodings.</strong> Gemma-4-31B and Qwen3.5-397B received four of the encodings, the ones whose layout can be described in a sentence: unlabelled bars, digits in a 4 × 5 grid, IGTD grey cells with the cell of each statement given, and the star. Each prompt listed the 20 statements and where each sits in the picture. The models had two tasks: transcribe the 20 ratings, and forecast the ten Conscientiousness targets. The test set was the first 200 test people with both histories, 6,400 calls in all.</p>
+<div class="tblock"><p class="caption"><strong>Table B4.</strong> Hosted readers on four encodings (400 pictures per cell). Reading: share of the 20 ratings transcribed exactly. Forecast: MSE minus the same model's forecast from the history as text, with 95% CI. On these people P1 has MSE 1.398, P4-CV 1.302, and the text forecasts 1.600 (Gemma) and 1.582 (Qwen).</p>
+<table>
+<thead>
+<tr>
+<th>Encoding</th>
+<th style="text-align: right;">Gemma: reading</th>
+<th style="text-align: right;">Gemma: forecast minus text</th>
+<th style="text-align: right;">Qwen: reading</th>
+<th style="text-align: right;">Qwen: forecast minus text</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Digits</td>
+<td style="text-align: right;">0.999</td>
+<td style="text-align: right;">+0.133 [+0.010, +0.270]</td>
+<td style="text-align: right;">1.000</td>
+<td style="text-align: right;">+0.064 [+0.009, +0.122]</td>
+</tr>
+<tr>
+<td>IGTD cells</td>
+<td style="text-align: right;">0.721</td>
+<td style="text-align: right;">+0.044 [−0.022, +0.114]</td>
+<td style="text-align: right;">0.316</td>
+<td style="text-align: right;">+0.029 [−0.031, +0.090]</td>
+</tr>
+<tr>
+<td>Bars</td>
+<td style="text-align: right;">0.618</td>
+<td style="text-align: right;">+0.815 [+0.599, +1.042]</td>
+<td style="text-align: right;">0.515</td>
+<td style="text-align: right;">+0.107 [+0.047, +0.172]</td>
+</tr>
+<tr>
+<td>Star</td>
+<td style="text-align: right;">0.326</td>
+<td style="text-align: right;">+0.720 [+0.545, +0.896]</td>
+<td style="text-align: right;">0.301</td>
+<td style="text-align: right;">+0.075 [+0.011, +0.143]</td>
+</tr>
+</tbody>
+</table></div>
+<p>Both models read printed digits without error, so the picture carried all 20 answers to the model. Even so, their forecasts from those pictures were worse than from the same answers as text. Every encoding was behind P4-CV by +0.31 to +1.11 and behind P1. Gemma returned no valid forecast for 171 of 400 bar charts and 34 of 400 stars; these were replaced by the item means, as everywhere, and they explain its large losses on those two encodings. Reading fidelity does not decide the forecast. In six of the eight cells the forecast from the picture is worse than from text, and in the two IGTD cells it is not distinguished from it; no encoding brings a hosted model closer to the ridge.</p>
 <h3>B.1 Visual atlas of renderer diagnostics</h3>
 <p>The following figures make the complete visual method space inspectable rather than leaving it only in aggregate tables. They are deterministic synthetic renders and diagnostic sheets, not additional confirmatory evidence. Aesthetic similarity between pictures is not a prediction metric; the quantitative controls and their limits are given above.</p>
 <div class="fblock"><p><img alt="Figure B2" src="../../prototypes/between-images-demo.png" /></p><p class="caption"><strong>Figure B2.</strong> Synthetic psychotypes and between-image separability. Rows show base profiles and rendered variants used to inspect whether images of one type cluster together despite nuisance variation. Source: <code>prototypes/between-images-demo.json</code> and <code>between_images_demo.py</code>.</p></div>
