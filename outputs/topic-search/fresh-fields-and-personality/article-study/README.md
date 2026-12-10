@@ -4,7 +4,7 @@
 
 | What | Where |
 |---|---|
-| Current preprint v1.8 (PDF/HTML) | `manuscript/build/preprint-v1.8.pdf`, `.html`; short version `manuscript/build/short-paper.pdf`; canonical draft also in `preprint-v3-draft.pdf`, `.html` |
+| Current preprint v1.9 (PDF in GitHub Releases; HTML here) | [full PDF](https://github.com/yafufig/text-vs-cohort-clean/releases/download/v1.9/text-vs-cohort-full-v1.9.pdf), [short PDF](https://github.com/yafufig/text-vs-cohort-clean/releases/download/v1.9/text-vs-cohort-short-v1.9.pdf); HTML `manuscript/build/preprint-v1.9.html`, `manuscript/build/short-paper.html`; rebuild with `manuscript/build_preprint.py` and `manuscript/build_short.py` |
 | Preprint sections | `manuscript/preprint-v3-{abstract,S1-S2,S3-design,S4-exploratory,S5-confirmatory,S6-discussion,appendix-B-images,appendix-C-direct-english}.md` |
 | Direct English Adaptive Data (v1.4) | `manuscript/preprint-v3-appendix-C-direct-english.md`, `figures/direct-english-four-runs.png`, `direct-english-scores.json` |
 | Preprint builder | `manuscript/build_preprint.py` |

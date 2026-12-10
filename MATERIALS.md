@@ -5,7 +5,8 @@ All paths below are relative to the repository root. For brevity, `A` denotes `o
 ## Start here
 
 - [Complete visual gallery — all 17 images](GALLERY.md)
-- [Final preprint PDF](outputs/topic-search/fresh-fields-and-personality/article-study/manuscript/build/preprint-v3-draft.pdf)
+- [Preprint PDF, full version v1.9 (release asset)](https://github.com/yafufig/text-vs-cohort-clean/releases/download/v1.9/text-vs-cohort-full-v1.9.pdf)
+- [Preprint PDF, short version v1.9 (release asset)](https://github.com/yafufig/text-vs-cohort-clean/releases/download/v1.9/text-vs-cohort-short-v1.9.pdf)
 - [Abstract](outputs/topic-search/fresh-fields-and-personality/article-study/manuscript/preprint-v3-abstract.md)
 - [Complete bibliography](outputs/topic-search/fresh-fields-and-personality/article-study/manuscript/references-preprint-v3.bib)
 - [Final rigor review, v1.2](outputs/topic-search/fresh-fields-and-personality/article-study/manuscript/reviews/2026-12-06-final-rigor-v12.md)

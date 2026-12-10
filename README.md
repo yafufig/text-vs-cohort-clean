@@ -1,9 +1,9 @@
 # Text vs Cohort
 
-Companion repository for the preprint **“How many people is a language model worth? Exchange rates between pretrained knowledge and survey data.”**
+Companion repository for the preprint **“Poor respondents, useful priors: language models against a fair rival in sealed survey tests”** by Dmitrii Iarochkin. The full technical version is titled “How many people is a language model worth? Exchange rates between pretrained knowledge and survey data”.
 
-**Version:** Preprint v1.6, 9 December 2026
-**Article:** [Read the PDF](outputs/topic-search/fresh-fields-and-personality/article-study/manuscript/build/preprint-v1.6.pdf)
+**Version:** Preprint v1.9, 10 December 2026
+**Article (v1.9, Dmitrii Iarochkin):** [short version, PDF](https://github.com/yafufig/text-vs-cohort-clean/releases/download/v1.9/text-vs-cohort-short-v1.9.pdf) · [full version, PDF](https://github.com/yafufig/text-vs-cohort-clean/releases/download/v1.9/text-vs-cohort-full-v1.9.pdf) · [all release files](https://github.com/yafufig/text-vs-cohort-clean/releases/tag/v1.9). PDFs are kept in GitHub Releases, not in the repository tree.
 **Language:** documents, prompts and data are in English; see the [glossary for strings in frozen code](outputs/topic-search/fresh-fields-and-personality/article-study/GLOSSARY-ru-en.md)
 **Materials guide:** [MATERIALS.md](MATERIALS.md)
 **Primary data and model sources:** [DATA_SOURCES.md](DATA_SOURCES.md)

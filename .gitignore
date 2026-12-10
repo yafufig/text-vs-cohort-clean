@@ -9,3 +9,4 @@ __pycache__/
 *.safetensors
 *.npz
 *.npy
+outputs/topic-search/fresh-fields-and-personality/article-study/manuscript/build/*.pdf
