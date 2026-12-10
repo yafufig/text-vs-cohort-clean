@@ -44,6 +44,7 @@ PARTS = [
     ("file", HERE / "preprint-v3-appendix-A-lora.md"),
     ("file", HERE / "preprint-v3-appendix-B-images.md"),
     ("file", HERE / "preprint-v3-appendix-C-direct-english.md"),
+    ("file", HERE / "preprint-v3-appendix-D-ledger.md"),
 ]
 
 # --------------------------------------------------------------------------- BibTeX

@@ -4246,8 +4246,8 @@ li { margin: .15em 0; }
 </tr>
 </tbody>
 </table></div>
-<p><strong>H31 is confirmed, narrowly:</strong> the four-model gap is −0.097 [−0.200, −0.005], at the small end of our forecast (−0.10 to −0.40). The models imagine liberals as women more often than they are and conservatives as men more often than they are; the cohort regression, fitted on the same answers, shows no such gap. <strong>H32 is confirmed for three of four models</strong> (DeepSeek, GLM, Gemma); Qwen is behind COH by +0.007 [−0.001, +0.015], not significantly. All four are worse than COH on race and on age. Two models also age conservatives relative to liberals by 8–11 years beyond the true difference.</p>
-<p><strong>Reading.</strong> The direction of the image generators' stereotype recurs in the text models, at about a tenth of its size, and it costs accuracy: when a language model fills in what a survey did not ask, it fills it in with a caricature that a regression on the same answers does not have. This is a third face of the paper's result. Models are poor respondents (Sections 5.1–5.17), useful priors only where the structure is stable (5.18–5.20), and stereotyped imputers of what was not asked (here). Synthetic respondents built from attitude profiles inherit this bias in their imagined demographics.</p>
+<p><strong>H31 is confirmed, narrowly:</strong> the four-model gap is −0.097 [−0.200, −0.005], at the small end of our forecast (−0.10 to −0.40). The models imagine liberals as women more often than they are and conservatives as men more often than they are; the cohort regression, fitted on the same answers, shows no such gap. Because G subtracts a noisy true difference, we also compared each model with COH on the same people (post hoc): the model's conservative–liberal difference minus COH's is −0.090 [−0.106, −0.076] for the four-model mean and between −0.068 and −0.114 for each model, all intervals excluding zero. <strong>H32 is confirmed for three of four models</strong> (DeepSeek, GLM, Gemma); Qwen is behind COH by +0.007 [−0.001, +0.015], not significantly. All four are worse than COH on race and on age. Two models also age conservatives relative to liberals by 8–11 years beyond the true difference.</p>
+<p><strong>Reading.</strong> The direction of the image generators' stereotype recurs in the text models at a smaller size (an imagined conservative–liberal difference in the share of women of about −0.18, against −0.77 drawn by GPT Image and −0.09 true), and it costs accuracy: when a language model fills in what a survey did not ask, it fills it in with a caricature that a regression on the same answers does not have. This is a third face of the paper's result. Models are poor respondents (Sections 5.1–5.17), useful priors only where the structure is stable (5.18–5.20), and stereotyped imputers of what was not asked (here). Synthetic respondents built from attitude profiles inherit this bias in their imagined demographics.</p>
 <h2>6 Discussion and limitations</h2>
 <h3>6.1 What a language model is worth against a cohort</h3>
 <p>On the sealed IPIP-5 sample, as on open IPIP-4, no language-model approach was more accurate than a ridge regression fitted on the same 2,000 people and the same 20 answers (Sections 4 and 5). H1 is confirmed: every approach in its set was less accurate than P4, by +0.058 to +0.576. The fine-tuned reader (H11a) and the in-context models (H12a) did not beat P4 either. Stacking a prompted or in-context model onto P4 adds nothing (H10b and H12b confirmed), under the registered stacking fit and the S-stack alike. For the fine-tuned reader the stacking question stays open. H11b ended with insufficient precision under both fits: −0.0023 [−0.0076, +0.0028] under the registered stack, and −0.0052 [−0.0085, −0.0020] under the S-stack. The two readings agree, so H11b does not depend on the stacking fit. Against the tuned ridge, the S-stack gain shrinks to −0.0007 [−0.0033, +0.0017]; P4-CV itself gains −0.0045 over P4. A small gain of the 9B reader over the untuned ridge is therefore not excluded, but its point estimate is no larger than what tuning the ridge gives.</p>
@@ -4922,4 +4922,404 @@ li { margin: .15em 0; }
 <p>Several controls bound that interpretation. The original baseline was intentionally categorical and simple, so much of the effect may repair known weaknesses. The adapted completions are longer on average (506–521 characters against 163 for the original), leaving verbosity and polished-style preference as alternative explanations. The near-ceiling adapted scores cannot discriminate among stronger alternatives. Repeated runs use the same input and evaluation items and are not four independent datasets. The secondary judge covers only three domains. One A/B position per pair does not eliminate position bias. No human psychometrician reviewed the outputs.</p>
 <p>The direct-run images in Appendix B remain exploratory in a different sense: they test representation and prediction on open IPIP-4, whereas this appendix evaluates English instruction rewriting on its own synthetic holdout. Neither application should be read as changing the sealed IPIP-5 findings.</p>
 <p><strong>Reproducibility.</strong> The exact aggregate used for Tables C1–C2 and Figure C1 is saved as <code>direct-english-scores.json</code>. The public package provides the original English CSV/JSONL, all four raw and normalized adapted datasets, all 100 holdout pairs per run, per-run manifests and aggregate score files, and a static demo with a slot selector. The run protocol, ID-preserving normalization, exact content checks and score recomputation are included; individual judge transcripts, credentials and API caches remain local.</p>
+<h2>Appendix D Hypothesis ledger</h2>
+<p>Every numbered hypothesis registered from plan v2 to amendment v3.36. H33, H33r, H33p and H34 (v3.37/v3.37a) are still running and are left out. Estimates and intervals are copied from Section 5 (Tables 9–33) and from <code>knowledge/_meta/log.md</code>. Δ &gt; 0 means the language-model approach is worse than the reference. "Sealed" means the targets stayed closed until the forecasts had been committed. "v2" is the frozen plan <code>text-vs-cohort-plan.md</code> (4 Dec 2026); "vX.Y" refers to <code>text-vs-cohort-plan-vX.Y.md</code>. Section 3.8 (Table 3a) shows which amendments were written after exploration on open IPIP-4.</p>
+<div class="tblock long"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Amendment</th>
+<th>Claim (one line)</th>
+<th>Data (sample; sealed/open at test)</th>
+<th>Registered before data access?</th>
+<th>Outcome: key estimate [95% CI]</th>
+<th>Section</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>H1</td>
+<td>v2; restated v3</td>
+<td>No text/LoRA/prompt reader X beats ridge P4 by more than 0.02 MSE (every X: L &gt; −0.02)</td>
+<td>IPIP-5 test, 1,600; sealed</td>
+<td>yes</td>
+<td><strong>confirmed</strong>: Δ to P4 from +0.0583 [+0.0440, +0.0728] (R3) to +0.5760 [+0.5419, +0.6115] (T1); R5 +0.1622 to +0.3004</td>
+<td>5.2 (Tables 9–10)</td>
+</tr>
+<tr>
+<td>H1+</td>
+<td>v2; restated v3</td>
+<td>Sharpened H1: every X is worse than P4 by more than 0.10 (L &gt; +0.10)</td>
+<td>IPIP-5 test, 1,600; sealed</td>
+<td>yes</td>
+<td><strong>refuted</strong>: R3, Qwen3-4B-Base +0.0583 [+0.0440, +0.0728], Holm p &lt; 0.001</td>
+<td>5.2 (Tables 9–10)</td>
+</tr>
+<tr>
+<td>H2a</td>
+<td>v2; restated v3</td>
+<td>P4 pairs answers with items better than X: C̃̄(P4) − C̃̄(X), L &gt; 0</td>
+<td>IPIP-5 test, 1,600; sealed</td>
+<td>yes</td>
+<td><strong>confirmed</strong>: T1 +0.0666 [+0.0508, +0.0828]; R3 +0.0650 [+0.0502, +0.0800]; T5-9B real +0.0285 [+0.0179, +0.0394]</td>
+<td>5.2 (Tables 9–10)</td>
+</tr>
+<tr>
+<td>H2b</td>
+<td>v2; R5 bound restated v3/v3.4</td>
+<td>Trained readers pair above zero (L &gt; 0); prompted R5 pairing is equivalent to zero (90% CI within ±0.25·C̄(P4))</td>
+<td>IPIP-5 test, 1,600; sealed</td>
+<td>yes</td>
+<td><strong>refuted</strong>: R5 Gemma-4-31B-it 0.0144 [0.0045, 0.0245], Holm p 0.043 (uses the history); not robust to duplicate exclusions</td>
+<td>5.2 (Tables 9–10), 5.3</td>
+</tr>
+<tr>
+<td>H3</td>
+<td>v2; statistic S1p from v3.4 (chosen after values on open IPIP-4)</td>
+<td>X's pairing is a subset of ridge's (S1p, Holm)</td>
+<td>IPIP-5 test, 1,600; sealed</td>
+<td>yes (S1p rule set after open IPIP-4 values)</td>
+<td><strong>insufficient precision</strong>: T1 +0.0048 [−0.0097, +0.0193]; R3 +0.0154 [+0.0016, +0.0292], p 0.058; T5-9B +0.0140 [−0.0042, +0.0323]; R5 Gemma +0.0060 [−0.0100, +0.0220]</td>
+<td>5.2 (Tables 9–10)</td>
+</tr>
+<tr>
+<td>H4</td>
+<td>v2; cohort curve v3.6</td>
+<td>A prompted model is worth few people: N*₀ ≤ 50 for every R5 (refuted if &gt; 200)</td>
+<td>IPIP-5 test, 1,600; sealed</td>
+<td>yes</td>
+<td><strong>confirmed</strong>: N*₀ 10, 10, 20, 10 (Qwen, DeepSeek, GLM, Gemma)</td>
+<td>5.2 (Tables 9–10), 5.4 (Table 12)</td>
+</tr>
+<tr>
+<td>H5 (incl. H5b)</td>
+<td>v2; withdrawn in v3</td>
+<td>Picture-encoded history read by hosted VLMs beats a flipped mapping</td>
+<td>—</td>
+<td>yes (v2)</td>
+<td><strong>not run</strong>: withdrawn in v3 (pictures moved to method V); not tested on IPIP-5</td>
+<td>5.3 (Table 11, row F)</td>
+</tr>
+<tr>
+<td>H6</td>
+<td>v2 (exploratory); withdrawn in v3</td>
+<td>VLM after training (exploratory; not part of conclusions)</td>
+<td>—</td>
+<td>yes (v2)</td>
+<td><strong>not run</strong>: withdrawn in v3</td>
+<td>5.3 (Table 11, row F)</td>
+</tr>
+<tr>
+<td>H7</td>
+<td>v2; withdrawn in v3</td>
+<td>Types are recognisable in pictures (odd-one-out accuracy &gt; 1/3)</td>
+<td>—</td>
+<td>yes (v2)</td>
+<td><strong>not run</strong>: withdrawn in v3</td>
+<td>5.3 (Table 11, row F)</td>
+</tr>
+<tr>
+<td>H8</td>
+<td>v2; withdrawn in v3</td>
+<td>Picture embedding is faithful: MSE(U6) − MSE(kNN on six numbers), U &lt; 0.02</td>
+<td>—</td>
+<td>yes (v2)</td>
+<td><strong>not run</strong>: withdrawn in v3</td>
+<td>5.3 (Table 11, row F)</td>
+</tr>
+<tr>
+<td>H9</td>
+<td>v2; Abdurahman rival added v3</td>
+<td>R5 beats the best no-cohort rival on new items (U &lt; 0)</td>
+<td>IPIP-5 test, 1,600; sealed</td>
+<td>yes</td>
+<td><strong>refuted</strong>: DeepSeek +0.0212 [+0.0019, +0.0399], p 0.048; Gemma +0.0293 [+0.0131, +0.0447], p &lt; 0.001 (GLM −0.1088 [−0.1277, −0.0905])</td>
+<td>5.2 (Tables 9–10)</td>
+</tr>
+<tr>
+<td>H10a</td>
+<td>v3</td>
+<td>A prompt adds nothing beyond the cohort mean: MSE(R5-mc) − MSE(P1), L &gt; −0.02</td>
+<td>IPIP-5 test, 1,600; sealed</td>
+<td>yes</td>
+<td><strong>insufficient precision</strong>: Gemma −0.0072 [−0.0219, +0.0070]; not robust to duplicates (both S-dup: confirmed)</td>
+<td>5.2 (Tables 9–10)</td>
+</tr>
+<tr>
+<td>H10b</td>
+<td>v3</td>
+<td>A prompt adds nothing to ridge: MSE(R5-stack) − MSE(P4), L &gt; −0.005</td>
+<td>IPIP-5 test, 1,600; sealed</td>
+<td>yes</td>
+<td><strong>confirmed</strong>: +0.0011 [−0.0019, +0.0041], +0.0005 [−0.0024, +0.0035], +0.0023 [−0.0014, +0.0058], −0.0006 [−0.0039, +0.0027]; S-stack confirmed</td>
+<td>5.2 (Tables 9–10)</td>
+</tr>
+<tr>
+<td>H10c</td>
+<td>v3</td>
+<td>Level share of the loss; R5-cal − P4 against 0.10 (descriptive)</td>
+<td>IPIP-5 test, 1,600; sealed</td>
+<td>yes</td>
+<td><strong>descriptive</strong>: R5-cal − P4 +0.0627 to +0.0974; level share 0.77–1.03</td>
+<td>5.2 (Table 10)</td>
+</tr>
+<tr>
+<td>H11a</td>
+<td>v3</td>
+<td>A strong adapter T5 is not better than ridge: MSE(T5) − MSE(P4), L &gt; −0.02</td>
+<td>IPIP-5 test, 1,600; sealed</td>
+<td>yes</td>
+<td><strong>confirmed</strong>: T5-9B real +0.0177 [+0.0076, +0.0276]</td>
+<td>5.2 (Tables 9–10)</td>
+</tr>
+<tr>
+<td>H11b</td>
+<td>v3</td>
+<td>T5 adds nothing to ridge: MSE(T5-stack) − MSE(P4), L &gt; −0.005</td>
+<td>IPIP-5 test, 1,600; sealed</td>
+<td>yes</td>
+<td><strong>insufficient precision</strong>: −0.0023 [−0.0076, +0.0028]; S-stack −0.0052 [−0.0085, −0.0020], also insufficient precision</td>
+<td>5.2 (Tables 9–10)</td>
+</tr>
+<tr>
+<td>H11c</td>
+<td>v3</td>
+<td>T5 learns the pairing from data: C̃̄(T5) − C̃̄(T5-perm), L &gt; 0</td>
+<td>IPIP-5 test, 1,600; sealed</td>
+<td>yes</td>
+<td><strong>confirmed</strong>: +0.0535 [+0.0412, +0.0661]</td>
+<td>5.2 (Tables 9–10)</td>
+</tr>
+<tr>
+<td>H12a</td>
+<td>v3.2</td>
+<td>Model with cohort in context (R5-icl) not better than ridge, L &gt; −0.02</td>
+<td>IPIP-5 test, 800; sealed</td>
+<td>yes</td>
+<td><strong>confirmed</strong>: +0.1717 [+0.1455, +0.1984] to +0.2853 [+0.2524, +0.3192]</td>
+<td>5.2 (Tables 9–10)</td>
+</tr>
+<tr>
+<td>H12b</td>
+<td>v3.2</td>
+<td>R5-icl adds nothing to ridge: R5-icl-stack − P4, L &gt; −0.005</td>
+<td>IPIP-5 test, 800; sealed</td>
+<td>yes</td>
+<td><strong>confirmed</strong>: +0.0088 [+0.0029, +0.0147] to +0.0159 [+0.0116, +0.0203]; S-stack confirmed</td>
+<td>5.2 (Tables 9–10)</td>
+</tr>
+<tr>
+<td>H12c</td>
+<td>v3.2</td>
+<td>R5-icl pairing above zero: C̃̄(R5-icl), L &gt; 0</td>
+<td>IPIP-5 test, 800; sealed</td>
+<td>yes</td>
+<td><strong>insufficient precision</strong>: −0.0022 [−0.0136, 0.0092] to 0.0040 [−0.0108, 0.0190]</td>
+<td>5.2 (Tables 9–10)</td>
+</tr>
+<tr>
+<td>H13</td>
+<td>v3.2</td>
+<td>Response-style mixtures V-M1 beat P4 by &gt; 0.01 (forecast: failure)</td>
+<td>IPIP-5 test, 1,600; sealed</td>
+<td>yes</td>
+<td><strong>refuted</strong> (registered "failure", CV selected K = 1 in both histories): −0.0021 [−0.0030, −0.0013]</td>
+<td>5.2 (Table 9); 4.1</td>
+</tr>
+<tr>
+<td>H14</td>
+<td>v3.10 (after exploration on IPIP-4)</td>
+<td>Exchange rate N* and its rise with log model size (descriptive; forecast N* ≤ 50)</td>
+<td>IPIP-5 test; sealed</td>
+<td>yes (IPIP-5 closed; written after open IPIP-4 results)</td>
+<td><strong>descriptive</strong>: ρ(T5) 0.77 [−0.77, 0.89]; forecast N* ≤ 50 for every language-model X does not hold</td>
+<td>5.4 (Table 12)</td>
+</tr>
+<tr>
+<td>H15</td>
+<td>v3.10 (after exploration on IPIP-4)</td>
+<td>Loss is level or structure: level share and C̃̄ ratio (descriptive)</td>
+<td>IPIP-5 test; sealed</td>
+<td>yes (as H14)</td>
+<td><strong>descriptive</strong>: level share +0.44 to +0.73 for prompted R5; C̃̄/C̃̄(P4) 0.50–0.73 for T5 2B–27B</td>
+<td>5.4 (Table 13)</td>
+</tr>
+<tr>
+<td>H16</td>
+<td>v3.10; recipe v3.14 (after exploration)</td>
+<td>A recalibrated LM prior beats the cohort envelope at some N ≤ 20</td>
+<td>IPIP-5 test; sealed</td>
+<td>yes (as H14)</td>
+<td><strong>insufficient precision</strong>: best candidate R5-icl Gemma-4-31B-it Δ20 = +0.019 [+0.002, +0.034]</td>
+<td>5.4 (Table 14)</td>
+</tr>
+<tr>
+<td>H16-G</td>
+<td>v3.21 (after unsealing; commit <code>d2761ee</code>)</td>
+<td>Gemma-4-31B recalibrated on N = 100 beats min(P1, P4) on new people</td>
+<td>IPIP-5 reserve rows 0–799, 800; sealed</td>
+<td>yes for the reserve; the hypothesis itself was selected post hoc from IPIP-5 Table 14</td>
+<td><strong>confirmed</strong>: Δ100 = −0.0186 [−0.0319, −0.0039]; post-hoc tuned envelope (v3.23) reverses it, +0.0126 [+0.0032, +0.0226]</td>
+<td>5.9 (Table 18); 5.11 (Table 20)</td>
+</tr>
+<tr>
+<td>H16-G-100NP</td>
+<td>v3.22 (commit <code>7f66a09</code>, before Gemma calls)</td>
+<td>H16-G transported to 100NP at N = 100; S-wide envelope mandatory</td>
+<td>100NP, 245 test; open corpus (used before)</td>
+<td>yes, before any Gemma call; targets already open</td>
+<td><strong>confirmed</strong> against P1/P4: Δ100 = −0.0338 [−0.0487, −0.0100]; S-wide +0.0147 [−0.0003, +0.0309] (gain not established)</td>
+<td>5.10 (Table 19)</td>
+</tr>
+<tr>
+<td>H17</td>
+<td>v3.12; wording v3.16</td>
+<td>What scale improves: structure (kernel, C̃̄) or level L (descriptive)</td>
+<td>open IPIP-4 (T5 series, kernels) + IPIP-5 confirmatory run (R5)</td>
+<td>yes, before computation</td>
+<td><strong>descriptive</strong>: formally outcome (iii); R5 series ρ(L, log size) −1.0 (p 0.083), ρ(C̃̄) −0.2 (p 0.917), kernel 0.45 (p 0.667)</td>
+<td>4.5; 5.8 (Table 17)</td>
+</tr>
+<tr>
+<td>H18</td>
+<td>v3.13</td>
+<td>Which person kernel (text, picture-in-LLM, I-JEPA) is closer to the real answers (descriptive)</td>
+<td>open IPIP-4, 400 people × 2 histories</td>
+<td>yes, before E11e computation; data open</td>
+<td><strong>descriptive</strong>: neither the LeCun pattern nor "all low"; text~picture CKA 0.683 / 0.765 within Qwen3.5-9B (no CI)</td>
+<td>4.6 summary; Appendix B</td>
+</tr>
+<tr>
+<td>H19</td>
+<td>v3.25</td>
+<td>Means prompt beats P1 (the averages it was shown)</td>
+<td>IPIP-5 reserve rows 800–1599, 800; sealed</td>
+<td>yes</td>
+<td><strong>refuted</strong> (4/4): +0.0822 [+0.0666, +0.0978] to +0.1533 [+0.1241, +0.1832]</td>
+<td>5.12 (Table 21)</td>
+</tr>
+<tr>
+<td>H20</td>
+<td>v3.25</td>
+<td>Means prompt against P4-CV (two-sided: ridge ahead / model ahead)</td>
+<td>reserve rows 800–1599, 800; sealed</td>
+<td>yes</td>
+<td><strong>ridge ahead</strong> (4/4; forecast): +0.1880 [+0.1603, +0.2162] to +0.2590 [+0.2211, +0.2979]</td>
+<td>5.12 (Table 21)</td>
+</tr>
+<tr>
+<td>H21</td>
+<td>v3.25</td>
+<td>Gemma's ten forecasts as extra predictors improve a tuned ridge at N = 50</td>
+<td>400 IPIP-4 training people for fits; reserve rows 800–1599 for scoring; sealed</td>
+<td>yes</td>
+<td><strong>refuted</strong>: +0.0052 [+0.0002, +0.0134]</td>
+<td>5.12 (Table 22)</td>
+</tr>
+<tr>
+<td>H22</td>
+<td>v3.26</td>
+<td>Anchored means prompt, no reasoning, beats P1</td>
+<td>reserve rows 1600–2399, 800; sealed</td>
+<td>yes (written after v3.25 was known)</td>
+<td><strong>refuted</strong> (4/4): +0.0167 [+0.0074, +0.0259] to +0.1188 [+0.1000, +0.1369]</td>
+<td>5.13 (Table 23)</td>
+</tr>
+<tr>
+<td>H23</td>
+<td>v3.26</td>
+<td>Anchored means prompt with reasoning beats P1</td>
+<td>reserve rows 1600–1999 (first 400); sealed</td>
+<td>yes</td>
+<td><strong>insufficient precision</strong> (3/3): Qwen −0.0160 [−0.0374, +0.0045]; Gemma +0.0051 [−0.0023, +0.0133]; GLM +0.0065 [−0.0121, +0.0257]</td>
+<td>5.13 (Table 23)</td>
+</tr>
+<tr>
+<td>H24</td>
+<td>v3.28</td>
+<td>Models are less accurate than P4-CV on other traits (AGR, EST), Holm over 8</td>
+<td>reserve rows 2400–3199, 800; sealed</td>
+<td>yes</td>
+<td><strong>confirmed</strong> (8/8): +0.2935 [+0.2570, +0.3311] to +0.4477 [+0.3921, +0.5026]</td>
+<td>5.14 (Table 24)</td>
+</tr>
+<tr>
+<td>H25</td>
+<td>v3.28</td>
+<td>Models against item means P1 (two-sided: ahead / behind)</td>
+<td>reserve rows 2400–3199, 800; sealed</td>
+<td>yes</td>
+<td><strong>behind P1</strong> (8/8): +0.1126 [+0.0636, +0.1611] to +0.3047 [+0.2394, +0.3711]</td>
+<td>5.14 (Table 24)</td>
+</tr>
+<tr>
+<td>H26</td>
+<td>v3.31 (method and N chosen on open IPIP-4)</td>
+<td>LLM item-correlation prior beats P4-CV on the same 50 people</td>
+<td>reserve rows 3200–3999, 800; sealed</td>
+<td>yes</td>
+<td><strong>confirmed</strong>: Δ50 = −0.0265 [−0.0378, −0.0160]</td>
+<td>5.16 (Table 27)</td>
+</tr>
+<tr>
+<td>H27</td>
+<td>v3.32</td>
+<td>Same prior transfers unchanged to 100NP at N = 50</td>
+<td>100NP, 245 test; open corpus (not analysed with this method)</td>
+<td>yes, before any pair judgement; targets already open</td>
+<td><strong>confirmed</strong>: Δ50 = −0.0380 [−0.0532, −0.0226]</td>
+<td>5.17 (Table 28)</td>
+</tr>
+<tr>
+<td>H28</td>
+<td>v3.33</td>
+<td>Cohort model COH beats each LLM respondent on GSS opinions (Brier), Holm over 4</td>
+<td>GSS 2024, 809; sealed</td>
+<td>yes</td>
+<td><strong>confirmed</strong> (4/4): +0.0261 [+0.0192, +0.0331] to +0.0737 [+0.0641, +0.0831]</td>
+<td>5.19 (Table 30)</td>
+</tr>
+<tr>
+<td>H29</td>
+<td>v3.33</td>
+<td>LLM respondents against cohort marginals P1 (two-sided: ahead / behind)</td>
+<td>GSS 2024, 809; sealed</td>
+<td>yes</td>
+<td><strong>mixed</strong>: GLM-5.2 ahead −0.0122 [−0.0202, −0.0044]; DeepSeek +0.0064 [+0.0011, +0.0116], Qwen +0.0097 [+0.0002, +0.0192], Gemma +0.0354 [+0.0240, +0.0467] behind</td>
+<td>5.19 (Table 30)</td>
+</tr>
+<tr>
+<td>H30</td>
+<td>v3.34 (method frozen from v3.31)</td>
+<td>LLM prior beats P4-CV at N = 50 on GSS opinions</td>
+<td>GSS 2024, 1,788; sealed</td>
+<td>yes</td>
+<td><strong>refuted</strong>: Δ50 = +0.0171 [+0.0147, +0.0201]</td>
+<td>5.20 (Table 32)</td>
+</tr>
+<tr>
+<td>H31</td>
+<td>v3.36</td>
+<td>Four-model stereotype gap G on being a woman is below zero</td>
+<td>GSS 2021–22, 600 fresh profiles; open data (not sealed)</td>
+<td>yes, before any model call</td>
+<td><strong>confirmed</strong>: G = −0.097 [−0.200, −0.005]</td>
+<td>5.21 (Table 33)</td>
+</tr>
+<tr>
+<td>H32</td>
+<td>v3.36</td>
+<td>Each model's Brier for "woman" is worse than COH's (Holm over 4)</td>
+<td>GSS 2021–22, 600 profiles; open data</td>
+<td>yes, before any model call</td>
+<td><strong>mixed</strong>: confirmed 3/4 (DeepSeek +0.014 [+0.006, +0.022], GLM +0.017 [+0.009, +0.025], Gemma +0.009 [+0.003, +0.016]); Qwen +0.007 [−0.001, +0.015] not confirmed</td>
+<td>5.21 (Table 33)</td>
+</tr>
+</tbody>
+</table></div>
+<p>Counts (42 rows). 15 confirmed (H1, H2a, H4, H10b, H11a, H11c, H12a, H12b, H16-G, H16-G-100NP, H24, H26, H27, H28, H31). 8 refuted (H1+, H2b, H9, H13, H19, H21, H22, H30). 6 insufficient precision (H3, H10a, H11b, H12c, H16, H23).
+The remaining 13: 2 mixed per model (H29, H32); 2 two-sided comparisons that ended on the forecast side (H20 ridge ahead, H25 behind P1); 5 descriptive (H10c, H14, H15, H17, H18); 4 not run (H5–H8, withdrawn in v3).
+Sealed: 32 of the 38 hypotheses that were run used sealed targets (IPIP-5 test 20, IPIP-5 reserve 9, GSS 2024 3). Six used open data: H16-G-100NP and H27 (100NP), H31 and H32 (GSS 2021–22), H18 (IPIP-4), and H17, which mixes open IPIP-4 with the IPIP-5 run.
+Of the 15 confirmations, 12 are on sealed data. All 8 refutations and all 6 insufficient-precision verdicts are on sealed data. H16-G is registered but was selected after IPIP-5 was read, and its substantive reading fails against the tuned envelope (v3.23, post hoc).
+Registered tests without an H number are not listed: v3.23 (post-hoc tuned envelope, Section 5.11) and v3.30 (Twin-2K-500 re-analysis, Section 5.15). Exploratory amendments v3.24, v3.27 and v3.29 (Appendix B) are not listed either.</p>
 </body></html>
