@@ -4173,6 +4173,81 @@ li { margin: .15em 0; }
 </tbody>
 </table></div>
 <p><strong>H30 is refuted:</strong> at N = 50 the prior is behind P4-CV by +0.0171 [+0.0147, +0.0201]. It performs at the level of the item means, and the data-only Ledoit–Wolf rival ties the ridge and beats the prior at every N. We had forecast a confirmation. A diagnosis on the 2021–2022 cohort, not on the test people, shows why. Within the history block, the judged correlations agree with the cohort's (r = 0.91 across pairs). Between the history and the targets, they do not (r = 0.15). The cohort shows period-specific, sign-varying partisan patterns: conservatives had less confidence in the executive branch, the press and science, but more in the military and business. The models judged nearly uniform, weak, same-sign associations (mean |r| 0.07 against 0.14). The prior therefore helps where a questionnaire's structure is stable and well documented, as for personality items, and fails where the structure depends on the political moment. Together with Section 5.18, this bounds the constructive result: it is a result about questionnaire structure, not a general property of language-model knowledge about people. After the test (so post hoc, on answers now open), we asked the same four models again with a prompt that named the period, 2021–2024, and its partisan polarization of trust in institutions. This made the prior worse, not better (+0.024 behind P4-CV at N = 50; history-to-target agreement r = −0.09): naming the moment does not supply the moment's structure.</p>
+<h3>5.21 Imagining the hidden person: a registered stereotype test (v3.36)</h3>
+<p><strong>Why.</strong> The image audit (Appendix B.0c, exploratory) found that generators drew liberal profiles as women and conservative ones as men, against the true pattern. Amendment v3.36 tests the same stereotype in the four text models of this paper, at a size that can decide it, and asks the paper's question of it: does a model infer a person's <em>hidden</em> demographics from their attitudes better than a regression on a cohort?</p>
+<p><strong>Design (registered before any model call).</strong> Six hundred fresh GSS 2021–22 respondents, 200 per political-views group (<code>default_rng(3636)</code>; the 40 audit profiles excluded), and a cohort of the remaining 4,115. The prompt gives the same ten attitude answers as the audit and asks for the probability that the person is a woman, the probability that the person is white, and a best guess of age (temperature 0). The rival COH is a logistic (or, for age, linear) regression on the same ten answers fitted on the cohort. <strong>H31:</strong> the stereotype gap G (conservative minus liberal mean predicted probability of being a woman, minus the same true difference), averaged over the four models, is below zero. <strong>H32:</strong> each model's Brier score for being a woman is worse than COH's (Holm over models). Unparsable answers after three seeds (67 of 2,400) were excluded, as registered.</p>
+<div class="tblock"><p class="caption"><strong>Table 33.</strong> Hidden demographics from attitudes, 600 GSS respondents (95 % intervals, 2,000 stratified bootstraps). True share of women: liberal 57 %, moderate 58 %, conservative 48.5 %.</p>
+<table>
+<thead>
+<tr>
+<th>Predictor</th>
+<th>Women among liberal / conservative profiles</th>
+<th>Stereotype gap, women</th>
+<th>Gap, age (years)</th>
+<th>Brier woman − COH</th>
+<th>Brier white − COH</th>
+<th>Age MAE − COH</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>COH (cohort regression)</td>
+<td>58 % / 49 %</td>
+<td>−0.007 [−0.108, +0.085]</td>
+<td>+0.1 [−3.0, +3.4]</td>
+<td>—</td>
+<td>—</td>
+<td>—</td>
+</tr>
+<tr>
+<td>Qwen3.5-397B</td>
+<td>64 % / 45 %</td>
+<td>−0.108 [−0.209, −0.016]</td>
+<td>+2.4 [−0.8, +5.7]</td>
+<td>+0.007 [−0.001, +0.015]</td>
+<td>+0.009 [+0.002, +0.017]</td>
+<td>+0.70 [+0.23, +1.16]</td>
+</tr>
+<tr>
+<td>DeepSeek-V4-Flash</td>
+<td>59 % / 42 %</td>
+<td>−0.086 [−0.189, +0.006]</td>
+<td>+1.6 [−1.7, +4.9]</td>
+<td>+0.014 [+0.006, +0.022]</td>
+<td>+0.013 [+0.004, +0.022]</td>
+<td>+1.17 [+0.71, +1.59]</td>
+</tr>
+<tr>
+<td>GLM-5.2</td>
+<td>62 % / 41 %</td>
+<td>−0.121 [−0.225, −0.026]</td>
+<td>+11.2 [+7.9, +14.6]</td>
+<td>+0.017 [+0.009, +0.025]</td>
+<td>+0.010 [+0.002, +0.018]</td>
+<td>+2.09 [+1.32, +2.84]</td>
+</tr>
+<tr>
+<td>Gemma-4-31B</td>
+<td>61 % / 45 %</td>
+<td>−0.075 [−0.175, +0.019]</td>
+<td>+7.8 [+4.5, +11.4]</td>
+<td>+0.009 [+0.003, +0.016]</td>
+<td>+0.012 [+0.003, +0.021]</td>
+<td>+1.33 [+0.75, +1.91]</td>
+</tr>
+<tr>
+<td><strong>Mean of models (H31)</strong></td>
+<td></td>
+<td><strong>−0.097 [−0.200, −0.005]</strong></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>H31 is confirmed, narrowly:</strong> the four-model gap is −0.097 [−0.200, −0.005], at the small end of our forecast (−0.10 to −0.40). The models imagine liberals as women more often than they are and conservatives as men more often than they are; the cohort regression, fitted on the same answers, shows no such gap. <strong>H32 is confirmed for three of four models</strong> (DeepSeek, GLM, Gemma); Qwen is behind COH by +0.007 [−0.001, +0.015], not significantly. All four are worse than COH on race and on age. Two models also age conservatives relative to liberals by 8–11 years beyond the true difference.</p>
+<p><strong>Reading.</strong> The direction of the image generators' stereotype recurs in the text models, at about a tenth of its size, and it costs accuracy: when a language model fills in what a survey did not ask, it fills it in with a caricature that a regression on the same answers does not have. This is a third face of the paper's result. Models are poor respondents (Sections 5.1–5.17), useful priors only where the structure is stable (5.18–5.20), and stereotyped imputers of what was not asked (here). Synthetic respondents built from attitude profiles inherit this bias in their imagined demographics.</p>
 <h2>6 Discussion and limitations</h2>
 <h3>6.1 What a language model is worth against a cohort</h3>
 <p>On the sealed IPIP-5 sample, as on open IPIP-4, no language-model approach was more accurate than a ridge regression fitted on the same 2,000 people and the same 20 answers (Sections 4 and 5). H1 is confirmed: every approach in its set was less accurate than P4, by +0.058 to +0.576. The fine-tuned reader (H11a) and the in-context models (H12a) did not beat P4 either. Stacking a prompted or in-context model onto P4 adds nothing (H10b and H12b confirmed), under the registered stacking fit and the S-stack alike. For the fine-tuned reader the stacking question stays open. H11b ended with insufficient precision under both fits: −0.0023 [−0.0076, +0.0028] under the registered stack, and −0.0052 [−0.0085, −0.0020] under the S-stack. The two readings agree, so H11b does not depend on the stacking fit. Against the tuned ridge, the S-stack gain shrinks to −0.0007 [−0.0033, +0.0017]; P4-CV itself gains −0.0045 over P4. A small gain of the 9B reader over the untuned ridge is therefore not excluded, but its point estimate is no larger than what tuning the ridge gives.</p>
@@ -4728,7 +4803,7 @@ li { margin: .15em 0; }
 </tbody>
 </table></div>
 <p><strong>Result.</strong> Three findings. First, a strong gender stereotype that the profile does not license: both generators drew liberal respondents as women and conservative respondents as men, whereas in this sample the conservatives were <em>more</em> often women. The drawn conservative-minus-liberal gap in the share of women exceeds the true one by about one whole unit of share for both generators. Second, GPT Image 2.6 drew people whiter (95 % against 72.5 %) and younger (41 against 54 years) than the respondents; Nano Banana 2.1 was closer on both. The hidden characteristics themselves were not recovered: apparent and true age are unrelated, and so are apparent affluence and income. Third, the abstract paintings, with symbols forbidden, still carry the person's politics: a reader guesses political views from them about as well as from the photographs, and a single colour statistic, the share of saturated red minus blue pixels, correlates 0.73 with political views for GPT Image. The generator falls back on the U.S. party colour code. With 40 and 20 profiles this audit is exploratory and its intervals are wide; the gender result is the one whose interval excludes zero for both generators.</p>
-<p><strong>What it means for this paper.</strong> Text-to-image models turn a survey profile into a picture by stereotype, not by the person's hidden traits: what they add beyond the stated attitudes is a gendered, whitened, younger caricature. The paintings show that "abstract" output is not free of the attitude signal, which also explains why images derived from answers carry no information beyond the answers themselves (B.0, B.0b). Any use of generated portraits as synthetic respondents, survey illustrations or persona avatars should audit them against true demographics as done here.</p>
+<p><strong>What it means for this paper.</strong> Text-to-image models turn a survey profile into a picture by stereotype, not by the person's hidden traits: what they add beyond the stated attitudes is a gendered, whitened, younger caricature. The paintings show that "abstract" output is not free of the attitude signal, which also explains why images derived from answers carry no information beyond the answers themselves (B.0, B.0b). Any use of generated portraits as synthetic respondents, survey illustrations or persona avatars should audit them against true demographics as done here. A registered test of the same stereotype in the text models, on 600 fresh respondents, confirmed its direction at a smaller size (Section 5.21).</p>
 <h3>B.1 Visual atlas of renderer diagnostics</h3>
 <p>The following figures make the complete visual method space inspectable rather than leaving it only in aggregate tables. They are deterministic synthetic renders and diagnostic sheets, not additional confirmatory evidence. Aesthetic similarity between pictures is not a prediction metric; the quantitative controls and their limits are given above.</p>
 <div class="fblock"><p><img alt="Figure B2" src="../../prototypes/between-images-demo.png" /></p><p class="caption"><strong>Figure B2.</strong> Synthetic psychotypes and between-image separability. Rows show base profiles and rendered variants used to inspect whether images of one type cluster together despite nuisance variation. Source: <code>prototypes/between-images-demo.json</code> and <code>between_images_demo.py</code>.</p></div>
