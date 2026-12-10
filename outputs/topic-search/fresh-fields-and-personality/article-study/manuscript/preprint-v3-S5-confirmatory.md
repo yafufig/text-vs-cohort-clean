@@ -569,3 +569,31 @@ An internal review asked whether any structured covariance estimated from the sa
 With fair tuning, the data-only priors reach about the level of the tuned ridge: Ledoit–Wolf ties it, and the others are slightly worse. They do not reach the language-model prior. On both questionnaires and at N = 20, 50 and 100, the language-model prior was ahead of every data-only prior and of the embedding prior, and all intervals exclude zero. The narrowest margin is against Ledoit–Wolf: 0.024 [0.015, 0.034] on IPIP and 0.038 [0.023, 0.054] on 100NP at N = 50. A real correlation table does better. Correlations from 1,600 separate IPIP people beat the language-model prior by 0.034 [0.021, 0.047], as did those of the 2,000-person cohort. The useful niche of the language-model prior is therefore a questionnaire for which no large correlation table exists. There it supplies cross-domain structure that 50 people cannot estimate and that the wording of the items alone does not carry. On 100NP, where the pool has only 188 people, the language-model prior also beat the pool's own correlations. These controls were run after the registered tests and are exploratory.
 
 **Nine models.** Five further hosted models (Qwen3.8-27B, GLM-5.3-Flash, Gemma-4-26B-A4B, Nemotron-SEA-LION-v4.8-120B and Qwen-SEA-LION-v5-397B) judged the same 1,225 IPIP pairs; they finished after the v3.31 manifest and are therefore descriptive (`llm_prior_models.py`). At N = 50 on the same sealed people, the prior from every one of the nine models was ahead of P4-CV in point estimate, with differences from −0.026 (GLM-5.2, the strongest) to −0.009 [−0.018, +0.001] (Gemma-4-26B-A4B, the weakest, whose interval includes zero); eight of the nine intervals exclude zero. These runs drew their subsamples starting at N = 50, so P4-CV is 1.4028 here against 1.4046 in Table 27. Their judged correlations correlate 0.87–0.92 with the cohort's. The mean of all nine was no better than the mean of the registered four (−0.027 against −0.029). On this questionnaire the benefit does not depend on one particular model.
+
+### 5.19 Opinions, not traits: the General Social Survey (v3.33, registered)
+
+Every test above concerns personality items, but the claims about silicon samples and digital twins concern opinions. Amendment v3.33 ran the paper's comparison on the General Social Survey, using the persona format of the silicon-sample literature [@argyle2023silicon]. The persona has 14 attributes: age, sex, race, degree, region, religion, attendance, family income, marital status, political views, party identification, happiness, health and financial satisfaction. The targets are six opinions: the death penalty for murder, a police permit for guns, and four spending questions (science, childcare, Social Security, highways), each with three options. The cohort is the GSS 2021–2022 respondents with complete data (4,755). The test is the GSS 2024 wave (809 complete respondents), which the loader kept closed until the forecasts had been committed. Two planned targets (mass transport, parks) were dropped before registration because they were not asked in 2024. The rival COH is a per-item multinomial logistic regression on the one-hot persona, with the penalty chosen by cohort CV. The four hosted models received the persona as text and returned a probability for each option of each question; all 3,236 answers were valid. The primary measure is the Brier score over the response categories.
+
+**Table 30.** GSS 2024 (809 sealed people). Brier score (lower is better): P1 (cohort marginals) 0.5101, COH 0.4718, COH fitted on 50 people 0.4907, on 200 people 0.4801. Differences above zero mean the model is less accurate.
+
+| Model | Brier | Minus COH (H28) | Minus P1 (H29) | Minus COH on 50 people |
+|---|---:|---:|---:|---:|
+| GLM-5.2 | 0.4979 | +0.0261 [+0.0192, +0.0331] | -0.0122 [-0.0202, -0.0044] | +0.0072 [+0.0001, +0.0142] |
+| DeepSeek-V4-Flash | 0.5165 | +0.0446 [+0.0359, +0.0534] | +0.0064 [+0.0011, +0.0116] | +0.0258 [+0.0202, +0.0313] |
+| Qwen3.5-397B | 0.5198 | +0.0480 [+0.0399, +0.0559] | +0.0097 [+0.0002, +0.0192] | +0.0291 [+0.0205, +0.0376] |
+| Gemma-4-31B | 0.5455 | +0.0737 [+0.0641, +0.0831] | +0.0354 [+0.0240, +0.0467] | +0.0548 [+0.0442, +0.0653] |
+
+**H28 is confirmed for all four models:** the cohort model is ahead of every language model, by 0.026 to 0.074. Only GLM-5.2 beat the cohort marginals (H29), and a cohort model fitted on 50 people beat all four language models. We had forecast that at least two models would beat the marginals; one did.
+
+**Table 31.** Brier score per question.
+
+| Method | Death penalty | Gun permit | Science | Childcare | Social Security | Highways |
+|---|---:|---:|---:|---:|---:|---:|
+| P1 | 0.480 | 0.407 | 0.598 | 0.510 | 0.508 | 0.558 |
+| COH | 0.412 | 0.368 | 0.575 | 0.486 | 0.457 | 0.533 |
+| GLM-5.2 | 0.427 | 0.362 | 0.582 | 0.522 | 0.497 | 0.596 |
+| DeepSeek-V4-Flash | 0.463 | 0.398 | 0.608 | 0.496 | 0.529 | 0.605 |
+| Qwen3.5-397B | 0.440 | 0.398 | 0.626 | 0.543 | 0.552 | 0.560 |
+| Gemma-4-31B | 0.445 | 0.426 | 0.577 | 0.615 | 0.576 | 0.634 |
+
+The per-question pattern repeats the personality results. On the two questions tied to ideology, the models know something real. All four beat the marginals on the death penalty, and GLM-5.2 even edges the cohort model on gun permits (0.362 against 0.368). On the four spending questions, which depend less on party and ideology, every model is behind the marginals in most cells. That is a level error, as for personality items. The weak-rival lesson transfers to opinions: a silicon respondent that beats random guessing or a uniform answer can still lose to the marginal distribution of the very survey it imitates, and it loses to a small regression on the same persona.
