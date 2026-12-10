@@ -136,7 +136,7 @@ The silicon-sample literature concerns opinions, not personality. We therefore r
 | Qwen3.5-397B | 0.520 | +0.048 [+0.040, +0.056] |
 | Gemma-4-31B | 0.545 | +0.074 [+0.064, +0.083] |
 
-The cohort model was ahead of all four models, and a version fitted on 50 people was ahead of all four as well. Only GLM-5.2 beat the cohort marginals. On the two questions tied to ideology, the models knew something real: all four beat the marginals on the death penalty. On most spending questions they were behind the marginals, which is the level error seen for personality items.
+The cohort model was ahead of all four models, and a version fitted on 50 people was ahead of all four as well. Only GLM-5.2 beat the cohort marginals. On the two questions tied to ideology, the models knew something real: all four beat the marginals on the death penalty. On most spending questions they were behind the marginals, which is the level error seen for personality items. The silicon-sample claim is about distributions and subgroup patterns rather than individuals, so we also scored those (post hoc). Across the 2024 test people, the cohort model's predicted answer distributions were off by a total variation distance of 0.037, against 0.066 to 0.159 for the models; within the nine party × ideology cells, 0.054 against 0.091 to 0.173; and it reproduced the Republican–Democrat difference in each option's share with an error of 0.025, against 0.047 to 0.138. Every model was behind the cohort model on all three measures.
 
 ### 3.7 What the models do know
 

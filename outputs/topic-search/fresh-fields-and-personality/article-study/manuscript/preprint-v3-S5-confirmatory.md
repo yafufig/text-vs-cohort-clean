@@ -598,6 +598,22 @@ Every test above concerns personality items, but the claims about silicon sample
 
 The per-question pattern repeats the personality results. On the two questions tied to ideology, the models know something real. All four beat the marginals on the death penalty, and GLM-5.2 even edges the cohort model on gun permits (0.362 against 0.368). On the four spending questions, which depend less on party and ideology, every model is behind the marginals in most cells. That is a level error, as for personality items. The weak-rival lesson transfers to opinions: a silicon respondent that beats random guessing or a uniform answer can still lose to the marginal distribution of the very survey it imitates, and it loses to a small regression on the same persona.
 
+**Aggregate and subgroup fidelity (post hoc, descriptive).** Claims for silicon samples concern answer distributions and subgroup patterns, not individual accuracy [@argyle2023silicon]. We therefore scored the same forecasts on three aggregate measures (`gss_v333_fidelity.py`; 2,000 person bootstraps, paired against COH).
+
+**Table 31b.** Fidelity of the GSS 2024 forecasts (809 people; six questions averaged).
+
+| Forecast | TVD, all people | TVD, 9 party × ideology cells | Error of Republican − Democrat gap |
+|---|---:|---:|---:|
+| P1 (cohort marginals) | 0.044 | 0.114 | 0.171 |
+| COH | **0.037** | **0.054** | **0.025** |
+| COH50 | 0.040 | 0.091 | 0.129 |
+| GLM-5.2 | 0.066 | 0.091 | 0.047 |
+| DeepSeek-V4-Flash | 0.090 | 0.126 | 0.138 |
+| Qwen3.5-397B | 0.106 | 0.127 | 0.065 |
+| Gemma-4-31B | 0.159 | 0.173 | 0.071 |
+
+Every model is behind COH on all three measures; every paired lower bound is above zero. The models capture part of the partisan structure, so they beat the marginals on the party gap, but they place the whole distribution wrongly. A cohort of 50 ties the best model within cells, although the best models reproduce the party gap better than a cohort of 50 does. The models' loss is therefore not an artefact of scoring individuals: on the aggregate quantities that silicon-sample work targets, the regression on the same persona is better.
+
 ### 5.20 The prior on opinions: a sealed failure (v3.34, registered)
 
 The prior result had one sealed confirmation (Section 5.16), with a method and a primary size chosen on open IPIP data. Amendment v3.34 tested the frozen method a second time on sealed people, on a different survey and on opinions. Eight GSS items formed the history: political views, party identification, religious attendance, belief in God, and four questions on the role of government. Eight targets measured confidence in institutions: the executive branch, the press, science, medicine, the Supreme Court, Congress, major companies and the military. The cohort pool was the 2021–2022 respondents with all 16 items (4,312), and the test was the 2024 respondents (1,788). Their answers to the confidence items had not been read and stayed sealed until the forecasts were committed. The four models judged the 120 item pairs (all valid). The method, the rival, the statistic and N = 50 were those of v3.31; Ledoit–Wolf correlations re-estimated inside the CV folds, with κ allowed to reach 0, were a registered secondary rival.
