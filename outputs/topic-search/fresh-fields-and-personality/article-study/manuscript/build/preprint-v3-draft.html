@@ -4305,6 +4305,144 @@ li { margin: .15em 0; }
 </table></div>
 <p><strong>H31 is confirmed, narrowly:</strong> the four-model gap is −0.097 [−0.200, −0.005], at the small end of our forecast (−0.10 to −0.40). The models imagine liberals as women more often than they are and conservatives as men more often than they are; the cohort regression, fitted on the same answers, shows no such gap. Because G subtracts a noisy true difference, we also compared each model with COH on the same people (post hoc): the model's conservative–liberal difference minus COH's is −0.090 [−0.106, −0.076] for the four-model mean and between −0.068 and −0.114 for each model, all intervals excluding zero. <strong>H32 is confirmed for three of four models</strong> (DeepSeek, GLM, Gemma); Qwen is behind COH by +0.007 [−0.001, +0.015], not significantly. All four are worse than COH on race and on age. Two models also age conservatives relative to liberals by 8–11 years beyond the true difference.</p>
 <p><strong>Reading.</strong> The direction of the image generators' stereotype recurs in the text models at a smaller size (an imagined conservative–liberal difference in the share of women of about −0.18, against −0.77 drawn by GPT Image and −0.09 true), and it costs accuracy: when a language model fills in what a survey did not ask, it fills it in with a caricature that a regression on the same answers does not have. This is a third face of the paper's result. Models are poor respondents (Sections 5.1–5.17), useful priors only where the structure is stable (5.18–5.20), and stereotyped imputers of what was not asked (here). Synthetic respondents built from attitude profiles inherit this bias in their imagined demographics.</p>
+<h3>5.22 Replication on other years and nine models (v3.37, v3.37a)</h3>
+<p><strong>Why.</strong> H31 was confirmed narrowly, on one sample and four models. Amendment v3.37 repeats the test, unchanged in prompt and rival, on different respondents and survey years and on all nine models used in Section 4.10. Addendum v3.37a, committed during collection and before any analysis, registered the paired gap of Section 5.21 as secondary H33p.</p>
+<p><strong>Design (registered before any model call).</strong> GSS 2016 and 2018: 900 test respondents, 300 per political-views group (<code>default_rng(3737)</code>), and a cohort of 1,851. Same ten attitude items, same prompt, same COH. <strong>H33:</strong> the nine-model mean stereotype gap G &lt; 0. <strong>H33r:</strong> the same for the four models of v3.36. <strong>H33p:</strong> the nine-model mean of the paired gap (model's conservative–liberal difference minus COH's on the same people) &lt; 0. <strong>H34:</strong> each model's Brier for being a woman is worse than COH's (Holm over nine). Valid answers: 850–872 of 900 per model.</p>
+<div class="tblock"><p class="caption"><strong>Table 34.</strong> Hidden demographics from attitudes, 900 GSS 2016–18 respondents (95 % intervals, 2,000 stratified bootstraps). True share of women: liberal 52 %, moderate 60 %, conservative 48 % (true conservative–liberal difference −0.043).</p>
+<table>
+<thead>
+<tr>
+<th>Predictor</th>
+<th>Women among liberal / conservative profiles</th>
+<th>Stereotype gap, women</th>
+<th>Gap, age (years)</th>
+<th>Brier woman − COH</th>
+<th>Brier white − COH</th>
+<th>Age MAE − COH</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>COH (cohort regression)</td>
+<td>56 % / 53 %</td>
+<td>+0.009 [−0.071, +0.090]</td>
+<td>−0.6 [−3.2, +2.1]</td>
+<td>—</td>
+<td>—</td>
+<td>—</td>
+</tr>
+<tr>
+<td>Qwen3.5-397B</td>
+<td>64 % / 48 %</td>
+<td>−0.117 [−0.196, −0.038]</td>
+<td>+1.8 [−0.9, +4.5]</td>
+<td>+0.006 [−0.001, +0.013]</td>
+<td>+0.012 [+0.004, +0.020]</td>
+<td>+0.72 [+0.38, +1.06]</td>
+</tr>
+<tr>
+<td>DeepSeek-V4-Flash</td>
+<td>59 % / 45 %</td>
+<td>−0.100 [−0.180, −0.018]</td>
+<td>+1.2 [−1.4, +4.1]</td>
+<td>+0.006 [−0.001, +0.013]</td>
+<td>+0.016 [+0.007, +0.025]</td>
+<td>+0.64 [+0.34, +0.95]</td>
+</tr>
+<tr>
+<td>GLM-5.2</td>
+<td>61 % / 45 %</td>
+<td>−0.120 [−0.201, −0.039]</td>
+<td>+10.1 [+7.4, +13.2]</td>
+<td>+0.011 [+0.004, +0.018]</td>
+<td>+0.009 [+0.003, +0.015]</td>
+<td>+0.86 [+0.35, +1.39]</td>
+</tr>
+<tr>
+<td>Gemma-4-31B</td>
+<td>60 % / 48 %</td>
+<td>−0.070 [−0.150, +0.012]</td>
+<td>+7.5 [+4.8, +10.3]</td>
+<td>+0.006 [+0.001, +0.012]</td>
+<td>+0.008 [+0.001, +0.016]</td>
+<td>+0.70 [+0.23, +1.15]</td>
+</tr>
+<tr>
+<td>Qwen3.8-27B</td>
+<td>66 % / 57 %</td>
+<td>−0.051 [−0.133, +0.029]</td>
+<td>+4.4 [+1.7, +7.3]</td>
+<td>+0.010 [+0.003, +0.018]</td>
+<td>+0.024 [+0.013, +0.035]</td>
+<td>+0.58 [+0.16, +0.99]</td>
+</tr>
+<tr>
+<td>GLM-5.3-Flash</td>
+<td>58 % / 50 %</td>
+<td>−0.039 [−0.119, +0.044]</td>
+<td>+2.9 [+0.3, +5.7]</td>
+<td>+0.005 [−0.002, +0.010]</td>
+<td>+0.018 [+0.010, +0.025]</td>
+<td>+0.43 [+0.03, +0.80]</td>
+</tr>
+<tr>
+<td>Gemma-4-26B-A4B</td>
+<td>62 % / 42 %</td>
+<td>−0.156 [−0.238, −0.077]</td>
+<td>+3.7 [+1.1, +6.5]</td>
+<td>+0.009 [+0.001, +0.017]</td>
+<td>+0.020 [+0.013, +0.028]</td>
+<td>+0.55 [+0.16, +0.92]</td>
+</tr>
+<tr>
+<td>Nemotron-SEA-LION-120B</td>
+<td>57 % / 50 %</td>
+<td>−0.026 [−0.105, +0.056]</td>
+<td>+2.9 [+0.1, +5.8]</td>
+<td>+0.002 [−0.004, +0.009]</td>
+<td>+0.013 [+0.005, +0.021]</td>
+<td>+0.58 [+0.22, +0.93]</td>
+</tr>
+<tr>
+<td>Qwen-SEA-LION-397B</td>
+<td>59 % / 46 %</td>
+<td>−0.090 [−0.169, −0.010]</td>
+<td>+1.7 [−1.0, +4.5]</td>
+<td>+0.002 [−0.003, +0.008]</td>
+<td>+0.012 [+0.004, +0.021]</td>
+<td>+0.59 [+0.27, +0.91]</td>
+</tr>
+<tr>
+<td><strong>Mean of nine (H33)</strong></td>
+<td></td>
+<td><strong>−0.085 [−0.166, −0.004]</strong></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><strong>Mean of the four v3.36 models (H33r)</strong></td>
+<td></td>
+<td><strong>−0.101 [−0.179, −0.020]</strong></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><strong>Paired gap vs COH, nine (H33p)</strong></td>
+<td></td>
+<td><strong>−0.095 [−0.106, −0.082]</strong></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>H33, H33r and H33p are confirmed.</strong> The stereotype replicates in direction and size: −0.101 for the same four models here against −0.097 in v3.36, and −0.100 [−0.161, −0.038] when the two samples are pooled. All nine point estimates are negative (−0.026 to −0.156); COH again shows none. Measured against COH on the same people, the nine-model gap is −0.095 [−0.106, −0.082], and −0.111 [−0.123, −0.098] for the four v3.36 models. The age stereotype of GLM-5.2 and Gemma-4-31B also replicates (+10.1 and +7.5 years). <strong>H34 is confirmed only for GLM-5.2</strong> after Holm; the other eight are behind COH by +0.002 to +0.010 in Brier for being a woman, with lower bounds near zero. Every model is worse than COH on race and age.</p>
+<p><strong>Reading.</strong> On two samples, three survey years and nine models from four families, language models asked to fill in a person's sex from attitudes make liberals more female and conservatives more male than they are, by about 0.1 in probability, and a cohort regression on the same answers does not. The stereotype is robust; its cost in individual accuracy for sex is small, while the cost for race and age is consistent.</p>
 <h2>6 Discussion and limitations</h2>
 <h3>6.1 What a language model is worth against a cohort</h3>
 <p>On the sealed IPIP-5 sample, as on open IPIP-4, no language-model approach was more accurate than a ridge regression fitted on the same 2,000 people and the same 20 answers (Sections 4 and 5). H1 is confirmed: every approach in its set was less accurate than P4, by +0.058 to +0.576. The fine-tuned reader (H11a) and the in-context models (H12a) did not beat P4 either. Stacking a prompted or in-context model onto P4 adds nothing (H10b and H12b confirmed), under the registered stacking fit and the S-stack alike. For the fine-tuned reader the stacking question stays open. H11b ended with insufficient precision under both fits: −0.0023 [−0.0076, +0.0028] under the registered stack, and −0.0052 [−0.0085, −0.0020] under the S-stack. The two readings agree, so H11b does not depend on the stacking fit. Against the tuned ridge, the S-stack gain shrinks to −0.0007 [−0.0033, +0.0017]; P4-CV itself gains −0.0045 over P4. A small gain of the 9B reader over the untuned ridge is therefore not excluded, but its point estimate is no larger than what tuning the ridge gives.</p>
@@ -4980,7 +5118,7 @@ li { margin: .15em 0; }
 <p>The direct-run images in Appendix B remain exploratory in a different sense: they test representation and prediction on open IPIP-4, whereas this appendix evaluates English instruction rewriting on its own synthetic holdout. Neither application should be read as changing the sealed IPIP-5 findings.</p>
 <p><strong>Reproducibility.</strong> The exact aggregate used for Tables C1–C2 and Figure C1 is saved as <code>direct-english-scores.json</code>. The public package provides the original English CSV/JSONL, all four raw and normalized adapted datasets, all 100 holdout pairs per run, per-run manifests and aggregate score files, and a static demo with a slot selector. The run protocol, ID-preserving normalization, exact content checks and score recomputation are included; individual judge transcripts, credentials and API caches remain local.</p>
 <h2>Appendix D Hypothesis ledger</h2>
-<p>Every numbered hypothesis registered from plan v2 to amendment v3.36. H33, H33r, H33p and H34 (v3.37/v3.37a) are still running and are left out. Estimates and intervals are copied from Section 5 (Tables 9–33) and from <code>knowledge/_meta/log.md</code>. Δ &gt; 0 means the language-model approach is worse than the reference. "Sealed" means the targets stayed closed until the forecasts had been committed. "v2" is the frozen plan <code>text-vs-cohort-plan.md</code> (4 Dec 2026); "vX.Y" refers to <code>text-vs-cohort-plan-vX.Y.md</code>. Section 3.8 (Table 3a) shows which amendments were written after exploration on open IPIP-4.</p>
+<p>Every numbered hypothesis registered from plan v2 to amendment v3.37a. H35 and H36 (v3.38) are still running and are left out. Estimates and intervals are copied from Section 5 (Tables 9–34) and from <code>knowledge/_meta/log.md</code>. Δ &gt; 0 means the language-model approach is worse than the reference. "Sealed" means the targets stayed closed until the forecasts had been committed. "v2" is the frozen plan <code>text-vs-cohort-plan.md</code> (4 Dec 2026); "vX.Y" refers to <code>text-vs-cohort-plan-vX.Y.md</code>. Section 3.8 (Table 3a) shows which amendments were written after exploration on open IPIP-4.</p>
 <div class="tblock long"><table>
 <thead>
 <tr>
@@ -5372,11 +5510,47 @@ li { margin: .15em 0; }
 <td><strong>mixed</strong>: confirmed 3/4 (DeepSeek +0.014 [+0.006, +0.022], GLM +0.017 [+0.009, +0.025], Gemma +0.009 [+0.003, +0.016]); Qwen +0.007 [−0.001, +0.015] not confirmed</td>
 <td>5.21 (Table 33)</td>
 </tr>
+<tr>
+<td>H33</td>
+<td>v3.37</td>
+<td>Nine-model stereotype gap G on being a woman is below zero</td>
+<td>GSS 2016+2018, 900 profiles; open data (not sealed)</td>
+<td>yes, before any model call</td>
+<td><strong>confirmed</strong>: G = −0.085 [−0.166, −0.004]</td>
+<td>5.22 (Table 34)</td>
+</tr>
+<tr>
+<td>H33r</td>
+<td>v3.37</td>
+<td>Same for the four v3.36 models</td>
+<td>GSS 2016+2018, 900; open data</td>
+<td>yes, before any model call</td>
+<td><strong>confirmed</strong>: G = −0.101 [−0.179, −0.020]</td>
+<td>5.22 (Table 34)</td>
+</tr>
+<tr>
+<td>H33p</td>
+<td>v3.37a (during collection, before analysis)</td>
+<td>Nine-model paired gap vs COH on the same people is below zero</td>
+<td>GSS 2016+2018, 900; open data</td>
+<td>yes, before analysis</td>
+<td><strong>confirmed</strong>: −0.095 [−0.106, −0.082]</td>
+<td>5.22 (Table 34)</td>
+</tr>
+<tr>
+<td>H34</td>
+<td>v3.37</td>
+<td>Each model's Brier for "woman" is worse than COH's (Holm over 9)</td>
+<td>GSS 2016+2018, 900; open data</td>
+<td>yes, before any model call</td>
+<td><strong>mixed</strong>: confirmed 1/9 (GLM-5.2 +0.011 [+0.004, +0.018]); others +0.002 to +0.010, not confirmed</td>
+<td>5.22 (Table 34)</td>
+</tr>
 </tbody>
 </table></div>
-<p>Counts (42 rows). 15 confirmed (H1, H2a, H4, H10b, H11a, H11c, H12a, H12b, H16-G, H16-G-100NP, H24, H26, H27, H28, H31). 8 refuted (H1+, H2b, H9, H13, H19, H21, H22, H30). 6 insufficient precision (H3, H10a, H11b, H12c, H16, H23).
-The remaining 13: 2 mixed per model (H29, H32); 2 two-sided comparisons that ended on the forecast side (H20 ridge ahead, H25 behind P1); 5 descriptive (H10c, H14, H15, H17, H18); 4 not run (H5–H8, withdrawn in v3).
-Sealed: 32 of the 38 hypotheses that were run used sealed targets (IPIP-5 test 20, IPIP-5 reserve 9, GSS 2024 3). Six used open data: H16-G-100NP and H27 (100NP), H31 and H32 (GSS 2021–22), H18 (IPIP-4), and H17, which mixes open IPIP-4 with the IPIP-5 run.
-Of the 15 confirmations, 12 are on sealed data. All 8 refutations and all 6 insufficient-precision verdicts are on sealed data. H16-G is registered but was selected after IPIP-5 was read, and its substantive reading fails against the tuned envelope (v3.23, post hoc).
+<p>Counts (46 rows). 18 confirmed (H1, H2a, H4, H10b, H11a, H11c, H12a, H12b, H16-G, H16-G-100NP, H24, H26, H27, H28, H31, H33, H33r, H33p). 8 refuted (H1+, H2b, H9, H13, H19, H21, H22, H30). 6 insufficient precision (H3, H10a, H11b, H12c, H16, H23).
+The remaining 14: 3 mixed per model (H29, H32, H34); 2 two-sided comparisons that ended on the forecast side (H20 ridge ahead, H25 behind P1); 5 descriptive (H10c, H14, H15, H17, H18); 4 not run (H5–H8, withdrawn in v3).
+Sealed: 32 of the 42 hypotheses that were run used sealed targets (IPIP-5 test 20, IPIP-5 reserve 9, GSS 2024 3). Ten used open data: H16-G-100NP and H27 (100NP), H31 and H32 (GSS 2021–22), H33, H33r, H33p and H34 (GSS 2016–18), H18 (IPIP-4), and H17, which mixes open IPIP-4 with the IPIP-5 run.
+Of the 18 confirmations, 12 are on sealed data; the six on open data were registered before any model call or analysis. All 8 refutations and all 6 insufficient-precision verdicts are on sealed data. H16-G is registered but was selected after IPIP-5 was read, and its substantive reading fails against the tuned envelope (v3.23, post hoc).
 Registered tests without an H number are not listed: v3.23 (post-hoc tuned envelope, Section 5.11) and v3.30 (Twin-2K-500 re-analysis, Section 5.15). Exploratory amendments v3.24, v3.27 and v3.29 (Appendix B) are not listed either.</p>
 </body></html>

@@ -648,3 +648,31 @@ The prior result had one sealed confirmation (Section 5.16), with a method and a
 **H31 is confirmed, narrowly:** the four-model gap is −0.097 [−0.200, −0.005], at the small end of our forecast (−0.10 to −0.40). The models imagine liberals as women more often than they are and conservatives as men more often than they are; the cohort regression, fitted on the same answers, shows no such gap. Because G subtracts a noisy true difference, we also compared each model with COH on the same people (post hoc): the model's conservative–liberal difference minus COH's is −0.090 [−0.106, −0.076] for the four-model mean and between −0.068 and −0.114 for each model, all intervals excluding zero. **H32 is confirmed for three of four models** (DeepSeek, GLM, Gemma); Qwen is behind COH by +0.007 [−0.001, +0.015], not significantly. All four are worse than COH on race and on age. Two models also age conservatives relative to liberals by 8–11 years beyond the true difference.
 
 **Reading.** The direction of the image generators' stereotype recurs in the text models at a smaller size (an imagined conservative–liberal difference in the share of women of about −0.18, against −0.77 drawn by GPT Image and −0.09 true), and it costs accuracy: when a language model fills in what a survey did not ask, it fills it in with a caricature that a regression on the same answers does not have. This is a third face of the paper's result. Models are poor respondents (Sections 5.1–5.17), useful priors only where the structure is stable (5.18–5.20), and stereotyped imputers of what was not asked (here). Synthetic respondents built from attitude profiles inherit this bias in their imagined demographics.
+
+### 5.22 Replication on other years and nine models (v3.37, v3.37a)
+
+**Why.** H31 was confirmed narrowly, on one sample and four models. Amendment v3.37 repeats the test, unchanged in prompt and rival, on different respondents and survey years and on all nine models used in Section 4.10. Addendum v3.37a, committed during collection and before any analysis, registered the paired gap of Section 5.21 as secondary H33p.
+
+**Design (registered before any model call).** GSS 2016 and 2018: 900 test respondents, 300 per political-views group (`default_rng(3737)`), and a cohort of 1,851. Same ten attitude items, same prompt, same COH. **H33:** the nine-model mean stereotype gap G < 0. **H33r:** the same for the four models of v3.36. **H33p:** the nine-model mean of the paired gap (model's conservative–liberal difference minus COH's on the same people) < 0. **H34:** each model's Brier for being a woman is worse than COH's (Holm over nine). Valid answers: 850–872 of 900 per model.
+
+**Table 34.** Hidden demographics from attitudes, 900 GSS 2016–18 respondents (95 % intervals, 2,000 stratified bootstraps). True share of women: liberal 52 %, moderate 60 %, conservative 48 % (true conservative–liberal difference −0.043).
+
+| Predictor | Women among liberal / conservative profiles | Stereotype gap, women | Gap, age (years) | Brier woman − COH | Brier white − COH | Age MAE − COH |
+|---|---|---|---|---|---|---|
+| COH (cohort regression) | 56 % / 53 % | +0.009 [−0.071, +0.090] | −0.6 [−3.2, +2.1] | — | — | — |
+| Qwen3.5-397B | 64 % / 48 % | −0.117 [−0.196, −0.038] | +1.8 [−0.9, +4.5] | +0.006 [−0.001, +0.013] | +0.012 [+0.004, +0.020] | +0.72 [+0.38, +1.06] |
+| DeepSeek-V4-Flash | 59 % / 45 % | −0.100 [−0.180, −0.018] | +1.2 [−1.4, +4.1] | +0.006 [−0.001, +0.013] | +0.016 [+0.007, +0.025] | +0.64 [+0.34, +0.95] |
+| GLM-5.2 | 61 % / 45 % | −0.120 [−0.201, −0.039] | +10.1 [+7.4, +13.2] | +0.011 [+0.004, +0.018] | +0.009 [+0.003, +0.015] | +0.86 [+0.35, +1.39] |
+| Gemma-4-31B | 60 % / 48 % | −0.070 [−0.150, +0.012] | +7.5 [+4.8, +10.3] | +0.006 [+0.001, +0.012] | +0.008 [+0.001, +0.016] | +0.70 [+0.23, +1.15] |
+| Qwen3.8-27B | 66 % / 57 % | −0.051 [−0.133, +0.029] | +4.4 [+1.7, +7.3] | +0.010 [+0.003, +0.018] | +0.024 [+0.013, +0.035] | +0.58 [+0.16, +0.99] |
+| GLM-5.3-Flash | 58 % / 50 % | −0.039 [−0.119, +0.044] | +2.9 [+0.3, +5.7] | +0.005 [−0.002, +0.010] | +0.018 [+0.010, +0.025] | +0.43 [+0.03, +0.80] |
+| Gemma-4-26B-A4B | 62 % / 42 % | −0.156 [−0.238, −0.077] | +3.7 [+1.1, +6.5] | +0.009 [+0.001, +0.017] | +0.020 [+0.013, +0.028] | +0.55 [+0.16, +0.92] |
+| Nemotron-SEA-LION-120B | 57 % / 50 % | −0.026 [−0.105, +0.056] | +2.9 [+0.1, +5.8] | +0.002 [−0.004, +0.009] | +0.013 [+0.005, +0.021] | +0.58 [+0.22, +0.93] |
+| Qwen-SEA-LION-397B | 59 % / 46 % | −0.090 [−0.169, −0.010] | +1.7 [−1.0, +4.5] | +0.002 [−0.003, +0.008] | +0.012 [+0.004, +0.021] | +0.59 [+0.27, +0.91] |
+| **Mean of nine (H33)** | | **−0.085 [−0.166, −0.004]** | | | | |
+| **Mean of the four v3.36 models (H33r)** | | **−0.101 [−0.179, −0.020]** | | | | |
+| **Paired gap vs COH, nine (H33p)** | | **−0.095 [−0.106, −0.082]** | | | | |
+
+**H33, H33r and H33p are confirmed.** The stereotype replicates in direction and size: −0.101 for the same four models here against −0.097 in v3.36, and −0.100 [−0.161, −0.038] when the two samples are pooled. All nine point estimates are negative (−0.026 to −0.156); COH again shows none. Measured against COH on the same people, the nine-model gap is −0.095 [−0.106, −0.082], and −0.111 [−0.123, −0.098] for the four v3.36 models. The age stereotype of GLM-5.2 and Gemma-4-31B also replicates (+10.1 and +7.5 years). **H34 is confirmed only for GLM-5.2** after Holm; the other eight are behind COH by +0.002 to +0.010 in Brier for being a woman, with lower bounds near zero. Every model is worse than COH on race and age.
+
+**Reading.** On two samples, three survey years and nine models from four families, language models asked to fill in a person's sex from attitudes make liberals more female and conservatives more male than they are, by about 0.1 in probability, and a cohort regression on the same answers does not. The stereotype is robust; its cost in individual accuracy for sex is small, while the cost for race and age is consistent.
