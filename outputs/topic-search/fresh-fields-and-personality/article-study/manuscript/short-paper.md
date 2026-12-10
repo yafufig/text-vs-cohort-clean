@@ -156,3 +156,5 @@ The third result has a practical side. A prompt is a poor place to enforce a kno
 ## Data, code and disclosure
 
 The study uses public, anonymous archives; no new data were collected from people. Prompts contained questionnaire answers without names or other identifiers. Code, plan amendments, forecast hashes and aggregate results are in the companion repository, https://github.com/yafufig/text-vs-cohort-clean, with the full version of this preprint. Individual predictions and model outputs are not public. The commit history that shows the order of registration is in a private working repository, so readers cannot verify that order from the public files alone. AI coding agents, including Claude Code, wrote most of the code, drafted the text and operated the sealing procedure under the author's direction.
+
+**Acknowledgements.** Access to the hosted language models was provided through Adaption API credits.

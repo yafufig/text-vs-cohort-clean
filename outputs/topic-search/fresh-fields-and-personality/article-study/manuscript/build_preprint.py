@@ -29,7 +29,8 @@ CHROME = os.environ.get("CHROME", "/Applications/Google Chrome.app/Contents/MacO
 TITLE = ("How many people is a language model worth? Exchange rates between "
          "pretrained knowledge and survey data")
 STEM = "preprint-v3-draft"
-STATUS = "Preprint v1.9 — 2026-12-09"
+STATUS = "Preprint v1.9 — 2026-12-10"
+AUTHOR = "Dmitrii Iarochkin"
 
 # Ordered parts: ("file", path) or ("md", literal markdown)
 PARTS = [
@@ -353,6 +354,7 @@ body { font-family: "Charter", "Georgia", "Times New Roman", "Noto Serif", serif
        text-align: justify; hyphens: auto; -webkit-hyphens: auto; }
 .titleblock { text-align: center; margin: 0 0 1.6em; }
 .titleblock h1 { font-size: 17pt; line-height: 1.25; margin: 0 0 .5em; text-align: center; }
+.titleblock .author { font-size: 1.15em; margin: .4em 0 .1em; }
 .titleblock .status { font-style: italic; color: #8a1c1c; margin: .3em 0; }
 .titleblock .date { color: #444; }
 h1, h2, h3, h4 { font-family: inherit; text-align: left; line-height: 1.25;
@@ -451,6 +453,7 @@ def build(make_pdf: bool = True) -> dict:
     body_html = group_floats(md.convert(body_md))
 
     head = (f'<div class="titleblock"><h1>{html.escape(TITLE)}</h1>'
+            f'<p class="author">{html.escape(AUTHOR)}</p>'
             f'<p class="status">{html.escape(STATUS)}</p></div>')
     doc = ("<!doctype html>\n<html lang=\"en\"><head><meta charset=\"utf-8\">"
            f"<title>{html.escape(TITLE)}</title><style>{CSS}</style></head>"
