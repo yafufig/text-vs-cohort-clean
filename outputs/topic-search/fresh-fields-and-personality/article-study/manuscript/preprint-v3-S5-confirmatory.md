@@ -827,3 +827,22 @@ Amendment v3.43 repeated the ANES 2024 test (Section 5.24) with three other ways
 **H46 is confirmed in all 12 cells.** First-person wording and reasoning changed accuracy by less than 0.01 against the v3.41 prompt. Sampling the model as a respondent — the usual silicon-sample procedure — was much worse than asking it for probabilities (+0.085 to +0.170), because five draws turn the model's beliefs into coarse and overconfident frequencies. The respondent result therefore does not hinge on our prompt, and the most common way of building synthetic samples is the least accurate one we tried.
 
 *Source files:* `anes-v343-results.json`, `anes2024-v343-manifest.json` (`anes_v343.py`; plan `input/ideas/text-vs-cohort-plan-v3.43.md`).
+
+### 5.28 How often does a weak rival change the verdict? (post hoc)
+
+The weak-rival lesson of Section 5.11 rested on one comparison. We recomputed every registered small-cohort comparison of a language-model approach with a cohort rival (N ≤ 200) twice from the cached forecasts: against the ridge with the frozen penalty (α = 30) and against the ridge with a cross-validated penalty. Each part first reproduced its registered number exactly.
+
+**Table 40.** Δ = MSE(language-model approach) − MSE(rival); negative favours the language model. * marks the registered rival.
+
+| Comparison | Data | N | Δ vs frozen ridge | Δ vs tuned ridge | Verdict flips? |
+|---|---|---:|---:|---:|---|
+| H16-G (recalibrated Gemma) | IPIP-5 reserve, 800 | 100 | −0.019 [−0.032, −0.004]* | +0.013 [+0.003, +0.023] | yes |
+| H16-G-100NP | 100NP, 245 | 100 | −0.034 [−0.049, −0.010]* | +0.015 [−0.000, +0.031] | yes |
+| H21 (tuned ridge + Gemma forecasts) | IPIP-5 reserve, 800 | 50 | −0.082 [−0.095, −0.068] | +0.005 [+0.000, +0.013]* | yes |
+| H26 (LLM prior) | IPIP-5 reserve, 800 | 50 | −0.117 [−0.129, −0.105] | −0.027 [−0.038, −0.016]* | no |
+| H27 (LLM prior) | 100NP, 245 | 50 | −0.089 [−0.105, −0.073] | −0.038 [−0.053, −0.023]* | no |
+| H30 (LLM prior) | GSS 2024, 1,788 | 50 | +0.012 [+0.008, +0.015] | +0.017 [+0.015, +0.020]* | no |
+
+Three of the six verdicts flip, all in the same direction: the language model "wins" only against the frozen penalty. Where the verdict holds — the correlation prior — the frozen rival would have inflated the gain two- to four-fold (H26: −0.117 against −0.027). The GSS and ANES tests used a cross-validated logistic regression from the start and are not affected.
+
+*Source files:* `weak_rival_check.py`, `weak-rival-check.json` (post hoc; no model calls).
