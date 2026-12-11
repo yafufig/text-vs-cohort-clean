@@ -802,3 +802,20 @@ The exchange rate N\* (Section 3.5 of the main paper) was first measured after t
 **Reading.** The forecast for open-weight models held; the forecast for the frontier model did not. The same GPT-6.2, through the same interface, was worth about 198 people on ANES vote and opinions (Section 5.24, amended analysis v3.42a) and about 26 on GSS spending items. The exchange rate is therefore set mainly by the domain — by how much of the answer the stated persona, and in particular party identification, determines — and less by the model. Spending preferences vary within parties and across items in ways that persona text does not reveal, and there even the strongest model we ran was worth only a few dozen respondents.
 
 *Source files:* `gss-v344-results.json`, `gss2024-v344-manifest.json` (`gss_v344.py`; plan `input/ideas/text-vs-cohort-plan-v3.44.md`).
+
+### 5.27 Does the way the silicon respondent is asked matter? (v3.43, registered on open data)
+
+Amendment v3.43 repeated the ANES 2024 test (Section 5.24) with three other ways of asking the four registered models, on the same 800 people after their answers had been read (registered before the new calls). V1 wrote the persona in the first person, in the style of the original silicon-sample study; V2 sampled the model as the respondent five times at temperature 1 and used the share of samples for each option; V3 let the model reason at medium effort. All 9,600 calls were valid.
+
+**Table 39.** ANES 2024, Brier score minus COH (positive = COH ahead), and minus the v3.41 prompt for the same model.
+
+| Model | V1 first person | V2 sampled ×5 | V3 reasoning | V2 minus v3.41 prompt |
+|---|---:|---:|---:|---:|
+| GLM-5.2 | +0.015 [+0.008, +0.021] | +0.099 [+0.086, +0.112] | +0.015 [+0.008, +0.022] | +0.085 |
+| DeepSeek-V4-Flash | +0.024 [+0.018, +0.030] | +0.154 [+0.140, +0.168] | +0.025 [+0.018, +0.031] | +0.126 |
+| Gemma-4-31B | +0.035 [+0.027, +0.042] | +0.207 [+0.190, +0.225] | +0.045 [+0.036, +0.053] | +0.170 |
+| Qwen3.5-397B | +0.036 [+0.028, +0.045] | +0.194 [+0.177, +0.212] | +0.036 [+0.028, +0.045] | +0.157 |
+
+**H46 is confirmed in all 12 cells.** First-person wording and reasoning changed accuracy by less than 0.01 against the v3.41 prompt. Sampling the model as a respondent — the usual silicon-sample procedure — was much worse than asking it for probabilities (+0.085 to +0.170), because five draws turn the model's beliefs into coarse and overconfident frequencies. The respondent result therefore does not hinge on our prompt, and the most common way of building synthetic samples is the least accurate one we tried.
+
+*Source files:* `anes-v343-results.json`, `anes2024-v343-manifest.json` (`anes_v343.py`; plan `input/ideas/text-vs-cohort-plan-v3.43.md`).
