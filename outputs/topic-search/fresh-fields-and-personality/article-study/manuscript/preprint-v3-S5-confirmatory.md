@@ -732,3 +732,29 @@ Large shrinkage of real differences: Black vs white on the death penalty (−0.1
 **Reading.** The prejudice in these models is not the caricature found for imagined sex (Sections 5.21–5.22) or in the image generators (Appendix B.0c–B.0d). When the group is stated and attitudes are asked, the models are cautious: they shrink real differences, almost erase nativity, and get the direction wrong for groups that the training text describes by stereotype rather than by survey data (Asian Americans, Orthodox Christians). For synthetic respondents both failures matter: subgroup analyses run on model answers would understate real gaps by about a third, and for some groups would report the wrong sign. Things to change in language models, from this block: (1) calibrate group differences to survey data, not to a uniform shrinkage towards the average; (2) treat place of birth as informative; (3) correct the specific sign errors listed above, which a debiasing that only shrinks differences would not fix.
 
 *Source files:* `gss-prejudice-results.json` (`gss_prejudice.py`; plan `input/ideas/text-vs-cohort-plan-v3.39.md`).
+
+### 5.24 ANES 2024: the silicon-sample home data, with GPT-6.2 (v3.41, registered)
+
+Two top-venue reviews asked for a test on the American National Election Studies, the data of the original silicon-sample study [@argyle2023silicon], and for a closed frontier model run by us. Amendment v3.41 repeats the GSS design of Section 5.19 on ANES 2024, which had not been opened in this project. The sample is the fresh cross-section that completed both waves and answered every item (1,769 people), split by a fixed seed into a sealed test of 800 and a cohort of 969. The persona has 12 pre-election attributes: age, sex, race and ethnicity, education, income, marital status, region, religion, attendance, party identification, ideology and attention to politics. The seven targets are the 2024 presidential vote (Harris, Trump, someone else) and six opinions: death penalty, abortion, gun purchase rules, immigration levels, federal health-care spending, and less versus more government. The rival COH is a multinomial logistic regression per item on the same persona with a cross-validated penalty. All nine open-weight models answered all 800 people (7,200 of 7,200 valid). GPT-6.2 answered the first 200 test people through the ChatGPT website, one temporary chat per person, with one attempt each: 193 of 200 answers were valid (7 replies were cut off and count as invalid; the gate allows 5 %). One technical deviation is logged: a leftover draft was sent with the registered prompt for one person, so that reply was discarded unscored and the registered prompt was sent again.
+
+**Table 36.** ANES 2024 (800 sealed people; GPT-6.2 on the first 200). Brier score over the seven targets (lower is better): P1 (cohort marginals) 0.596, COH 0.457, COH fitted on 50 people 0.493, on 200 people 0.466. Differences above zero mean the model is less accurate.
+
+| Model | Brier | Minus COH | Minus P1 | Minus COH on 50 people |
+|---|---:|---:|---:|---:|
+| GLM-5.2 | 0.471 | +0.014 [+0.008, +0.020] | −0.125 [−0.137, −0.112] | −0.022 [−0.030, −0.014] |
+| DeepSeek-V4-Flash | 0.485 | +0.028 [+0.021, +0.034] | −0.111 [−0.122, −0.101] | −0.008 [−0.015, −0.002] |
+| Gemma-4-31B | 0.494 | +0.037 [+0.029, +0.045] | −0.102 [−0.116, −0.089] | +0.001 [−0.008, +0.011] |
+| Qwen3.5-397B | 0.494 | +0.037 [+0.029, +0.046] | −0.102 [−0.117, −0.087] | +0.001 [−0.009, +0.012] |
+| GLM-5.3-Flash | 0.476 | +0.019 [+0.012, +0.025] | −0.120 [−0.132, −0.109] | −0.017 [−0.024, −0.010] |
+| Qwen-SEA-LION-v5-397B | 0.491 | +0.034 [+0.026, +0.043] | −0.105 [−0.119, −0.090] | −0.002 [−0.012, +0.009] |
+| Nemotron-SEA-LION-v4.8-120B | 0.500 | +0.043 [+0.035, +0.052] | −0.096 [−0.109, −0.083] | +0.008 [−0.002, +0.018] |
+| Qwen3.8-27B | 0.501 | +0.044 [+0.036, +0.053] | −0.095 [−0.108, −0.082] | +0.008 [−0.001, +0.018] |
+| Gemma-4-26B-A4B | 0.536 | +0.079 [+0.068, +0.090] | −0.060 [−0.075, −0.045] | +0.043 [+0.032, +0.055] |
+| Nine-model ensemble | 0.478 | +0.021 [+0.014, +0.028] | −0.118 [−0.131, −0.106] | −0.015 [−0.023, −0.007] |
+| GPT-6.2 (ChatGPT web, 200 people) | 0.479 | −0.003 [−0.014, +0.009] (COH 0.482 on the same people) | — | −0.031 [−0.045, −0.017] |
+
+**H41 is confirmed for all four registered models** (Holm p < 0.001), and **H42 is confirmed for the ensemble**: the regression on the same persona is more accurate than each of them. **H43 ends with insufficient precision**: GPT-6.2 is level with COH fitted on 969 people (−0.003 [−0.014, +0.009]) and ahead of COH fitted on 50 people. We had forecast that COH would beat GPT-6.2 as well.
+
+**Reading.** On the silicon-sample home data the paper's main result holds for every open-weight model and for their ensemble, but not for the strongest closed model we could run: GPT-6.2 matches a regression trained on about a thousand respondents from the same survey. Unlike the GSS (Section 5.19), several models also beat a regression fitted on 50 people here (GLM-5.2, GLM-5.3-Flash, DeepSeek, the ensemble and GPT-6.2). The difference between the two surveys is partly that ANES items, especially the vote, are tightly tied to party identification, which the persona states: vote is the item where COH is best (Brier 0.160 against 0.512 for P1) and where GLM-5.2 comes closest (0.163). The models' predicted vote shares were 0.51–0.53 for Harris against a true 0.57 in the test people (COH 0.58), so their errors include a level component, as in the personality results. Two cautions: the GPT-6.2 arm ran through a consumer interface, so temperature and the system prompt were not under our control, and one sample of 200 people gives an interval of about ±0.011.
+
+*Source files:* `anes-v341-results.json`, `anes2024-predictions-manifest.json` (`anes_v341.py`; plan `input/ideas/text-vs-cohort-plan-v3.41.md`).
