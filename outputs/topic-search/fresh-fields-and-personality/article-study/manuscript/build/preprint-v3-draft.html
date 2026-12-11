@@ -4012,6 +4012,70 @@ li { margin: .15em 0; }
 <p>With fair tuning, the data-only priors reach about the level of the tuned ridge: Ledoit–Wolf ties it, and the others are slightly worse. They do not reach the language-model prior. On both questionnaires and at N = 20, 50 and 100, the language-model prior was ahead of every data-only prior and of the embedding prior, and all intervals exclude zero. The narrowest margin is against Ledoit–Wolf: 0.024 [0.015, 0.034] on IPIP and 0.038 [0.023, 0.054] on 100NP at N = 50. A real correlation table does better. Correlations from 1,600 separate IPIP people beat the language-model prior by 0.034 [0.021, 0.047], as did those of the 2,000-person cohort. The useful niche of the language-model prior is therefore a questionnaire for which no large correlation table exists. There it supplies cross-domain structure that 50 people cannot estimate and that the wording of the items alone does not carry. On 100NP, where the pool has only 188 people, the language-model prior also beat the pool's own correlations. These controls were run after the registered tests and are exploratory.</p>
 <p><strong>Nine models.</strong> Five further hosted models (Qwen3.8-27B, GLM-5.3-Flash, Gemma-4-26B-A4B, Nemotron-SEA-LION-v4.8-120B and Qwen-SEA-LION-v5-397B) judged the same 1,225 IPIP pairs; they finished after the v3.31 manifest and are therefore descriptive (<code>llm_prior_models.py</code>). At N = 50 on the same sealed people, the prior from every one of the nine models was ahead of P4-CV in point estimate, with differences from −0.026 (GLM-5.2, the strongest) to −0.009 [−0.018, +0.001] (Gemma-4-26B-A4B, the weakest, whose interval includes zero); eight of the nine intervals exclude zero. These runs drew their subsamples starting at N = 50, so P4-CV is 1.4028 here against 1.4046 in Table 27. Their judged correlations correlate 0.87–0.92 with the cohort's. The mean of all nine was no better than the mean of the registered four (−0.027 against −0.029). On this questionnaire the benefit does not depend on one particular model.</p>
 <p><em>Source files:</em> <code>llm-prior-controls.json</code> (part 1) and <code>llm-prior-controls2.json</code> (part 2, after the internal review); both post hoc.</p>
+<p><strong>Stronger cohort rivals (post hoc, after the top-venue reviews).</strong> Two reviews asked whether a tuned ridge is the strongest cohort rival. On the open IPIP-4 test people, we added four model families fitted on the same N cohort people: low-rank covariance imputation (probabilistic PCA and factor analysis, rank by cross-validation), gradient-boosted trees per item (four settings by cross-validation) and a proportional-odds ordinal model per item (penalty by cross-validation). We reproduced P4-CV and the language-model prior exactly before adding them (50 subsamples per N for N ≤ 200; joint bootstrap over people and subsamples).</p>
+<div class="tblock"><p class="caption"><strong>Table 29b.</strong> Open IPIP-4, MSE over the ten Conscientiousness answers. Rival columns are differences from P4-CV (positive = worse).</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: right;">N</th>
+<th style="text-align: right;">P4-CV</th>
+<th style="text-align: right;">LM prior − P4-CV</th>
+<th style="text-align: right;">Ordinal</th>
+<th style="text-align: right;">Factor analysis</th>
+<th style="text-align: right;">PPCA</th>
+<th style="text-align: right;">Boosted trees</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">20</td>
+<td style="text-align: right;">1.4645</td>
+<td style="text-align: right;">−0.035 [−0.047, −0.025]</td>
+<td style="text-align: right;">+0.022</td>
+<td style="text-align: right;">+0.074</td>
+<td style="text-align: right;">+0.117</td>
+<td style="text-align: right;">+0.193</td>
+</tr>
+<tr>
+<td style="text-align: right;">50</td>
+<td style="text-align: right;">1.4101</td>
+<td style="text-align: right;">−0.021 [−0.032, −0.014]</td>
+<td style="text-align: right;">+0.015</td>
+<td style="text-align: right;">+0.057</td>
+<td style="text-align: right;">+0.074</td>
+<td style="text-align: right;">+0.165</td>
+</tr>
+<tr>
+<td style="text-align: right;">100</td>
+<td style="text-align: right;">1.3824</td>
+<td style="text-align: right;">−0.013 [−0.021, −0.004]</td>
+<td style="text-align: right;">+0.009</td>
+<td style="text-align: right;">+0.049</td>
+<td style="text-align: right;">+0.051</td>
+<td style="text-align: right;">+0.117</td>
+</tr>
+<tr>
+<td style="text-align: right;">200</td>
+<td style="text-align: right;">1.3568</td>
+<td style="text-align: right;">+0.006 [−0.002, +0.014]</td>
+<td style="text-align: right;">+0.008</td>
+<td style="text-align: right;">+0.037</td>
+<td style="text-align: right;">+0.034</td>
+<td style="text-align: right;">+0.048</td>
+</tr>
+<tr>
+<td style="text-align: right;">2,000</td>
+<td style="text-align: right;">1.3116</td>
+<td style="text-align: right;">+0.042 [+0.032, +0.053]</td>
+<td style="text-align: right;">+0.001</td>
+<td style="text-align: right;">+0.008</td>
+<td style="text-align: right;">+0.006</td>
+<td style="text-align: right;">+0.010</td>
+</tr>
+</tbody>
+</table></div>
+<p>No added rival beat the tuned ridge at any size; the ordinal model came closest and tied it at 2,000. The tuned ridge therefore remains the strongest cohort rival we found, and the language-model prior's advantage at N ≤ 100 holds against all of them. This is exploratory and favours the prior: the prior's method and the N = 50 point were chosen on these same people. Some rivals may be under-tuned (the ordinal penalty chose the edge of its grid in 59–65 % of fits; PPCA and factor analysis chose rank 1 at N ≤ 50).</p>
+<p><em>Source files:</em> <code>rivals_posthoc.py</code>, <code>rivals-posthoc.json</code> (post hoc).</p>
 <h3>5.19 Opinions, not traits: the General Social Survey (v3.33, registered)</h3>
 <p>Every test above concerns personality items, but the claims about silicon samples and digital twins concern opinions. Amendment v3.33 ran the paper's comparison on the General Social Survey, using the persona format of the silicon-sample literature (Argyle et al. 2023). The persona has 14 attributes: age, sex, race, degree, region, religion, attendance, family income, marital status, political views, party identification, happiness, health and financial satisfaction. The targets are six opinions: the death penalty for murder, a police permit for guns, and four spending questions (science, childcare, Social Security, highways), each with three options. The cohort is the GSS 2021–2022 respondents with complete data (4,755). The test is the GSS 2024 wave (809 complete respondents), which the loader kept closed until the forecasts had been committed. Two planned targets (mass transport, parks) were dropped before registration because they were not asked in 2024. The rival COH is a per-item multinomial logistic regression on the one-hot persona, with the penalty chosen by cohort CV. The four hosted models received the persona as text and returned a probability for each option of each question; all 3,236 answers were valid. The primary measure is the Brier score over the response categories.</p>
 <div class="tblock"><p class="caption"><strong>Table 30.</strong> GSS 2024 (809 sealed people). Brier score (lower is better): P1 (cohort marginals) 0.5101, COH 0.4718, COH fitted on 50 people 0.4907, on 200 people 0.4801. Differences above zero mean the model is less accurate.</p>
@@ -4561,8 +4625,8 @@ Large shrinkage of real differences: Black vs white on the death penalty (−0.1
 <p>The sealed results support the main claim: on this task, no language-model approach beats a cohort ridge on the same input. None of H10b, H11b and H12b was refuted, so scenario D′, which would have required replication on external retest data before submission, was not triggered. The additional external test has now been run under v3.22 on 100NP retest data. The single Gemma hybrid again beat the original P1/P4 envelope at N = 100, but did not beat the pre-registered tuned, wider envelope (Section 5.10). This is an external transport and qualification of H16-G, not an external replication of the other model classes or exchange rates, and 100NP was already open. H11b and H3 still have insufficient precision, and H2b and H10a change when duplicates are excluded. More external instruments and a sealed new sample would be needed for broader claims. Amendment v3.21 used the first 800 of the 4,317 reserve rows of IPIP-5 (Section 5.9). Amendments v3.25, v3.26, v3.28 and v3.31 used the next four blocks of 800 (Sections 5.12–5.14, 5.16). The remaining 317 allow a further small sealed test, under plans written before they are read. More size points, with hosted-model behaviour on full blocks and fine-tuning recipes that vary the number of steps alone, would turn the four-point series into estimates. A data-efficiency curve, fine-tuning the same reader on N cohort members and comparing it with ridge on the same N, would give fine-tuned readers an exchange rate not bounded by their own training cohort. Until then, the conclusion is narrow. On this task, a language model's explicit knowledge of the items is real and goes somewhat beyond the published scoring key. In predicting a person, item-text methods and prompted hosted models without a cohort were worth about ten to twenty people. A model fine-tuned on the cohort came close to an untuned ridge on that cohort, at best reaching parity, and did not reach a tuned one. Recalibrating a prompted model on 100–200 people beat an untuned cohort model on two new samples, but not a tuned one (Sections 5.9 to 5.11). Showing four hosted models the averages of the 2,000 people left them less accurate than those averages (Section 5.12). From 50 people up, we found no cohort size at which the language model was the better choice; below that we did not test a tuned rival.</p>
 <h2>Data, code and disclosure</h2>
 <p><strong>Data.</strong> The study analyses public, anonymous archives: the IPIP-FFM release of the Open-Source Psychometrics Project, the 100 Nuances of Personality corpus, the HEXACO-100 retest data and Twin-2K-500. No new data were collected from people and no attempt was made to identify respondents. Prompts sent to hosted models contained questionnaire answers without names, demographics or other identifiers. Respondent-level files are not redistributed; scripts download them from the original providers and check their SHA-256.</p>
-<p><strong>Code and results.</strong> Analysis code, plan amendments, prediction manifests, aggregate results and the figure scripts are in the companion repository, https://github.com/yafufig/text-vs-cohort-clean. Individual predictions, API caches and model weights are not public, so the hosted-model calls can be repeated but not replayed. The registration is a sequence of git commits, not an entry in an external registry; commit times were not certified by a third party. The plans, prediction manifests, code and aggregate results were deposited with an external timestamp on Zenodo on 10 December 2026 (https://doi.org/10.5281/zenodo.25036400); this certifies their contents as of that date, not the earlier commit times. The commit hashes cited in this paper belong to the working repository, whose full history is private; the companion repository holds the files in their final state, so readers cannot verify the order of registration from it alone.</p>
-<p><strong>Use of AI tools.</strong> AI coding agents, including Claude Code, wrote most of the analysis code and drafted the text under the author's direction, and also produced the internal reviews. The internal reviews are therefore not independent peer review. The same agents operated the sealing procedure, which was enforced in code and by commit order rather than by a separate person.</p>
+<p><strong>Code and results.</strong> Analysis code, plan amendments, prediction manifests, aggregate results and the figure scripts are in the companion repository, https://github.com/yafufig/text-vs-cohort-clean. Individual predictions, API caches and model weights are not public, so the hosted-model calls can be repeated but not replayed. The registration is a sequence of git commits, not an entry in an external registry; commit times were not certified by a third party. The plans, prediction manifests, code and aggregate results were deposited with an external timestamp on Zenodo on 10 December 2026 (https://doi.org/10.5281/zenodo.25036400); this certifies their contents as of that date, not the earlier commit times. The commit hashes cited in this paper belong to the working repository. The full working history, including every plan, manifest and code commit in the order they were made, has been public since 11 December 2026 at https://github.com/yafufig/adaption, so the order of registration can be checked commit by commit; commit times themselves are not certified by a third party.</p>
+<p><strong>Use of AI tools.</strong> AI coding agents, including Claude Code, wrote most of the analysis code and drafted the text under the author's direction, and also produced the internal reviews. The internal reviews are therefore not independent peer review. The same agents operated the sealing procedure, which was enforced in code and by commit order rather than by a separate person. The loaders refused to return sealed target answers unless the block's prediction manifest was tracked and committed in git HEAD (<code>ipip5_access.predictions_committed</code>), so an agent could not read targets early without leaving a visible change to that code in the history.</p>
 <p><strong>Acknowledgements.</strong> Access to the hosted language models was provided through Adaption API credits.</p>
 <h2>References</h2>
 <div class="references">
