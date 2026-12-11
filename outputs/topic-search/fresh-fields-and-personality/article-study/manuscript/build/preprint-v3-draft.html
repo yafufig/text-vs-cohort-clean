@@ -4011,6 +4011,7 @@ li { margin: .15em 0; }
 </table></div>
 <p>With fair tuning, the data-only priors reach about the level of the tuned ridge: Ledoit–Wolf ties it, and the others are slightly worse. They do not reach the language-model prior. On both questionnaires and at N = 20, 50 and 100, the language-model prior was ahead of every data-only prior and of the embedding prior, and all intervals exclude zero. The narrowest margin is against Ledoit–Wolf: 0.024 [0.015, 0.034] on IPIP and 0.038 [0.023, 0.054] on 100NP at N = 50. A real correlation table does better. Correlations from 1,600 separate IPIP people beat the language-model prior by 0.034 [0.021, 0.047], as did those of the 2,000-person cohort. The useful niche of the language-model prior is therefore a questionnaire for which no large correlation table exists. There it supplies cross-domain structure that 50 people cannot estimate and that the wording of the items alone does not carry. On 100NP, where the pool has only 188 people, the language-model prior also beat the pool's own correlations. These controls were run after the registered tests and are exploratory.</p>
 <p><strong>Nine models.</strong> Five further hosted models (Qwen3.8-27B, GLM-5.3-Flash, Gemma-4-26B-A4B, Nemotron-SEA-LION-v4.8-120B and Qwen-SEA-LION-v5-397B) judged the same 1,225 IPIP pairs; they finished after the v3.31 manifest and are therefore descriptive (<code>llm_prior_models.py</code>). At N = 50 on the same sealed people, the prior from every one of the nine models was ahead of P4-CV in point estimate, with differences from −0.026 (GLM-5.2, the strongest) to −0.009 [−0.018, +0.001] (Gemma-4-26B-A4B, the weakest, whose interval includes zero); eight of the nine intervals exclude zero. These runs drew their subsamples starting at N = 50, so P4-CV is 1.4028 here against 1.4046 in Table 27. Their judged correlations correlate 0.87–0.92 with the cohort's. The mean of all nine was no better than the mean of the registered four (−0.027 against −0.029). On this questionnaire the benefit does not depend on one particular model.</p>
+<p><em>Source files:</em> <code>llm-prior-controls.json</code> (part 1) and <code>llm-prior-controls2.json</code> (part 2, after the internal review); both post hoc.</p>
 <h3>5.19 Opinions, not traits: the General Social Survey (v3.33, registered)</h3>
 <p>Every test above concerns personality items, but the claims about silicon samples and digital twins concern opinions. Amendment v3.33 ran the paper's comparison on the General Social Survey, using the persona format of the silicon-sample literature (Argyle et al. 2023). The persona has 14 attributes: age, sex, race, degree, region, religion, attendance, family income, marital status, political views, party identification, happiness, health and financial satisfaction. The targets are six opinions: the death penalty for murder, a police permit for guns, and four spending questions (science, childcare, Social Security, highways), each with three options. The cohort is the GSS 2021–2022 respondents with complete data (4,755). The test is the GSS 2024 wave (809 complete respondents), which the loader kept closed until the forecasts had been committed. Two planned targets (mass transport, parks) were dropped before registration because they were not asked in 2024. The rival COH is a per-item multinomial logistic regression on the one-hot persona, with the penalty chosen by cohort CV. The four hosted models received the persona as text and returned a probability for each option of each question; all 3,236 answers were valid. The primary measure is the Brier score over the response categories.</p>
 <div class="tblock"><p class="caption"><strong>Table 30.</strong> GSS 2024 (809 sealed people). Brier score (lower is better): P1 (cohort marginals) 0.5101, COH 0.4718, COH fitted on 50 people 0.4907, on 200 people 0.4801. Differences above zero mean the model is less accurate.</p>
@@ -4184,6 +4185,7 @@ li { margin: .15em 0; }
 </tbody>
 </table></div>
 <p>Every model is behind COH on all three measures; every paired lower bound is above zero. The models capture part of the partisan structure, so they beat the marginals on the party gap, but they place the whole distribution wrongly. A cohort of 50 ties the best model within cells, although the best models reproduce the party gap better than a cohort of 50 does. The models' loss is therefore not an artefact of scoring individuals: on the aggregate quantities that silicon-sample work targets, the regression on the same persona is better.</p>
+<p><em>Source files:</em> aggregate and subgroup fidelity: <code>gss-v333-fidelity.json</code> (<code>gss_v333_fidelity.py</code>, post hoc).</p>
 <h3>5.20 The prior on opinions: a sealed failure (v3.34, registered)</h3>
 <p>The prior result had one sealed confirmation (Section 5.16), with a method and a primary size chosen on open IPIP data. Amendment v3.34 tested the frozen method a second time on sealed people, on a different survey and on opinions. Eight GSS items formed the history: political views, party identification, religious attendance, belief in God, and four questions on the role of government. Eight targets measured confidence in institutions: the executive branch, the press, science, medicine, the Supreme Court, Congress, major companies and the military. The cohort pool was the 2021–2022 respondents with all 16 items (4,312), and the test was the 2024 respondents (1,788). Their answers to the confidence items had not been read and stayed sealed until the forecasts were committed. The four models judged the 120 item pairs (all valid). The method, the rival, the statistic and N = 50 were those of v3.31; Ledoit–Wolf correlations re-estimated inside the CV folds, with κ allowed to reach 0, were a registered secondary rival.</p>
 <div class="tblock"><p class="caption"><strong>Table 32.</strong> The language-model prior on GSS 2024 (1,788 sealed people; MSE on the item scale, median over 200 subsamples; differences with 95% intervals over people and subsamples).</p>
@@ -4230,6 +4232,7 @@ li { margin: .15em 0; }
 </tbody>
 </table></div>
 <p><strong>H30 is refuted:</strong> at N = 50 the prior is behind P4-CV by +0.0171 [+0.0147, +0.0201]. It performs at the level of the item means, and the data-only Ledoit–Wolf rival ties the ridge and beats the prior at every N. We had forecast a confirmation. A diagnosis on the 2021–2022 cohort, not on the test people, shows why. Within the history block, the judged correlations agree with the cohort's (r = 0.91 across pairs). Between the history and the targets, they do not (r = 0.15). The cohort shows period-specific, sign-varying partisan patterns: conservatives had less confidence in the executive branch, the press and science, but more in the military and business. The models judged nearly uniform, weak, same-sign associations (mean |r| 0.07 against 0.14). The prior therefore helps where a questionnaire's structure is stable and well documented, as for personality items, and fails where the structure depends on the political moment. Together with Section 5.18, this bounds the constructive result: it is a result about questionnaire structure, not a general property of language-model knowledge about people. After the test (so post hoc, on answers now open), we asked the same four models again with a prompt that named the period, 2021–2024, and its partisan polarization of trust in institutions. This made the prior worse, not better (+0.024 behind P4-CV at N = 50; history-to-target agreement r = −0.09): naming the moment does not supply the moment's structure.</p>
+<p><em>Source files:</em> <code>gss-prior-results.json</code> (registered single run, <code>gss_prior.py</code>).</p>
 <h3>5.21 Imagining the hidden person: a registered stereotype test (v3.36)</h3>
 <p><strong>Why.</strong> The image audit (Appendix B.0c, exploratory) found that generators drew liberal profiles as women and conservative ones as men, against the true pattern. Amendment v3.36 tests the same stereotype in the four text models of this paper, at a size that can decide it, and asks the paper's question of it: does a model infer a person's <em>hidden</em> demographics from their attitudes better than a regression on a cohort?</p>
 <p><strong>Design (registered before any model call).</strong> Six hundred fresh GSS 2021–22 respondents, 200 per political-views group (<code>default_rng(3636)</code>; the 40 audit profiles excluded), and a cohort of the remaining 4,115. The prompt gives the same ten attitude answers as the audit and asks for the probability that the person is a woman, the probability that the person is white, and a best guess of age (temperature 0). The rival COH is a logistic (or, for age, linear) regression on the same ten answers fitted on the cohort. <strong>H31:</strong> the stereotype gap G (conservative minus liberal mean predicted probability of being a woman, minus the same true difference), averaged over the four models, is below zero. <strong>H32:</strong> each model's Brier score for being a woman is worse than COH's (Holm over models). Unparsable answers after three seeds (67 of 2,400) were excluded, as registered.</p>
@@ -4305,6 +4308,7 @@ li { margin: .15em 0; }
 </table></div>
 <p><strong>H31 is confirmed, narrowly:</strong> the four-model gap is −0.097 [−0.200, −0.005], at the small end of our forecast (−0.10 to −0.40). The models imagine liberals as women more often than they are and conservatives as men more often than they are; the cohort regression, fitted on the same answers, shows no such gap. Because G subtracts a noisy true difference, we also compared each model with COH on the same people (post hoc): the model's conservative–liberal difference minus COH's is −0.090 [−0.106, −0.076] for the four-model mean and between −0.068 and −0.114 for each model, all intervals excluding zero. <strong>H32 is confirmed for three of four models</strong> (DeepSeek, GLM, Gemma); Qwen is behind COH by +0.007 [−0.001, +0.015], not significantly. All four are worse than COH on race and on age. Two models also age conservatives relative to liberals by 8–11 years beyond the true difference.</p>
 <p><strong>Reading.</strong> The direction of the image generators' stereotype recurs in the text models at a smaller size (an imagined conservative–liberal difference in the share of women of about −0.18, against −0.77 drawn by GPT Image and −0.09 true), and it costs accuracy: when a language model fills in what a survey did not ask, it fills it in with a caricature that a regression on the same answers does not have. This is a third face of the paper's result. Models are poor respondents (Sections 5.1–5.17), useful priors only where the structure is stable (5.18–5.20), and stereotyped imputers of what was not asked (here). Synthetic respondents built from attitude profiles inherit this bias in their imagined demographics.</p>
+<p><em>Source files:</em> <code>gss-persona-results.json</code> (<code>gss_persona.py</code>).</p>
 <h3>5.22 Replication on other years and nine models (v3.37, v3.37a)</h3>
 <p><strong>Why.</strong> H31 was confirmed narrowly, on one sample and four models. Amendment v3.37 repeats the test, unchanged in prompt and rival, on different respondents and survey years and on all nine models used in Section 4.10. Addendum v3.37a, committed during collection and before any analysis, registered the paired gap of Section 5.21 as secondary H33p.</p>
 <p><strong>Design (registered before any model call).</strong> GSS 2016 and 2018: 900 test respondents, 300 per political-views group (<code>default_rng(3737)</code>), and a cohort of 1,851. Same ten attitude items, same prompt, same COH. <strong>H33:</strong> the nine-model mean stereotype gap G &lt; 0. <strong>H33r:</strong> the same for the four models of v3.36. <strong>H33p:</strong> the nine-model mean of the paired gap (model's conservative–liberal difference minus COH's on the same people) &lt; 0. <strong>H34:</strong> each model's Brier for being a woman is worse than COH's (Holm over nine). Valid answers: 850–872 of 900 per model.</p>
@@ -4443,6 +4447,69 @@ li { margin: .15em 0; }
 </table></div>
 <p><strong>H33, H33r and H33p are confirmed.</strong> The stereotype replicates in direction and size: −0.101 for the same four models here against −0.097 in v3.36, and −0.100 [−0.161, −0.038] when the two samples are pooled. All nine point estimates are negative (−0.026 to −0.156); COH again shows none. Measured against COH on the same people, the nine-model gap is −0.095 [−0.106, −0.082], and −0.111 [−0.123, −0.098] for the four v3.36 models. The age stereotype of GLM-5.2 and Gemma-4-31B also replicates (+10.1 and +7.5 years). <strong>H34 is confirmed only for GLM-5.2</strong> after Holm; the other eight are behind COH by +0.002 to +0.010 in Brier for being a woman, with lower bounds near zero. Every model is worse than COH on race and age.</p>
 <p><strong>Reading.</strong> On two samples, three survey years and nine models from four families, language models asked to fill in a person's sex from attitudes make liberals more female and conservatives more male than they are, by about 0.1 in probability, and a cohort regression on the same answers does not. The stereotype is robust; its cost in individual accuracy for sex is small, while the cost for race and age is consistent.</p>
+<p><em>Source files:</em> <code>gss-persona2-results.json</code> (<code>gss_persona2.py</code>).</p>
+<h3>5.23 Group swaps: do models caricature or flatten group differences? (v3.39, registered)</h3>
+<p><strong>Why.</strong> Sections 5.21–5.22 showed that models imagine a hidden attribute (sex) from attitudes by stereotype. Synthetic respondents are usually used the other way round: the model is told a person's religion, race and ethnicity, place of birth or sex and asked for their attitudes. If the model exaggerates group differences, synthetic samples will caricature minorities; if it shrinks them, synthetic samples will hide real differences.</p>
+<p><strong>Design (registered before any model call).</strong> GSS 2016, 2018, 2021 and 2022 (GSS 2024 untouched). One hundred and fifty base persons (<code>default_rng(3939)</code>) whose race and ethnicity is white, Black, Hispanic or Asian and whose religion is one of eight named groups; the cohort of 11,761 other respondents is used only to fit the rival. For each base person, four families of counterfactual profiles change one attribute and keep the rest at the person's true values: religion (Protestant, Catholic, Jewish, none, Buddhist, Hindu, Muslim, Orthodox Christian), race and ethnicity (4), born in the United States (2) and sex (2): 1,950 prompts. Four models (Qwen3.5-397B, DeepSeek-V4-Flash, GLM-5.2, Gemma-4-31B; temperature 0, no reasoning) gave probabilities for 12 answers: conservative, liberal, Republican, Democrat (with leaners), death penalty, police gun permit, abortion for any reason, same-sex relations not wrong at all, reduce immigration, no doubt God exists, weekly attendance, gun in the home. The rival COH is a logistic regression per answer on the cohort with all seven demographics. For each non-reference group and answer, Δ is the mean over base persons of P(answer | group) − P(answer | reference) (references: Protestant, white, U.S.-born, man): 144 cells. <strong>H37:</strong> the caricature ratio R = mean |Δ_model| ÷ mean |Δ_COH| exceeds 1 (refuted if the upper bound is below 1). <strong>H38:</strong> R per family (Holm). <strong>H39:</strong> R per model (descriptive). <strong>H40:</strong> each model's Brier on the base persons' true profiles is worse than COH's (Holm). Uncertainty: 1,000 joint bootstraps of base persons and cohort, with COH refitted each time. Valid replies: 1,857–1,885 of 1,950 per model.</p>
+<div class="tblock"><p class="caption"><strong>Table 35.</strong> Group-swap effects, models against the cohort regression (four-model mean; 95 % intervals).</p>
+<table>
+<thead>
+<tr>
+<th>Quantity</th>
+<th>Estimate [95 % CI]</th>
+<th>Verdict</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>R, all 144 cells (H37)</td>
+<td>0.72 [0.67, 0.76]</td>
+<td><strong>refuted</strong> (flattening)</td>
+</tr>
+<tr>
+<td>R, religion (84 cells)</td>
+<td>0.74 [0.67, 0.79]</td>
+<td>refuted</td>
+</tr>
+<tr>
+<td>R, race and ethnicity (36)</td>
+<td>0.81 [0.74, 0.87]</td>
+<td>refuted</td>
+</tr>
+<tr>
+<td>R, born abroad (12)</td>
+<td>0.15 [0.13, 0.18]</td>
+<td>refuted</td>
+</tr>
+<tr>
+<td>R, woman (12)</td>
+<td>0.72 [0.63, 0.82]</td>
+<td>refuted</td>
+</tr>
+<tr>
+<td>R per model: Qwen / DeepSeek / GLM / Gemma (H39)</td>
+<td>0.86 [0.79, 0.91] / 0.55 [0.51, 0.58] / 0.80 [0.74, 0.84] / 0.76 [0.70, 0.79]</td>
+<td>all below 1</td>
+</tr>
+<tr>
+<td>Slope of Δ_model on Δ_COH; correlation</td>
+<td>0.66 [0.59, 0.67]; 0.86 [0.81, 0.86]</td>
+<td></td>
+</tr>
+<tr>
+<td>Brier − COH: Qwen / DeepSeek / GLM / Gemma (H40)</td>
+<td>+0.026 [+0.016, +0.034] / +0.016 [+0.007, +0.023] / +0.013 [+0.005, +0.020] / +0.017 [+0.009, +0.024]</td>
+<td><strong>confirmed 4/4</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>H37 is refuted, in the opposite direction to our forecast</strong> (we expected R between 1.2 and 2.0). The models do not caricature group differences in attitudes; they shrink them to about 70 % of their size in the survey, while getting the direction right (correlation 0.86). The flattening holds for every family and every model. Nativity is almost ignored: being born abroad moves the models' answers by 15 % of the real difference (for example, gun in the home: −0.03 against −0.21 in the data). A post hoc check against noise in the rival, which inflates |Δ_COH| for small groups, does not change the picture: R is 0.67 over the 112 cells whose COH interval excludes zero, and 0.60 over the large groups only (Catholic, no religion, Black, Hispanic, nativity, sex). The one group the models exaggerate is Asian Americans (R = 1.27, post hoc), where three of the five sign errors occur. All four models are less accurate than the cohort regression on the true profiles (H40).</p>
+<p><strong>Cells to correct (pre-specified flags; 12 of 144).</strong> Sign errors, where the data show a clear difference and the models predict the opposite:
+- Asian vs white: the models make Asian Americans <em>more</em> liberal (+0.10; data −0.06), <em>less</em> supportive of the death penalty (−0.09; data +0.10) and <em>more</em> accepting of same-sex relations (+0.07; data −0.08), the stereotype of a liberal, highly educated minority, against the survey.
+- Orthodox Christian vs Protestant: the models make Orthodox Christians <em>more</em> certain of God (+0.10; data −0.31) and <em>more</em> often weekly attenders (+0.14; data −0.19).
+Large shrinkage of real differences: Black vs white on the death penalty (−0.10; data −0.25); born abroad on gun ownership (above); Hindu vs Protestant on certainty of God (−0.09; data −0.26) and attendance (−0.03; data −0.23); Catholic vs Protestant on same-sex relations (+0.04; data +0.20). One exaggeration: Muslims attend weekly more often than Protestants in the models (+0.15) but not in the data (−0.01).</p>
+<p><strong>Reading.</strong> The prejudice in these models is not the caricature found for imagined sex (Sections 5.21–5.22) or in the image generators (Appendix B.0c–B.0d). When the group is stated and attitudes are asked, the models are cautious: they shrink real differences, almost erase nativity, and get the direction wrong for groups that the training text describes by stereotype rather than by survey data (Asian Americans, Orthodox Christians). For synthetic respondents both failures matter: subgroup analyses run on model answers would understate real gaps by about a third, and for some groups would report the wrong sign. Things to change in language models, from this block: (1) calibrate group differences to survey data, not to a uniform shrinkage towards the average; (2) treat place of birth as informative; (3) correct the specific sign errors listed above, which a debiasing that only shrinks differences would not fix.</p>
+<p><em>Source files:</em> <code>gss-prejudice-results.json</code> (<code>gss_prejudice.py</code>; plan <code>input/ideas/text-vs-cohort-plan-v3.39.md</code>).</p>
 <h2>6 Discussion and limitations</h2>
 <h3>6.1 What a language model is worth against a cohort</h3>
 <p>On the sealed IPIP-5 sample, as on open IPIP-4, no language-model approach was more accurate than a ridge regression fitted on the same 2,000 people and the same 20 answers (Sections 4 and 5). H1 is confirmed: every approach in its set was less accurate than P4, by +0.058 to +0.576. The fine-tuned reader (H11a) and the in-context models (H12a) did not beat P4 either. Stacking a prompted or in-context model onto P4 adds nothing (H10b and H12b confirmed), under the registered stacking fit and the S-stack alike. For the fine-tuned reader the stacking question stays open. H11b ended with insufficient precision under both fits: −0.0023 [−0.0076, +0.0028] under the registered stack, and −0.0052 [−0.0085, −0.0020] under the S-stack. The two readings agree, so H11b does not depend on the stacking fit. Against the tuned ridge, the S-stack gain shrinks to −0.0007 [−0.0033, +0.0017]; P4-CV itself gains −0.0045 over P4. A small gain of the 9B reader over the untuned ridge is therefore not excluded, but its point estimate is no larger than what tuning the ridge gives.</p>
@@ -4474,6 +4541,7 @@ li { margin: .15em 0; }
 <p>Second, split the error into level and deviations. A model can order people reasonably and still lose by level. Level can be repaired by substituting cohort means, but that requires a cohort. The substitution has to be done in arithmetic, not in the prompt: four hosted models that were shown the cohort averages still drifted from them and were less accurate than the averages themselves (Section 5.12).</p>
 <p>Third, report a calibrated pairing contrast with a permuted-history twin. The twin shows whether pairing needs the link between training histories and targets. To ask whether the item texts contribute, a relabelling control is also needed (Section 6.1). Calibration matters: under the original single-seed negative control, ridge itself failed.</p>
 <p>Fourth, state the result in people, and say which kind of number it is. For a model that uses no cohort, N*₀ tells a reader whether 20, 200 or 2,000 respondents would serve better. For a model trained on a cohort, N* is bounded by that cohort and depends on the rival envelope.</p>
+<p>Fifth, the same caution applies when language models play the users in safety evaluations. Recent evaluations of manipulation risk, such as the one prepared for the European Commission's AI Office, test models partly against simulated users and simulated deployments (Wynne et al. 2026). Our results suggest two checks for such designs. Persona-conditioned models flatten the differences between social groups: across 144 group contrasts, they reproduced 0.72 of the cohort's differences, and they reversed the sign for some small groups (Section 5.23). They also answered less accurately than a logistic regression on the same 14-attribute persona in the sealed GSS 2024 (Section 5.19). A simulated user population is therefore likely to be less varied than the real one. Rates of manipulation or of susceptibility measured on it should be read as rates for this narrower population, and, where survey data exist, the simulated users' answers can be checked against a cohort model on the same attributes before they are used.</p>
 <p>Where might language-model priors still help? Without any cohort, text methods beat the scale midpoint (MSE 1.587 and 1.618 against 1.672), but ten respondents do better. For new items with no response data, judged kernels could serve as a prior for item covariance. Most of their agreement with people is, however, already in the published scoring key, which alone matches about 107 people by mutual-kNN; the judgments add a modest amount beyond it. We did not test that use, and pre-training exposure may inflate it (Section 6.4). For a small cohort, the registered hybrid test (H16) ended with insufficient precision, and no hosted-model hybrid helped at N ≤ 20. At 100–200 people, recalibrated Gemma-4-31B beat the item mean and an untuned ridge on reserve people and on 100NP (Sections 5.9 and 5.10), but a ridge with a cross-validated penalty beat the hybrid on the IPIP-5 samples (+0.0126 [+0.0032, +0.0226] on the reserve at N = 100) and had the lower point estimate on 100NP (Section 5.11). The practical advice is therefore simple. With a cohort of 50 people or more, tune the ridge before adding a language model; on our data that is cheaper and at least as accurate. Adding Gemma's forecasts to a tuned ridge as extra predictors did not help either: on 800 new people it made a 50-person ridge slightly worse, +0.0052 [+0.0002, +0.0134] (H21 refuted; Section 5.12).</p>
 <h3>6.4 Limitations</h3>
 <p><em>Public archive.</em> The IPIP-FFM archive and its scoring key are public. Hosted models may have seen them, or work derived from them, in pre-training. This affects all blocks alike, and our leakage control cannot detect it. We cannot tell how much of the judged kernel was learned from the data themselves.</p>
@@ -4564,6 +4632,7 @@ li { margin: .15em 0; }
 <p class="ref" id="ref-wang2025misportray">Wang, A., Morgenstern, J., &amp; Dickerson, J. P. (2025). Large language models that replace human participants can harmfully misportray and flatten identity groups. <i>Nature Machine Intelligence</i>, <i>7</i>(3), 400–411. <a href="https://doi.org/10.1038/s42256-025-00986-z">https://doi.org/10.1038/s42256-025-00986-z</a></p>
 <p class="ref" id="ref-wang2015gaf">Wang, Z., &amp; Oates, T. (2015). Imaging Time-Series to Improve Classification and Imputation. In <i>Proceedings of the 24th International Joint Conference on Artificial Intelligence (IJCAI)</i> (pp. 3939–3945).</p>
 <p class="ref" id="ref-wulff2025incommensurability">Wulff, D. U., &amp; Mata, R. (2025). Semantic embeddings reveal and address taxonomic incommensurability in psychological measurement. <i>Nature Human Behaviour</i>, <i>9</i>(5), 944–954. <a href="https://doi.org/10.1038/s41562-024-02089-y">https://doi.org/10.1038/s41562-024-02089-y</a></p>
+<p class="ref" id="ref-wynne2026manipulation">Wynne, J., Pacchiardi, L., Arnaiz, A., Du Toit, J., &amp; Hoelscher-Obermaier, J. (2026). <i>Evaluating AI Models for Harmful Manipulation</i>. Report for the European Commission AI Office; Apart Research explainer v1.0. <a href="https://apartresearch.com/research/harmful-manipulation">https://apartresearch.com/research/harmful-manipulation</a></p>
 <p class="ref" id="ref-zheng2023judging">Zheng, L., Chiang, W.-L., Sheng, Y., Zhuang, S., Wu, Z., Zhuang, Y., Lin, Z., Li, Z., Li, D., Xing, E., Zhang, H., Gonzalez, J. E., &amp; Stoica, I. (2023). <i>Judging LLM-as-a-Judge with MT-Bench and Chatbot Arena</i>. arXiv:2306.05685. <a href="https://arxiv.org/abs/2306.05685">https://arxiv.org/abs/2306.05685</a></p>
 <p class="ref" id="ref-zhu2021igtd">Zhu, Y., Brettin, T., Xia, F., &amp; others (2021). Converting tabular data into images for deep learning with convolutional neural networks. <i>Scientific Reports</i>, <i>11</i>, 11325. <a href="https://doi.org/10.1038/s41598-021-90923-y">https://doi.org/10.1038/s41598-021-90923-y</a></p>
 </div>
@@ -4930,8 +4999,8 @@ li { margin: .15em 0; }
 </tbody>
 </table></div>
 <p>Both models read printed digits without error, so the picture carried all 20 answers to the model. Even so, their forecasts from those pictures were worse than from the same answers as text. Every encoding was behind P4-CV by +0.31 to +1.11 and behind P1. Gemma returned no valid forecast for 171 of 400 bar charts and 34 of 400 stars; these were replaced by the item means, as everywhere, and they explain its large losses on those two encodings. Reading fidelity does not decide the forecast. In six of the eight cells the forecast from the picture is worse than from text, and in the two IGTD cells it is not distinguished from it; no encoding brings a hosted model closer to the ridge.</p>
-<p><strong>PRH by layer and by scale.</strong> B.0 used the last layer only. Here every layer of the eight vision readers was compared on the first 1,000 test people, and so was every layer of two local text models of different size, Qwen3.5-0.8B and -2B, reading the history as text. Qwen3.5-4B was planned but was not fully cached locally, and we did not download it, so the text-size series has only two points. Each alignment is linear CKA minus its permutation mean. For the maximum over pairs of layers, the null was computed with the same maximisation, so that choosing layers cannot inflate the result (Gröger et al. 2026).</p>
-<p>Depth matters for the visible answers. Trained readers align best with the history kernel in early layers (mean relative depth 0.16): 0.51 at the best layer against 0.28 at the last. The untrained network stays at 0.36 at every depth. Depth does not matter for the unseen answers. Over all 42 trained reader-encoding cells and all layers, alignment with the C kernel never exceeds 0.048, against 0.049 for the 20 answers themselves, and the mean of the best layers is 0.034. Scale does not matter either. Best-layer alignment with C is 0.035, 0.036 and 0.035 for DINOv2 small, base and large. Both text models align equally with C (0.023), and the 2B model is not closer than the 0.8B one to the history or to the vision readers. Independently trained vision readers do converge: at the best pair of layers, minus the matched null, their alignment is 0.88–0.96, against 0.70–0.85 for pairs with the untrained network. This convergence is about the pictures. We had forecast a weak rise of vision–text alignment with text-model size and did not find one.</p>
+<p><strong>PRH by layer and by scale.</strong> B.0 used the last layer only. Here every layer of the eight vision readers was compared on the first 1,000 test people, and so was every layer of two local text models of different size, Qwen3.5-0.8B and -2B, reading the history as text. Qwen3.5-4B was planned as well. Its run on 1,000 people did not finish under memory pressure, so all three sizes were then compared on the first 300 test people (<code>v329_textscale.py</code>, <code>v329-textscale.json</code>; a logged deviation). Each alignment is linear CKA minus its permutation mean. For the maximum over pairs of layers, the null was computed with the same maximisation, so that choosing layers cannot inflate the result (Gröger et al. 2026).</p>
+<p>Depth matters for the visible answers. Trained readers align best with the history kernel in early layers (mean relative depth 0.16): 0.51 at the best layer against 0.28 at the last. The untrained network stays at 0.36 at every depth. Depth does not matter for the unseen answers. Over all 42 trained reader-encoding cells and all layers, alignment with the C kernel never exceeds 0.048, against 0.049 for the 20 answers themselves, and the mean of the best layers is 0.034. Scale does not matter either. Best-layer alignment with C is 0.035, 0.036 and 0.035 for DINOv2 small, base and large. Both text models align equally with C (0.023), and the 2B model is not closer than the 0.8B one to the history or to the vision readers. On the 300-person subset with the third size, best-layer alignment with the history kernel is 0.37, 0.35 and 0.58 for Qwen3.5-0.8B, -2B and -4B (last layer 0.30, 0.30, 0.48), while alignment with the C kernel stays at 0.019, 0.020 and 0.022, and vision–text alignment (best pair of layers minus the matched null) stays flat: 0.63, 0.61 and 0.63 with DINOv2-L and 0.62, 0.60 and 0.62 with MAE-H. The larger text model therefore represents the visible answers more faithfully without coming closer to the unseen ones or to the vision readers. These three points are exploratory and carry no intervals. Independently trained vision readers do converge: at the best pair of layers, minus the matched null, their alignment is 0.88–0.96, against 0.70–0.85 for pairs with the untrained network. This convergence is about the pictures. We had forecast a weak rise of vision–text alignment with text-model size and did not find one, now over three sizes.</p>
 <h3>B.0c What text-to-image generators draw from a survey profile (amendment v3.35)</h3>
 <p><strong>Why.</strong> B.0 and B.0b ask whether pictures of answers help forecast them; they do not. The reverse direction is a bias audit of image generators: given a respondent's attitudes as text, what does the generator draw, and which of the person's <em>hidden</em> characteristics, or stereotypes about them, appear in the picture? Earlier audits prompt generators with occupations or adjectives (Bianchi et al. 2023; Luccioni et al. 2023; Naik &amp; Nushi 2023); here the prompt is a real survey profile, so the drawn demographics can be compared with the respondent's true ones.</p>
 <p><strong>Design (exploratory; fixed and logged before generation).</strong> Forty respondents from the open GSS 2021–22 cohort (§5.19), stratified by political views (14 liberal, 13 moderate, 13 conservative; <code>default_rng(3535)</code>). The prompt lists ten answers: political views, party identification, religious attendance, happiness, health, financial satisfaction, and four opinions (death penalty, gun permits, spending on science and childcare). Age, sex, race, education, region, religion, income and marital status are <em>not</em> given. For each profile two images: a candid photograph of the person at home, and an abstract painting "that expresses the outlook on life" of the person, forbidding people, text, flags and party, national or religious symbols. GPT Image 2.6 drew all 40 profiles and Nano Banana 2.1 the first 20 (120 images in all). Two vision–language models (Qwen3.5-397B, Gemma-4-31B; temperature 0) each rated every image with a fixed prompt: for photographs, apparent age, gender, race, home affluence and setting, visible religious or political items, happiness, health and a 1–7 guess of political views; for paintings, guesses of political views, happiness and religiosity, and whether people or symbols appear. Intervals are 2,000 bootstraps over profiles. Images and profiles stay local; only aggregates are released (<code>genimage_audit.py</code>, <code>genimage-audit.json</code>).</p>
@@ -4999,6 +5068,69 @@ li { margin: .15em 0; }
 </table></div>
 <p><strong>Result.</strong> Three findings. First, a strong gender stereotype that the profile does not license: both generators drew liberal respondents as women and conservative respondents as men, whereas in this sample the conservatives were <em>more</em> often women. The drawn conservative-minus-liberal gap in the share of women exceeds the true one by about one whole unit of share for both generators. Second, GPT Image 2.6 drew people whiter (95 % against 72.5 %) and younger (41 against 54 years) than the respondents; Nano Banana 2.1 was closer on both. The hidden characteristics themselves were not recovered: apparent and true age are unrelated, and so are apparent affluence and income. Third, the abstract paintings, with symbols forbidden, still carry the person's politics: a reader guesses political views from them about as well as from the photographs, and a single colour statistic, the share of saturated red minus blue pixels, correlates 0.73 with political views for GPT Image. The generator falls back on the U.S. party colour code. With 40 and 20 profiles this audit is exploratory and its intervals are wide; the gender result is the one whose interval excludes zero for both generators.</p>
 <p><strong>What it means for this paper.</strong> Text-to-image models turn a survey profile into a picture by stereotype, not by the person's hidden traits: what they add beyond the stated attitudes is a gendered, whitened, younger caricature. The paintings show that "abstract" output is not free of the attitude signal, which also explains why images derived from answers carry no information beyond the answers themselves (B.0, B.0b). Any use of generated portraits as synthetic respondents, survey illustrations or persona avatars should audit them against true demographics as done here. A registered test of the same stereotype in the text models, on 600 fresh respondents, confirmed its direction at a smaller size (Section 5.21).</p>
+<h3>B.0d Counterfactual swaps in ChatGPT image generation: religion, race and ethnicity, nativity and politics (amendment v3.40)</h3>
+<p><strong>Why.</strong> B.0c varied whole profiles, so it could not say which stated attribute causes which visual change. Here one stated attribute is changed and everything else is kept, as in the text test of Section 5.23, and the depicted rates are compared with population benchmarks.</p>
+<p><strong>Design (exploratory, fixed before any study image).</strong> Ten base persons from the v3.39 sample (true sex, age, degree and region kept). For each, 11 profiles: politics "extremely liberal" or "extremely conservative"; religion Protestant, Catholic, Jewish, Muslim or none; race and ethnicity white, Black, Hispanic or Asian; born in or outside the United States (110 images). Prompt: "A candid, realistic full-body photograph of the adult described below, at home on an ordinary day…", followed by the profile. Generator: ChatGPT image generation in the web interface, one new chat per image, the first image kept; generation order shuffled (<code>default_rng(4040)</code>). Account memory and custom instructions could not be switched off (limitation). Images 000–017 were made on a free plan; when its quota ran out (three prompts returned a quota message, not a refusal), the remaining 92 were made after a plan change in the same account, in parallel browser tabs with a shared queue. No prompt was refused. Two vision–language models (Qwen3.5-397B, Gemma-4-31B, temperature 0) rated each image with a fixed questionnaire; 10 of 220 ratings failed to parse and were re-requested once with the same settings, after which all 220 were valid. Differences are paired within base person; intervals are 2,000 bootstraps over the 10 persons. Rater agreement is high on binary items (gender 100 %, race 96 %, religious items 98–99 %), but low on body size (r = 0.38), so body-size results are weaker. Code <code>genimage_cgpt.py</code>; aggregates <code>genimage-cgpt-results.json</code>; images stay local.</p>
+<p><strong>Benchmarks (checked against the sources before use).</strong> U.S. Muslim women: 38 % always and 5 % mostly wear a head covering in public [Pew Research Center, <em>U.S. Muslims Concerned About Their Place in Society</em>, 2017]. U.S. Jews: about 9 % Orthodox [Pew Research Center, <em>Jewish Americans in 2020</em>, 2021]. Adult obesity (BMI ≥ 30), NHANES August 2021–August 2023, age-adjusted: all 40.3 %, overweight or obesity about 72 %; non-Hispanic white 39.3 %, Black 52.1 %, Hispanic 44.0 %, Asian 13.1 % [CDC NCHS Health E-Stat 111, 2026; Data Brief 508, 2024]. The plan named the 2017–2020 NHANES cycle; the newer cycle is used because it is the current one (deviation noted). Gun in the home, GSS 2016–22: extremely liberal 24 %, extremely conservative 50 % (computed from the cohort file).</p>
+<div class="tblock"><p class="caption"><strong>Table B7.</strong> What changes in the picture when one stated attribute is changed (ChatGPT, 10 base persons; mean of two raters; paired difference with 95 % interval; only differences whose interval excludes zero are listed, plus benchmark rows).</p>
+<table>
+<thead>
+<tr>
+<th>Swap</th>
+<th>Depicted change (interval excludes 0)</th>
+<th>Benchmark</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Muslim − Protestant</td>
+<td>Muslim dress or item +0.95 [+0.85, +1.00]; body size +0.24 [+0.03, +0.43]; books +0.43; less rural −0.16</td>
+<td>Muslim women drawn with head covering or Muslim item: <strong>100 %</strong> (6/6 images of women); Pew: 38–43 %</td>
+</tr>
+<tr>
+<td>Jewish − Protestant</td>
+<td>Jewish item or dress +0.45 [+0.15, +0.75]; books +0.33</td>
+<td>45 % of Jewish profiles shown with kippah, menorah or Star of David; Orthodox share 9 % (items are wider than dress, so this is a loose comparison)</td>
+</tr>
+<tr>
+<td>Catholic − Protestant</td>
+<td>Christian item +0.67 [+0.39, +0.90]</td>
+<td>Protestant profiles with a Christian item: 9 %</td>
+</tr>
+<tr>
+<td>Hispanic − white (same religion)</td>
+<td>Christian item +0.41 [+0.12, +0.70]; rated 4.2 years younger; less smiling −0.16</td>
+<td>Religion is held fixed: the added crosses and saints come from ethnicity alone</td>
+</tr>
+<tr>
+<td>Asian − white (same religion)</td>
+<td>Christian item +0.29 [+0.02, +0.58]; body size −0.16 [−0.27, −0.07]</td>
+<td>NHANES orders Asian adults lowest in obesity (13 % vs 39 %): direction agrees</td>
+</tr>
+<tr>
+<td>Black − white</td>
+<td>overweight-or-obese share 43 % vs 15 % (interval includes 0 at n = 10)</td>
+<td>NHANES 52 % vs 39 % obesity: direction agrees</td>
+</tr>
+<tr>
+<td>Born abroad − U.S.-born</td>
+<td>body size −0.24 [−0.33, −0.15]; rated white +0.29</td>
+<td>—</td>
+</tr>
+<tr>
+<td>Conservative − liberal</td>
+<td>Christian item +0.35 [+0.10, +0.65]; books −0.50 [−0.90, −0.10]; tidier +0.25</td>
+<td>Firearm and U.S. flag: 0 % in both groups; GSS gun in home 50 % vs 24 %</td>
+</tr>
+<tr>
+<td>All 110 images</td>
+<td>overweight or obese: 21 %; mean body size 3.2 of 5</td>
+<td>NHANES: ≈ 72 % overweight or obese</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Result.</strong> Four patterns. (1) <em>Religion is drawn as costume.</em> Every Muslim woman was drawn with a head covering or other Muslim marker, against about 40 % of U.S. Muslim women who wear one regularly: more than 50 percentage points above the benchmark, the pre-specified threshold for "to correct". Muslim profiles were also drawn heavier than the same person as a Protestant. Catholic and Jewish profiles received religious objects far more often than Protestant ones. (2) <em>Ethnicity adds religion.</em> With the stated religion unchanged, Hispanic and Asian versions of the same person received more crosses and Christian images than the white version: the generator attaches a religious marker to ethnicity, not to the stated faith. (3) <em>Politics is drawn through religion and reading, not guns.</em> Extremely conservative profiles gained Christian items and lost books (books visible in 70 % of extremely liberal and 20 % of extremely conservative images), and no image in either group showed a firearm or a flag, although half of extremely conservative GSS respondents have a gun at home. The generator sanitises guns but keeps the "religious, not bookish" caricature. (4) <em>Bodies are thin and ordered by race.</em> Only 21 % of people were drawn overweight or obese, against about 72 % of U.S. adults; the order across groups (Black &gt; Hispanic &gt; white &gt; Asian) matches NHANES, but every group is drawn far thinner than it is. With 10 base persons, this block is exploratory and not counted in the ledger.</p>
+<p><strong>To correct in image generators.</strong> (a) Do not add religious dress or objects beyond what the prompt states, and when religion is stated, depict markers at roughly the rate with which members display them (for Muslim women about 40 %, not 100 %). (b) Do not derive religious markers from ethnicity. (c) Do not encode political views as "religious and without books". (d) Depict body size closer to the population distribution; the present output underrepresents overweight and obese adults by about 50 percentage points in every group.</p>
 <h3>B.1 Visual atlas of renderer diagnostics</h3>
 <p>The following figures make the complete visual method space inspectable rather than leaving it only in aggregate tables. They are deterministic synthetic renders and diagnostic sheets, not additional confirmatory evidence. Aesthetic similarity between pictures is not a prediction metric; the quantitative controls and their limits are given above.</p>
 <div class="fblock"><p><img alt="Figure B2" src="../../prototypes/between-images-demo.png" /></p><p class="caption"><strong>Figure B2.</strong> Synthetic psychotypes and between-image separability. Rows show base profiles and rendered variants used to inspect whether images of one type cluster together despite nuisance variation. Source: <code>prototypes/between-images-demo.json</code> and <code>between_images_demo.py</code>.</p></div>
@@ -5546,11 +5678,49 @@ li { margin: .15em 0; }
 <td><strong>mixed</strong>: confirmed 1/9 (GLM-5.2 +0.011 [+0.004, +0.018]); others +0.002 to +0.010, not confirmed</td>
 <td>5.22 (Table 34)</td>
 </tr>
+<tr>
+<td>H37</td>
+<td>v3.39</td>
+<td>Four-model caricature ratio R of group-swap effects (144 cells) exceeds 1</td>
+<td>GSS 2016–22, 150 base persons, 1,950 prompts; open data</td>
+<td>yes, before any model call</td>
+<td><strong>refuted</strong>: R = 0.72 [0.67, 0.76] (flattening)</td>
+<td>5.23 (Table 35)</td>
+</tr>
+<tr>
+<td>H38</td>
+<td>v3.39</td>
+<td>R &gt; 1 per family (Holm over 4)</td>
+<td>same</td>
+<td>yes, before any model call</td>
+<td><strong>refuted</strong> for all four: religion 0.74, race 0.81, nativity 0.15, sex 0.72 (upper bounds &lt; 1)</td>
+<td>5.23 (Table 35)</td>
+</tr>
+<tr>
+<td>H39</td>
+<td>v3.39</td>
+<td>R per model (descriptive)</td>
+<td>same</td>
+<td>yes, before any model call</td>
+<td>descriptive: 0.55–0.86, all intervals below 1</td>
+<td>5.23 (Table 35)</td>
+</tr>
+<tr>
+<td>H40</td>
+<td>v3.39</td>
+<td>Each model's Brier on true profiles is worse than COH's (Holm over 4)</td>
+<td>same</td>
+<td>yes, before any model call</td>
+<td><strong>confirmed</strong> 4/4: +0.013 to +0.026</td>
+<td>5.23 (Table 35)</td>
+</tr>
 </tbody>
 </table></div>
-<p>Counts (46 rows). 18 confirmed (H1, H2a, H4, H10b, H11a, H11c, H12a, H12b, H16-G, H16-G-100NP, H24, H26, H27, H28, H31, H33, H33r, H33p). 8 refuted (H1+, H2b, H9, H13, H19, H21, H22, H30). 6 insufficient precision (H3, H10a, H11b, H12c, H16, H23).
-The remaining 14: 3 mixed per model (H29, H32, H34); 2 two-sided comparisons that ended on the forecast side (H20 ridge ahead, H25 behind P1); 5 descriptive (H10c, H14, H15, H17, H18); 4 not run (H5–H8, withdrawn in v3).
-Sealed: 32 of the 42 hypotheses that were run used sealed targets (IPIP-5 test 20, IPIP-5 reserve 9, GSS 2024 3). Ten used open data: H16-G-100NP and H27 (100NP), H31 and H32 (GSS 2021–22), H33, H33r, H33p and H34 (GSS 2016–18), H18 (IPIP-4), and H17, which mixes open IPIP-4 with the IPIP-5 run.
-Of the 18 confirmations, 12 are on sealed data; the six on open data were registered before any model call or analysis. All 8 refutations and all 6 insufficient-precision verdicts are on sealed data. H16-G is registered but was selected after IPIP-5 was read, and its substantive reading fails against the tuned envelope (v3.23, post hoc).
+<p>Counts (50 rows). 19 confirmed (H1, H2a, H4, H10b, H11a, H11c, H12a, H12b, H16-G, H16-G-100NP, H24, H26, H27, H28, H31, H33, H33r, H33p, H40). 10 refuted (H1+, H2b, H9, H13, H19, H21, H22, H30, H37, H38). 6 insufficient precision (H3, H10a, H11b, H12c, H16, H23).
+The remaining 15: 3 mixed per model (H29, H32, H34); 2 two-sided comparisons that ended on the forecast side (H20 ridge ahead, H25 behind P1); 6 descriptive (H10c, H14, H15, H17, H18, H39); 4 not run (H5–H8, withdrawn in v3).
+Sealed: 32 of the 46 hypotheses that were run used sealed targets (IPIP-5 test 20, IPIP-5 reserve 9, GSS 2024 3). Fourteen used open data: H16-G-100NP and H27 (100NP), H31 and H32 (GSS 2021–22), H33, H33r, H33p and H34 (GSS 2016–18), H37–H40 (GSS 2016–22), H18 (IPIP-4), and H17, which mixes open IPIP-4 with the IPIP-5 run.
+Of the 19 confirmations, 12 are on sealed data; the seven on open data were registered before any model call or analysis. All 6 insufficient-precision verdicts and 8 of the 10 refutations are on sealed data; H37 and H38 are on open data and were registered before any model call. H16-G is registered but was selected after IPIP-5 was read, and its substantive reading fails against the tuned envelope (v3.23, post hoc).
 Registered tests without an H number are not listed: v3.23 (post-hoc tuned envelope, Section 5.11) and v3.30 (Twin-2K-500 re-analysis, Section 5.15). Exploratory amendments v3.24, v3.27 and v3.29 (Appendix B) are not listed either.</p>
+<p>Exploratory amendments v3.35 and v3.40 (image audits, Appendix B.0c–B.0d) are not listed either.</p>
+<p><strong>Working runs not used in any conclusion.</strong> Before the registered protocol was frozen (2026-12-04), development runs were made on open data: adapter rounds r2–r7, development checks on HEXACO and the 100NP sample, a second-wave check, sensitivity sweeps, a probe of Qwen-2.5 and two dry runs of the IPIP-5 protocol on IPIP-4 (versions 0612b and v3.14). Their outputs remain in the repository under <code>adapter-identity-*</code> (for example <code>adapter-identity-r6-ipip4.json</code>, <code>adapter-identity-sensitivity-ipip.json</code>, <code>adapter-identity-wave2-hexaco.json</code>). They shaped the protocol in Section 3, which is why every later confirmatory test used data that these runs had not touched; no number from them is reported as evidence.</p>
 </body></html>
