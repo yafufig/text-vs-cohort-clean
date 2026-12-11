@@ -108,7 +108,7 @@ The worth-in-people scale puts the three surveys on one axis (Figure 2). For eac
 
 ![Exchange rate by survey](../figures/fig-exchange-rate.png)
 
-**Figure 2.** Exchange rate N\* by survey (log scale). Gray: open-weight models (hollow = censored at the edge of the cohort grid). Blue diamond: mean of nine models. Orange arrow: GPT-6.2 through the ChatGPT website on 200 people, beyond the full cohort. ANES and GSS values are post hoc; the IPIP values are the registered grid (H4).
+**Figure 2.** Exchange rate N\* by survey (log scale). Gray: open-weight models (hollow = censored at the edge of the cohort grid). Blue diamond: mean of nine models. Orange arrow: GPT-6.2 through the ChatGPT website on 200 people, beyond the full cohort. ANES and GSS values are post hoc; the IPIP values are the registered grid (H4). A numpy-only implementation, `nstar.py`, with a self-test, is in the companion repository so that any silicon-sample study can report its own N\*.
 
 Where do the models lose? On ANES the open models' loss is concentrated on items where opinions vary within a party. GLM-5.2 was level with COH on the vote, the death penalty, health spending and the size of government, but behind it on immigration (+0.047 [+0.031, +0.062]), abortion (+0.030) and guns (+0.024). By group, its loss was largest for people who had not thought about their ideology (+0.030 [+0.010, +0.051]), Republicans (+0.023) and people aged 65 and over (+0.022), and smallest for Black respondents and people under 35 (both level with COH). GPT-6.2 was level with COH on every item (`anes-breakdown.json`; post hoc). The pattern fits the flattening found in the group-swap test (full preprint, Section 5.23): models reproduce what is typical of a group and miss the spread within it.
 
