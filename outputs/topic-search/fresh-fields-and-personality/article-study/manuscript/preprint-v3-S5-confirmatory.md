@@ -776,3 +776,29 @@ Amendment v3.38 asked whether averaging many models, or letting them reason at l
 **H35 is refuted:** the ensemble is behind the tuned ridge (+0.099 [+0.060, +0.138]) and also behind the item means. **H36 is refuted for all three reasoning models.** High-effort reasoning did not help: against the same model without reasoning it was level for DeepSeek (+0.002 [−0.063, +0.072]) and GLM-5.2 (+0.012 [−0.052, +0.075]) and worse for Qwen3.5-397B (+0.121 [+0.036, +0.209]). The ensemble was better than its best member, as forecast, but averaging nine models removed only part of their level error. All four forecasts of the author were borne out.
 
 *Source files:* `reserve6-results.json`, `ipip5-reserve6-predictions-manifest.json` (`reserve6.py`; plan `input/ideas/text-vs-cohort-plan-v3.38.md`).
+
+### 5.26 A forecast exchange rate on unread GSS 2024 items (v3.44, registered)
+
+The exchange rate N\* (Section 3.5 of the main paper) was first measured after the fact. Amendment v3.44 forecast it before opening any answer, on nine GSS 2024 national-spending items this project had never read (environment, health, crime, education, the military, the conditions of Black Americans, welfare, space and drug addiction). Cohort: GSS 2021–2022 (2,713 people); sealed test: 1,208 GSS 2024 people; persona: the 14 attributes of Section 5.19. All nine open-weight models answered every test person (one invalid answer in 10,872), and GPT-6.2 answered the first 200 through the ChatGPT website (200 of 200 valid). Brier score over the nine items: P1 0.531, COH 0.484; the COH curve runs from 0.515 at 20 people to 0.484 at 2,713.
+
+**Table 38.** Sealed GSS 2024 spending items. Differences above zero mean the model is less accurate than COH.
+
+| Model | Brier | Minus COH | N\* |
+|---|---:|---:|---:|
+| Qwen-SEA-LION-v5-397B | 0.523 | +0.039 [+0.034, +0.045] | ≤ 20 |
+| Qwen3.5-397B | 0.527 | +0.043 [+0.038, +0.048] | ≤ 20 |
+| GLM-5.3-Flash | 0.548 | +0.064 [+0.057, +0.071] | ≤ 20 |
+| Nemotron-SEA-LION-v4.8-120B | 0.557 | +0.073 [+0.065, +0.080] | ≤ 20 |
+| GLM-5.2 | 0.560 | +0.077 [+0.069, +0.084] | ≤ 20 |
+| Gemma-4-31B | 0.561 | +0.077 [+0.070, +0.084] | ≤ 20 |
+| DeepSeek-V4-Flash | 0.570 | +0.086 [+0.079, +0.093] | ≤ 20 |
+| Gemma-4-26B-A4B | 0.604 | +0.121 [+0.112, +0.130] | ≤ 20 |
+| Qwen3.8-27B | 0.635 | +0.151 [+0.140, +0.161] | ≤ 20 |
+| Nine-model ensemble | 0.541 | +0.057 [+0.050, +0.063] | ≤ 20 |
+| GPT-6.2 (web, 200 people) | 0.491 | +0.021 [+0.008, +0.033] | ≈ 26 |
+
+**H48 is confirmed for all nine models** (Holm p < 0.001) and **H49 is confirmed**: every open-weight model was worth at most 20 surveyed people, and seven of the nine were less accurate than the cohort marginals. **H50 is refuted** (Spearman correlation of the nine models' N\* between ANES and these items −0.28 against a forecast ≥ 0.5; every value here sits at the floor of the grid, so the ranking carries little information). **H51 is refuted**: GPT-6.2 was worth about 26 people, not the forecast ≥ 200, and COH was ahead of it by +0.021 [+0.008, +0.033].
+
+**Reading.** The forecast for open-weight models held; the forecast for the frontier model did not. The same GPT-6.2, through the same interface, was worth about 198 people on ANES vote and opinions (Section 5.24, amended analysis v3.42a) and about 26 on GSS spending items. The exchange rate is therefore set mainly by the domain — by how much of the answer the stated persona, and in particular party identification, determines — and less by the model. Spending preferences vary within parties and across items in ways that persona text does not reveal, and there even the strongest model we ran was worth only a few dozen respondents.
+
+*Source files:* `gss-v344-results.json`, `gss2024-v344-manifest.json` (`gss_v344.py`; plan `input/ideas/text-vs-cohort-plan-v3.44.md`).
