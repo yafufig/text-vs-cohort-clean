@@ -1,7 +1,7 @@
 <!--
 Main submission version (NeurIPS-style, ~9 pages). Title: "Beat the Regression First: Sealed Tests of Language Models as Survey Respondents and as Priors".
 Every number is copied from short-paper.md or the full preprint (preprint-v3-S3-design.md, preprint-v3-S5-confirmatory.md incl. Tables 9-32 and 29b, preprint-v3-S6-discussion.md, preprint-v3-appendix-D-ledger.md).
-Placeholder in square brackets (v3.38) is to be filled after its single analysis run.
+
 -->
 
 ## Abstract
@@ -101,6 +101,9 @@ ANES is the data of the original silicon-sample study [@argyle2023silicon] and h
 
 The regression beat each registered open-weight model (H41, 4 of 4) and the nine-model ensemble (H42). GPT-6.2 was level with it (H43, insufficient precision): the strongest closed model we could run matched a regression on about a thousand respondents of the same survey and beat one on 50. Here, unlike in the GSS, several open models also beat the 50-person regression. Vote, which party identification nearly determines, is the item where both COH and the best model do best. The models put Harris at 0.51–0.53 of the vote against a true 0.57 (COH 0.58), a level error of the kind seen on personality items. The GPT-6.2 arm ran through a consumer interface, so its temperature and system prompt were not ours to set. Two post hoc checks on the same 200 people (`anes-v341-posthoc.json`): GPT-6.2 was more accurate than the best open model, GLM-5.2 (−0.016 [−0.025, −0.007]), and without the vote item it remained level with COH (−0.006 [−0.019, +0.006]), so the tie does not rest on recalling the election result.
 
+
+**Neither averaging nor reasoning closed the respondent gap.** On the last 317 sealed reserve people (v3.38), the mean of nine hosted models was behind the tuned ridge (+0.099 [+0.060, +0.138]; H35 refuted) and behind the item means, though better than its best member. Three models that reasoned at high effort (up to 32,000 tokens) were all behind the ridge (+0.163 to +0.321; H36 refuted), and reasoning was level with no reasoning for two of them and worse for Qwen3.5-397B (+0.121 [+0.036, +0.209]).
+
 ## 4 A replicated win against a weak rival
 
 H16, registered before the sealed sample was opened, asked whether a prompted model recalibrated on a very small cohort (N ≤ 20) beats the cohort; it ended with insufficient precision. After unsealing, one row of the descriptive table stood out: Gemma-4-31B, its forecasts linearly recalibrated on N cohort members with a shrunken slope, was more accurate than the better of the item mean and the frozen ridge fitted on as many people, at N = 50 to 200. Since the row was found after the targets had been read, we registered one test, H16-G, on the first 800 reserve people, with N = 100 as the primary size and the envelope min(P1, P4) as the rival. It was confirmed: −0.0186 [−0.0319, −0.0039]. A second registered test transported it to 100NP, a different questionnaire with retest targets on 245 people, already open but untouched by this method. It was confirmed again: −0.0338 [−0.0487, −0.0100].
@@ -150,7 +153,7 @@ H26 was confirmed: at N = 50 the prior was ahead of the tuned ridge on the same 
 
 **Robustness across models (descriptive).** On the personality items, the prior from each of nine hosted models was ahead of the tuned ridge at N = 50 in point estimate (−0.009 to −0.026), and eight of the nine intervals exclude zero.
 
-[v3.38 nine-model ensemble and high-reasoning test on the last sealed IPIP reserve rows: pending]
+
 
 ## 6 Related work, limitations and conclusion
 
@@ -164,7 +167,7 @@ H26 was confirmed: at N = 50 the prior was ahead of the tuned ridge on the same 
 
 The full preprint contains material not repeated here:
 
-- **Hypothesis ledger** (Appendix D): every registered hypothesis with its data, sealing status and outcome; of 49 tests run, 35 used sealed targets.
+- **Hypothesis ledger** (Appendix D): every registered hypothesis with its data, sealing status and outcome; of 51 tests run, 37 used sealed targets.
 - **Full design and verdict tables** (Sections 3 and 5): all 18 original hypotheses, the plan amendments with what had been seen when each was written, the level/deviation decomposition, the pairing contrast and its calibration on synthetic nulls, and the exchange-rate tables.
 - **Exploratory analyses** (Section 4): open-data development, item-kernel alignment and the representation analyses.
 - **LoRA readers and personal adapters** (Appendix A), and direct English Adaptive Data runs (Appendix C).

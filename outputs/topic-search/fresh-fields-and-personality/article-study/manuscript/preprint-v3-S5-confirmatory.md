@@ -758,3 +758,21 @@ Two top-venue reviews asked for a test on the American National Election Studies
 **Reading.** On the silicon-sample home data the paper's main result holds for every open-weight model and for their ensemble, but not for the strongest closed model we could run: GPT-6.2 matches a regression trained on about a thousand respondents from the same survey. Unlike the GSS (Section 5.19), several models also beat a regression fitted on 50 people here (GLM-5.2, GLM-5.3-Flash, DeepSeek, the ensemble and GPT-6.2). The difference between the two surveys is partly that ANES items, especially the vote, are tightly tied to party identification, which the persona states: vote is the item where COH is best (Brier 0.160 against 0.512 for P1) and where GLM-5.2 comes closest (0.163). The models' predicted vote shares were 0.51–0.53 for Harris against a true 0.57 in the test people (COH 0.58), so their errors include a level component, as in the personality results. Two cautions: the GPT-6.2 arm ran through a consumer interface, so temperature and the system prompt were not under our control, and one sample of 200 people gives an interval of about ±0.011.
 
 *Source files:* `anes-v341-results.json`, `anes2024-predictions-manifest.json` (`anes_v341.py`; plan `input/ideas/text-vs-cohort-plan-v3.41.md`).
+
+### 5.25 Nine models and high-effort reasoning on the last sealed reserve rows (v3.38, registered)
+
+Amendment v3.38 asked whether averaging many models, or letting them reason at length, closes the gap to the tuned ridge. It used the last 317 sealed reserve people (rows 4000–4316) and the "means" prompt of Section 5.12, which shows the cohort's item means. Arm E averaged nine hosted models without reasoning; arm H let three of them (Qwen3.5-397B, DeepSeek-V4-Flash, GLM-5.2) reason at high effort (up to 32,000 tokens). Every arm passed the gate (one invalid answer in 634 for DeepSeek in arm H).
+
+**Table 37.** IPIP-5 reserve rows 4000–4316 (317 sealed people). MSE over the ten Conscientiousness answers; P1 1.405, P4-CV 1.327. Differences above zero mean the language model is less accurate.
+
+| Approach | MSE | Minus P4-CV | Minus P1 |
+|---|---:|---:|---:|
+| Nine-model ensemble (E) | 1.425 | +0.099 [+0.060, +0.138] | +0.020 [+0.003, +0.038] |
+| Best single E model (GLM-5.3-Flash) | 1.438 | +0.111 [+0.069, +0.154] | +0.033 [+0.013, +0.053] |
+| GLM-5.2, high reasoning (H) | 1.490 | +0.163 [+0.118, +0.210] | +0.085 [+0.035, +0.136] |
+| DeepSeek-V4-Flash, high reasoning (H) | 1.499 | +0.172 [+0.112, +0.236] | +0.094 [+0.028, +0.165] |
+| Qwen3.5-397B, high reasoning (H) | 1.647 | +0.321 [+0.236, +0.413] | +0.242 [+0.147, +0.343] |
+
+**H35 is refuted:** the ensemble is behind the tuned ridge (+0.099 [+0.060, +0.138]) and also behind the item means. **H36 is refuted for all three reasoning models.** High-effort reasoning did not help: against the same model without reasoning it was level for DeepSeek (+0.002 [−0.063, +0.072]) and GLM-5.2 (+0.012 [−0.052, +0.075]) and worse for Qwen3.5-397B (+0.121 [+0.036, +0.209]). The ensemble was better than its best member, as forecast, but averaging nine models removed only part of their level error. All four forecasts of the author were borne out.
+
+*Source files:* `reserve6-results.json`, `ipip5-reserve6-predictions-manifest.json` (`reserve6.py`; plan `input/ideas/text-vs-cohort-plan-v3.38.md`).
