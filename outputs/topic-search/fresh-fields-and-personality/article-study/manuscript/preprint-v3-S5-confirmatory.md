@@ -572,6 +572,22 @@ With fair tuning, the data-only priors reach about the level of the tuned ridge:
 
 *Source files:* `llm-prior-controls.json` (part 1) and `llm-prior-controls2.json` (part 2, after the internal review); both post hoc.
 
+**Stronger cohort rivals (post hoc, after the top-venue reviews).** Two reviews asked whether a tuned ridge is the strongest cohort rival. On the open IPIP-4 test people, we added four model families fitted on the same N cohort people: low-rank covariance imputation (probabilistic PCA and factor analysis, rank by cross-validation), gradient-boosted trees per item (four settings by cross-validation) and a proportional-odds ordinal model per item (penalty by cross-validation). We reproduced P4-CV and the language-model prior exactly before adding them (50 subsamples per N for N ≤ 200; joint bootstrap over people and subsamples).
+
+**Table 29b.** Open IPIP-4, MSE over the ten Conscientiousness answers. Rival columns are differences from P4-CV (positive = worse).
+
+| N | P4-CV | LM prior − P4-CV | Ordinal | Factor analysis | PPCA | Boosted trees |
+|---:|---:|---:|---:|---:|---:|---:|
+| 20 | 1.4645 | −0.035 [−0.047, −0.025] | +0.022 | +0.074 | +0.117 | +0.193 |
+| 50 | 1.4101 | −0.021 [−0.032, −0.014] | +0.015 | +0.057 | +0.074 | +0.165 |
+| 100 | 1.3824 | −0.013 [−0.021, −0.004] | +0.009 | +0.049 | +0.051 | +0.117 |
+| 200 | 1.3568 | +0.006 [−0.002, +0.014] | +0.008 | +0.037 | +0.034 | +0.048 |
+| 2,000 | 1.3116 | +0.042 [+0.032, +0.053] | +0.001 | +0.008 | +0.006 | +0.010 |
+
+No added rival beat the tuned ridge at any size; the ordinal model came closest and tied it at 2,000. The tuned ridge therefore remains the strongest cohort rival we found, and the language-model prior's advantage at N ≤ 100 holds against all of them. This is exploratory and favours the prior: the prior's method and the N = 50 point were chosen on these same people. Some rivals may be under-tuned (the ordinal penalty chose the edge of its grid in 59–65 % of fits; PPCA and factor analysis chose rank 1 at N ≤ 50).
+
+*Source files:* `rivals_posthoc.py`, `rivals-posthoc.json` (post hoc).
+
 ### 5.19 Opinions, not traits: the General Social Survey (v3.33, registered)
 
 Every test above concerns personality items, but the claims about silicon samples and digital twins concern opinions. Amendment v3.33 ran the paper's comparison on the General Social Survey, using the persona format of the silicon-sample literature [@argyle2023silicon]. The persona has 14 attributes: age, sex, race, degree, region, religion, attendance, family income, marital status, political views, party identification, happiness, health and financial satisfaction. The targets are six opinions: the death penalty for murder, a police permit for guns, and four spending questions (science, childcare, Social Security, highways), each with three options. The cohort is the GSS 2021–2022 respondents with complete data (4,755). The test is the GSS 2024 wave (809 complete respondents), which the loader kept closed until the forecasts had been committed. Two planned targets (mass transport, parks) were dropped before registration because they were not asked in 2024. The rival COH is a per-item multinomial logistic regression on the one-hot persona, with the penalty chosen by cohort CV. The four hosted models received the persona as text and returned a probability for each option of each question; all 3,236 answers were valid. The primary measure is the Brier score over the response categories.
