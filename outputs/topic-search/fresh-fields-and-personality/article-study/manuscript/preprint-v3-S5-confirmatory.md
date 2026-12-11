@@ -759,6 +759,14 @@ Two top-venue reviews asked for a test on the American National Election Studies
 
 *Source files:* `anes-v341-results.json`, `anes2024-predictions-manifest.json` (`anes_v341.py`; plan `input/ideas/text-vs-cohort-plan-v3.41.md`).
 
+### 5.24b GPT-6.2 on all 800 ANES people (v3.42 and amendment v3.42a, open data)
+
+After the v3.41 run had opened the ANES test answers, amendment v3.42 registered an extension of the GPT-6.2 arm to the remaining 600 people, with an equivalence margin of ±0.02 (H44: GPT-6.2 minus COH within the margin; H45: GPT-6.2 more accurate than GLM-5.2). Its single run failed the validity gate: 61 of the 600 new replies did not parse. In 60 of them, and in all seven invalid replies of v3.41, our page scraper had stored only the interface header ("ChatGPT said:"), because it read the reply area before the answer had streamed. **H44 and H45 are therefore "not tested".** With the uncaptured replies replaced by cohort marginals, as the rule prescribes, GPT-6.2 was behind COH by +0.018 [+0.011, +0.025] (90 % upper bound +0.024, outside the margin) and level with GLM-5.2 (+0.004 [−0.002, +0.009]).
+
+After fixing the scraper, we registered amendment v3.42a — after seeing these numbers — to ask the 68 affected people once more with the same prompt and interface. Two replies remained invalid. Over all 800 people GPT-6.2 was then behind COH by +0.009 [+0.003, +0.015], inside the ±0.02 margin but with an interval that excludes zero, so COH is significantly, if narrowly, ahead; it was more accurate than GLM-5.2 (−0.005 [−0.010, −0.001]) and level with COH fitted on 200 people (−0.0003 [−0.006, +0.006]). Without the vote item the difference to COH was +0.010 [+0.003, +0.017]. These are amended results on open data and carry less weight than the sealed tests.
+
+*Source files:* `anes-v342-results.json`, `anes-v342a-results.json` (`anes_v342.py`, `anes_v342a.py`; plans v3.42 and v3.42a).
+
 ### 5.25 Nine models and high-effort reasoning on the last sealed reserve rows (v3.38, registered)
 
 Amendment v3.38 asked whether averaging many models, or letting them reason at length, closes the gap to the tuned ridge. It used the last 317 sealed reserve people (rows 4000–4316) and the "means" prompt of Section 5.12, which shows the cohort's item means. Arm E averaged nine hosted models without reasoning; arm H let three of them (Qwen3.5-397B, DeepSeek-V4-Flash, GLM-5.2) reason at high effort (up to 32,000 tokens). Every arm passed the gate (one invalid answer in 634 for DeepSeek in arm H).

@@ -1,6 +1,6 @@
 ## Appendix D Hypothesis ledger
 
-Every numbered hypothesis registered from plan v2 to amendment v3.44 (v3.42–v3.43, on open ANES data, are reported in Sections 5.24 and the main paper and not counted here). Estimates and intervals are copied from Section 5 (Tables 9–34) and from `knowledge/_meta/log.md`. Δ > 0 means the language-model approach is worse than the reference. "Sealed" means the targets stayed closed until the forecasts had been committed. "v2" is the frozen plan `text-vs-cohort-plan.md` (4 Dec 2026); "vX.Y" refers to `text-vs-cohort-plan-vX.Y.md`. Section 3.8 (Table 3a) shows which amendments were written after exploration on open IPIP-4.
+Every numbered hypothesis registered from plan v2 to amendment v3.44. H44–H47 (v3.42, v3.42a, v3.43) were registered on ANES answers already opened in v3.41; they are listed below the table and not counted as sealed tests. Estimates and intervals are copied from Section 5 (Tables 9–34) and from `knowledge/_meta/log.md`. Δ > 0 means the language-model approach is worse than the reference. "Sealed" means the targets stayed closed until the forecasts had been committed. "v2" is the frozen plan `text-vs-cohort-plan.md` (4 Dec 2026); "vX.Y" refers to `text-vs-cohort-plan-vX.Y.md`. Section 3.8 (Table 3a) shows which amendments were written after exploration on open IPIP-4.
 
 | ID | Amendment | Claim (one line) | Data (sample; sealed/open at test) | Registered before data access? | Outcome: key estimate [95% CI] | Section |
 |---|---|---|---|---|---|---|
@@ -63,6 +63,8 @@ Every numbered hypothesis registered from plan v2 to amendment v3.44 (v3.42–v3
 | H49 | v3.44 | Forecast exchange rate: N\* ≤ 50 for at least 7 of 9 models | same | yes | **confirmed**: all 9 N\* ≤ 20 | 5.26 (Table 38) |
 | H50 | v3.44 | The models' N\* ranking transfers from ANES (Spearman ≥ 0.5) | same | yes | **refuted**: −0.28 (all values at the grid floor) | 5.26 |
 | H51 | v3.44 | GPT-6.2 (web, 200 people) N\* ≥ 200 | GSS 2024, 200; sealed | yes | **refuted**: N\* ≈ 26; minus COH +0.021 [+0.008, +0.033] | 5.26 (Table 38) |
+
+Open-data ANES tests (not counted below): **H44** (v3.42, GPT-6.2 within ±0.02 of COH over 800) — not tested, gate failed (61/600 invalid; scraper fault); with P1 fill +0.018 [+0.011, +0.025]. **H45** (GPT-6.2 better than GLM-5.2) — not tested in v3.42. Amended v3.42a (decided after the v3.42 numbers): H44 within margin, +0.009 [+0.003, +0.015] (COH significantly ahead); H45 confirmed, −0.005 [−0.010, −0.001]. **H46** (v3.43, COH ahead in all 12 elicitation cells) — confirmed. **H47** (best variant vs the v3.41 prompt) — descriptive: no variant improved by more than 0.004. Section 5.24b, 5.27.
 
 Counts (59 rows). 23 confirmed (H1, H2a, H4, H10b, H11a, H11c, H12a, H12b, H16-G, H16-G-100NP, H24, H26, H27, H28, H31, H33, H33r, H33p, H40, H41, H42, H48, H49). 14 refuted (H1+, H2b, H9, H13, H19, H21, H22, H30, H35, H36, H37, H38, H50, H51). 7 insufficient precision (H3, H10a, H11b, H12c, H16, H23, H43).
 The remaining 15: 3 mixed per model (H29, H32, H34); 2 two-sided comparisons that ended on the forecast side (H20 ridge ahead, H25 behind P1); 6 descriptive (H10c, H14, H15, H17, H18, H39); 4 not run (H5–H8, withdrawn in v3).
