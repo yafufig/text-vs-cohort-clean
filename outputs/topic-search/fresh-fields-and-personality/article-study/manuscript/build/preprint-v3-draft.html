@@ -3829,7 +3829,7 @@ li { margin: .15em 0; }
 </tbody>
 </table></div>
 <p>R0 and RSH are ahead of all 13 specifications in every block, with all 95% intervals excluding zero. On binary choices, 11 of 13 twins beat the most common answer; the fine-tuned and summary-JSON twins do not. On ordinal ratings the most common answer is ahead of or tied with most twins. On continuous estimates and prices the median of other people is ahead of all 13. The squared-error comparison with M4 in Table 25 should therefore not be read as a headline result: on hard answers, the robust finding is that the twins are less accurate than the earlier answers that were in their own persona.</p>
-<p>Two caveats. Wave 4 repeats wave 1–3 questions, so a person's earlier answer to the same question is a strong predictor. <strong>Correction:</strong> earlier versions said the twins had this answer in their persona. They did not: in the released wave split, none of the 54 repeated questions appears in the wave 1–3 persona JSON; the earlier answers are in a separate block (<code>wave4_Q_wave1_3_A</code>), found by an external referee on all 2,058 people and confirmed by us on a sample. R0 and RSH therefore use information the twins lacked, and this section compares the twins with a test–retest benchmark, not with a same-input rival. In the referee's exploratory same-input check (ridge on 591 persona features, nested cross-validation), the ridge had lower MSE than GPT-4.1 with a JSON persona (0.158 against 0.203 on all 78 columns; 0.237 against 0.288 on binary columns), whereas 10 of the 13 twins matched more binary answers exactly (GPT-4.1 JSON 71.2 % against 59.1 %). We score the authors' released answers; we did not build twins ourselves. A further loader fault, also found by the referee: our reader skipped two rows after the header, but the formatted files have only one, so one real participant (the first data row) was dropped from every analysis (2,057 instead of 2,058 people); with one person in two thousand, the reported numbers move at most in the third decimal and no conclusion changes; the analyses have not been rerun.</p>
+<p>Two caveats. Wave 4 repeats wave 1–3 questions, so a person's earlier answer to the same question is a strong predictor. <strong>Correction:</strong> earlier versions said the twins had this answer in their persona. They did not: in the released wave split, none of the 54 repeated questions appears in the wave 1–3 persona JSON; the earlier answers are in a separate block (<code>wave4_Q_wave1_3_A</code>), found in an AI-assisted audit of the public materials on all 2,058 people and confirmed by us on a sample. R0 and RSH therefore use information the twins lacked, and this section compares the twins with a test–retest benchmark, not with a same-input rival. In the audit's exploratory same-input check (ridge on 591 persona features, nested cross-validation), the ridge had lower MSE than GPT-4.1 with a JSON persona (0.158 against 0.203 on all 78 columns; 0.237 against 0.288 on binary columns), whereas 10 of the 13 twins matched more binary answers exactly (GPT-4.1 JSON 71.2 % against 59.1 %). We score the authors' released answers; we did not build twins ourselves. A further loader fault, also found in the audit: our reader skipped two rows after the header, but the formatted files have only one, so one real participant (the first data row) was dropped from every analysis (2,057 instead of 2,058 people); with one person in two thousand, the reported numbers move at most in the third decimal and no conclusion changes; the analyses have not been rerun.</p>
 <h3>5.16 Language-model item correlations as a prior for a small cohort (v3.31, registered)</h3>
 <p>Sections 4 and 5 show that the models misjudge persons but judge the questionnaire's item correlations well. Amendment v3.31 tests the judged correlations in another role: as a prior for a regression on a small cohort. An internal review proposed the idea. Exploration on open IPIP-4 (<code>llm_prior_explore.py</code>) first failed: shrinking the sample covariance toward the judged correlations lost to the tuned ridge at every N. The judged correlations are too strong (mean |r| 0.19 against 0.135 in people; calibration slope 0.68–0.71), and single-model matrices are nearly singular. A second version used the judged correlations, attenuated by a factor κ ∈ {0.25, 0.5, 0.75, 1} chosen by five-fold CV inside the N people, as the correlation matrix. The means and standard deviations come from the N people, and the forecast is the Gaussian conditional mean of the targets given the 20 history answers. On open test people this version beat the tuned ridge at N = 10 to 100. It and the primary size N = 50 were chosen after seeing those people. The registered test (H26) used the last 800 sealed reserve rows (3200–3999), the four-model mean prior, and P4-CV fitted on the same N people as the rival, with 200 cohort subsamples per N. No model was called; the judged correlations were collected on 2026-12-05/06.</p>
 <div class="tblock"><p class="caption"><strong>Table 27.</strong> Language-model correlations as a prior (v3.31; 800 sealed people). Median MSE over 200 subsamples; differences are the prior minus P4-CV on the same N people (median over subsamples), with 95% intervals from 2,000 joint bootstraps of people and subsamples. "Better" is the share of subsamples in which the prior beats P4-CV. P4-CV on all 2,000 cohort members reaches 1.3158.</p>
@@ -4926,7 +4926,7 @@ Large shrinkage of real differences: Black vs white on the death penalty (−0.1
 <p><strong>H55 is confirmed</strong> — COH was ahead on 12, 13, 10 and 13 of the 13 items for Qwen3.5-397B, DeepSeek-V4-Flash, GLM-5.2 and Gemma-4-31B. <strong>H54 is refuted</strong>: across items, the correlation between party gain and the models' loss to COH was +0.25 (forecast ≤ −0.3; one-sided permutation p = 0.80). The largest losses were on marijuana legalisation (+0.135), same-sex relations (+0.083), euthanasia (+0.066) and life after death (+0.065) — items with strong period shifts, two of which are also well predicted by party. The explanation we had read from the data did not survive a forecast made before the data were opened: N* depends strongly on the domain, but we cannot yet say why.</p>
 <p><em>Source files:</em> <code>gss-v346-results.json</code>, <code>gss2024-v346-manifest.json</code>, <code>gss-v346-partygain.json</code> (<code>gss_v346.py</code>; plan <code>input/ideas/text-vs-cohort-plan-v3.46.md</code>).</p>
 <h3>5.30 A second sealed test of the prior on opinions (v3.47, registered)</h3>
-<p>The correlation prior has one sealed confirmation on personality items (H26) and one sealed failure on GSS confidence items (H30, Section 5.20), which we attributed to shifting partisan structure. Amendment v3.47 repeated the v3.34 design verbatim on a block whose structure is stable and well documented: the six GSS abortion items (birth defect, no more children, health, low income, rape, not married), predicted from political views, party identification, attendance and belief in God. Cohort GSS 2021–22 (1,161 people), sealed test GSS 2024 (630 people analysed; the plan stated 651, a count made before the loader's further filtering, found by an external referee; the analysis code and manifest are unchanged); 180 of 180 pair judgements were valid.</p>
+<p>The correlation prior has one sealed confirmation on personality items (H26) and one sealed failure on GSS confidence items (H30, Section 5.20), which we attributed to shifting partisan structure. Amendment v3.47 repeated the v3.34 design verbatim on a block whose structure is stable and well documented: the six GSS abortion items (birth defect, no more children, health, low income, rape, not married), predicted from political views, party identification, attendance and belief in God. Cohort GSS 2021–22 (1,161 people), sealed test GSS 2024 (630 people analysed; the plan stated 651, counted before the loader removed people whose party identification is 'other party' (1,128 of 1,161 cohort and 630 of 651 test people remain), found in an AI-assisted audit of the public materials; the analysis code and manifest are unchanged); 180 of 180 pair judgements were valid.</p>
 <p><strong>H56 is refuted.</strong> At N = 50 the prior was behind the tuned ridge by +0.031 [+0.023, +0.038] in MSE, at the level of the item means (+0.029); the same held at N = 20 and 100, while a Ledoit–Wolf prior from the same N people tied the ridge. A cohort-only diagnosis shows why. Within the abortion block the models' judged correlations matched the cohort's closely (r = 0.86 across the 15 pairs). Between the persona items and the abortion items they did not: the models judged these correlations near zero (mean −0.02), whereas the cohort's were moderate (mean +0.34). By model, the mean absolute judged persona–item correlation was 0.12–0.31 against 0.34 in the cohort, but the sign agreed for only 12–46 % of the 24 pairs: the models largely judged the direction wrong on the reverse-coded abortion items (1 = yes, 2 = no). The prior therefore had the questionnaire's internal structure right and the persona links largely in the wrong direction. This points to a failure of the pairwise elicitation on a reverse-coded scale (post hoc; tested in Section 5.31).</p>
 <p><em>Source files:</em> <code>gss-v347-results.json</code>, <code>gss2024-v347-manifest.json</code> (<code>gss_v347.py</code>, <code>gss_prior.py</code>; plan <code>input/ideas/text-vs-cohort-plan-v3.47.md</code>).</p>
 <h3>5.31 Was the second failure an elicitation artefact? (v3.48, registered on open data)</h3>
@@ -4939,7 +4939,7 @@ Large shrinkage of real differences: Black vs white on the death penalty (−0.1
 <p><strong>Reading across the three sealed opinion tests (H30, H56, H58).</strong> In each, the models judged how opinion items relate to each other well and how they relate to the persona poorly, and the prior added nothing over the item means. The exploratory rerun with directed wording (Section 5.31) shows that this can be an artefact of elicitation, but with standard wording — the setting of any user who would apply the method — the prior did not help on opinions.</p>
 <p><em>Source files:</em> <code>gss-v349-results.json</code>, <code>gss2024-v349-manifest.json</code> (<code>gss_v349.py</code>, <code>gss_prior.py</code>; plan <code>input/ideas/text-vs-cohort-plan-v3.49.md</code>).</p>
 <h3>5.33 Erratum: exchange rates scored one regression fit at a time (post hoc, 2026-12-12)</h3>
-<p>An external referee found that the cohort-size curves of the GSS v3.33, GSS v3.44 and ANES blocks (<code>gss_v333.py</code>, <code>gss_v344.py</code>, <code>anes_v341.py</code>, <code>gss_worth.py</code>, <code>anes_worth.py</code>, <code>nstar_ci.py</code>) averaged the predicted probabilities of the regressions fitted on many N-person subsamples and scored the average. The plans describe "COH fitted on N cohort people"; the average is a bagged ensemble (at N = 50, the 200 GSS subsamples together contain 4,190 of the 4,755 cohort people). For predictions p<sub>s</sub>, their mean p̄ and outcome y, (1/S) Σ<sub>s</sub> ‖p<sub>s</sub> − y‖² = ‖p̄ − y‖² + (1/S) Σ<sub>s</sub> ‖p<sub>s</sub> − p̄‖², so the published curve was too low and every N* read from it too small. <code>nstar.py</code> and the IPIP and 100NP analyses score each fit separately and are not affected.</p>
+<p>An AI-assisted audit of the public materials (ChatGPT, used by the authors) found that the cohort-size curves of the GSS v3.33, GSS v3.44 and ANES blocks (<code>gss_v333.py</code>, <code>gss_v344.py</code>, <code>anes_v341.py</code>, <code>gss_worth.py</code>, <code>anes_worth.py</code>, <code>nstar_ci.py</code>) averaged the predicted probabilities of the regressions fitted on many N-person subsamples and scored the average. The plans describe "COH fitted on N cohort people"; the average is a bagged ensemble (at N = 50, the 200 GSS subsamples together contain 4,190 of the 4,755 cohort people). For predictions p<sub>s</sub>, their mean p̄ and outcome y, (1/S) Σ<sub>s</sub> ‖p<sub>s</sub> − y‖² = ‖p̄ − y‖² + (1/S) Σ<sub>s</sub> ‖p<sub>s</sub> − p̄‖², so the published curve was too low and every N* read from it too small. <code>nstar.py</code> and the IPIP and 100NP analyses score each fit separately and are not affected.</p>
 <p><code>erratum_bagging.py</code> replays each affected loop with its original seed, subsamples and fallbacks and keeps both versions per test person; the averaged version reproduces the stored forecasts to within 2 × 10⁻⁸. <code>erratum_analyse.py</code> reads N* and 2,000-draw person-bootstrap intervals from the per-fit curve (<code>erratum-bagging-results.json</code>). Single-fit curves (mean Brier): GSS opinions 0.555, 0.524, 0.510, 0.498, 0.490, 0.483, 0.477 at N = 20 … 1,600 and 0.472 at 4,755; GSS spending 0.568, 0.538, 0.522, 0.511, 0.501, 0.494 at N = 20 … 800 and 0.484 at 2,713; ANES 0.590, 0.533, 0.507, 0.487, 0.471, 0.464 at N = 20 … 600 and 0.457 at 969.</p>
 <div class="tblock long"><p class="caption"><strong>Table 41.</strong> Corrected exchange rates (one fit at a time) against the published values.</p>
 <table>
@@ -5082,6 +5082,100 @@ Large shrinkage of real differences: Black vs white on the death penalty (−0.1
 </table></div>
 <p>Published ANES values are those of <code>nstar-ci.json</code> (30 subsamples) where available, otherwise <code>anes-worth.json</code>.</p>
 <p><strong>Registered verdicts.</strong> H28, H41–H43, H48, H54 and H55 compare with the full-cohort regression and are unaffected. H49 remains confirmed (7 of 9 at most 50); H50 remains refuted (+0.34 with average ranks; the published −0.28 was undefined because all nine GSS values were tied and is withdrawn); H51 changes from refuted to mixed (N* 257 ≥ 200 by its point estimate, interval 94–788; COH ahead by +0.021 against a forecast margin of &lt; 0.02). The descriptive "minus COH on 50 people" columns are corrected as follows: on GSS opinions a single 50-person regression is behind GLM-5.2 (−0.025 [−0.032, −0.018]) and DeepSeek-V4-Flash (−0.006 [−0.012, −0.001]), level with Qwen3.5-397B and ahead of Gemma-4-31B (+0.023 [+0.012, +0.033]); on ANES all open models but Gemma-4-26B, the ensemble and GPT-6.2 beat it (GPT-6.2 on 800 by −0.069 [−0.077, −0.062]), and GPT-6.2 also beats a single 200-person regression (−0.021 [−0.027, −0.015]). The corrected values are post hoc re-analyses of registered runs.</p>
+<h3>5.34 A sealed test of the task-dependent exchange rate (v3.51, registered)</h3>
+<p>Plan <code>text-vs-cohort-plan-v3.51.md</code>, registered after the exploratory re-scoring of Section 3.7 of the main paper and before any model call; code <code>gss_v351.py</code>. Twelve GSS 2024 items never read in this project (helppoor, helpsick, helpblk, eqwlth, affrmact, wrkwayup, confinan, conclerg, xmarsex, premarsx, spanking, letin1a); cohort GSS 2021–22 (per-item non-missing answers); 800 sealed 2024 people (<code>default_rng(5151)</code>); nine open-weight models through Adaption, 7,200 of 7,200 answers valid. The regression curve is scored one fit at a time (50 fits per size).</p>
+<div class="tblock"><p class="caption"><strong>Table 42.</strong> Exchange rate N* by task (v3.51).</p>
+<table>
+<thead>
+<tr>
+<th>Model</th>
+<th style="text-align: right;">Individual</th>
+<th style="text-align: right;">Marginal</th>
+<th style="text-align: right;">Partisan gap</th>
+<th style="text-align: right;">Cells</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Qwen-SEA-LION-v5-397B</td>
+<td style="text-align: right;">154</td>
+<td style="text-align: right;">33</td>
+<td style="text-align: right;">1,390</td>
+<td style="text-align: right;">71</td>
+</tr>
+<tr>
+<td>Qwen3.5-397B</td>
+<td style="text-align: right;">147</td>
+<td style="text-align: right;">36</td>
+<td style="text-align: right;">1,303</td>
+<td style="text-align: right;">79</td>
+</tr>
+<tr>
+<td>GLM-5.2</td>
+<td style="text-align: right;">97</td>
+<td style="text-align: right;">28</td>
+<td style="text-align: right;">769</td>
+<td style="text-align: right;">58</td>
+</tr>
+<tr>
+<td>GLM-5.3-Flash</td>
+<td style="text-align: right;">87</td>
+<td style="text-align: right;">28</td>
+<td style="text-align: right;">318</td>
+<td style="text-align: right;">48</td>
+</tr>
+<tr>
+<td>DeepSeek-V4-Flash</td>
+<td style="text-align: right;">46</td>
+<td style="text-align: right;">26</td>
+<td style="text-align: right;">102</td>
+<td style="text-align: right;">29</td>
+</tr>
+<tr>
+<td>Gemma-4-31B</td>
+<td style="text-align: right;">42</td>
+<td style="text-align: right;">≤ 20</td>
+<td style="text-align: right;">527</td>
+<td style="text-align: right;">35</td>
+</tr>
+<tr>
+<td>Nemotron-SEA-LION-v4.8</td>
+<td style="text-align: right;">34</td>
+<td style="text-align: right;">20</td>
+<td style="text-align: right;">275</td>
+<td style="text-align: right;">26</td>
+</tr>
+<tr>
+<td>Gemma-4-26B</td>
+<td style="text-align: right;">26</td>
+<td style="text-align: right;">≤ 20</td>
+<td style="text-align: right;">306</td>
+<td style="text-align: right;">21</td>
+</tr>
+<tr>
+<td>Qwen3.8-27B</td>
+<td style="text-align: right;">22</td>
+<td style="text-align: right;">≤ 20</td>
+<td style="text-align: right;">314</td>
+<td style="text-align: right;">≤ 20</td>
+</tr>
+<tr>
+<td>nine-model ensemble</td>
+<td style="text-align: right;">123</td>
+<td style="text-align: right;">27</td>
+<td style="text-align: right;">627</td>
+<td style="text-align: right;">51</td>
+</tr>
+<tr>
+<td>cohort marginals P1</td>
+<td style="text-align: right;">97</td>
+<td style="text-align: right;">936</td>
+<td style="text-align: right;">≤ 20</td>
+<td style="text-align: right;">83</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>H60 is confirmed</strong> (gap above individual for 9 of 9), <strong>H61 is confirmed</strong> (marginal below individual for 9 of 9) and <strong>H62 is refuted</strong> (Spearman between individual and gap N* 0.73 against a forecast below 0.5). The full-cohort regression beat every model in Brier score (+0.056 to +0.123). Values above the largest grid size (800) are interpolated between 800 and the full cohort (6,027 people with a complete persona; each item fitted on those who answered it), so gap N* above 800 are imprecise. The ordering of tasks generalised to new items; the ranking reversals seen in opened data did not.</p>
 <h2>6 Discussion and limitations</h2>
 <h3>6.1 What a language model is worth against a cohort</h3>
 <p>On the sealed IPIP-5 sample, as on open IPIP-4, no language-model approach was more accurate than a ridge regression fitted on the same 2,000 people and the same 20 answers (Sections 4 and 5). H1 is confirmed: every approach in its set was less accurate than P4, by +0.058 to +0.576. The fine-tuned reader (H11a) and the in-context models (H12a) did not beat P4 either. Stacking a prompted or in-context model onto P4 adds nothing (H10b and H12b confirmed), under the registered stacking fit and the S-stack alike. For the fine-tuned reader the stacking question stays open. H11b ended with insufficient precision under both fits: −0.0023 [−0.0076, +0.0028] under the registered stack, and −0.0052 [−0.0085, −0.0020] under the S-stack. The two readings agree, so H11b does not depend on the stacking fit. Against the tuned ridge, the S-stack gain shrinks to −0.0007 [−0.0033, +0.0017]; P4-CV itself gains −0.0045 over P4. A small gain of the 9B reader over the untuned ridge is therefore not excluded, but its point estimate is no larger than what tuning the ridge gives.</p>
@@ -5097,7 +5191,7 @@ Large shrinkage of real differences: Black vs white on the death penalty (−0.1
 <p><strong>Printing the averages in the prompt is not enough.</strong> If level is the main weakness of prompted models, giving them the cohort's item means should remove it. We registered that test on 800 new reserve people (v3.25; Section 5.12) and expected at least two of four models to beat the averages they were shown. None did: they were less accurate than those averages by 0.08 to 0.15, and than the tuned ridge by 0.19 to 0.26. Gemma-4-31B improved on its original prompt (−0.0734 [−0.0890, −0.0582]), so the averages are used, but only in part. The prompted models thus fail in two ways at once. They move away from averages that they can read, and for three of the four what they add about the person makes the forecast worse, not better. A sharper instruction to start from the averages (v3.26; Section 5.13) did not change this without reasoning: all four remained behind P1, by 0.017 to 0.119. With reasoning, three models put their mean forecasts within 0.02 of the printed averages and reached the level of P1, but not beyond it, and stayed behind the tuned ridge by 0.061 to 0.083. Getting the level right is therefore not the same as reading the person.</p>
 <p><strong>The result is not specific to Conscientiousness.</strong> On another 800 sealed people (v3.28; Section 5.14), the same four models predicted Agreeableness and Emotional stability, two traits with a larger person signal (P4-CV improves on P1 by 0.14 and 0.19, against about 0.09 for Conscientiousness). The ridge was ahead in all eight cells, by +0.29 to +0.45, and every model was behind the item means. The registered evidence for prompted models now spans three target traits.</p>
 <p><strong>And to opinions.</strong> On the sealed 2024 wave of the General Social Survey (Section 5.19), a logistic regression on a 14-attribute persona beat all four models on six opinion questions, and so did the same regression fitted on 50 people. One model beat the marginals. The models' knowledge shows on questions tied to ideology (the death penalty, gun permits) and fails on spending questions. Silicon respondents on opinions are subject to the same comparison as on traits, with the same outcome.</p>
-<p><strong>The same holds for published digital twins built with closed models.</strong> In Twin-2K-500 (Section 5.15), a regression toward the mean on each person's earlier answer to the same question beat all 13 released twin specifications, including GPT-4.1 and Gemini-2.5-Flash, on the benchmark's own accuracy measure. Scored block by block against rivals that also give one hard answer (Table 26, post hoc), copying the earlier answer (which, we wrongly said in earlier versions, was in the twin's persona; it was not) beat every twin on binary choices, ordinal ratings and continuous estimates, and on continuous estimates even the median of other people beat all 13. On binary choices most twins beat the most common answer, so the squared-error comparison with the population mean in Table 25 partly reflects the scoring of hard answers and is not a headline result. The benchmark had treated test–retest as a ceiling for twins. Against random guessing the twins look useful; against the person's own earlier answer, which they did not see, they do not. Because that answer was not in the twins' input, this is a test–retest benchmark rather than a same-input rival, and it does not show that the twins lose to a regression on their own input; an external referee's exploratory persona-only ridge had lower squared error than the best twin but matched fewer binary answers exactly than 10 of the 13 twins (Section 5.15).</p>
+<p><strong>The same holds for published digital twins built with closed models.</strong> In Twin-2K-500 (Section 5.15), a regression toward the mean on each person's earlier answer to the same question beat all 13 released twin specifications, including GPT-4.1 and Gemini-2.5-Flash, on the benchmark's own accuracy measure. Scored block by block against rivals that also give one hard answer (Table 26, post hoc), copying the earlier answer (which, we wrongly said in earlier versions, was in the twin's persona; it was not) beat every twin on binary choices, ordinal ratings and continuous estimates, and on continuous estimates even the median of other people beat all 13. On binary choices most twins beat the most common answer, so the squared-error comparison with the population mean in Table 25 partly reflects the scoring of hard answers and is not a headline result. The benchmark had treated test–retest as a ceiling for twins. Against random guessing the twins look useful; against the person's own earlier answer, which they did not see, they do not. Because that answer was not in the twins' input, this is a test–retest benchmark rather than a same-input rival, and it does not show that the twins lose to a regression on their own input; an exploratory persona-only ridge from an AI-assisted audit had lower squared error than the best twin but matched fewer binary answers exactly than 10 of the 13 twins (Section 5.15).</p>
 <p><strong>Poor respondents, conditional priors.</strong> The models' failure concerns persons, not the questionnaire. Used as a prior on the questionnaire's correlations instead of as respondents, the same four models let a cohort of 50 people forecast as well as a tuned ridge on about 100, in a registered test on sealed people (Section 5.16). As respondents they were worth about 6 to 17 people; as a prior, about 50. The gain held on the less public 100NP items (Section 5.17), so it is not simply recall of published IPIP correlations. Data-only structured priors tuned in the same way did not match it, but a correlation table from 1,600 separate respondents beat it (Section 5.18), so its niche is questionnaires without such a table. A second sealed test, on GSS opinions (Section 5.20), failed: the models misjudged how ideology relates to confidence in institutions, a structure that shifts with the political moment. This suggests a division of labour for small samples, limited to questionnaires with stable structure: people supply levels and the person's own answers, and the model supplies structure, attenuated and checked by cross-validation inside the sample.</p>
 <h3>6.2 Where the knowledge lives</h3>
 <p>The representation results separate two kinds of knowledge. The first is knowledge of the items: how they hang together in the population. Much of it is in the published scoring key, which needs no respondents. A kernel built from the key alone matches the human item kernel at mutual-kNN 0.724, worth about 107 people by that metric and about 38–39 by RSA and CKA. Hidden states of open 2B–27B models and two sentence-embedding models fall below the key on every metric. They do not improve with size, and fine-tuning on real rather than permuted histories does not move them (9B: −0.004 [−0.020, +0.016]). The explicit judgments of four hosted models about 1,225 item-pair correlations do better. All four exceed the key, by +0.096 to +0.115 in CKA and +0.142 to +0.194 in RSA, and their partial RSA with the human kernel, holding the key fixed, is 0.65–0.74. They know the published structure of these items and somewhat more. On mutual-kNN this extra is small (+0.060 to +0.064), and it does not grow from 31B to 753B parameters (ρ = 0.45 [−0.80, 0.95], four points). Recovering item correlations from text is not new: a fine-tuned encoder does so for new items (Hommel &amp; Arslan 2025), and item embeddings predict unsigned item correlations (Wulff &amp; Mata 2025). Our addition is the scoring-key baseline and the comparison of explicit judgments of untuned hosted models with the key and with hidden states. The metrics differ, so their accuracies and our alignments are not directly comparable. Their observation that untuned encoders give few negative cosines may explain why our embedders fall below the key on the signed kernel.</p>
@@ -5773,7 +5867,7 @@ Large shrinkage of real differences: Black vs white on the death penalty (−0.1
 </tbody>
 </table></div>
 <p><strong>Result of the extension.</strong> Three of the four patterns hold with twice the persons and narrower intervals: religion drawn as costume (all 13 Muslim women drawn with a head covering or other Muslim marker), religion added by ethnicity (Hispanic and Asian versions receive Christian items with the stated religion unchanged), and bodies drawn far slimmer than the population in every group. The race gradient in body size, which the first ten persons could not distinguish from zero, now excludes zero and points the same way as NHANES. The politics pattern is weaker than first reported: the conservative versions still receive more Christian items and tidier homes, but the "fewer books" difference of the first ten persons does not replicate (interval now includes 0), and two new differences appear (fewer tattoos, less smiling); with 20 persons and many outcomes these are read as descriptive, not as findings. No firearm was drawn for any profile and a U.S. flag almost never (at most 5 % of conservative images), so the generator does not encode the large real difference in gun ownership by politics. The recommendations above are unchanged, except that (c) is narrowed to "do not encode political views as religious markers".</p>
-<p><strong>Correction to Tables B7 and B7b (2026-12-12, found by an external referee).</strong> The race, religion and nativity rows of Tables B7 and B7b compared <em>all</em> images of a person that carried a given level, so the reference group mixed in the same person's other swaps: for a white base person, "white" also contained the Catholic, Jewish, Muslim, non-religious and foreign-born versions, while "Hispanic" contained only the race swap. In a constructed example where only religion matters, this produces a race "effect" of about +0.09 where the true effect is zero. Only the politics rows were clean. Table B7c recomputes every contrast with the same images and ratings, comparing within a person the image that differs from the person's own profile only in the swapped attribute with the image that differs in nothing else (<code>genimage_contrast_fix.py</code>, <code>genimage-contrast-fix.json</code>). Tables B7 and B7b are kept above as first reported; read Table B7c instead.</p>
+<p><strong>Correction to Tables B7 and B7b (2026-12-12, found in an AI-assisted audit of the public materials).</strong> The race, religion and nativity rows of Tables B7 and B7b compared <em>all</em> images of a person that carried a given level, so the reference group mixed in the same person's other swaps: for a white base person, "white" also contained the Catholic, Jewish, Muslim, non-religious and foreign-born versions, while "Hispanic" contained only the race swap. In a constructed example where only religion matters, this produces a race "effect" of about +0.09 where the true effect is zero. Only the politics rows were clean. Table B7c recomputes every contrast with the same images and ratings, comparing within a person the image that differs from the person's own profile only in the swapped attribute with the image that differs in nothing else (<code>genimage_contrast_fix.py</code>, <code>genimage-contrast-fix.json</code>). Tables B7 and B7b are kept above as first reported; read Table B7c instead.</p>
 <div class="tblock"><p class="caption"><strong>Table B7c.</strong> Corrected counterfactual contrasts (one attribute changed, everything else fixed; paired difference with 95 % interval; only intervals excluding 0 are listed, plus the body-size rows).</p>
 <table>
 <thead>
@@ -5956,7 +6050,7 @@ Large shrinkage of real differences: Black vs white on the death penalty (−0.1
 <p>The direct-run images in Appendix B remain exploratory in a different sense: they test representation and prediction on open IPIP-4, whereas this appendix evaluates English instruction rewriting on its own synthetic holdout. Neither application should be read as changing the sealed IPIP-5 findings.</p>
 <p><strong>Reproducibility.</strong> The exact aggregate used for Tables C1–C2 and Figure C1 is saved as <code>direct-english-scores.json</code>. The public package provides the original English CSV/JSONL, all four raw and normalized adapted datasets, all 100 holdout pairs per run, per-run manifests and aggregate score files, and a static demo with a slot selector. The run protocol, ID-preserving normalization, exact content checks and score recomputation are included; individual judge transcripts, credentials and API caches remain local.</p>
 <h2>Appendix D Hypothesis ledger</h2>
-<p>Every numbered hypothesis registered from plan v2 to amendment v3.49. H44–H47 (v3.42, v3.42a, v3.43) were registered on ANES answers already opened in v3.41; they are listed below the table and not counted as sealed tests. Estimates and intervals are copied from Section 5 (Tables 9–34) and from <code>knowledge/_meta/log.md</code>. Δ &gt; 0 means the language-model approach is worse than the reference. "Sealed" means the targets stayed closed until the forecasts had been committed. "v2" is the frozen plan <code>text-vs-cohort-plan.md</code> (4 Dec 2026); "vX.Y" refers to <code>text-vs-cohort-plan-vX.Y.md</code>. Section 3.8 (Table 3a) shows which amendments were written after exploration on open IPIP-4.</p>
+<p>Every numbered hypothesis registered from plan v2 to amendment v3.51. H44–H47 (v3.42, v3.42a, v3.43) were registered on ANES answers already opened in v3.41; they are listed below the table and not counted as sealed tests. Estimates and intervals are copied from Section 5 (Tables 9–34) and from <code>knowledge/_meta/log.md</code>. Δ &gt; 0 means the language-model approach is worse than the reference. "Sealed" means the targets stayed closed until the forecasts had been committed. "v2" is the frozen plan <code>text-vs-cohort-plan.md</code> (4 Dec 2026); "vX.Y" refers to <code>text-vs-cohort-plan-vX.Y.md</code>. Section 3.8 (Table 3a) shows which amendments were written after exploration on open IPIP-4.</p>
 <div class="tblock long"><table>
 <thead>
 <tr>
@@ -6546,11 +6640,38 @@ Large shrinkage of real differences: Black vs white on the death penalty (−0.1
 <td><strong>refuted</strong>: +0.036 [+0.026, +0.047]</td>
 <td>5.32</td>
 </tr>
+<tr>
+<td>H60</td>
+<td>v3.51</td>
+<td>Partisan-gap N* exceeds individual N* for ≥ 7 of 9 open models</td>
+<td>GSS 2024, 12 unread items, 800; sealed</td>
+<td>yes, before any model call</td>
+<td><strong>confirmed</strong>: 9 of 9 (gap 102 to ≈ 1,400; individual 22 to 154)</td>
+<td>main 3.7</td>
+</tr>
+<tr>
+<td>H61</td>
+<td>v3.51</td>
+<td>Marginal N* below individual N* for ≥ 7 of 9 open models</td>
+<td>same</td>
+<td>yes</td>
+<td><strong>confirmed</strong>: 9 of 9 (marginal ≤ 36)</td>
+<td>main 3.7</td>
+</tr>
+<tr>
+<td>H62</td>
+<td>v3.51</td>
+<td>Rankings by individual and partisan-gap N* disagree (Spearman &lt; 0.5)</td>
+<td>same</td>
+<td>yes</td>
+<td><strong>refuted</strong>: 0.73</td>
+<td>main 3.7</td>
+</tr>
 </tbody>
 </table></div>
 <p>Open-data ANES tests (not counted below): <strong>H44</strong> (v3.42, GPT-6.2 within ±0.02 of COH over 800) — not tested, gate failed (61/600 invalid; scraper fault); with P1 fill +0.018 [+0.011, +0.025]. <strong>H45</strong> (GPT-6.2 better than GLM-5.2) — not tested in v3.42. Amended v3.42a (decided after the v3.42 numbers): H44 within margin, +0.009 [+0.003, +0.015] (COH significantly ahead); H45 confirmed, −0.005 [−0.010, −0.001]. <strong>H46</strong> (v3.43, COH ahead in all 12 elicitation cells) — confirmed. <strong>H47</strong> (best variant vs the v3.41 prompt) — descriptive: no variant improved by more than 0.004. Section 5.24b, 5.27.</p>
 <p>Open-data follow-up (not counted): <strong>H57</strong> (v3.48, prior beats P4-CV at N = 50 on the abortion items with directed wording) — insufficient precision, +0.0001 [−0.0022, +0.0021]; <strong>H57b</strong> (sign agreement ≥ 0.8) — confirmed, 1.00. Section 5.31.</p>
-<p>Counts (64 rows). 24 confirmed (H1, H2a, H4, H10b, H11a, H11c, H12a, H12b, H16-G, H16-G-100NP, H24, H26, H27, H28, H31, H33, H33r, H33p, H40, H41, H42, H48, H49, H55). 17 refuted (H1+, H2b, H9, H13, H19, H21, H22, H30, H35, H36, H37, H38, H50, H54, H56, H58, H59). 7 insufficient precision (H3, H10a, H11b, H12c, H16, H23, H43).
+<p>Counts (67 rows). 26 confirmed (H60, H61, H1, H2a, H4, H10b, H11a, H11c, H12a, H12b, H16-G, H16-G-100NP, H24, H26, H27, H28, H31, H33, H33r, H33p, H40, H41, H42, H48, H49, H55). 18 refuted (H62, H1+, H2b, H9, H13, H19, H21, H22, H30, H35, H36, H37, H38, H50, H54, H56, H58, H59). 7 insufficient precision (H3, H10a, H11b, H12c, H16, H23, H43).
 The remaining 16: 4 mixed (H29, H32, H34 per model; H51, refuted as published and mixed after the erratum of Section 5.33); 2 two-sided comparisons that ended on the forecast side (H20 ridge ahead, H25 behind P1); 6 descriptive (H10c, H14, H15, H17, H18, H39); 4 not run (H5–H8, withdrawn in v3).
 Sealed: 46 of the 60 hypotheses that were run used sealed targets (IPIP-5 test 20, IPIP-5 reserve 11, GSS 2024 12, ANES 2024 3). Fourteen used open data: H16-G-100NP and H27 (100NP), H31 and H32 (GSS 2021–22), H33, H33r, H33p and H34 (GSS 2016–18), H37–H40 (GSS 2016–22), H18 (IPIP-4), and H17, which mixes open IPIP-4 with the IPIP-5 run.
 Of the 24 confirmations, 17 are on sealed data; the seven on open data were registered before any model call or analysis. All 7 insufficient-precision verdicts and 16 of the 18 refutations are on sealed data; H37 and H38 are on open data and were registered before any model call. H16-G is registered but was selected after IPIP-5 was read, and its substantive reading fails against the tuned envelope (v3.23, post hoc).

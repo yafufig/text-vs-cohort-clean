@@ -3,7 +3,7 @@
 import sys
 import build_preprint as b
 
-b.TITLE = "Beat the Regression First: Sealed Tests of Language Models as Survey Respondents and as Priors"
+b.TITLE = "Groups, Not People: Sealed Tests of What Language Models Know About Survey Respondents"
 b.STATUS = "Preprint — 2026-12-12"
 b.STEM = "main-paper"
 b.PARTS = [("file", b.HERE / "main-paper.md"), ("refs", None)]

@@ -921,3 +921,25 @@ Published ANES values are those of `nstar-ci.json` (30 subsamples) where availab
 
 **Registered verdicts.** H28, H41–H43, H48, H54 and H55 compare with the full-cohort regression and are unaffected. H49 remains confirmed (7 of 9 at most 50); H50 remains refuted (+0.34 with average ranks; the published −0.28 was undefined because all nine GSS values were tied and is withdrawn); H51 changes from refuted to mixed (N\* 257 ≥ 200 by its point estimate, interval 94–788; COH ahead by +0.021 against a forecast margin of < 0.02). The descriptive "minus COH on 50 people" columns are corrected as follows: on GSS opinions a single 50-person regression is behind GLM-5.2 (−0.025 [−0.032, −0.018]) and DeepSeek-V4-Flash (−0.006 [−0.012, −0.001]), level with Qwen3.5-397B and ahead of Gemma-4-31B (+0.023 [+0.012, +0.033]); on ANES all open models but Gemma-4-26B, the ensemble and GPT-6.2 beat it (GPT-6.2 on 800 by −0.069 [−0.077, −0.062]), and GPT-6.2 also beats a single 200-person regression (−0.021 [−0.027, −0.015]). The corrected values are post hoc re-analyses of registered runs.
 
+### 5.34 A sealed test of the task-dependent exchange rate (v3.51, registered)
+
+Plan `text-vs-cohort-plan-v3.51.md`, registered after the exploratory re-scoring of Section 3.7 of the main paper and before any model call; code `gss_v351.py`. Twelve GSS 2024 items never read in this project (helppoor, helpsick, helpblk, eqwlth, affrmact, wrkwayup, confinan, conclerg, xmarsex, premarsx, spanking, letin1a); cohort GSS 2021–22 (per-item non-missing answers); 800 sealed 2024 people (`default_rng(5151)`); nine open-weight models through Adaption, 7,200 of 7,200 answers valid. The regression curve is scored one fit at a time (50 fits per size).
+
+**Table 42.** Exchange rate N\* by task (v3.51).
+
+| Model | Individual | Marginal | Partisan gap | Cells |
+|---|---:|---:|---:|---:|
+| Qwen-SEA-LION-v5-397B | 154 | 33 | 1,390 | 71 |
+| Qwen3.5-397B | 147 | 36 | 1,303 | 79 |
+| GLM-5.2 | 97 | 28 | 769 | 58 |
+| GLM-5.3-Flash | 87 | 28 | 318 | 48 |
+| DeepSeek-V4-Flash | 46 | 26 | 102 | 29 |
+| Gemma-4-31B | 42 | ≤ 20 | 527 | 35 |
+| Nemotron-SEA-LION-v4.8 | 34 | 20 | 275 | 26 |
+| Gemma-4-26B | 26 | ≤ 20 | 306 | 21 |
+| Qwen3.8-27B | 22 | ≤ 20 | 314 | ≤ 20 |
+| nine-model ensemble | 123 | 27 | 627 | 51 |
+| cohort marginals P1 | 97 | 936 | ≤ 20 | 83 |
+
+**H60 is confirmed** (gap above individual for 9 of 9), **H61 is confirmed** (marginal below individual for 9 of 9) and **H62 is refuted** (Spearman between individual and gap N\* 0.73 against a forecast below 0.5). The full-cohort regression beat every model in Brier score (+0.056 to +0.123). Values above the largest grid size (800) are interpolated between 800 and the full cohort (6,027 people with a complete persona; each item fitted on those who answered it), so gap N\* above 800 are imprecise. The ordering of tasks generalised to new items; the ranking reversals seen in opened data did not.
+
