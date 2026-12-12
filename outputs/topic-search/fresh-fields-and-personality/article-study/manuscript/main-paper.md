@@ -144,6 +144,28 @@ We replayed every affected loop with its original seed, subsamples and fallbacks
 
 The error and the weak rival of Section 4 point in opposite directions. An under-regularised regression made a language model look better than it was; scoring an ensemble of regressions as if it were one made the models look worse. Both are mistakes in the baseline, not in the model, and both survived our registration because the registered code itself contained them. We therefore recommend that exchange rates be computed with a tested implementation that scores one fit at a time, such as `nstar.py`.
 
+### 3.7 A model has no single exchange rate (exploratory)
+
+N\* depends on what the synthetic answers are used for. We re-scored each fit of the corrected curves on three further tasks (post hoc; `task_nstar.py`, `task-nstar-*.json`): the answer distribution in the whole test sample (*marginal*: total variation distance, averaged over items), the Democrat-minus-Republican difference in answer distributions (*gap*), and the distributions within party × ideology cells (*cells*, size-weighted).
+
+**Table 4c.** Exchange rate N\* by task (one fit at a time; point estimates).
+
+| Survey and model | Individual | Marginal | Party gap | Cells |
+|---|---:|---:|---:|---:|
+| ANES, GPT-6.2 (800) | 535 | 95 | ≥ 969 | 604 |
+| ANES, GLM-5.2 | 403 | 54 | ≥ 969 | 420 |
+| ANES, DeepSeek-V4-Flash | 215 | 39 | 322 | 137 |
+| ANES, Gemma-4-31B | 153 | 23 | 551 | 115 |
+| ANES, Gemma-4-26B | 49 | ≤ 20 | 230 | 53 |
+| GSS spending, GPT-6.2 (200) | 273 | 97 | 188 | 151 |
+| GSS spending, Qwen-SEA-LION-v5-397B | 96 | 23 | 294 | 48 |
+| GSS spending, DeepSeek-V4-Flash | ≤ 20 | ≤ 20 | 59 | ≤ 20 |
+| GSS opinions, GLM-5.2 | 202 | 69 | 698 | 153 |
+| GSS opinions, DeepSeek-V4-Flash | 68 | 36 | 40 | 39 |
+| GSS opinions, Gemma-4-31B | 26 | ≤ 20 | 311 | ≤ 20 |
+
+Three regularities hold in all three surveys. First, the open models reproduce the partisan difference far better than they predict individuals: their gap exchange rate exceeds their individual one in 21 of 22 model-survey pairs, often by a factor of three or more. Second, they reproduce the overall answer distribution worst, worth at most about 100 people for every model, the level error of Section 3.1 in another form. Third, the ranking of models depends on the task: the Spearman correlation between individual and gap exchange rates across models is 0.33 (ANES, nine models), 0.36 (GSS spending, nine) and 0.40 (GSS opinions, four), against 0.72 to 1.00 between individual and marginal or cell rates. On GSS opinions, Gemma-4-31B is the weakest model for individuals (26) and one of the strongest for the partisan gap (311), while DeepSeek-V4-Flash is the reverse (68 and 40). A single N\* therefore cannot rank synthetic respondents; it must name its task. In the language of a decomposition of squared error within strata of the persona, the models carry much of the between-group structure and little of the within-group, person-level signal. These rates are post hoc and come without intervals; a sealed test of the ordering is the next step.
+
 ## 4 A replicated win against a weak rival
 
 H16, registered before the sealed sample was opened, asked whether a prompted model recalibrated on a very small cohort (N ≤ 20) beats the cohort; it ended with insufficient precision. After unsealing, one row of the descriptive table stood out: Gemma-4-31B, its forecasts linearly recalibrated on N cohort members with a shrunken slope, was more accurate than the better of the item mean and the frozen ridge fitted on as many people, at N = 50 to 200. Since the row was found after the targets had been read, we registered one test, H16-G, on the first 800 reserve people, with N = 100 as the primary size and the envelope min(P1, P4) as the rival. It was confirmed: −0.0186 [−0.0319, −0.0039]. A second registered test transported it to 100NP, a different questionnaire with retest targets on 245 people, already open but untouched by this method. It was confirmed again: −0.0338 [−0.0487, −0.0100].

@@ -65,7 +65,7 @@ Every numbered hypothesis registered from plan v2 to amendment v3.49. H44–H47 
 | H51 | v3.44 | GPT-6.2 (web, 200 people) N\* ≥ 200 | GSS 2024, 200; sealed | yes | **mixed** (corrected; published as refuted with N\* ≈ 26): N\* 257 [94, 788] ≥ 200 by point estimate; minus COH +0.021 [+0.008, +0.033], margin < 0.02 not met | 5.26 (Table 38), 5.33 |
 | H54 | v3.46 | Across 13 unread GSS 2024 items, party predictiveness is negatively correlated with the models' loss to COH (Spearman ≤ −0.3) | GSS 2024, 800; sealed | yes, before any model call | **refuted**: +0.25 (p = 0.80) | 5.29 |
 | H55 | v3.46 | For each of four models, COH ahead on ≥ 10 of 13 items | same | yes | **confirmed** 4/4: 12, 13, 10, 13 items | 5.29 |
-| H56 | v3.47 | LLM correlation prior beats P4-CV at N = 50 on six GSS abortion items | GSS 2024, 651; sealed | yes, before any pair judgement | **refuted**: +0.031 [+0.023, +0.038] | 5.30 |
+| H56 | v3.47 | LLM correlation prior beats P4-CV at N = 50 on six GSS abortion items | GSS 2024, 630 (plan stated 651; see 5.30); sealed | yes, before any pair judgement | **refuted**: +0.031 [+0.023, +0.038] | 5.30 |
 | H58 | v3.49 | LLM correlation prior beats P4-CV at N = 50 on five GSS gender-role items (standard wording, mixed coding) | GSS 2024, 940; sealed | yes, before any pair judgement | **refuted**: +0.038 [+0.027, +0.049] | 5.32 |
 | H59 | v3.49 | LLM prior beats the data-only Ledoit–Wolf prior at N = 50 | same | yes | **refuted**: +0.036 [+0.026, +0.047] | 5.32 |
 
