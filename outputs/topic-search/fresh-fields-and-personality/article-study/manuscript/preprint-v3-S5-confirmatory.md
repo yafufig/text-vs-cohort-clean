@@ -846,3 +846,11 @@ The weak-rival lesson of Section 5.11 rested on one comparison. We recomputed ev
 Three of the six verdicts flip, all in the same direction: the language model "wins" only against the frozen penalty. Where the verdict holds — the correlation prior — the frozen rival would have inflated the gain two- to four-fold (H26: −0.117 against −0.027). The GSS and ANES tests used a cross-validated logistic regression from the start and are not affected.
 
 *Source files:* `weak_rival_check.py`, `weak-rival-check.json` (post hoc; no model calls).
+
+### 5.29 Does party predictiveness explain where models lose? A sealed test (v3.46, registered)
+
+After v3.44 we read the domain dependence of N\* as a matter of how much of an answer the persona, above all party identification, determines, supported by a post hoc correlation of −0.52 over 16 items (main paper, Section 3.5). Amendment v3.46 tested this with a prediction made before any answer was opened, on 13 GSS 2024 items this project had never read (abortion for any reason, same-sex relations, euthanasia, an atheist teaching or speaking, the courts, marijuana, women in politics, trust, fairness, helpfulness, life after death, school prayer). The predictor, each item's party gain, was fixed in advance from the 2021–22 cohort alone. Four models answered 800 sealed people (3,200 of 3,200 valid); each item was scored on the test people who were asked it (196–528 per item).
+
+**H55 is confirmed** — COH was ahead on 12, 13, 10 and 13 of the 13 items for Qwen3.5-397B, DeepSeek-V4-Flash, GLM-5.2 and Gemma-4-31B. **H54 is refuted**: across items, the correlation between party gain and the models' loss to COH was +0.25 (forecast ≤ −0.3; one-sided permutation p = 0.80). The largest losses were on marijuana legalisation (+0.135), same-sex relations (+0.083), euthanasia (+0.066) and life after death (+0.065) — items with strong period shifts, two of which are also well predicted by party. The explanation we had read from the data did not survive a forecast made before the data were opened: N\* depends strongly on the domain, but we cannot yet say why.
+
+*Source files:* `gss-v346-results.json`, `gss2024-v346-manifest.json`, `gss-v346-partygain.json` (`gss_v346.py`; plan `input/ideas/text-vs-cohort-plan-v3.46.md`).
