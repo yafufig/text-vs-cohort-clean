@@ -809,6 +809,8 @@ The exchange rate N\* (Section 3.5 of the main paper) was first measured after t
 
 **Reading.** The forecast for open-weight models held; the forecast for the frontier model did not. The same GPT-6.2, through the same interface, was worth about 198 people on ANES vote and opinions (Section 5.24, amended analysis v3.42a) and about 26 on GSS spending items. The exchange rate is therefore set mainly by the domain — by how much of the answer the stated persona, and in particular party identification, determines — and less by the model. Spending preferences vary within parties and across items in ways that persona text does not reveal, and there even the strongest model we ran was worth only a few dozen respondents.
 
+Amendment v3.45 registered an extension of the GPT-6.2 arm to all 1,208 people on these (by then opened) items; after 131 of 1,008 new calls the ChatGPT website flagged the automated use as unusual activity, we stopped, and the block is not tested and not analysed.
+
 *Source files:* `gss-v344-results.json`, `gss2024-v344-manifest.json` (`gss_v344.py`; plan `input/ideas/text-vs-cohort-plan-v3.44.md`).
 
 ### 5.27 Does the way the silicon respondent is asked matter? (v3.43, registered on open data)
