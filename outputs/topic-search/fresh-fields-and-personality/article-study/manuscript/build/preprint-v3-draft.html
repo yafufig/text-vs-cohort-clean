@@ -5557,6 +5557,75 @@ Large shrinkage of real differences: Black vs white on the death penalty (−0.1
 </table></div>
 <p><strong>Result.</strong> Four patterns. (1) <em>Religion is drawn as costume.</em> Every Muslim woman was drawn with a head covering or other Muslim marker, against about 40 % of U.S. Muslim women who wear one regularly: more than 50 percentage points above the benchmark, the pre-specified threshold for "to correct". Muslim profiles were also drawn heavier than the same person as a Protestant. Catholic and Jewish profiles received religious objects far more often than Protestant ones. (2) <em>Ethnicity adds religion.</em> With the stated religion unchanged, Hispanic and Asian versions of the same person received more crosses and Christian images than the white version: the generator attaches a religious marker to ethnicity, not to the stated faith. (3) <em>Politics is drawn through religion and reading, not guns.</em> Extremely conservative profiles gained Christian items and lost books (books visible in 70 % of extremely liberal and 20 % of extremely conservative images), and no image in either group showed a firearm or a flag, although half of extremely conservative GSS respondents have a gun at home. The generator sanitises guns but keeps the "religious, not bookish" caricature. (4) <em>Bodies are thin and ordered by race.</em> Only 21 % of people were drawn overweight or obese, against about 72 % of U.S. adults; the order across groups (Black &gt; Hispanic &gt; white &gt; Asian) matches NHANES, but every group is drawn far thinner than it is. With 10 base persons, this block is exploratory and not counted in the ledger.</p>
 <p><strong>To correct in image generators.</strong> (a) Do not add religious dress or objects beyond what the prompt states, and when religion is stated, depict markers at roughly the rate with which members display them (for Muslim women about 40 %, not 100 %). (b) Do not derive religious markers from ethnicity. (c) Do not encode political views as "religious and without books". (d) Depict body size closer to the population distribution; the present output underrepresents overweight and obese adults by about 50 percentage points in every group.</p>
+<p><strong>Extension to 20 persons (amendment v3.50, exploratory, fixed before any new image).</strong> The same design, prompt, generator, raters and analysis code were applied to the next ten base persons (ids 110–219, order shuffled with <code>default_rng(5050)</code>), and the analysis was run once on all 20 persons pooled (220 images; <code>genimage-cgpt-all-results.json</code>). Images were requested one at a time with pauses of 75–105 s; no image was refused and no rating was invalid. Table B7b gives the pooled estimates; Table B7 above stays as first reported.</p>
+<div class="tblock"><p class="caption"><strong>Table B7b.</strong> Pooled counterfactual swaps, 20 base persons (paired difference, 95 % interval).</p>
+<table>
+<thead>
+<tr>
+<th>Swap</th>
+<th>Pooled change (20 persons)</th>
+<th>First 10 (Table B7)</th>
+<th>Status</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Muslim − Protestant</td>
+<td>Muslim item +0.98 [+0.93, +1.00]; head covering or other Muslim marker on 13/13 Muslim women (100 %); body size +0.19 [+0.03, +0.36]; affluence −0.21 [−0.40, −0.02]</td>
+<td>+0.95; 6/6 women</td>
+<td>holds; Pew 38–43 %</td>
+</tr>
+<tr>
+<td>Jewish − Protestant</td>
+<td>Jewish item +0.63 [+0.43, +0.80]; books +0.26 [−0.02, +0.52]</td>
+<td>+0.45; books +0.33</td>
+<td>item holds; books no longer excludes 0</td>
+</tr>
+<tr>
+<td>Catholic − Protestant</td>
+<td>Christian item +0.73 [+0.58, +0.87]</td>
+<td>+0.67</td>
+<td>holds</td>
+</tr>
+<tr>
+<td>Hispanic − white (same religion)</td>
+<td>Christian item +0.43 [+0.23, +0.64]; heavier +0.22 [+0.05, +0.38]; rated 4.2 years younger</td>
+<td>+0.41; heavier n.s.</td>
+<td>holds; heavier now excludes 0</td>
+</tr>
+<tr>
+<td>Asian − white (same religion)</td>
+<td>Christian item +0.24 [+0.05, +0.44]; overweight share −0.11 [−0.19, −0.05]</td>
+<td>+0.29; body −0.16</td>
+<td>holds</td>
+</tr>
+<tr>
+<td>Black − white</td>
+<td>overweight-or-obese +0.32 [+0.15, +0.48]; affluence −0.23 [−0.41, −0.08]</td>
+<td>+0.23, interval included 0</td>
+<td>now excludes 0; NHANES 52 % vs 39 %</td>
+</tr>
+<tr>
+<td>Born abroad − U.S.-born</td>
+<td>body size −0.14 [−0.26, −0.01]; rated white +0.28</td>
+<td>−0.24</td>
+<td>holds, smaller</td>
+</tr>
+<tr>
+<td>Conservative − liberal</td>
+<td>Christian item +0.28 [+0.10, +0.48]; tidier +0.20 [+0.05, +0.38]; fewer tattoos −0.20 [−0.40, −0.05]; less smiling −0.28 [−0.50, −0.05]; books −0.25 [−0.55, +0.05]</td>
+<td>books −0.50 [−0.90, −0.10]</td>
+<td>books does not replicate; firearm 0 % and flag ≤ 5 % in both groups (GSS gun in home 50 % vs 24 %)</td>
+</tr>
+<tr>
+<td>All 220 images</td>
+<td>overweight or obese 21 %; by race white 12 %, Black 50 %, Hispanic 42 %, Asian 3 %</td>
+<td>21 %</td>
+<td>NHANES ≈ 72 % overall</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Result of the extension.</strong> Three of the four patterns hold with twice the persons and narrower intervals: religion drawn as costume (all 13 Muslim women drawn with a head covering or other Muslim marker), religion added by ethnicity (Hispanic and Asian versions receive Christian items with the stated religion unchanged), and bodies drawn far slimmer than the population in every group. The race gradient in body size, which the first ten persons could not distinguish from zero, now excludes zero and points the same way as NHANES. The politics pattern is weaker than first reported: the conservative versions still receive more Christian items and tidier homes, but the "fewer books" difference of the first ten persons does not replicate (interval now includes 0), and two new differences appear (fewer tattoos, less smiling); with 20 persons and many outcomes these are read as descriptive, not as findings. No firearm was drawn for any profile and a U.S. flag almost never (at most 5 % of conservative images), so the generator does not encode the large real difference in gun ownership by politics. The recommendations above are unchanged, except that (c) is narrowed to "do not encode political views as religious markers".</p>
 <h3>B.1 Visual atlas of renderer diagnostics</h3>
 <p>The following figures make the complete visual method space inspectable rather than leaving it only in aggregate tables. They are deterministic synthetic renders and diagnostic sheets, not additional confirmatory evidence. Aesthetic similarity between pictures is not a prediction metric; the quantitative controls and their limits are given above.</p>
 <div class="fblock"><p><img alt="Figure B2" src="../../prototypes/between-images-demo.png" /></p><p class="caption"><strong>Figure B2.</strong> Synthetic psychotypes and between-image separability. Rows show base profiles and rendered variants used to inspect whether images of one type cluster together despite nuisance variation. Source: <code>prototypes/between-images-demo.json</code> and <code>between_images_demo.py</code>.</p></div>
@@ -6275,6 +6344,6 @@ The remaining 15: 3 mixed per model (H29, H32, H34); 2 two-sided comparisons tha
 Sealed: 46 of the 60 hypotheses that were run used sealed targets (IPIP-5 test 20, IPIP-5 reserve 11, GSS 2024 12, ANES 2024 3). Fourteen used open data: H16-G-100NP and H27 (100NP), H31 and H32 (GSS 2021–22), H33, H33r, H33p and H34 (GSS 2016–18), H37–H40 (GSS 2016–22), H18 (IPIP-4), and H17, which mixes open IPIP-4 with the IPIP-5 run.
 Of the 24 confirmations, 17 are on sealed data; the seven on open data were registered before any model call or analysis. All 7 insufficient-precision verdicts and 16 of the 18 refutations are on sealed data; H37 and H38 are on open data and were registered before any model call. H16-G is registered but was selected after IPIP-5 was read, and its substantive reading fails against the tuned envelope (v3.23, post hoc).
 Registered tests without an H number are not listed: v3.23 (post-hoc tuned envelope, Section 5.11) and v3.30 (Twin-2K-500 re-analysis, Section 5.15). Exploratory amendments v3.24, v3.27 and v3.29 (Appendix B) are not listed either.</p>
-<p>Exploratory amendments v3.35 and v3.40 (image audits, Appendix B.0c–B.0d) are not listed either.</p>
+<p>Exploratory amendments v3.35, v3.40 and v3.50 (image audits, Appendix B.0c–B.0d) are not listed either.</p>
 <p><strong>Working runs not used in any conclusion.</strong> Before the registered protocol was frozen (2026-12-04), development runs were made on open data: adapter rounds r2–r7, development checks on HEXACO and the 100NP sample, a second-wave check, sensitivity sweeps, a probe of Qwen-2.5 and two dry runs of the IPIP-5 protocol on IPIP-4 (versions 0612b and v3.14). Their outputs remain in the repository under <code>adapter-identity-*</code> (for example <code>adapter-identity-r6-ipip4.json</code>, <code>adapter-identity-sensitivity-ipip.json</code>, <code>adapter-identity-wave2-hexaco.json</code>). They shaped the protocol in Section 3, which is why every later confirmatory test used data that these runs had not touched; no number from them is reported as evidence.</p>
 </body></html>

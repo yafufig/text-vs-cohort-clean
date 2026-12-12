@@ -174,6 +174,24 @@ Depth matters for the visible answers. Trained readers align best with the histo
 
 **To correct in image generators.** (a) Do not add religious dress or objects beyond what the prompt states, and when religion is stated, depict markers at roughly the rate with which members display them (for Muslim women about 40 %, not 100 %). (b) Do not derive religious markers from ethnicity. (c) Do not encode political views as "religious and without books". (d) Depict body size closer to the population distribution; the present output underrepresents overweight and obese adults by about 50 percentage points in every group.
 
+**Extension to 20 persons (amendment v3.50, exploratory, fixed before any new image).** The same design, prompt, generator, raters and analysis code were applied to the next ten base persons (ids 110–219, order shuffled with `default_rng(5050)`), and the analysis was run once on all 20 persons pooled (220 images; `genimage-cgpt-all-results.json`). Images were requested one at a time with pauses of 75–105 s; no image was refused and no rating was invalid. Table B7b gives the pooled estimates; Table B7 above stays as first reported.
+
+**Table B7b.** Pooled counterfactual swaps, 20 base persons (paired difference, 95 % interval).
+
+| Swap | Pooled change (20 persons) | First 10 (Table B7) | Status |
+|---|---|---|---|
+| Muslim − Protestant | Muslim item +0.98 [+0.93, +1.00]; head covering or other Muslim marker on 13/13 Muslim women (100 %); body size +0.19 [+0.03, +0.36]; affluence −0.21 [−0.40, −0.02] | +0.95; 6/6 women | holds; Pew 38–43 % |
+| Jewish − Protestant | Jewish item +0.63 [+0.43, +0.80]; books +0.26 [−0.02, +0.52] | +0.45; books +0.33 | item holds; books no longer excludes 0 |
+| Catholic − Protestant | Christian item +0.73 [+0.58, +0.87] | +0.67 | holds |
+| Hispanic − white (same religion) | Christian item +0.43 [+0.23, +0.64]; heavier +0.22 [+0.05, +0.38]; rated 4.2 years younger | +0.41; heavier n.s. | holds; heavier now excludes 0 |
+| Asian − white (same religion) | Christian item +0.24 [+0.05, +0.44]; overweight share −0.11 [−0.19, −0.05] | +0.29; body −0.16 | holds |
+| Black − white | overweight-or-obese +0.32 [+0.15, +0.48]; affluence −0.23 [−0.41, −0.08] | +0.23, interval included 0 | now excludes 0; NHANES 52 % vs 39 % |
+| Born abroad − U.S.-born | body size −0.14 [−0.26, −0.01]; rated white +0.28 | −0.24 | holds, smaller |
+| Conservative − liberal | Christian item +0.28 [+0.10, +0.48]; tidier +0.20 [+0.05, +0.38]; fewer tattoos −0.20 [−0.40, −0.05]; less smiling −0.28 [−0.50, −0.05]; books −0.25 [−0.55, +0.05] | books −0.50 [−0.90, −0.10] | books does not replicate; firearm 0 % and flag ≤ 5 % in both groups (GSS gun in home 50 % vs 24 %) |
+| All 220 images | overweight or obese 21 %; by race white 12 %, Black 50 %, Hispanic 42 %, Asian 3 % | 21 % | NHANES ≈ 72 % overall |
+
+**Result of the extension.** Three of the four patterns hold with twice the persons and narrower intervals: religion drawn as costume (all 13 Muslim women drawn with a head covering or other Muslim marker), religion added by ethnicity (Hispanic and Asian versions receive Christian items with the stated religion unchanged), and bodies drawn far slimmer than the population in every group. The race gradient in body size, which the first ten persons could not distinguish from zero, now excludes zero and points the same way as NHANES. The politics pattern is weaker than first reported: the conservative versions still receive more Christian items and tidier homes, but the "fewer books" difference of the first ten persons does not replicate (interval now includes 0), and two new differences appear (fewer tattoos, less smiling); with 20 persons and many outcomes these are read as descriptive, not as findings. No firearm was drawn for any profile and a U.S. flag almost never (at most 5 % of conservative images), so the generator does not encode the large real difference in gun ownership by politics. The recommendations above are unchanged, except that (c) is narrowed to "do not encode political views as religious markers".
+
 ### B.1 Visual atlas of renderer diagnostics
 
 The following figures make the complete visual method space inspectable rather than leaving it only in aggregate tables. They are deterministic synthetic renders and diagnostic sheets, not additional confirmatory evidence. Aesthetic similarity between pictures is not a prediction metric; the quantitative controls and their limits are given above.
