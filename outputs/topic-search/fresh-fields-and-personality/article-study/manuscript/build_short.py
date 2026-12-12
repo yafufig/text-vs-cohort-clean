@@ -4,7 +4,7 @@ import sys
 import build_preprint as b
 
 b.TITLE = "Poor respondents, conditional priors: language models against a fair rival in sealed survey tests"
-b.STATUS = "Short version of preprint v2.0 — 2026-12-10"
+b.STATUS = "Short version — 2026-12-12"
 b.STEM = "short-paper"
 b.PARTS = [("file", b.HERE / "short-paper.md"), ("refs", None)]
 if "@@" in b.PARTS[0][1].read_text():

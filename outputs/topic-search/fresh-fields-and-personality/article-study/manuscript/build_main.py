@@ -3,8 +3,8 @@
 import sys
 import build_preprint as b
 
-b.TITLE = "Poor respondents, conditional priors: language models against a fair rival in sealed survey tests"
-b.STATUS = "Short version of preprint v2.0 — 2026-12-10"
+b.TITLE = "Beat the Regression First: Sealed Tests of Language Models as Survey Respondents and as Priors"
+b.STATUS = "Preprint — 2026-12-12"
 b.STEM = "main-paper"
 b.PARTS = [("file", b.HERE / "main-paper.md"), ("refs", None)]
 if "@@" in b.PARTS[0][1].read_text():

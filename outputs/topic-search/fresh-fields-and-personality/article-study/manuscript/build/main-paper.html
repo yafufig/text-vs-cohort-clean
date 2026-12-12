@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><title>Poor respondents, conditional priors: language models against a fair rival in sealed survey tests</title><style>
+<html lang="en"><head><meta charset="utf-8"><title>Beat the Regression First: Sealed Tests of Language Models as Survey Respondents and as Priors</title><style>
 @page { size: A4; margin: 2cm; }
 :root { color-scheme: light; }
 html { background: #fff; }
@@ -44,7 +44,7 @@ li { margin: .15em 0; }
 .references p.ref { padding-left: 2em; text-indent: -2em; margin: 0 0 .45em;
         text-align: left; font-size: 10pt; break-inside: avoid; }
 .placeholder { color: #8a1c1c; }
-</style></head><body><div class="titleblock"><h1>Poor respondents, conditional priors: language models against a fair rival in sealed survey tests</h1><p class="author">Dmitrii Iarochkin, Aleksandr Mamleev, Matvei Sokolov, Egor Yurov</p><p class="status">Short version of preprint v2.0 — 2026-12-10</p></div>
+</style></head><body><div class="titleblock"><h1>Beat the Regression First: Sealed Tests of Language Models as Survey Respondents and as Priors</h1><p class="author">Dmitrii Iarochkin, Aleksandr Mamleev, Matvei Sokolov, Egor Yurov</p><p class="status">Preprint — 2026-12-12</p></div>
 <h2>Abstract</h2>
 <p>How many surveyed people is a language model worth? We answer with an exchange rate, N*: the number of respondents a regression on the same persona needs to match the model. In tests whose targets were sealed until all forecasts were committed, no prompted, in-context or fine-tuned model beat a tuned ridge on personality items (prompted models: N* 10–20), a persona regression beat every model on the 2024 General Social Survey, and, in a registered re-analysis, all 13 released Twin-2K-500 digital twins were less accurate than the person's own earlier answer. On sealed ANES 2024 answers the regression beat four registered open-weight models and a nine-model ensemble. GPT-6.2 was level with it on 200 people; on all 800, in an amended analysis on already-opened answers, it stayed within ±0.02 of the regression although the regression was ahead (+0.009 [+0.003, +0.015] in Brier score). In a sealed test with N* forecast in advance, the same model was worth only about 26 people (95 % interval 20–137) on GSS spending items, and every open model at most 20, against about 237 (141–414) on ANES in an amended analysis: its exchange rate differed about ninefold between two domains. One registered, replicated model win came from an under-regularised baseline and reversed with a tuned penalty. As priors, the models' judged item correlations made 50 people forecast personality answers as well as about 100 (sealed), but failed in two sealed tests on opinions; in the second, the elicited correlations had the wrong sign on a reverse-coded scale, and fixing the wording brought the prior level with the tuned ridge. Claims that language models can stand in for respondents should report N* against a tuned regression.</p>
 <h2>1 Introduction</h2>
