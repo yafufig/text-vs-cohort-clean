@@ -517,7 +517,7 @@ The plan was committed after the files were downloaded and their structure inspe
 
 R0 and RSH are ahead of all 13 specifications in every block, with all 95% intervals excluding zero. On binary choices, 11 of 13 twins beat the most common answer; the fine-tuned and summary-JSON twins do not. On ordinal ratings the most common answer is ahead of or tied with most twins. On continuous estimates and prices the median of other people is ahead of all 13. The squared-error comparison with M4 in Table 25 should therefore not be read as a headline result: on hard answers, the robust finding is that the twins are less accurate than the earlier answers that were in their own persona.
 
-Two caveats. Wave 4 repeats wave 1–3 questions, so a person's earlier answer to the same question is a strong predictor; the twins had this answer in their persona and could have used it. And we score the authors' released answers; we did not build twins ourselves.
+Two caveats. Wave 4 repeats wave 1–3 questions, so a person's earlier answer to the same question is a strong predictor. **Correction:** earlier versions said the twins had this answer in their persona. They did not: in the released wave split, none of the 54 repeated questions appears in the wave 1–3 persona JSON; the earlier answers are in a separate block (`wave4_Q_wave1_3_A`), found by an external referee on all 2,058 people and confirmed by us on a sample. R0 and RSH therefore use information the twins lacked, and this section compares the twins with a test–retest benchmark, not with a same-input rival. In the referee's exploratory same-input check (ridge on 591 persona features, nested cross-validation), the ridge had lower MSE than GPT-4.1 with a JSON persona (0.158 against 0.203 on all 78 columns; 0.237 against 0.288 on binary columns), whereas 10 of the 13 twins matched more binary answers exactly (GPT-4.1 JSON 71.2 % against 59.1 %). We score the authors' released answers; we did not build twins ourselves.
 
 ### 5.16 Language-model item correlations as a prior for a small cohort (v3.31, registered)
 
@@ -592,7 +592,7 @@ No added rival beat the tuned ridge at any size; the ordinal model came closest 
 
 Every test above concerns personality items, but the claims about silicon samples and digital twins concern opinions. Amendment v3.33 ran the paper's comparison on the General Social Survey, using the persona format of the silicon-sample literature [@argyle2023silicon]. The persona has 14 attributes: age, sex, race, degree, region, religion, attendance, family income, marital status, political views, party identification, happiness, health and financial satisfaction. The targets are six opinions: the death penalty for murder, a police permit for guns, and four spending questions (science, childcare, Social Security, highways), each with three options. The cohort is the GSS 2021–2022 respondents with complete data (4,755). The test is the GSS 2024 wave (809 complete respondents), which the loader kept closed until the forecasts had been committed. Two planned targets (mass transport, parks) were dropped before registration because they were not asked in 2024. The rival COH is a per-item multinomial logistic regression on the one-hot persona, with the penalty chosen by cohort CV. The four hosted models received the persona as text and returned a probability for each option of each question; all 3,236 answers were valid. The primary measure is the Brier score over the response categories.
 
-**Table 30.** GSS 2024 (809 sealed people). Brier score (lower is better): P1 (cohort marginals) 0.5101, COH 0.4718, COH fitted on 50 people 0.4907, on 200 people 0.4801. Differences above zero mean the model is less accurate.
+**Table 30.** GSS 2024 (809 sealed people). Brier score (lower is better): P1 (cohort marginals) 0.5101, COH 0.4718, COH fitted on 50 people 0.4907, on 200 people 0.4801 (averaged predictions; scored one fit at a time: 0.5229 and 0.4980, Section 5.33). Differences above zero mean the model is less accurate.
 
 | Model | Brier | Minus COH (H28) | Minus P1 (H29) | Minus COH on 50 people |
 |---|---:|---:|---:|---:|
@@ -737,7 +737,7 @@ Large shrinkage of real differences: Black vs white on the death penalty (−0.1
 
 Two top-venue reviews asked for a test on the American National Election Studies, the data of the original silicon-sample study [@argyle2023silicon], and for a closed frontier model run by us. Amendment v3.41 repeats the GSS design of Section 5.19 on ANES 2024, which had not been opened in this project. The sample is the fresh cross-section that completed both waves and answered every item (1,769 people), split by a fixed seed into a sealed test of 800 and a cohort of 969. The persona has 12 pre-election attributes: age, sex, race and ethnicity, education, income, marital status, region, religion, attendance, party identification, ideology and attention to politics. The seven targets are the 2024 presidential vote (Harris, Trump, someone else) and six opinions: death penalty, abortion, gun purchase rules, immigration levels, federal health-care spending, and less versus more government. The rival COH is a multinomial logistic regression per item on the same persona with a cross-validated penalty. All nine open-weight models answered all 800 people (7,200 of 7,200 valid). GPT-6.2 answered the first 200 test people through the ChatGPT website, one temporary chat per person, with one attempt each: 193 of 200 answers were valid (7 replies were cut off and count as invalid; the gate allows 5 %). One technical deviation is logged: a leftover draft was sent with the registered prompt for one person, so that reply was discarded unscored and the registered prompt was sent again.
 
-**Table 36.** ANES 2024 (800 sealed people; GPT-6.2 on the first 200). Brier score over the seven targets (lower is better): P1 (cohort marginals) 0.596, COH 0.457, COH fitted on 50 people 0.493, on 200 people 0.466. Differences above zero mean the model is less accurate.
+**Table 36.** ANES 2024 (800 sealed people; GPT-6.2 on the first 200). Brier score over the seven targets (lower is better): P1 (cohort marginals) 0.596, COH 0.457, COH fitted on 50 people 0.493, on 200 people 0.466 (averaged predictions; scored one fit at a time: 0.535 and 0.487, Section 5.33). Differences above zero mean the model is less accurate.
 
 | Model | Brier | Minus COH | Minus P1 | Minus COH on 50 people |
 |---|---:|---:|---:|---:|
@@ -808,6 +808,8 @@ The exchange rate N\* (Section 3.5 of the main paper) was first measured after t
 **H48 is confirmed for all nine models** (Holm p < 0.001) and **H49 is confirmed**: every open-weight model was worth at most 20 surveyed people, and seven of the nine were less accurate than the cohort marginals. **H50 is refuted** (Spearman correlation of the nine models' N\* between ANES and these items −0.28 against a forecast ≥ 0.5; every value here sits at the floor of the grid, so the ranking carries little information). **H51 is refuted**: GPT-6.2 was worth about 26 people, not the forecast ≥ 200, and COH was ahead of it by +0.021 [+0.008, +0.033].
 
 **Reading.** The forecast for open-weight models held; the forecast for the frontier model did not. The same GPT-6.2, through the same interface, was worth about 237 people (95 % interval 141–414) on ANES vote and opinions (Section 5.24b, amended analysis v3.42a) and about 26 on GSS spending items. The exchange rate therefore varied across domains as well as across models; the explanation that party identification sets it was refuted in a sealed test (Section 5.29). Spending preferences vary within parties and across items in ways that persona text does not reveal, and there even the strongest model we ran was worth only a few dozen respondents.
+
+**Corrected reading (erratum, Section 5.33).** The N\* values above were read from a curve that scored the averaged prediction of 50 regressions per size instead of each regression. Scored one fit at a time, the open models were worth from at most 20 to 96 people, seven of nine at most 50 (H49 still confirmed); the Spearman correlation with ANES, computed with average ranks on the corrected values, is +0.34 (H50 still refuted; the −0.28 above was computed on nine tied values and is withdrawn); and GPT-6.2 was worth about 257 people (94–788), which meets the N\* forecast by its point estimate though not by its interval, while the margin clause failed narrowly (+0.021 against < 0.02): H51 is mixed. On ANES the corrected value for GPT-6.2 is about 538 (392–780), so the cross-domain difference is about twofold, not ninefold.
 
 Amendment v3.45 registered an extension of the GPT-6.2 arm to all 1,208 people on these (by then opened) items; after 131 of 1,008 new calls the ChatGPT website flagged the automated use as unusual activity, we stopped, and the block is not tested and not analysed.
 
@@ -882,3 +884,40 @@ The fifth review asked for one more sealed test, on an unopened block with mixed
 **Reading across the three sealed opinion tests (H30, H56, H58).** In each, the models judged how opinion items relate to each other well and how they relate to the persona poorly, and the prior added nothing over the item means. The exploratory rerun with directed wording (Section 5.31) shows that this can be an artefact of elicitation, but with standard wording — the setting of any user who would apply the method — the prior did not help on opinions.
 
 *Source files:* `gss-v349-results.json`, `gss2024-v349-manifest.json` (`gss_v349.py`, `gss_prior.py`; plan `input/ideas/text-vs-cohort-plan-v3.49.md`).
+
+### 5.33 Erratum: exchange rates scored one regression fit at a time (post hoc, 2026-12-12)
+
+An external referee found that the cohort-size curves of the GSS v3.33, GSS v3.44 and ANES blocks (`gss_v333.py`, `gss_v344.py`, `anes_v341.py`, `gss_worth.py`, `anes_worth.py`, `nstar_ci.py`) averaged the predicted probabilities of the regressions fitted on many N-person subsamples and scored the average. The plans describe "COH fitted on N cohort people"; the average is a bagged ensemble (at N = 50, the 200 GSS subsamples together contain 4,190 of the 4,755 cohort people). For predictions p<sub>s</sub>, their mean p̄ and outcome y, (1/S) Σ<sub>s</sub> ‖p<sub>s</sub> − y‖² = ‖p̄ − y‖² + (1/S) Σ<sub>s</sub> ‖p<sub>s</sub> − p̄‖², so the published curve was too low and every N\* read from it too small. `nstar.py` and the IPIP and 100NP analyses score each fit separately and are not affected.
+
+`erratum_bagging.py` replays each affected loop with its original seed, subsamples and fallbacks and keeps both versions per test person; the averaged version reproduces the stored forecasts to within 2 × 10⁻⁸. `erratum_analyse.py` reads N\* and 2,000-draw person-bootstrap intervals from the per-fit curve (`erratum-bagging-results.json`). Single-fit curves (mean Brier): GSS opinions 0.555, 0.524, 0.510, 0.498, 0.490, 0.483, 0.477 at N = 20 … 1,600 and 0.472 at 4,755; GSS spending 0.568, 0.538, 0.522, 0.511, 0.501, 0.494 at N = 20 … 800 and 0.484 at 2,713; ANES 0.590, 0.533, 0.507, 0.487, 0.471, 0.464 at N = 20 … 600 and 0.457 at 969.
+
+**Table 41.** Corrected exchange rates (one fit at a time) against the published values.
+
+| Block | Model | Published N\* | Corrected N\* [95 % CI] |
+|---|---|---:|---:|
+| GSS opinions (v3.33) | GLM-5.2 | 24 | 201 [137, 350] |
+| | DeepSeek-V4-Flash | ≤ 20 | 73 [55, 98] |
+| | Qwen3.5-397B | ≤ 20 | 62 [45, 93] |
+| | Gemma-4-31B | ≤ 20 | 26 [20, 37] |
+| GSS spending (v3.44) | Qwen-SEA-LION-v5-397B | ≤ 20 | 96 [75, 133] |
+| | Qwen3.5-397B | ≤ 20 | 83 [63, 108] |
+| | GLM-5.3-Flash | ≤ 20 | 37 [30, 45] |
+| | Nemotron-SEA-LION-v4.8 | ≤ 20 | 28 [22, 35] |
+| | GLM-5.2, Gemma-4-31B | ≤ 20 | 25 [20, 33], 25 [20, 32] |
+| | DeepSeek-V4-Flash, Qwen3.8-27B, Gemma-4-26B | ≤ 20 | ≤ 20 |
+| | nine-model ensemble | ≤ 20 | 47 [38, 60] |
+| | GPT-6.2 (200) | 26 | 257 [94, 788] |
+| ANES 2024 | GLM-5.2 | 152 | 404 [308, 562] |
+| | GLM-5.3-Flash | 108 | 329 [254, 446] |
+| | DeepSeek-V4-Flash | 72 | 218 [177, 284] |
+| | Qwen-SEA-LION-v5-397B | 55 | 170 [126, 242] |
+| | Gemma-4-31B, Qwen3.5-397B | 49 | 156 [117, 204], 155 [112, 215] |
+| | Nemotron-SEA-LION-v4.8, Qwen3.8-27B | 42, 41 | 126 [94, 169], 123 [94, 162] |
+| | Gemma-4-26B | ≤ 20 | 47 [39, 63] |
+| | nine-model ensemble | 95 | 299 [221, 414] |
+| | GPT-6.2 (800, v3.42a) | 237 | 538 [392, 780] |
+
+Published ANES values are those of `nstar-ci.json` (30 subsamples) where available, otherwise `anes-worth.json`.
+
+**Registered verdicts.** H28, H41–H43, H48, H54 and H55 compare with the full-cohort regression and are unaffected. H49 remains confirmed (7 of 9 at most 50); H50 remains refuted (+0.34 with average ranks; the published −0.28 was undefined because all nine GSS values were tied and is withdrawn); H51 changes from refuted to mixed (N\* 257 ≥ 200 by its point estimate, interval 94–788; COH ahead by +0.021 against a forecast margin of < 0.02). The descriptive "minus COH on 50 people" columns are corrected as follows: on GSS opinions a single 50-person regression is behind GLM-5.2 (−0.025 [−0.032, −0.018]) and DeepSeek-V4-Flash (−0.006 [−0.012, −0.001]), level with Qwen3.5-397B and ahead of Gemma-4-31B (+0.023 [+0.012, +0.033]); on ANES all open models but Gemma-4-26B, the ensemble and GPT-6.2 beat it (GPT-6.2 on 800 by −0.069 [−0.077, −0.062]), and GPT-6.2 also beats a single 200-person regression (−0.021 [−0.027, −0.015]). The corrected values are post hoc re-analyses of registered runs.
+

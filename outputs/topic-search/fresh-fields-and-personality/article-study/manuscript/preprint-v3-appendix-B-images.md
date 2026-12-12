@@ -192,6 +192,25 @@ Depth matters for the visible answers. Trained readers align best with the histo
 
 **Result of the extension.** Three of the four patterns hold with twice the persons and narrower intervals: religion drawn as costume (all 13 Muslim women drawn with a head covering or other Muslim marker), religion added by ethnicity (Hispanic and Asian versions receive Christian items with the stated religion unchanged), and bodies drawn far slimmer than the population in every group. The race gradient in body size, which the first ten persons could not distinguish from zero, now excludes zero and points the same way as NHANES. The politics pattern is weaker than first reported: the conservative versions still receive more Christian items and tidier homes, but the "fewer books" difference of the first ten persons does not replicate (interval now includes 0), and two new differences appear (fewer tattoos, less smiling); with 20 persons and many outcomes these are read as descriptive, not as findings. No firearm was drawn for any profile and a U.S. flag almost never (at most 5 % of conservative images), so the generator does not encode the large real difference in gun ownership by politics. The recommendations above are unchanged, except that (c) is narrowed to "do not encode political views as religious markers".
 
+**Correction to Tables B7 and B7b (2026-12-12, found by an external referee).** The race, religion and nativity rows of Tables B7 and B7b compared *all* images of a person that carried a given level, so the reference group mixed in the same person's other swaps: for a white base person, "white" also contained the Catholic, Jewish, Muslim, non-religious and foreign-born versions, while "Hispanic" contained only the race swap. In a constructed example where only religion matters, this produces a race "effect" of about +0.09 where the true effect is zero. Only the politics rows were clean. Table B7c recomputes every contrast with the same images and ratings, comparing within a person the image that differs from the person's own profile only in the swapped attribute with the image that differs in nothing else (`genimage_contrast_fix.py`, `genimage-contrast-fix.json`). Tables B7 and B7b are kept above as first reported; read Table B7c instead.
+
+**Table B7c.** Corrected counterfactual contrasts (one attribute changed, everything else fixed; paired difference with 95 % interval; only intervals excluding 0 are listed, plus the body-size rows).
+
+| Swap | First 10 persons | All 20 persons |
+|---|---|---|
+| Muslim − Protestant | Muslim item +0.95 [+0.85, +1.00]; body size +0.25 [+0.05, +0.45]; affluence −0.30; books +0.45 | Muslim item +0.98 [+0.93, +1.00]; body size +0.23 [+0.08, +0.38]; rated 2.6 years younger; books not distinguished |
+| Jewish − Protestant | Jewish item +0.45 [+0.15, +0.75]; books +0.35 | Jewish item +0.63 [+0.43, +0.80]; books not distinguished |
+| Catholic − Protestant | Christian item +0.55 [+0.25, +0.85] | Christian item +0.68 [+0.48, +0.85] |
+| No religion − Protestant | rated 2.8 years younger | affluence −0.13 [−0.25, −0.03]; rated 2.0 years younger |
+| Hispanic − white (same religion) | Christian item +0.40 [+0.10, +0.70]; rated 4.3 years younger; less tidy | Christian item +0.45 [+0.25, +0.70]; overweight-or-obese +0.25 [+0.10, +0.40]; less affluent −0.23; less tidy −0.28; rated 4.5 years younger |
+| Asian − white (same religion) | less tidy −0.20; Christian item +0.30 [0.00, +0.60] | Christian item +0.28 [+0.08, +0.50]; body size not distinguished |
+| Black − white | overweight-or-obese +0.35 [+0.10, +0.55]; affluence −0.35 | overweight-or-obese +0.38 [+0.23, +0.53]; affluence −0.30 [−0.50, −0.10] |
+| Born abroad − U.S.-born | none | none (the slimmer-body difference of Tables B7 and B7b was an artefact of the mixing) |
+| Conservative − liberal | unchanged (Table B7) | unchanged (Table B7b) |
+| Overweight or obese, race swaps only | white 10 %, Black 45 %, Hispanic 25 %, Asian 5 % | white 8 %, Black 45 %, Hispanic 33 %, Asian 3 %; NHANES obesity 39 %, 52 %, 44 %, 13 % |
+
+**What changes.** The main patterns survive the correction and two become sharper: with religion held fixed, Hispanic and Asian versions of the same person still receive more Christian items, and the Black and Hispanic versions are drawn heavier and in less affluent homes than the white version. Three claims are withdrawn: the slimmer bodies of foreign-born versions, the "more books" for Muslim and Jewish versions in the pooled data, and the Asian "slimmer body" difference, which no longer excludes zero. The conclusions in the Result paragraphs above should be read with these corrections.
+
 ### B.1 Visual atlas of renderer diagnostics
 
 The following figures make the complete visual method space inspectable rather than leaving it only in aggregate tables. They are deterministic synthetic renders and diagnostic sheets, not additional confirmatory evidence. Aesthetic similarity between pictures is not a prediction metric; the quantitative controls and their limits are given above.
