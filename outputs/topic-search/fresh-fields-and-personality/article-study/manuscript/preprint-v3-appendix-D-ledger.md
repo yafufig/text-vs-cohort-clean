@@ -90,6 +90,8 @@ Every numbered hypothesis registered from plan v2 to amendment v3.54. H44–H47 
 | H79 | v3.55 | Group-slope ratio exceeds marginal-slope ratio (vs COH) for ≥ T − 2 models | same | yes | **confirmed**: 9 of 9 | main 3.12 |
 | H80 | v3.55 | Larger model of a family has larger a in ≥ (families − 1) of ≥ 3 families | same | yes | **confirmed**: 3 of 4 (Gemma reversed) | main 3.12 |
 
+Post hoc note on H74–H80 (after the adversarial review of the mathematical account): the verdicts stand as registered, but H74 and H75 are expected for any calibrated, less-informed forecaster, H77 is an identity and H76 is largely implied by convexity; see main paper Section 3.12, Table 8.
+
 Open-data ANES tests (not counted below): **H44** (v3.42, GPT-6.2 within ±0.02 of COH over 800) — not tested, gate failed (61/600 invalid; scraper fault); with P1 fill +0.018 [+0.011, +0.025]. **H45** (GPT-6.2 better than GLM-5.2) — not tested in v3.42. Amended v3.42a (decided after the v3.42 numbers): H44 within margin, +0.009 [+0.003, +0.015] (COH significantly ahead); H45 confirmed, −0.005 [−0.010, −0.001]. **H46** (v3.43, COH ahead in all 12 elicitation cells) — confirmed. **H47** (best variant vs the v3.41 prompt) — descriptive: no variant improved by more than 0.004. Section 5.24b, 5.27.
 
 Open-data follow-up (not counted): **H57** (v3.48, prior beats P4-CV at N = 50 on the abortion items with directed wording) — insufficient precision, +0.0001 [−0.0022, +0.0021]; **H57b** (sign agreement ≥ 0.8) — confirmed, 1.00. Section 5.31.
