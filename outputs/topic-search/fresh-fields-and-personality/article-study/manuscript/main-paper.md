@@ -352,8 +352,23 @@ so b < 1 whenever Var η > β(1 − β) V_R. A reader can therefore under-react 
 - *Big Five (Section 3.9).* Compression is 36 % of the level error; the rest is offset and item-specific error, which is why a facet could not carry the correction and why a few people answering each item could.
 - *Personal LoRA (Appendix A), on IPIP-4 against the tuned ridge.* β = 1.12 and b = 0.20: the adapter is not conservative but extremely noisy. Boldness is 67 % of its excess error, level 22 % and structure 12 %. Shrinking its deviations alone would remove two thirds of its gap to ridge, which squares a positive pairing effect with a worse error.
 - *Text rules (H9a, H9b).* Conservative (β 0.39–0.60) and noisy; level is about 60 % of their excess. The text-embedding ridge (T0) has no level or boldness problem; all of its excess is S, the structure that text about items does not contain.
-- *Images (Appendix B).* The one channel that over-reacts. The drawn Black–white difference in overweight or obese bodies is a log odds ratio of 1.45 against 0.53 for NHANES obesity (β ≈ 2.7; ten images per group, interval including zero, and the benchmark measures obesity, not overweight), all drawn Muslim women wore a head covering, and the population level was off by a large offset (21 % against about 72 %). In images the person signal is amplified rather than damped.
+- *Images (Appendix B).* The one channel that over-reacts. The drawn Black–white difference in overweight or obese bodies is amplified about fourfold against NHANES obesity (reader-model fit β = 3.97 [1.95, 7.16], Appendix E.7; ten images per group, and the benchmark measures obesity, not overweight), all drawn Muslim women wore a head covering, and the population level was off by a large offset (21 % against about 72 %). In images the person signal is amplified rather than damped.
 - *Staleness (Section 3.10).* A drift toward earlier years would sit in I; the ledger cannot separate it from other item-specific error, so it remains a hypothesis.
+
+**Laws that follow (Appendix E).** The ledger turns several earlier results into closed forms that we checked on our own numbers. (1) The exchange rate is N\* = κ/(M − L) for a regression with learning curve L + κ/N; on IPIP-NEO the ledger, computed on the test people, predicted the N\* that a 50-person pilot from a separate pool reached (GLM-5.2 84 against 84, Gemma-4-31B 105 against 108, ensemble 88 against 88). (2) A per-item level offset cancels exactly in a subgroup gap, so the corrected gap's error does not fall with n while the classical error follows the finite-population law k√(1/n + 1/(800 − n)) (within 2.2 % at n = 100 and 200); the predicted crossover sample size fell in the observed interval for 26 of 30 model-blocks. Prediction-powered inference gains n_eff/n = 1/(1 − ρ²), predicted with correlation 0.91. (3) An elicited correlation prior is worth cos²θ of the cohort's structure: 0.88 for the IPIP prior that helped up to about 100–200 people (H26, H27), 0.06 for the GSS history-to-target block where it failed (H30). (4) The registered caricature ratio (H37, 0.72) is the evidence weight β for one attribute, matching the median 0.65 found here. Appendix E applies the same account to images, to the adapters trained through Adaption and to the personal LoRA.
+
+**One reader model, every channel.** Appendix E fits the same reader model, with weights on the population (a) and on the individual evidence (β) plus noise, to every channel we built, down to pixels, rater outputs, training curves and adapter weights (all post hoc).
+
+| Reader | Population weight a | Evidence weight β | Noise | Regime |
+|---|---|---|---|---|
+| Prompted language models (8 sealed blocks) | 0.59 (median) | 0.65 (median) | moderate; removed by averaging | conservative and noisy |
+| Adapters trained on the cohort through Adaption (Qwen 2B–27B) | ≈ 1 (level learned) | 0.64–0.75; 0.40 from trait level alone, the rest from item pairing | small; grows to b = 0.53 with an over-sized recipe | calibrated; one recipe (auto-9b) matches the tuned ridge |
+| Personal LoRA (Qwen3-0.6B, one person's history) | off by a shared adapter (level 0.097 per item) | 0.94–1.30 | 77–79 % of its spread; rises 3–5-fold with how atypical the history is | noisy |
+| Image generator, stated markers (religion, race) | large offsets (−2.2 logits for body size) | ≫ 1 (Black–white body size 3.97 [1.95, 7.16]; Muslim marker 13 of 13) | 44–71 % of pixel variance is generation noise | amplifying |
+| Image generator, taboo or hidden traits | — | 0 (firearms by politics) or wrong sign (sex by politics) | — | suppressed or misattributed |
+| Vision raters reading drawn politics | 0.39–0.41 | — | b = 1.04–1.14 | conservative |
+
+**Table 7.** Reader parameters by channel (Appendix E.7–E.9 and Table 6). The adapters trained on the cohort learned the level that prompted models miss, which is why a level correction is the repair for prompting and not for fine-tuning; the personal adapter and the image generator fail in opposite directions, by noise and by amplification. In the images, the attributes leave almost no trace in global pixel statistics (2–5 % of variance) but nearly all of the variance of the few objects that mark them (98 % for a Muslim item), and in a small sample of 40 real persons a stated political view carried more information into colour statistics (cross-validated R² 0.70) than a large vision model recovered from the same pictures (0.40).
 
 **Limits.** The reader model is a description, not a mechanism: the reference stands in for the true signal, and where the model knows more than the reference (positive added information) β is understated. The decomposition is computed on the scored test people, so a, b and β are in-sample; their transfer across blocks has been tested only for shrinkage (Section 3.7). The predictions above become a registered test in the next block (Section 6).
 
@@ -369,7 +384,7 @@ The 100NP plan also contained a pre-registered sensitivity analysis with a tuned
 
 **Figure 1.** The apparent win depends on the baseline. MSE (median over 200 cohort subsamples) at cohort sizes 50, 100 and 200. Recalibrated Gemma is below the item mean and the ridge with the frozen penalty, and above the ridge with a tuned penalty. The vertical axis does not start at zero.
 
-**Table 7.** Recalibrated Gemma-4-31B minus the cohort envelope on the reserve sample (800 people). The tuned comparison is post hoc (v3.23).
+**Table 8.** Recalibrated Gemma-4-31B minus the cohort envelope on the reserve sample (800 people). The tuned comparison is post hoc (v3.23).
 
 | Cohort size N | Minus frozen envelope [95% CI] | Minus tuned envelope [95% CI] | MSE hybrid | MSE P4 (α = 30) | MSE P4-CV |
 |---:|---:|---:|---:|---:|---:|
@@ -393,7 +408,7 @@ The respondent failure concerns the person, not the questionnaire. In explorator
 
 **Method.** The four models' judged correlations are averaged and attenuated by a factor κ ∈ {0.25, 0.5, 0.75, 1}, chosen by five-fold cross-validation inside the N cohort people, because the judged correlations are too strong (mean |r| 0.19 against 0.135 in people). The means and standard deviations come from the N people, and the forecast is the Gaussian conditional mean of the targets given the 20 history answers. No model sees any person. A first version, shrinking the sample covariance toward the judged correlations, lost to the tuned ridge at every N on open data. The attenuated version, the κ grid and the primary size N = 50 were chosen after seeing open test people. We then registered one test (H26) on the last 800 sealed reserve people against P4-CV fitted on the same N people.
 
-**Table 8.** Language-model correlations as a prior, 800 sealed people. Median MSE over 200 cohort subsamples; the difference is the median paired difference, prior minus P4-CV on the same people, with 95% intervals over people and subsamples. P4-CV on all 2,000 cohort members reaches 1.3158.
+**Table 9.** Language-model correlations as a prior, 800 sealed people. Median MSE over 200 cohort subsamples; the difference is the median paired difference, prior minus P4-CV on the same people, with 95% intervals over people and subsamples. P4-CV on all 2,000 cohort members reaches 1.3158.
 
 | N | Item mean P1 | Tuned ridge P4-CV | Prior | Prior minus P4-CV [95% CI] | Share of subsamples better |
 |---:|---:|---:|---:|---:|---:|
