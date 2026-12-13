@@ -982,6 +982,7 @@ The following analyses were made after independent and AI-assisted reviews, on d
 - **Twin-2K-500 purchase decomposition** (`twin_g.py`, `twin-g-results.json`).
 - **Corrected image contrasts** (`genimage_contrast_fix.py`; Appendix B, Table B7c).
 - **Shared compression of the level (13 December 2026)**, reported in Section 3.10 of the main paper: compression slopes and cross-model error correlations in all eight sealed blocks (`shared_bias.py`, `tree_decomp_loader.py`, `shared-bias-*.json`); logit slopes and closeness to earlier GSS waves (`staleness.py`, `staleness-*.json`); structure against level relative to COH (`group_vs_marginal.py`, `group-vs-marginal-*.json`); a calibration curve across items (`calib_curve.py`, `calib-curve-ipipneo.json`); matrix-sampled calibration (`matrix_rectify.py`, `matrix-rectify-ipipneo.json`); and the worth of a model plus a small pilot (`pilot_worth.py`, `pilot-worth-ipipneo.json`). The staleness pattern was weak and is a hypothesis only.
+- **Exact error ledger and reader model (13 December 2026)**, reported in Section 3.11 of the main paper: orthogonal decomposition of every predictor's error into offset, compression, item-specific level, boldness and structure deficit, with Grether weights, in all eight sealed blocks and for all 23 saved IPIP-4 predictors including the personal LoRA (`error_ledger.py`, `ledger_summary.py`, `error-ledger-*.json`; person-level dispersion in `dispersion_ipip4.py`, `dispersion_blocks.py`, `dispersion-*.json`).
 
 ### 5.38 What this paper does not include
 
