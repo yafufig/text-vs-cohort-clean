@@ -2,6 +2,66 @@
 
 All results in this appendix were derived after the data were opened and are exploratory. Each subsection states a model or an identity, the prediction it makes, and the check on our own numbers. The notation follows Section 3.11 of the main paper: for a forecast F and answers Y, the error ledger MSE = O + C + I + B + S + L_R (offset, compression, item-specific level, boldness, structure deficit, error left by the reference); a is the population slope, β the weight on the individual evidence relative to the reference, b the calibration slope.
 
+### E.0 Formal statements and proofs
+
+Notation. Items j = 1..J; for item j, n_j answering people p and answer columns k (one-hot options, or one score column). Y_{pjk} answers, F_{pjk} forecasts, μ_Y, μ_F their means over people within (j, k), D_Y = Y − μ_Y, D_F = F − μ_F. Sums Σ over people are divided by n_j (person averages) and then summed over (j, k); MSE is this total divided by J.
+
+**Proposition 1 (exact error ledger).** Let r_{jk} = μ_F − μ_Y and d_{jk} = μ_Y over the N item-columns; let (c, a − 1) be the least-squares coefficients of r on (1, d) with residual e. Let W = Σ D_Y², V = Σ D_F², K = Σ D_F D_Y (person averages summed over item-columns), ρ² = K²/(VW), b = K/V. Then
+
+  J · MSE = N r̄² + (1 − a)² Σ (d − d̄)² + Σ e² + V(1 − b)² + W(1 − ρ²),
+
+that is O + C + I + B + (S + L_R) after division by J, and for any reference R with correlation ρ_R, W(1 − ρ²) = W(1 − ρ_R²) + W(ρ_R² − ρ²).
+
+*Proof.* Within (j, k), Σ_p (F − Y)² / n_j = (μ_F − μ_Y)² + Σ_p (D_F − D_Y)² / n_j, because the cross term 2(μ_F − μ_Y) Σ_p (D_F − D_Y) vanishes (deviations sum to zero). Summing, J · MSE = Σ r² + (W − 2K + V). For the level part, least squares makes e orthogonal to 1 and to d, so Σ r² = Σ r̂² + Σ e², and r̂ = c + (a − 1)d = r̄ + (a − 1)(d − d̄) with (d − d̄) ⟂ 1, so Σ r̂² = N r̄² + (a − 1)² Σ (d − d̄)². For the person part, W − 2K + V = (W − K²/V) + (V − 2K + K²/V) = W(1 − ρ²) + V(1 − K/V)². The reference split is an identity. ∎
+
+The B term is the reduction achieved by the best single rescaling λ of all deviations: min_λ (W − 2λK + λ²V) is attained at λ = b and equals W(1 − ρ²).
+
+**Proposition 2 (conservative-noisy reader).** Suppose D_F = β D_R + η with Cov(η, D_R) = Cov(η, D_Y) = 0 and a calibrated reference, Cov(D_Y, D_R) = Var D_R = V_R. Then b = β V_R / (β² V_R + V_η), and b < 1 if and only if V_η > β(1 − β) V_R.
+
+*Proof.* Cov(D_F, D_Y) = β V_R and Var D_F = β² V_R + V_η; divide. The inequality rearranges b < 1. ∎
+
+In particular a reader can under-react (β < 1) and look over-confident (b < 1) at once; b < 1 measures noise as much as reaction.
+
+**Corollary 3 (averaging).** Let M readers share β and the population slope a, with noises of equal variance V_η and pairwise correlation r_η. Their average has noise variance V_η (r_η + (1 − r_η)/M), so its calibration slope is b_M = β V_R / (β² V_R + V_η (r_η + (1 − r_η)/M)), which increases in M toward β V_R / (β² V_R + r_η V_η), and toward 1/β if r_η = 0. Its population slope is a, so its compression term C is unchanged, while its item-specific term I is at most the readers' average (convexity of the square) and equal to it for the shared part.
+
+*Proof.* Variance of an average of equicorrelated variables; the mean of the forecasts has the readers' common slope a; Σ e² is a convex function of the forecasts. ∎
+
+This is the prediction checked in Table 6: averaging removed B and left C.
+
+**Proposition 4 (gap cancellation).** If a per-item offset c_j, estimated from any labelled people, is added to every forecast of item j, the estimated difference between the means of two groups of unlabelled people equals the forecasts' own difference. Its error therefore does not depend on how many people were labelled.
+
+*Proof.* (1/|A|) Σ_A (F + c_j) − (1/|B|) Σ_B (F + c_j) = (1/|A|) Σ_A F − (1/|B|) Σ_B F. ∎
+
+**Proposition 5 (finite-population law).** Draw n of N people at random without replacement; let ȳ_n be the mean of the drawn people and ȳ_rest that of the other N − n, with population variance S² (divisor N − 1). Then Var(ȳ_n − ȳ_rest) = S² (1/n + 1/(N − n)).
+
+*Proof.* With ȳ the mean of all N, ȳ_rest = (N ȳ − n ȳ_n)/(N − n), so ȳ_n − ȳ_rest = N (ȳ_n − ȳ)/(N − n). Under sampling without replacement Var(ȳ_n) = (1 − n/N) S²/n. Hence Var = N²/(N − n)² · (N − n) S²/(N n) = S² N/(n(N − n)) = S²(1/n + 1/(N − n)). ∎
+
+For a difference of two such contrasts (a gap) the same form holds with group-specific variances and group sizes, up to the randomness of the group sizes, which is why we fit one constant k at n = 50 and check the shape at n = 100 and 200.
+
+**Proposition 6 (power-tuned prediction-powered mean).** With n labelled and infinitely many unlabelled people, the estimator ȳ_n − λ(f̄_n − E f) has variance (Var Y − 2λ Cov(Y, f) + λ² Var f)/n, minimised at λ\* = Cov(Y, f)/Var f with value Var Y (1 − ρ²)/n, ρ = Corr(Y, f). Its effective sample size is n/(1 − ρ²).
+
+*Proof.* Expand the variance of a linear combination and minimise the quadratic in λ. ∎
+
+**Proposition 7 (geometry of an attenuated prior).** For vectors R (prior) and ρ (target) of off-diagonal correlations, min_κ ‖κR − ρ‖² = ‖ρ‖²(1 − cos²θ), attained at κ\* = ⟨R, ρ⟩/‖R‖², with cos θ = ⟨R, ρ⟩/(‖R‖‖ρ‖).
+
+*Proof.* κ\*R is the orthogonal projection of ρ on span(R); Pythagoras gives ‖ρ − κ\*R‖² = ‖ρ‖² − ⟨R, ρ⟩²/‖R‖². ∎
+
+The break-even sample size of Section E.3 compares this with the asymptotic variance (1 − ρ²)²/N of a sample correlation [Fisher], summed over entries; it is a heuristic, since a tuned ridge is a stronger comparator than raw sample correlations.
+
+**Proposition 8 (information along the image chain).** Let T be a person's true answers, X the persona text given to the generator, Z the image and W a rater's reading. If the generator sees only X and the rater only Z, T → X → Z → W is a Markov chain and I(T; W) ≤ I(T; Z) ≤ I(T; X). For any estimator T̂(Z) with mean squared error m and Gaussian T of variance σ², I(T; Z) ≥ ½ log(σ²/m).
+
+*Proof.* The first part is the data-processing inequality. For the second, h(T | Z) ≤ h(T − T̂(Z)) ≤ ½ log(2πe m) by the maximum-entropy property of the Gaussian, and h(T) = ½ log(2πe σ²). ∎
+
+Cross-validated R² values therefore give lower bounds on each link; two lower bounds can appear in the wrong order without violating the inequality, which is how the two apparent violations in Section E.7 should be read.
+
+**Proposition 9 (exchange rate).** If a regression trained on N people has risk L + κ/N, a predictor with risk M ∈ (L, L + κ) is worth N\* = κ/(M − L) people, and removing ledger terms T from M raises it to κ/(M − ΣT − L).
+
+*Proof.* Solve L + κ/N\* = M. ∎
+
+**Proposition 10 (hard answers).** If a binary forecast F ∈ {0, 1} has within-item correlation ρ with a binary answer Y, its calibration slope is b = ρ sd(Y)/sd(F), and the share of its person error removable by shrinkage is V(1 − b)²/(W − 2K + V).
+
+*Proof.* b = Cov/Var F = ρ sd(Y) sd(F)/sd(F)²; the second part is Proposition 1. ∎
+
 ### E.1 The exchange rate has a closed form
 
 **Model.** A regression trained on N people has the learning curve MSE(N) = L + κ/N (the classical O(1/N) excess risk). A predictor with error M is then worth N\* = κ / (M − L) people. Combined with the ledger, a repair that removes the terms T ⊂ {O, C, I, B} raises the exchange rate to N\*_T = κ / (M − ΣT − L); the level repair (T = {O, C, I}) is the ceiling that a pilot survey approaches as it grows.
@@ -95,6 +155,25 @@ The image adds stereotype, not information about the person.
 
 **Limits.** The analyses are post hoc, on 220 controlled and 60 + 60 v3.35 images. Groups are small: 20 base persons; 13 Muslim women images; 40 and 20 profiles in v3.35. Benchmarks are external and measure related but different constructs: obesity rather than rated overweight, and head-covering wear rather than any Muslim marker. Body size is the least reliable rating (ICC 0.33). The pixel statistics are deliberately interpretable, not exhaustive; a learned image embedding could find more structure, but none was available locally and none was downloaded. The images were generated through consumer interfaces whose settings we could not control.
 
+#### Unit-level analysis (post hoc, exploratory; 2026-12-13)
+
+Every image, every pixel, every rater judgement and every real respondent was analysed separately; only averaged maps and aggregates leave the local machine (`img_unit_pixels.py`, `img_unit_influence.py`, `img_unit_disagreement.py`, `img_unit_chain.py`; `img-unit-*.json`; figures `../figures/img-math-pixelmap-<family>.png`).
+
+![Figure E1](../figures/img-math-pixelmap-religion.png)
+
+**Figure E1.** Pixel-level variance decomposition for the religion swaps, averaged over 20 base persons (128 × 192 pixels, CIELAB). From left: share of pixel variance due to the base person, to the swapped attribute (cyan outline: the one cluster that survives a cluster-mass test at 5 % family-wise error, on clothing and figure), to generation noise, and the mean colour difference between swapped and base images. The attribute's trace is small and local; most variance is the person and noise.
+
+
+**Pixels.** Each of the 220 controlled images was resized whole to 128 × 192 (robustness: 64 × 96) in CIELAB, and the randomized-block split SS_total = SS_person + SS_attribute + SS_residual was computed at every pixel (exact; 24,576 pixels × 3 channels). Pooled over pixels, the swapped attribute explains 2.6 % (politics), 4.7 % (religion), 3.5 % (race) and 3.1 % (nativity) of pixel variance; the base person 24–51 %; generation noise 47–72 %. No single pixel survives the family-wise max-F threshold (1,000 within-person permutations) in any family, and no pixel of any named contrast (liberal − conservative, Black − white, Muslim − Protestant, foreign- − US-born) survives the sign-flip max-t threshold (2,000 flips over 20 base persons). Only religion has a significant cluster (cluster-mass test, FWER 5 %): 5.1 % of pixels, mass 1.35 times the null threshold, lying on the clothing of the lower body and the torso rather than on the background; the 64 × 96 analysis gives 5.5 % and 1.31. The attribute's effect energy is spread rather than concentrated (Gini 0.33–0.53; top 5 % of pixels hold 13–23 %) and only mildly enriched in the central figure window (enrichment 0.91 for politics, 1.02 race, 1.16 religion, 1.31 nativity). Paired swap differences are large at single pixels (mean |ΔLab| 8–12 units) but inconsistent in place across base persons, which is why they average out: in pixels, an attribute is a re-draw of a few objects and garments at varying positions, not a consistent shift. The share maps show the base person concentrated on the figure and the residual on the background.
+
+**Influence of single units.** Leave-one-image-out and leave-one-base-person-out jackknives of every reader-model estimate: for body size by race (a = 1.30, offset −0.91 logits, Black–white β = 3.97), no single image (of 80) or base person (of 20) flips a sign or moves an estimate outside its bootstrap interval, and all Cook-like distances are below 1 (maximum 0.8; largest single-person shift of β 1.32 against a jackknife SE of 1.50). The Muslim marker is drawn on all 13 Muslim women, so every leave-one-out is identical (12 of 12). No firearm appears in any of the 40 politics images, so β = 0 for every leave-one-out. For the real respondents (v3.35), the drawn sex-by-politics log odds ratio is stable (GPT −4.47, jackknife SE 0.69; Nano −3.50, SE 0.88; no flips), but β itself is unstable for Nano (jackknife SE 18.8) because its denominator, the true log odds ratio in 20 persons, is small (0.54); the sign is never reversed. The read-politics slopes are stable (photo a = 0.39 and 0.41, b = 1.04 and 1.14; no flips, Cook < 1).
+
+**Rater disagreement image by image.** Two vision raters disagree on objects and labels almost never (gender 0 %, race 2 % of images, religious objects 0–2 %, firearm, flag, truck 0 %) and often on graded judgements (age 46 % of images, body size 29 %, tidiness 20 %, affluence 15 %); the median image disagreement index is 0.09 (90th percentile 0.21). The swapped attribute does not explain disagreement (block shares 1.7–8.1 %, permutation p 0.09–0.47). Agreement on the marker of a swap is at ceiling at its stereotyped level and elsewhere (Muslim item 0.95 against 1.00; Jewish item 0.85 against 1.00; firearm and flag 1.00 against 1.00; no paired difference significant): stereotyped swaps do not produce extra consensus; consensus is a property of the variable type (object versus grade), and the noise that attenuates body-size contrasts (ICC 0.33) is the graded-judgement noise.
+
+**Information chain, person by person.** For each of the 40 GPT and 20 Nano respondents the leave-one-out gain at each step was computed (bits for binary traits, contribution to R² for graded ones). The stated political view reaches the painting's colour statistics through many persons, not a few: positive gain for 25 of 40 persons, top 10 % carrying 41 % of the positive gain (total R² 0.70); the rater reading the same painting has positive gain for 31 of 40 (R² 0.40). For hidden traits the totals are at or below zero and about half of persons have positive gains, as expected under no information; per-person gains of consecutive steps are weakly correlated (for example pixels → rater on the photo, r = −0.19 to 0.78 across targets). Person-level "violations" of the data-processing inequality (a person whose rater gain exceeds his or her stated-answer gain) occur for 6–28 persons per target and are the noise of a single leave-one-out term; the inequality is a statement about expectations and holds in the totals (Section "Information chain" above).
+
+**Limits of the unit view.** Twenty base persons fix the power of every pixel test; a 5 % effect per pixel in a 20-block design is below detection, so "no significant pixel" means "no consistent pixel", not "no pixel change". The v3.35 chain rests on 40 and 20 persons. Benchmarks are population rates, not the images' own persons.
+
 
 ---
 title: "Mathematical anatomy of the cohort-trained LoRA adapters (T5 series), post hoc"
@@ -172,10 +251,34 @@ This fits a reading in which late layers carry what the two runs share (the answ
 #### Limits
 
 - Post hoc, on the opened IPIP-4 test, first 400 people.
-- No local weights for rep, perm or the larger sizes (only their hashes). So the real-versus-relabel weight divergence has no same-data, different-seed baseline: part of it may be run-to-run noise, and only the depth gradient, not the level of cosine, is interpretable.
+- The real-versus-relabel divergence is now set against a same-data, different-run baseline (below): for 4B and 9B the cosine between two runs on identical data is 0.887 and 0.946, so a cosine of 0.50 between real and relabel (2B) is far outside run-to-run noise.
 - β uses the ridge as the signal, so information beyond the ridge (auto: 0.008) is not counted in β.
 - Platform loss values mix template tokens and cannot be compared across tokenisers.
 - Scaling rests on four sizes from one family.
+
+#### Unit-level analysis (people, items, training rows, weights)
+
+*Post hoc, opened IPIP-4, first 400 test people, both histories averaged (`lora_unit_t5.py`, `lora-unit-t5.json`; `lora_unit_train.py`, `lora-unit-train.json`; `lora_unit_fetch.py`).*
+
+**All sixteen adapters, recovered.** The runs live in the three Adaption organisations under which they were trained; through those organisations' configured slots all sixteen checkpoints were re-downloaded and every adapter_model.safetensors matched its registered SHA-256 (`lora_unit_fetch.py`; archives are zstd-compressed tar files). Frobenius cosines between updates ΔW = (α/r)BA were computed exactly for every pair on the same base model through r × r Gram products, ⟨B₁A₁, B₂A₂⟩ = tr((B₁ᵀB₂)(A₂A₁ᵀ)), which also covers adapters of different rank (`lora_weights_all.py`, `lora-weights-all.json`).
+
+| Pair (same base model) | Cosine | Early third | Middle | Late |
+|---|---:|---:|---:|---:|
+| 4B real vs rep (same data, new run) | 0.887 | 0.838 | 0.897 | 0.931 |
+| 4B real vs perm | 0.864 | 0.810 | 0.865 | 0.921 |
+| 9B real vs rep | 0.946 | 0.912 | 0.955 | 0.971 |
+| 9B real vs perm | 0.910 | 0.847 | 0.924 | 0.961 |
+| 27B real vs perm | 0.822 | 0.720 | 0.848 | 0.886 |
+| 2B real vs relabel (item texts permuted) | 0.499 | 0.406 | 0.462 | 0.636 |
+| 9B standard recipe vs auto-9b or hp-9b | 0.038–0.041 | 0.005–0.021 | 0.034–0.040 | 0.063–0.077 |
+
+Three findings. (1) *Pairing lives early.* Defining the pairing excess as cos(real, rep) minus the mean of the two perm cosines, it is 0.070 early, 0.030 middle and 0.009 late for 9B (0.019, 0.028, 0.007 for 4B): training on correctly paired answers moves the early and middle layers beyond run-to-run noise and leaves the late layers, which carry the shared update (answer format and item levels), almost as in a shuffled run. Item texts matter more than pairing: permuting them (relabel) halves the cosine, again mostly early. (2) *The update is mostly shared.* Real, perm and rep runs agree at 0.86–0.95; what a person's pairing adds is a perturbation of a few hundredths in cosine, consistent with the 0.02–0.03 nats of pairing information in the function. (3) *Weights are not the invariant.* The adapter trained with Adaption's automatic recipe (auto-9b), which matches the tuned ridge in function, and the over-sized hp-9b are almost orthogonal to every standard 9B update (cosine about 0.04) and to each other (0.057). Function-equivalent solutions sit in nearly orthogonal directions of weight space, so the reader parameters a, β and b, not the weights, are the quantities to interpret. Effective ranks fall with model size (median 9.1, 8.3, 5.9 and 6.6 for 2B, 4B, 9B and 27B standard real runs) and the update norm grows (2.0, 2.8, 4.1, 5.8); hp-9b's norm is 13.0.
+
+**People.** Per-person pairing information is spread, not concentrated in a few people: 53–70 % of people have a positive real-minus-shuffled gain, and the top tenth of people hold 35–45 % of the positive gain (Gini 0.60–0.70) for every adapter. No single person matters: dropping the most influential person moves β by at most 0.69–0.97 jackknife standard errors, b by 0.24–0.71 and the mean pairing information by 0.16–0.27 (jackknife SE of β 0.016–0.033 at n = 400). Per-person gains are strongly correlated across the model ladder (2B, 4B, 9B, 27B, auto-9B: r = 0.72–0.82) and with the tuned ridge (0.61–0.79), but the same adapter's per-person gain under one history hardly predicts it under the other (split-history r = −0.07 to 0.14). The cross-model agreement is therefore a property of the data unit (the person's target answers and the shared shuffle draws), not of people that a given adapter has learned: at this n no adapter-specific set of "known" people is detectable. The real-minus-perm advantage per person is likewise shared across sizes (r = 0.62–0.81), is positive for 54–59 % of people and is unrelated to how atypical, extreme or variable the person's history is (|r| ≤ 0.07); it rises with the spread of the person's own target answers (r = 0.20–0.24).
+
+**Items.** Item pairing information ranges 0.009–0.050 nats for the standard Qwen adapters and peaks on the same item (CSN4) for 2B, 9B, hp-9B and auto-9B. Item calibration slopes of the two-history average are above one (1.14–1.81 for 9B; 1.28–1.78 for 27B) although the pooled single-history slopes are 0.82–0.95: averaging two histories removes noise and exposes under-reaction, the same signature as the model ensembles of Section 3.11. The over-sized recipe (hp-9B) stays bold item by item (0.54–1.27).
+
+**Training rows.** The training file (40,000 rows = 2,000 people × 2 histories × 10 targets; SHA-256 prefix 5109315f, as registered) has answer shares 0.139/0.193/0.227/0.268/0.173 (entropy 1.584 nats) and item means 2.51–4.02 (between-item SD 0.489). A linear reader can learn little from the rows: the in-sample R² of a target on the 20 history answers is 0.065–0.186 by item (highest for CSN4). The adapters learned the training level almost exactly: across the ten items, the slope of an adapter's test mean on the training mean is 0.95–1.05 and the RMS residual 0.017–0.065 for every Qwen adapter, real or perm (3–13 % of the between-item SD), against 0.115 for gemma-3-4b and 0.318 (slope 0.39) for gpt-oss-20b, the one adapter that compresses the level. What an adapter learns about pairing follows what the rows offer: across items, learnable R² correlates with the adapter's item pairing information at r = 0.40–0.84 for the nine real-data Qwen adapters, and at −0.19 for the relabel adapter, whose item texts no longer match the answers.
 
 
 ### E.9 The personal LoRA, person by person
@@ -223,6 +326,18 @@ Item count per history (17.5–32), scale and cohort size (188–2,000) do not o
 - The structure part of the per-person decomposition contains the ridge's own gain; its strong dependence on ridge predictability is partly mechanical.
 - The "linear information" is a Gaussian approximation from squared errors, not an entropy estimate and not an upper bound.
 - Thirteen runs share recipes and partly data; the correlation of 0.72 is descriptive.
+
+#### Unit-level analysis (people and items)
+
+*Post hoc, opened IPIP-4, 1,600 test people (`lora_unit_personal.py`, `lora-unit-personal.json`).*
+
+**No single person drives the parameters.** Leave-one-person-out jackknife: β = 1.303 ± 0.035 and b = 0.137 ± 0.018 for the EXT+AGR history, β = 0.938 ± 0.025 and b = 0.254 ± 0.020 for EST+OPN; the most influential person shifts β, b or the error by at most 0.15–0.25 standard errors. The ridge's calibration slopes are 0.87 and 0.97 on the same people.
+
+**Item by item the adapter is noisy everywhere.** Item calibration slopes are −0.00 to 0.26 (EXT+AGR) and 0.11 to 0.48 (EST+OPN), all far below the ridge's; item evidence weights β_j range 0.36–2.18 and 0.26–1.17, so over-reaction is item-specific while the noise is general. Boldness is 38–101 % of each item's excess error over the ridge (EXT+AGR) and 30–75 % (EST+OPN).
+
+**The same people do not consistently defeat it.** A person's excess error over the ridge under one history correlates only r = 0.21 with the same person's excess under the other history, while 62 % of people are worse than the ridge under both: the adapter's failures are mostly history-specific noise around a general deficit, consistent with the recipe, not the person's data, producing the noise (Results above).
+
+**Other saved forecasts.** The r7 forecasts (`work/r7/r7-ipip4.npy`) contain only the cohort rivals and text rules for five target domains, no LoRA; the R2 forecast files referenced in HANDOFF (`work/r2-local`) are not present on this machine, so the cross-model per-person comparison of R2 cannot be repeated here.
 
 ### E.10 Published digital twins (Twin-2K-500)
 
