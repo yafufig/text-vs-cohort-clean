@@ -986,3 +986,7 @@ The following analyses were made after independent and AI-assisted reviews, on d
 
 A separate, earlier experiment on choosing textual evidence by Big Five groups, including pilots on 208 authors and on the Brockbank corpus, was removed from the repository before commit `4f436ef` and remains in the git history; its conclusions do not carry over to this paper and it is not reported here. Development renders, foils and exploratory notebooks that did not lead to a registered or reported analysis are kept in the repository history without results in the text.
 
+### 5.39 A sealed test of multilevel rectification on the Big Five item tree (v3.54, registered)
+
+Plan `text-vs-cohort-plan-v3.54.md`, code `ipipneo_v354.py`, manifest committed before any test target was read; IPIP-NEO (Johnson; OSF tbmh5), 120-item subset, 30 facets × 4 items, two history and two target items per facet; 800 test and 400 calibration people; nine models, 10,800 calls; Gemma-4-26B failed the gate (117 of 800 invalid on test) and is not tested. Before the manifest, the analysis was moved into a function and run on calibration people only (as the plan prescribes); its output was seen and the analysis was not changed. Results in Section 3.9 of the main paper and `ipipneo-v354-results.json`: **H71 refuted** (facet correction worse than global for 8 of 8 tested models), **H72 refuted**, **H73 confirmed** (ensemble against the calibrated facet-score rival, −0.144 [−0.161, −0.128]).
+
