@@ -362,7 +362,7 @@ Item count per history (17.5–32), scale and cohort size (188–2,000) do not o
 
 ### E.11 Every item and every person: unit-level analysis of the survey blocks and the twins
 
-*Note.* In this section a denotes the forward level slope as first defined (least squares with intercept over item-options). Its stability under removal of items is unaffected by the correction in the preface, but, like any forward slope, it measures how much information the models carry about item levels, not a bias; β < 1 likewise does not by itself indicate under-reaction.
+*Note.* In this section a denotes the forward level slope as first defined (least squares with intercept over item-options). Its stability under removal of items is unaffected by the correction in the preface, but, like any forward slope, it measures how much information the models carry about item levels, not a bias; β < 1 likewise does not by itself indicate under-reaction. Every statistic below was computed unit by unit; the per-unit tables (27,063 person-by-specification and 6,160 offer-by-specification rows for Twin-2K-500; item-by-model and about 500,000 person-by-item-by-model rows for the survey blocks; `unit_tables_local.py`) are kept with the restricted data and not published, because GSS and ANES rows are individual survey responses; they are available for verification on request under the data providers' terms.
 
 *Exploratory, on opened forecasts (v3.55 opened after its registered run). Scripts `unit_blocks.py`, `unit_twin.py`; outputs `unit-blocks-<block>.json`, `unit-blocks-summary.json`, `unit-twin.json`. Per-person and per-item rows stay local; only aggregates are reported. Notation as in Section 3.11 and Appendix E.0.*
 

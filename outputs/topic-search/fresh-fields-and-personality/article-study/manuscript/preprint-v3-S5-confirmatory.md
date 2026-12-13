@@ -1013,3 +1013,23 @@ Plan `text-vs-cohort-plan-v3.55.md` and code `anes_v355.py` were committed befor
 | COH | 1.01 [0.98, 1.03] | 1.00 | 1.05 | 0.0002 | 0.000 |
 
 H74–H80 were all confirmed (main paper, Section 3.12). DeepSeek is the one single model with b > 1 (its person deviations are too small rather than too large). Post hoc assessment after the adversarial review: H74 and H75 are passed by any calibrated forecaster that knows less than the truth, H77 is an identity (the ensemble's slope is the mean slope) and H76 is largely implied by convexity; the informative results are H78, H79 and, outside the registration, the calibration-direction slopes (median 0.98 on these items) and the over-dispersion of single models (b < 1 for 8 of 9). The Gemma family reversed the size ordering (26B 0.47 against 31B 0.41), as it partly did on the opened blocks (3 of 5).
+
+### 5.41 A severe sealed test of the corrected account and of a pilot repair (v3.56, registered)
+
+Plan `text-vs-cohort-plan-v3.56.md`, code `gss_v356.py` and the frozen out-of-block parameter `v356-frozen-params.json` (ρ̄ = 0.7501 from v3.55) were committed before any model call; the manifest `gss2024-v356-manifest.json` before any answer to the twelve items was read; one run wrote `gss-v356-results.json`. Items: natenviy, natcrimy, natdrugy, nataidy, colmslm, pillok, suicide1, polescap, discaff, immcrime, religinf, marblk (GSS 2024; never named in the project's code). 800 sealed test people and a disjoint 400-person pilot pool (`default_rng(5656)`); 10,800 calls; every model passed the gate (0–8 invalid of 1,200). Two-way bootstrap over items and people (1,000).
+
+| Model | a_fwd [95 %] | a_cal [95 %] | b [95 %] | Two-parameter minus level-only repair (n = 50) | λ |
+|---|---|---|---|---|---:|
+| Qwen3.5-397B | 0.27 [−0.08, 0.56] | 0.57 [−0.16, 1.25] | 0.59 [0.40, 0.81] | −0.0054 [−0.0082, −0.0026] | 0.59 |
+| DeepSeek-V4-Flash | 0.42 [0.09, 0.70] | 0.71 [0.10, 1.34] | 0.95 [0.53, 1.28] | +0.0005 [+0.0005, +0.0006] | 1.07 |
+| GLM-5.2 | 0.44 [0.26, 0.66] | 1.06 [0.77, 1.32] | 0.79 [0.60, 1.00] | −0.0003 [−0.0014, +0.0009] | 0.81 |
+| Gemma-4-31B | 0.18 [−0.00, 0.30] | 0.78 [−0.00, 1.63] | 0.76 [0.56, 0.99] | −0.0006 [−0.0020, +0.0009] | 0.77 |
+| Qwen3.8-27B | 0.08 [−0.21, 0.28] | 0.17 [−0.24, 0.95] | 0.61 [0.38, 0.90] | −0.0050 [−0.0075, −0.0028] | 0.61 |
+| GLM-5.3-Flash | 0.46 [0.31, 0.64] | 1.04 [0.71, 1.37] | 0.90 [0.52, 1.27] | +0.0002 [−0.0000, +0.0005] | 0.93 |
+| Gemma-4-26B | 0.17 [−0.13, 0.43] | 0.34 [−0.23, 1.04] | 0.53 [0.37, 0.72] | −0.0081 [−0.0116, −0.0046] | 0.47 |
+| Nemotron-SEA-LION-120B | 0.15 [−0.24, 0.40] | 0.29 [−0.26, 1.19] | 0.62 [0.36, 0.88] | −0.0026 [−0.0051, −0.0001] | 0.56 |
+| Qwen-SEA-LION-397B | 0.24 [−0.11, 0.47] | 0.58 [−0.16, 1.51] | 0.66 [0.46, 0.91] | −0.0017 [−0.0039, +0.0005] | 0.65 |
+| Ensemble (9) | 0.27 [0.03, 0.43] | 1.01 [0.09, 1.95] | 1.02 [0.76, 1.28] | +0.0003 [+0.0003, +0.0004] | 1.00 |
+| COH | 1.02 [0.92, 1.10] | 0.95 [0.86, 1.04] | 0.95 [0.84, 1.05] | — | — |
+
+Brier score of the test people: COH 0.542, persona logit on 50 pilot people 0.616, two-parameter-repaired ensemble 0.582. H81, H85 and H86 confirmed; H82, H83 and H84 refuted (main paper, Section 3.13). The pilot repair's gain over level-only tracks 1 − λ, as the ledger predicts (the gain is the boldness term), and is significant for the four models with λ ≤ 0.65.

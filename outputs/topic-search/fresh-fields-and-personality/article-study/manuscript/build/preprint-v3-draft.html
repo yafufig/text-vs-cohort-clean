@@ -5390,6 +5390,111 @@ Large shrinkage of real differences: Black vs white on the death penalty (−0.1
 </tbody>
 </table></div>
 <p>H74–H80 were all confirmed (main paper, Section 3.12). DeepSeek is the one single model with b &gt; 1 (its person deviations are too small rather than too large). Post hoc assessment after the adversarial review: H74 and H75 are passed by any calibrated forecaster that knows less than the truth, H77 is an identity (the ensemble's slope is the mean slope) and H76 is largely implied by convexity; the informative results are H78, H79 and, outside the registration, the calibration-direction slopes (median 0.98 on these items) and the over-dispersion of single models (b &lt; 1 for 8 of 9). The Gemma family reversed the size ordering (26B 0.47 against 31B 0.41), as it partly did on the opened blocks (3 of 5).</p>
+<h3>5.41 A severe sealed test of the corrected account and of a pilot repair (v3.56, registered)</h3>
+<p>Plan <code>text-vs-cohort-plan-v3.56.md</code>, code <code>gss_v356.py</code> and the frozen out-of-block parameter <code>v356-frozen-params.json</code> (ρ̄ = 0.7501 from v3.55) were committed before any model call; the manifest <code>gss2024-v356-manifest.json</code> before any answer to the twelve items was read; one run wrote <code>gss-v356-results.json</code>. Items: natenviy, natcrimy, natdrugy, nataidy, colmslm, pillok, suicide1, polescap, discaff, immcrime, religinf, marblk (GSS 2024; never named in the project's code). 800 sealed test people and a disjoint 400-person pilot pool (<code>default_rng(5656)</code>); 10,800 calls; every model passed the gate (0–8 invalid of 1,200). Two-way bootstrap over items and people (1,000).</p>
+<div class="tblock"><table>
+<thead>
+<tr>
+<th>Model</th>
+<th>a_fwd [95 %]</th>
+<th>a_cal [95 %]</th>
+<th>b [95 %]</th>
+<th>Two-parameter minus level-only repair (n = 50)</th>
+<th style="text-align: right;">λ</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Qwen3.5-397B</td>
+<td>0.27 [−0.08, 0.56]</td>
+<td>0.57 [−0.16, 1.25]</td>
+<td>0.59 [0.40, 0.81]</td>
+<td>−0.0054 [−0.0082, −0.0026]</td>
+<td style="text-align: right;">0.59</td>
+</tr>
+<tr>
+<td>DeepSeek-V4-Flash</td>
+<td>0.42 [0.09, 0.70]</td>
+<td>0.71 [0.10, 1.34]</td>
+<td>0.95 [0.53, 1.28]</td>
+<td>+0.0005 [+0.0005, +0.0006]</td>
+<td style="text-align: right;">1.07</td>
+</tr>
+<tr>
+<td>GLM-5.2</td>
+<td>0.44 [0.26, 0.66]</td>
+<td>1.06 [0.77, 1.32]</td>
+<td>0.79 [0.60, 1.00]</td>
+<td>−0.0003 [−0.0014, +0.0009]</td>
+<td style="text-align: right;">0.81</td>
+</tr>
+<tr>
+<td>Gemma-4-31B</td>
+<td>0.18 [−0.00, 0.30]</td>
+<td>0.78 [−0.00, 1.63]</td>
+<td>0.76 [0.56, 0.99]</td>
+<td>−0.0006 [−0.0020, +0.0009]</td>
+<td style="text-align: right;">0.77</td>
+</tr>
+<tr>
+<td>Qwen3.8-27B</td>
+<td>0.08 [−0.21, 0.28]</td>
+<td>0.17 [−0.24, 0.95]</td>
+<td>0.61 [0.38, 0.90]</td>
+<td>−0.0050 [−0.0075, −0.0028]</td>
+<td style="text-align: right;">0.61</td>
+</tr>
+<tr>
+<td>GLM-5.3-Flash</td>
+<td>0.46 [0.31, 0.64]</td>
+<td>1.04 [0.71, 1.37]</td>
+<td>0.90 [0.52, 1.27]</td>
+<td>+0.0002 [−0.0000, +0.0005]</td>
+<td style="text-align: right;">0.93</td>
+</tr>
+<tr>
+<td>Gemma-4-26B</td>
+<td>0.17 [−0.13, 0.43]</td>
+<td>0.34 [−0.23, 1.04]</td>
+<td>0.53 [0.37, 0.72]</td>
+<td>−0.0081 [−0.0116, −0.0046]</td>
+<td style="text-align: right;">0.47</td>
+</tr>
+<tr>
+<td>Nemotron-SEA-LION-120B</td>
+<td>0.15 [−0.24, 0.40]</td>
+<td>0.29 [−0.26, 1.19]</td>
+<td>0.62 [0.36, 0.88]</td>
+<td>−0.0026 [−0.0051, −0.0001]</td>
+<td style="text-align: right;">0.56</td>
+</tr>
+<tr>
+<td>Qwen-SEA-LION-397B</td>
+<td>0.24 [−0.11, 0.47]</td>
+<td>0.58 [−0.16, 1.51]</td>
+<td>0.66 [0.46, 0.91]</td>
+<td>−0.0017 [−0.0039, +0.0005]</td>
+<td style="text-align: right;">0.65</td>
+</tr>
+<tr>
+<td>Ensemble (9)</td>
+<td>0.27 [0.03, 0.43]</td>
+<td>1.01 [0.09, 1.95]</td>
+<td>1.02 [0.76, 1.28]</td>
+<td>+0.0003 [+0.0003, +0.0004]</td>
+<td style="text-align: right;">1.00</td>
+</tr>
+<tr>
+<td>COH</td>
+<td>1.02 [0.92, 1.10]</td>
+<td>0.95 [0.86, 1.04]</td>
+<td>0.95 [0.84, 1.05]</td>
+<td>—</td>
+<td style="text-align: right;">—</td>
+</tr>
+</tbody>
+</table></div>
+<p>Brier score of the test people: COH 0.542, persona logit on 50 pilot people 0.616, two-parameter-repaired ensemble 0.582. H81, H85 and H86 confirmed; H82, H83 and H84 refuted (main paper, Section 3.13). The pilot repair's gain over level-only tracks 1 − λ, as the ledger predicts (the gain is the boldness term), and is significant for the four models with λ ≤ 0.65.</p>
 <h2>6 Discussion and limitations</h2>
 <h3>6.1 What a language model is worth against a cohort</h3>
 <p>On the sealed IPIP-5 sample, as on open IPIP-4, no language-model approach was more accurate than a ridge regression fitted on the same 2,000 people and the same 20 answers (Sections 4 and 5). H1 is confirmed: every approach in its set was less accurate than P4, by +0.058 to +0.576. The fine-tuned reader (H11a) and the in-context models (H12a) did not beat P4 either. Stacking a prompted or in-context model onto P4 adds nothing (H10b and H12b confirmed), under the registered stacking fit and the S-stack alike. For the fine-tuned reader the stacking question stays open. H11b ended with insufficient precision under both fits: −0.0023 [−0.0076, +0.0028] under the registered stack, and −0.0052 [−0.0085, −0.0020] under the S-stack. The two readings agree, so H11b does not depend on the stacking fit. Against the tuned ridge, the S-stack gain shrinks to −0.0007 [−0.0033, +0.0017]; P4-CV itself gains −0.0045 over P4. A small gain of the 9B reader over the untuned ridge is therefore not excluded, but its point estimate is no larger than what tuning the ridge gives.</p>
@@ -7046,12 +7151,18 @@ Large shrinkage of real differences: Black vs white on the death penalty (−0.1
 </tr>
 </tbody>
 </table></div>
+<p>| H81 | v3.56 | Person calibration slope b: two-way (items × people) upper bound &lt; 1 for ≥ T − 2 models | GSS 2024, 12 unread items, 800; sealed | yes, before any model call | <strong>confirmed</strong>: 7 of 9 (b 0.53–0.95) | main 3.13 |
+| H82 | v3.56 | Median calibration slope of item levels in [0.75, 1.33] | same | yes | <strong>refuted</strong>: 0.58 | main 3.13 |
+| H83 | v3.56 | Ensemble b within ±0.10 of the Corollary 3 prediction with ρ̄ frozen from v3.55 | same | yes | <strong>refuted</strong>: predicted 0.90, observed 1.02 | main 3.13 |
+| H84 | v3.56 | Two-parameter pilot repair beats level-only repair (n = 50) for ≥ T − 2 models | same + 400-person pilot pool | yes | <strong>refuted</strong>: 4 of 9 | main 3.13 |
+| H85 | v3.56 | Two-parameter-repaired ensemble beats the persona logit on the same 50 pilot people | same | yes | <strong>confirmed</strong>: −0.034 [−0.038, −0.029] | main 3.13 |
+| H86 | v3.56 | Median cross-model correlation of level errors after removing each model's linear fit &gt; 0.5 | same | yes | <strong>confirmed</strong>: 0.61 | main 3.13 |</p>
 <p>Post hoc note on H74–H80 (after the adversarial review of the mathematical account): the verdicts stand as registered, but H74 and H75 are expected for any calibrated, less-informed forecaster, H77 is an identity and H76 is largely implied by convexity; see main paper Section 3.12, Table 8.</p>
 <p>Open-data ANES tests (not counted below): <strong>H44</strong> (v3.42, GPT-6.2 within ±0.02 of COH over 800) — not tested, gate failed (61/600 invalid; scraper fault); with P1 fill +0.018 [+0.011, +0.025]. <strong>H45</strong> (GPT-6.2 better than GLM-5.2) — not tested in v3.42. Amended v3.42a (decided after the v3.42 numbers): H44 within margin, +0.009 [+0.003, +0.015] (COH significantly ahead); H45 confirmed, −0.005 [−0.010, −0.001]. <strong>H46</strong> (v3.43, COH ahead in all 12 elicitation cells) — confirmed. <strong>H47</strong> (best variant vs the v3.41 prompt) — descriptive: no variant improved by more than 0.004. Section 5.24b, 5.27.</p>
 <p>Open-data follow-up (not counted): <strong>H57</strong> (v3.48, prior beats P4-CV at N = 50 on the abortion items with directed wording) — insufficient precision, +0.0001 [−0.0022, +0.0021]; <strong>H57b</strong> (sign agreement ≥ 0.8) — confirmed, 1.00. Section 5.31.</p>
-<p>Counts (85 rows). 40 confirmed (H74, H75, H76, H77, H78, H79, H80, H73, H68, H70, H63, H64, H65, H66, H60, H61, H1, H2a, H4, H10b, H11a, H11c, H12a, H12b, H16-G, H16-G-100NP, H24, H26, H27, H28, H31, H33, H33r, H33p, H40, H41, H42, H48, H49, H55). 22 refuted (H71, H72, H67, H69, H62, H1+, H2b, H9, H13, H19, H21, H22, H30, H35, H36, H37, H38, H50, H54, H56, H58, H59). 7 insufficient precision (H3, H10a, H11b, H12c, H16, H23, H43).
+<p>Counts (91 rows). 43 confirmed (H81, H85, H86, H74, H75, H76, H77, H78, H79, H80, H73, H68, H70, H63, H64, H65, H66, H60, H61, H1, H2a, H4, H10b, H11a, H11c, H12a, H12b, H16-G, H16-G-100NP, H24, H26, H27, H28, H31, H33, H33r, H33p, H40, H41, H42, H48, H49, H55). 25 refuted (H82, H83, H84, H71, H72, H67, H69, H62, H1+, H2b, H9, H13, H19, H21, H22, H30, H35, H36, H37, H38, H50, H54, H56, H58, H59). 7 insufficient precision (H3, H10a, H11b, H12c, H16, H23, H43).
 The remaining 16: 4 mixed (H29, H32, H34 per model; H51, refuted as published and mixed after the erratum of Section 5.33); 2 two-sided comparisons that ended on the forecast side (H20 ridge ahead, H25 behind P1); 6 descriptive (H10c, H14, H15, H17, H18, H39); 4 not run (H5–H8, withdrawn in v3).
-Sealed: 53 of the 67 hypotheses that were run used sealed targets (IPIP-5 test 20, IPIP-5 reserve 11, GSS 2024 12, ANES 2024 10). Fourteen used open data: H16-G-100NP and H27 (100NP), H31 and H32 (GSS 2021–22), H33, H33r, H33p and H34 (GSS 2016–18), H37–H40 (GSS 2016–22), H18 (IPIP-4), and H17, which mixes open IPIP-4 with the IPIP-5 run.
+Sealed: 59 of the 73 hypotheses that were run used sealed targets (IPIP-5 test 20, IPIP-5 reserve 11, GSS 2024 18, ANES 2024 10). Fourteen used open data: H16-G-100NP and H27 (100NP), H31 and H32 (GSS 2021–22), H33, H33r, H33p and H34 (GSS 2016–18), H37–H40 (GSS 2016–22), H18 (IPIP-4), and H17, which mixes open IPIP-4 with the IPIP-5 run.
 Of the 24 confirmations, 17 are on sealed data; the seven on open data were registered before any model call or analysis. All 7 insufficient-precision verdicts and 16 of the 18 refutations are on sealed data; H37 and H38 are on open data and were registered before any model call. H16-G is registered but was selected after IPIP-5 was read, and its substantive reading fails against the tuned envelope (v3.23, post hoc).
 Registered tests without an H number are not listed: v3.23 (post-hoc tuned envelope, Section 5.11) and v3.30 (Twin-2K-500 re-analysis, Section 5.15). Exploratory amendments v3.24, v3.27 and v3.29 (Appendix B) are not listed either.</p>
 <p>Exploratory amendments v3.35, v3.40 and v3.50 (image audits, Appendix B.0c–B.0d) are not listed either.</p>
@@ -7115,6 +7226,11 @@ Registered tests without an H number are not listed: v3.23 (post-hoc tuned envel
 <td>H71–H73</td>
 <td>domain, facet and item nodes</td>
 <td>transfer of corrections along the item tree</td>
+</tr>
+<tr>
+<td>H81–H86</td>
+<td>every node, severe test</td>
+<td>rival accounts of the reader; pilot repair</td>
 </tr>
 <tr>
 <td>H74–H80</td>
@@ -7653,7 +7769,7 @@ outputs: lora-math-t5.json, lora-math-curves.json, lora-math-weights.json</p>
 <p><strong>Results.</strong> The retest is the reference by construction (β = 1), but it is itself a noisy measurement of the person, not a calibrated reader (b = 0.54, error 0.166). The thirteen released specifications reproduce the level of each offer reasonably, several of them more than fully (population slope a = 0.51–1.35 across the persona specifications, 0.19 for the fine-tuned GPT-4.1-mini), but carry almost no person information relative to the retest: β = 0.01–0.07 and calibration slopes b = −0.00 to 0.11. Because the answers are hard, the person part is almost all boldness: B is 26–61 % (median 40 %) of each twin's excess error over the retest and the level terms 22–43 % (median 31 %). The best twin (JSON persona, GPT-4.1; error 0.289) adds 0.0001 per offer beyond the person's earlier answer.</p>
 <p><strong>Reading.</strong> A hard answer is a forecast with maximal spread, so a twin that knows little about the person is necessarily bold: b ≈ ρ · sd(Y) / sd(F), with ρ ≈ 0.05. Shrinking each twin answer toward the offer's mean, or releasing probabilities, would remove B without any new information; what is left is the level of the offer (O + C + I) and a structure deficit that only the person's own data close. This is the arithmetic behind Section 3.2: twins know the offer, not the person.</p>
 <h3>E.11 Every item and every person: unit-level analysis of the survey blocks and the twins</h3>
-<p><em>Note.</em> In this section a denotes the forward level slope as first defined (least squares with intercept over item-options). Its stability under removal of items is unaffected by the correction in the preface, but, like any forward slope, it measures how much information the models carry about item levels, not a bias; β &lt; 1 likewise does not by itself indicate under-reaction.</p>
+<p><em>Note.</em> In this section a denotes the forward level slope as first defined (least squares with intercept over item-options). Its stability under removal of items is unaffected by the correction in the preface, but, like any forward slope, it measures how much information the models carry about item levels, not a bias; β &lt; 1 likewise does not by itself indicate under-reaction. Every statistic below was computed unit by unit; the per-unit tables (27,063 person-by-specification and 6,160 offer-by-specification rows for Twin-2K-500; item-by-model and about 500,000 person-by-item-by-model rows for the survey blocks; <code>unit_tables_local.py</code>) are kept with the restricted data and not published, because GSS and ANES rows are individual survey responses; they are available for verification on request under the data providers' terms.</p>
 <p><em>Exploratory, on opened forecasts (v3.55 opened after its registered run). Scripts <code>unit_blocks.py</code>, <code>unit_twin.py</code>; outputs <code>unit-blocks-&lt;block&gt;.json</code>, <code>unit-blocks-summary.json</code>, <code>unit-twin.json</code>. Per-person and per-item rows stay local; only aggregates are reported. Notation as in Section 3.11 and Appendix E.0.</em></p>
 <h4>Items</h4>
 <p>Per item, the level error Σ_k(μ_F − μ_Y)², a per-item population slope (over the item's options) and two item properties were computed for every model in nine blocks (six GSS, three ANES including v3.55, and IPIP-NEO; 143 items).</p>
