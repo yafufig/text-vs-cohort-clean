@@ -1033,3 +1033,21 @@ Plan `text-vs-cohort-plan-v3.56.md`, code `gss_v356.py` and the frozen out-of-bl
 | COH | 1.02 [0.92, 1.10] | 0.95 [0.86, 1.04] | 0.95 [0.84, 1.05] | — | — |
 
 Brier score of the test people: COH 0.542, persona logit on 50 pilot people 0.616, two-parameter-repaired ensemble 0.582. H81, H85 and H86 confirmed; H82, H83 and H84 refuted (main paper, Section 3.13). The pilot repair's gain over level-only tracks 1 − λ, as the ledger predicts (the gain is the boldness term), and is significant for the four models with λ ≤ 0.65.
+
+### 5.42 A language arm (v3.57, registered on opened targets)
+
+Plan `text-vs-cohort-plan-v3.57.md` and code `gss_v357.py` were committed before any Spanish forecast; the answers had been opened by the single v3.56 run, so this is not an independent confirmation. Persona labels, the twelve questions, their options and the instructions were translated into Spanish by the authors (option order and codes unchanged); nine models, 7,200 calls, all passed the gate (0–2 invalid). Two-way bootstrap (1,000).
+
+| Model | b Spanish [95 %] | b English | a_fwd Spanish / English | Brier Spanish / English | Level-error correlation |
+|---|---|---:|---|---|---:|
+| Qwen3.5-397B | 0.63 [0.46, 0.81] | 0.59 | 0.14 / 0.27 | 0.666 / 0.654 | 0.96 |
+| DeepSeek-V4-Flash | 1.14 [0.70, 1.49] | 0.95 | 0.33 / 0.42 | 0.635 / 0.640 | 0.93 |
+| GLM-5.2 | 0.75 [0.58, 0.91] | 0.79 | 0.31 / 0.44 | 0.630 / 0.599 | 0.58 |
+| Gemma-4-31B | 0.79 [0.60, 0.98] | 0.76 | 0.21 / 0.18 | 0.633 / 0.636 | 0.97 |
+| Qwen3.8-27B | 0.66 [0.42, 0.96] | 0.61 | 0.04 / 0.08 | 0.690 / 0.693 | 0.98 |
+| GLM-5.3-Flash | 0.92 [0.54, 1.26] | 0.90 | 0.41 / 0.46 | 0.626 / 0.609 | 0.97 |
+| Gemma-4-26B | 0.55 [0.26, 0.76] | 0.53 | −0.02 / 0.17 | 0.752 / 0.683 | 0.94 |
+| Nemotron-SEA-LION-120B | 0.60 [0.32, 0.89] | 0.62 | −0.01 / 0.15 | 0.716 / 0.683 | 0.98 |
+| Qwen-SEA-LION-397B | 0.65 [0.46, 0.85] | 0.66 | 0.14 / 0.24 | 0.661 / 0.647 | 0.97 |
+
+H87 and H88 confirmed. In Spanish the models carried even less information about the item levels (lower a_fwd for eight of nine) and most were slightly less accurate; the over-dispersion and the identity of the item errors did not depend on the language.

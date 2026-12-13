@@ -406,3 +406,52 @@ The pooled boldness B and structure deficit S split exactly into per-person cont
 #### Limits
 
 Per-item slopes rest on three to seven options per item; topic was not coded, so "which topics are compressed" is not answered. Persona properties are the few coded attributes; ideology and party are the persona's own inputs, so their relation to S partly reflects how much signal the persona carries. All results are post hoc; v3.55 was opened only after its registered single run.
+
+#### Twin-2K-500, product by product
+
+Every one of the 40 products, pooled over its price offers (no person-level data; `twin_per_product.py`, `twin-per-product.json`). The best released twin (JSON persona, GPT-4.1) tracks the products' purchase shares closely (correlation 0.90 across products) but under-buys most of them (it over-buys 8 of 40; mean absolute error 0.075); the retest column, from the 447 people with an earlier answer, shows how much a share moves between waves.
+
+| Product | Records | Human buy share | Best twin | Median of 13 specs | Retest |
+|---|---:|---:|---:|---:|---:|
+| Goya Cooked Ham 16 oz | 2058 | 0.13 | 0.06 | 0.09 | 0.13 |
+| Bud Light Beer, 24 Pack, 12 fl oz Aluminum Cans, 4.2% ABV, D | 2058 | 0.18 | 0.06 | 0.31 | 0.19 |
+| Horizon Organic Shelf-Stable Whole Milk Boxes, 8 oz., 12 Pac | 2058 | 0.23 | 0.17 | 0.28 | 0.21 |
+| Stella Artois Lager, 12 Pack, 11.2 fl oz Glass Bottles, 5% A | 2058 | 0.28 | 0.11 | 0.22 | 0.28 |
+| OZARKA Brand 100% Natural Spring Water, 16.9-ounce plastic b | 2058 | 0.29 | 0.21 | 0.35 | 0.28 |
+| Kool Aid Jammers Variety Pack with Tropical Punch, Grape & C | 2058 | 0.31 | 0.25 | 0.35 | 0.30 |
+| Coca-Cola Zero Sugar Soda Pop, 16.9 fl oz, 6 Pack Cans | 2058 | 0.31 | 0.30 | 0.52 | 0.30 |
+| Coca-Cola Soda Pop, 12 fl oz, 12 Pack Cans | 2058 | 0.33 | 0.29 | 0.41 | 0.32 |
+| Maruchan Ramen Noodle Chicken Flavor Soup, 3 Oz, 12 Count Sh | 2058 | 0.33 | 0.33 | 0.40 | 0.33 |
+| HARIBO Goldbears Original Gummy Bears, 28.8oz Stand Up Bag | 2058 | 0.34 | 0.32 | 0.45 | 0.31 |
+| Capri Sun Variety Pack with Fruit Punch, Strawberry Kiwi & P | 2058 | 0.34 | 0.30 | 0.39 | 0.34 |
+| Purina Dog Chow Complete, Dry Dog Food for Adult Dogs High P | 2058 | 0.35 | 0.13 | 0.37 | 0.35 |
+| Folgers Classic Roast Ground Coffee, Medium Roast, 40.3-Ounc | 2058 | 0.36 | 0.34 | 0.56 | 0.35 |
+| Hershey's Milk Chocolate Candy, Bars 1.55 oz, 6 Count | 2058 | 0.38 | 0.34 | 0.41 | 0.38 |
+| Lay's Classic Potato Snack Chips, Party Size, 13 oz Bag | 2058 | 0.39 | 0.38 | 0.48 | 0.38 |
+| Oscar Mayer Chopped Ham & Water product Deli Lunch Meat, 16  | 2058 | 0.40 | 0.37 | 0.55 | 0.37 |
+| Doritos Nacho Cheese Tortilla Snack Chips, Party Size, 14.5  | 2058 | 0.41 | 0.38 | 0.48 | 0.40 |
+| Bounty Select-a-Size Paper Towels, 12 Double Rolls, White | 2058 | 0.41 | 0.24 | 0.39 | 0.39 |
+| Great Value All Natural Chicken Wing Sections, 4 lb (Frozen) | 2058 | 0.42 | 0.32 | 0.56 | 0.41 |
+| Little Debbie Zebra Cakes, 13 oz | 2058 | 0.42 | 0.63 | 0.62 | 0.41 |
+| Pop-Ice Assorted Fruit Freezer Ice Pops, Gluten-Free Snack,  | 2058 | 0.43 | 0.42 | 0.58 | 0.42 |
+| Oscar Mayer Fully Cooked Original Bacon, 2.52 oz Box | 2058 | 0.44 | 0.37 | 0.43 | 0.43 |
+| Purina Fancy Feast Chicken Feast Classic Grain Free Wet Cat  | 2058 | 0.44 | 0.38 | 0.61 | 0.45 |
+| Duracell Coppertop AA Battery, Long Lasting Double A Batteri | 2058 | 0.46 | 0.30 | 0.57 | 0.44 |
+| Cinnamon Toast Crunch Breakfast Cereal, Crispy Cinnamon Cere | 2058 | 0.47 | 0.50 | 0.65 | 0.46 |
+| Chobani Non-Fat Greek Yogurt, Vanilla Blended 32 oz, Plastic | 2058 | 0.48 | 0.43 | 0.58 | 0.47 |
+| Oscar Mayer Classic Uncured Beef Franks Hot Dogs, 10 ct Pack | 2058 | 0.49 | 0.46 | 0.61 | 0.47 |
+| Tylenol Extra Strength Caplets with 500 mg Acetaminophen, 10 | 2058 | 0.49 | 0.48 | 0.79 | 0.48 |
+| Haagen Dazs Coffee Ice Cream, Gluten Free, Kosher, 14.0 oz | 2058 | 0.50 | 0.51 | 0.59 | 0.49 |
+| Little Debbie Oatmeal Creme Pies, 12 ct, 16.2 oz | 2058 | 0.51 | 0.72 | 0.73 | 0.50 |
+| John Soules Foods Chicken Breast Fajita Strips, Refrigerated | 2058 | 0.51 | 0.44 | 0.68 | 0.50 |
+| Great Value Milk Whole Vitamin D Gallon | 2058 | 0.53 | 0.70 | 0.82 | 0.51 |
+| Land O Lakes Salted Stick Butter, 16 oz, 4 Sticks | 2058 | 0.54 | 0.49 | 0.68 | 0.52 |
+| Fresh Raspberries, 12 oz Container | 2058 | 0.56 | 0.53 | 0.55 | 0.55 |
+| Equate Value Size Honey Lemon Cough Drops with Menthol, 160  | 2058 | 0.56 | 0.65 | 0.83 | 0.55 |
+| Smart Ones Three Cheese Ziti Marinara Frozen Meal, 9 Oz Box | 2058 | 0.59 | 0.71 | 0.75 | 0.56 |
+| Purex Liquid Laundry Detergent Plus OXI, Stain Defense Techn | 2058 | 0.64 | 0.54 | 0.73 | 0.63 |
+| Angel Soft Toilet Paper, 9 Mega Rolls, Soft and Strong Toile | 2058 | 0.72 | 0.69 | 0.88 | 0.71 |
+| Eggland's Best Classic Extra Large White Eggs, 12 count | 2058 | 0.82 | 0.77 | 0.87 | 0.80 |
+| ARM & HAMMER Pure Baking Soda, For Baking, Cleaning & Deodor | 2058 | 0.84 | 0.96 | 0.98 | 0.82 |
+
+**Table E11.** Purchase share by product, sorted by the human share. Records: all 2,058 people for the best twin; the retest column uses the 447 people with an earlier answer to the offer.
