@@ -965,6 +965,13 @@ li { margin: .15em 0; }
 <td>suppressed or misattributed</td>
 </tr>
 <tr>
+<td>Published digital twins (Twin-2K-500, 13 specifications)</td>
+<td>0.89–1.35 (0.19 fine-tuned)</td>
+<td>0.01–0.07 against the person's retest</td>
+<td>hard answers: boldness 26–61 % of excess</td>
+<td>knows the offer, not the person</td>
+</tr>
+<tr>
 <td>Vision raters reading drawn politics</td>
 <td>0.39–0.41</td>
 <td>—</td>
@@ -973,7 +980,7 @@ li { margin: .15em 0; }
 </tr>
 </tbody>
 </table></div>
-<div class="tblock"><p class="caption"><strong>Table 7.</strong> Reader parameters by channel (Appendix E.7–E.9 and Table 6). The adapters trained on the cohort learned the level that prompted models miss, which is why a level correction is the repair for prompting and not for fine-tuning; the personal adapter and the image generator fail in opposite directions, by noise and by amplification. In the images, the attributes leave almost no trace in global pixel statistics (2–5 % of variance) but nearly all of the variance of the few objects that mark them (98 % for a Muslim item), and in a small sample of 40 real persons a stated political view carried more information into colour statistics (cross-validated R² 0.70) than a large vision model recovered from the same pictures (0.40).</p>
+<div class="tblock"><p class="caption"><strong>Table 7.</strong> Reader parameters by channel (Appendix E.7–E.10 and Table 6). The adapters trained on the cohort learned the level that prompted models miss, which is why a level correction is the repair for prompting and not for fine-tuning; the personal adapter and the image generator fail in opposite directions, by noise and by amplification. In the images, the attributes leave almost no trace in global pixel statistics (2–5 % of variance) but nearly all of the variance of the few objects that mark them (98 % for a Muslim item), and in a small sample of 40 real persons a stated political view carried more information into colour statistics (cross-validated R² 0.70) than a large vision model recovered from the same pictures (0.40).</p>
 <p><strong>Limits.</strong> The reader model is a description, not a mechanism: the reference stands in for the true signal, and where the model knows more than the reference (positive added information) β is understated. The decomposition is computed on the scored test people, so a, b and β are in-sample; their transfer across blocks has been tested only for shrinkage (Section 3.7). The predictions above become a registered test in the next block (Section 6).</p>
 <h2>4 A replicated win against a weak rival</h2>
 <p><em>Tree node: the rival's curve (measurement).</em></p>

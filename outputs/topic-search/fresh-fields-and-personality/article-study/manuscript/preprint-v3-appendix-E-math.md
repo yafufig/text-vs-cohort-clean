@@ -223,3 +223,11 @@ Item count per history (17.5–32), scale and cohort size (188–2,000) do not o
 - The structure part of the per-person decomposition contains the ridge's own gain; its strong dependence on ridge predictability is partly mechanical.
 - The "linear information" is a Gaussian approximation from squared errors, not an entropy estimate and not an upper bound.
 - Thirteen runs share recipes and partly data; the correlation of 0.72 is descriptive.
+
+### E.10 Published digital twins (Twin-2K-500)
+
+**Setting.** The released twins answer the 40 purchase decisions of wave 4 with hard yes/no answers; the reference is the same person's earlier answer to the same offer (the retest), a noisy measurement of the person. On the 16,387 records of 447 people that have every released specification and an earlier answer (419 offers with at least 30 people), we apply the ledger and reader model of Section 3.11 with offers as items (`twin_ledger.py`, `twin-ledger.json`).
+
+**Results.** The retest is the calibrated reader (β = 1 by construction, b = 0.54, error 0.166). The thirteen released specifications reproduce the level of each offer reasonably, several of them more than fully (population slope a = 0.89–1.35 for the persona prompts, 0.19 for the fine-tuned GPT-4.1-mini), but carry almost no person information relative to the retest: β = 0.01–0.07 and calibration slopes b = −0.00 to 0.11. Because the answers are hard, the person part is almost all boldness: B is 26–61 % (median 40 %) of each twin's excess error over the retest and the level terms 22–43 % (median 31 %). The best twin (JSON persona, GPT-4.1; error 0.289) adds 0.0001 per offer beyond the person's earlier answer.
+
+**Reading.** A hard answer is a forecast with maximal spread, so a twin that knows little about the person is necessarily bold: b ≈ ρ · sd(Y) / sd(F), with ρ ≈ 0.05. Shrinking each twin answer toward the offer's mean, or releasing probabilities, would remove B without any new information; what is left is the level of the offer (O + C + I) and a structure deficit that only the person's own data close. This is the arithmetic behind Section 3.2: twins know the offer, not the person.
