@@ -981,6 +981,7 @@ The following analyses were made after independent and AI-assisted reviews, on d
 - **Within-cell matching gain G** with 3 × 3 cells (`g_and_sensitivity.py`) and with exact party and ideology codes, and **scale shrinkage** with a transfer test between v3.51 and v3.52 (`scale_shrink2.py`, `scale-shrink2-*.json`). An earlier script, `scale_shrink.py`, read v3.52 data for both blocks through a shared module and is superseded (erratum in deposit version 3.7).
 - **Twin-2K-500 purchase decomposition** (`twin_g.py`, `twin-g-results.json`).
 - **Corrected image contrasts** (`genimage_contrast_fix.py`; Appendix B, Table B7c).
+- **Shared compression of the level (13 December 2026)**, reported in Section 3.10 of the main paper: compression slopes and cross-model error correlations in all eight sealed blocks (`shared_bias.py`, `tree_decomp_loader.py`, `shared-bias-*.json`); logit slopes and closeness to earlier GSS waves (`staleness.py`, `staleness-*.json`); structure against level relative to COH (`group_vs_marginal.py`, `group-vs-marginal-*.json`); a calibration curve across items (`calib_curve.py`, `calib-curve-ipipneo.json`); matrix-sampled calibration (`matrix_rectify.py`, `matrix-rectify-ipipneo.json`); and the worth of a model plus a small pilot (`pilot_worth.py`, `pilot-worth-ipipneo.json`). The staleness pattern was weak and is a hypothesis only.
 
 ### 5.38 What this paper does not include
 
