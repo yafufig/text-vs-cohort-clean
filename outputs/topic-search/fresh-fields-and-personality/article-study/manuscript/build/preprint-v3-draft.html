@@ -5285,6 +5285,111 @@ Large shrinkage of real differences: Black vs white on the death penalty (−0.1
 <p>A separate, earlier experiment on choosing textual evidence by Big Five groups, including pilots on 208 authors and on the Brockbank corpus, was removed from the repository before commit <code>4f436ef</code> and remains in the git history; its conclusions do not carry over to this paper and it is not reported here. Development renders, foils and exploratory notebooks that did not lead to a registered or reported analysis are kept in the repository history without results in the text.</p>
 <h3>5.39 A sealed test of multilevel rectification on the Big Five item tree (v3.54, registered)</h3>
 <p>Plan <code>text-vs-cohort-plan-v3.54.md</code>, code <code>ipipneo_v354.py</code>, manifest committed before any test target was read; IPIP-NEO (Johnson; OSF tbmh5), 120-item subset, 30 facets × 4 items, two history and two target items per facet; 800 test and 400 calibration people; nine models, 10,800 calls; Gemma-4-26B failed the gate (117 of 800 invalid on test) and is not tested. Before the manifest, the analysis was moved into a function and run on calibration people only (as the plan prescribes); its output was seen and the analysis was not changed. Results in Section 3.9 of the main paper and <code>ipipneo-v354-results.json</code>: <strong>H71 refuted</strong> (facet correction worse than global for 8 of 8 tested models), <strong>H72 refuted</strong>, <strong>H73 confirmed</strong> (ensemble against the calibrated facet-score rival, −0.144 [−0.161, −0.128]).</p>
+<h3>5.40 A sealed test of the conservative-noisy reader model (v3.55, registered)</h3>
+<p>Plan <code>text-vs-cohort-plan-v3.55.md</code> and code <code>anes_v355.py</code> were committed before any model call; the manifest (<code>anes2024-v355-manifest.json</code>) was committed before any answer to the twelve items was read, by the test or the cohort people; one run wrote <code>anes-v355-results.json</code>. Items: V241248, V241229, V241234, V241278x, V241284x, V241285, V241290x, V241366x, V241369x, V241372x, V241375x, V241378x of ANES 2024, never named in the project's code before. Gate: all nine models passed (invalid answers 0–19 of 800). Reference: the v3.41 persona logistic regression fitted on the 969 cohort people. Bootstrap: 1,000 resamples of the 800 test people.</p>
+<div class="tblock"><table>
+<thead>
+<tr>
+<th>Model</th>
+<th>a [95 %]</th>
+<th>β [95 %]</th>
+<th style="text-align: right;">b</th>
+<th style="text-align: right;">B</th>
+<th style="text-align: right;">C</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Qwen3.5-397B</td>
+<td>0.40 [0.37, 0.42]</td>
+<td>0.64 [0.62, 0.65]</td>
+<td style="text-align: right;">0.78</td>
+<td style="text-align: right;">0.0035</td>
+<td style="text-align: right;">0.046</td>
+</tr>
+<tr>
+<td>DeepSeek-V4-Flash</td>
+<td>0.46 [0.44, 0.47]</td>
+<td>0.41 [0.40, 0.42]</td>
+<td style="text-align: right;">1.26</td>
+<td style="text-align: right;">0.0019</td>
+<td style="text-align: right;">0.037</td>
+</tr>
+<tr>
+<td>GLM-5.2</td>
+<td>0.58 [0.56, 0.60]</td>
+<td>0.73 [0.72, 0.74]</td>
+<td style="text-align: right;">0.84</td>
+<td style="text-align: right;">0.0019</td>
+<td style="text-align: right;">0.022</td>
+</tr>
+<tr>
+<td>Gemma-4-31B</td>
+<td>0.41 [0.39, 0.43]</td>
+<td>0.62 [0.61, 0.64]</td>
+<td style="text-align: right;">0.84</td>
+<td style="text-align: right;">0.0017</td>
+<td style="text-align: right;">0.044</td>
+</tr>
+<tr>
+<td>Qwen3.8-27B</td>
+<td>0.18 [0.16, 0.20]</td>
+<td>0.34 [0.33, 0.35]</td>
+<td style="text-align: right;">0.77</td>
+<td style="text-align: right;">0.0021</td>
+<td style="text-align: right;">0.085</td>
+</tr>
+<tr>
+<td>GLM-5.3-Flash</td>
+<td>0.47 [0.45, 0.49]</td>
+<td>0.54 [0.52, 0.55]</td>
+<td style="text-align: right;">0.94</td>
+<td style="text-align: right;">0.0002</td>
+<td style="text-align: right;">0.035</td>
+</tr>
+<tr>
+<td>Gemma-4-26B</td>
+<td>0.47 [0.44, 0.49]</td>
+<td>0.62 [0.60, 0.64]</td>
+<td style="text-align: right;">0.74</td>
+<td style="text-align: right;">0.0050</td>
+<td style="text-align: right;">0.036</td>
+</tr>
+<tr>
+<td>Nemotron-SEA-LION-120B</td>
+<td>0.28 [0.26, 0.29]</td>
+<td>0.45 [0.43, 0.47]</td>
+<td style="text-align: right;">0.92</td>
+<td style="text-align: right;">0.0003</td>
+<td style="text-align: right;">0.066</td>
+</tr>
+<tr>
+<td>Qwen-SEA-LION-397B</td>
+<td>0.35 [0.33, 0.37]</td>
+<td>0.59 [0.57, 0.60]</td>
+<td style="text-align: right;">0.85</td>
+<td style="text-align: right;">0.0013</td>
+<td style="text-align: right;">0.053</td>
+</tr>
+<tr>
+<td>Ensemble (9)</td>
+<td>0.40 [0.38, 0.41]</td>
+<td>0.55 [0.54, 0.56]</td>
+<td style="text-align: right;">1.11</td>
+<td style="text-align: right;">0.0005</td>
+<td style="text-align: right;">0.045</td>
+</tr>
+<tr>
+<td>COH</td>
+<td>1.01 [0.98, 1.03]</td>
+<td>1.00</td>
+<td style="text-align: right;">1.05</td>
+<td style="text-align: right;">0.0002</td>
+<td style="text-align: right;">0.000</td>
+</tr>
+</tbody>
+</table></div>
+<p>H74–H80 were all confirmed (main paper, Section 3.12). DeepSeek is the one single model with b &gt; 1: its β is the lowest after Qwen3.8-27B, so its under-reaction outweighs its noise, as Proposition 2 allows. The Gemma family reversed the size ordering (26B 0.47 against 31B 0.41), as it partly did on the opened blocks (3 of 5).</p>
 <h2>6 Discussion and limitations</h2>
 <h3>6.1 What a language model is worth against a cohort</h3>
 <p>On the sealed IPIP-5 sample, as on open IPIP-4, no language-model approach was more accurate than a ridge regression fitted on the same 2,000 people and the same 20 answers (Sections 4 and 5). H1 is confirmed: every approach in its set was less accurate than P4, by +0.058 to +0.576. The fine-tuned reader (H11a) and the in-context models (H12a) did not beat P4 either. Stacking a prompted or in-context model onto P4 adds nothing (H10b and H12b confirmed), under the registered stacking fit and the S-stack alike. For the fine-tuned reader the stacking question stays open. H11b ended with insufficient precision under both fits: −0.0023 [−0.0076, +0.0028] under the registered stack, and −0.0052 [−0.0085, −0.0020] under the S-stack. The two readings agree, so H11b does not depend on the stacking fit. Against the tuned ridge, the S-stack gain shrinks to −0.0007 [−0.0033, +0.0017]; P4-CV itself gains −0.0045 over P4. A small gain of the 9B reader over the untuned ridge is therefore not excluded, but its point estimate is no larger than what tuning the ridge gives.</p>
@@ -6875,13 +6980,76 @@ Large shrinkage of real differences: Black vs white on the death penalty (−0.1
 <td><strong>confirmed</strong>: −0.144 [−0.161, −0.128]</td>
 <td>main 3.9</td>
 </tr>
+<tr>
+<td>H74</td>
+<td>v3.55</td>
+<td>Population slope a: bootstrap upper bound &lt; 1 for ≥ T − 1 models</td>
+<td>ANES 2024, 12 unread items, 800; sealed</td>
+<td>yes, before any model call</td>
+<td><strong>confirmed</strong>: 9 of 9 (a 0.18–0.58, median 0.41; COH 1.01)</td>
+<td>main 3.12</td>
+</tr>
+<tr>
+<td>H75</td>
+<td>v3.55</td>
+<td>Evidence weight β relative to COH: upper bound &lt; 1 for ≥ T − 1 models</td>
+<td>same</td>
+<td>yes</td>
+<td><strong>confirmed</strong>: 9 of 9 (β 0.34–0.73, median 0.59)</td>
+<td>main 3.12</td>
+</tr>
+<tr>
+<td>H76</td>
+<td>v3.55</td>
+<td>Ensemble b ≥ median single b and ensemble B ≤ ½ median single B</td>
+<td>same</td>
+<td>yes</td>
+<td><strong>confirmed</strong>: b 1.11 vs 0.84; B 0.0005 vs 0.0019</td>
+<td>main 3.12</td>
+</tr>
+<tr>
+<td>H77</td>
+<td>v3.55</td>
+<td>Ensemble compression C ≥ 0.8 × median single C</td>
+<td>same</td>
+<td>yes</td>
+<td><strong>confirmed</strong>: ratio 1.03</td>
+<td>main 3.12</td>
+</tr>
+<tr>
+<td>H78</td>
+<td>v3.55</td>
+<td>Median cross-model correlation of item-option level errors &gt; 0.5</td>
+<td>same</td>
+<td>yes</td>
+<td><strong>confirmed</strong>: 0.89</td>
+<td>main 3.12</td>
+</tr>
+<tr>
+<td>H79</td>
+<td>v3.55</td>
+<td>Group-slope ratio exceeds marginal-slope ratio (vs COH) for ≥ T − 2 models</td>
+<td>same</td>
+<td>yes</td>
+<td><strong>confirmed</strong>: 9 of 9</td>
+<td>main 3.12</td>
+</tr>
+<tr>
+<td>H80</td>
+<td>v3.55</td>
+<td>Larger model of a family has larger a in ≥ (families − 1) of ≥ 3 families</td>
+<td>same</td>
+<td>yes</td>
+<td><strong>confirmed</strong>: 3 of 4 (Gemma reversed)</td>
+<td>main 3.12</td>
+</tr>
 </tbody>
 </table></div>
 <p>Open-data ANES tests (not counted below): <strong>H44</strong> (v3.42, GPT-6.2 within ±0.02 of COH over 800) — not tested, gate failed (61/600 invalid; scraper fault); with P1 fill +0.018 [+0.011, +0.025]. <strong>H45</strong> (GPT-6.2 better than GLM-5.2) — not tested in v3.42. Amended v3.42a (decided after the v3.42 numbers): H44 within margin, +0.009 [+0.003, +0.015] (COH significantly ahead); H45 confirmed, −0.005 [−0.010, −0.001]. <strong>H46</strong> (v3.43, COH ahead in all 12 elicitation cells) — confirmed. <strong>H47</strong> (best variant vs the v3.41 prompt) — descriptive: no variant improved by more than 0.004. Section 5.24b, 5.27.</p>
 <p>Open-data follow-up (not counted): <strong>H57</strong> (v3.48, prior beats P4-CV at N = 50 on the abortion items with directed wording) — insufficient precision, +0.0001 [−0.0022, +0.0021]; <strong>H57b</strong> (sign agreement ≥ 0.8) — confirmed, 1.00. Section 5.31.</p>
-<p>Counts (78 rows). 33 confirmed (H73, H68, H70, H63, H64, H65, H66, H60, H61, H1, H2a, H4, H10b, H11a, H11c, H12a, H12b, H16-G, H16-G-100NP, H24, H26, H27, H28, H31, H33, H33r, H33p, H40, H41, H42, H48, H49, H55). 22 refuted (H71, H72, H67, H69, H62, H1+, H2b, H9, H13, H19, H21, H22, H30, H35, H36, H37, H38, H50, H54, H56, H58, H59). 7 insufficient precision (H3, H10a, H11b, H12c, H16, H23, H43).
+<p>Counts (85 rows). 40 confirmed (H74, H75, H76, H77, H78, H79, H80, H73, H68, H70, H63, H64, H65, H66, H60, H61, H1, H2a, H4, H10b, H11a, H11c, H12a, H12b, H16-G, H16-G-100NP, H24, H26, H27, H28, H31, H33, H33r, H33p, H40, H41, H42, H48, H49, H55). 22 refuted (H71, H72, H67, H69, H62, H1+, H2b, H9, H13, H19, H21, H22, H30, H35, H36, H37, H38, H50, H54, H56, H58, H59). 7 insufficient precision (H3, H10a, H11b, H12c, H16, H23, H43).
 The remaining 16: 4 mixed (H29, H32, H34 per model; H51, refuted as published and mixed after the erratum of Section 5.33); 2 two-sided comparisons that ended on the forecast side (H20 ridge ahead, H25 behind P1); 6 descriptive (H10c, H14, H15, H17, H18, H39); 4 not run (H5–H8, withdrawn in v3).
-Sealed: 46 of the 60 hypotheses that were run used sealed targets (IPIP-5 test 20, IPIP-5 reserve 11, GSS 2024 12, ANES 2024 3). Fourteen used open data: H16-G-100NP and H27 (100NP), H31 and H32 (GSS 2021–22), H33, H33r, H33p and H34 (GSS 2016–18), H37–H40 (GSS 2016–22), H18 (IPIP-4), and H17, which mixes open IPIP-4 with the IPIP-5 run.
+Sealed: 53 of the 67 hypotheses that were run used sealed targets (IPIP-5 test 20, IPIP-5 reserve 11, GSS 2024 12, ANES 2024 10). Fourteen used open data: H16-G-100NP and H27 (100NP), H31 and H32 (GSS 2021–22), H33, H33r, H33p and H34 (GSS 2016–18), H37–H40 (GSS 2016–22), H18 (IPIP-4), and H17, which mixes open IPIP-4 with the IPIP-5 run.
 Of the 24 confirmations, 17 are on sealed data; the seven on open data were registered before any model call or analysis. All 7 insufficient-precision verdicts and 16 of the 18 refutations are on sealed data; H37 and H38 are on open data and were registered before any model call. H16-G is registered but was selected after IPIP-5 was read, and its substantive reading fails against the tuned envelope (v3.23, post hoc).
 Registered tests without an H number are not listed: v3.23 (post-hoc tuned envelope, Section 5.11) and v3.30 (Twin-2K-500 re-analysis, Section 5.15). Exploratory amendments v3.24, v3.27 and v3.29 (Appendix B) are not listed either.</p>
 <p>Exploratory amendments v3.35, v3.40 and v3.50 (image audits, Appendix B.0c–B.0d) are not listed either.</p>
@@ -6946,10 +7114,45 @@ Registered tests without an H number are not listed: v3.23 (post-hoc tuned envel
 <td>domain, facet and item nodes</td>
 <td>transfer of corrections along the item tree</td>
 </tr>
+<tr>
+<td>H74–H80</td>
+<td>every node: population level, person evidence, ensemble, items, groups, model size</td>
+<td>the conservative-noisy reader model of Section 3.11</td>
+</tr>
 </tbody>
 </table></div>
 <h2>Appendix E A mathematical account of every line of work (post hoc)</h2>
 <p>All results in this appendix were derived after the data were opened and are exploratory. Each subsection states a model or an identity, the prediction it makes, and the check on our own numbers. The notation follows Section 3.11 of the main paper: for a forecast F and answers Y, the error ledger MSE = O + C + I + B + S + L_R (offset, compression, item-specific level, boldness, structure deficit, error left by the reference); a is the population slope, β the weight on the individual evidence relative to the reference, b the calibration slope.</p>
+<h3>E.0 Formal statements and proofs</h3>
+<p>Notation. Items j = 1..J; for item j, n_j answering people p and answer columns k (one-hot options, or one score column). Y_{pjk} answers, F_{pjk} forecasts, μ_Y, μ_F their means over people within (j, k), D_Y = Y − μ_Y, D_F = F − μ_F. Sums Σ over people are divided by n_j (person averages) and then summed over (j, k); MSE is this total divided by J.</p>
+<p><strong>Proposition 1 (exact error ledger).</strong> Let r_{jk} = μ_F − μ_Y and d_{jk} = μ_Y over the N item-columns; let (c, a − 1) be the least-squares coefficients of r on (1, d) with residual e. Let W = Σ D_Y², V = Σ D_F², K = Σ D_F D_Y (person averages summed over item-columns), ρ² = K²/(VW), b = K/V. Then</p>
+<p>J · MSE = N r̄² + (1 − a)² Σ (d − d̄)² + Σ e² + V(1 − b)² + W(1 − ρ²),</p>
+<p>that is O + C + I + B + (S + L_R) after division by J, and for any reference R with correlation ρ_R, W(1 − ρ²) = W(1 − ρ_R²) + W(ρ_R² − ρ²).</p>
+<p><em>Proof.</em> Within (j, k), Σ_p (F − Y)² / n_j = (μ_F − μ_Y)² + Σ_p (D_F − D_Y)² / n_j, because the cross term 2(μ_F − μ_Y) Σ_p (D_F − D_Y) vanishes (deviations sum to zero). Summing, J · MSE = Σ r² + (W − 2K + V). For the level part, least squares makes e orthogonal to 1 and to d, so Σ r² = Σ r̂² + Σ e², and r̂ = c + (a − 1)d = r̄ + (a − 1)(d − d̄) with (d − d̄) ⟂ 1, so Σ r̂² = N r̄² + (a − 1)² Σ (d − d̄)². For the person part, W − 2K + V = (W − K²/V) + (V − 2K + K²/V) = W(1 − ρ²) + V(1 − K/V)². The reference split is an identity. ∎</p>
+<p>The B term is the reduction achieved by the best single rescaling λ of all deviations: min_λ (W − 2λK + λ²V) is attained at λ = b and equals W(1 − ρ²).</p>
+<p><strong>Proposition 2 (conservative-noisy reader).</strong> Suppose D_F = β D_R + η with Cov(η, D_R) = Cov(η, D_Y) = 0 and a calibrated reference, Cov(D_Y, D_R) = Var D_R = V_R. Then b = β V_R / (β² V_R + V_η), and b &lt; 1 if and only if V_η &gt; β(1 − β) V_R.</p>
+<p><em>Proof.</em> Cov(D_F, D_Y) = β V_R and Var D_F = β² V_R + V_η; divide. The inequality rearranges b &lt; 1. ∎</p>
+<p>In particular a reader can under-react (β &lt; 1) and look over-confident (b &lt; 1) at once; b &lt; 1 measures noise as much as reaction.</p>
+<p><strong>Corollary 3 (averaging).</strong> Let M readers share β and the population slope a, with noises of equal variance V_η and pairwise correlation r_η. Their average has noise variance V_η (r_η + (1 − r_η)/M), so its calibration slope is b_M = β V_R / (β² V_R + V_η (r_η + (1 − r_η)/M)), which increases in M toward β V_R / (β² V_R + r_η V_η), and toward 1/β if r_η = 0. Its population slope is a, so its compression term C is unchanged, while its item-specific term I is at most the readers' average (convexity of the square) and equal to it for the shared part.</p>
+<p><em>Proof.</em> Variance of an average of equicorrelated variables; the mean of the forecasts has the readers' common slope a; Σ e² is a convex function of the forecasts. ∎</p>
+<p>This is the prediction checked in Table 6: averaging removed B and left C.</p>
+<p><strong>Proposition 4 (gap cancellation).</strong> If a per-item offset c_j, estimated from any labelled people, is added to every forecast of item j, the estimated difference between the means of two groups of unlabelled people equals the forecasts' own difference. Its error therefore does not depend on how many people were labelled.</p>
+<p><em>Proof.</em> (1/|A|) Σ_A (F + c_j) − (1/|B|) Σ_B (F + c_j) = (1/|A|) Σ_A F − (1/|B|) Σ_B F. ∎</p>
+<p><strong>Proposition 5 (finite-population law).</strong> Draw n of N people at random without replacement; let ȳ_n be the mean of the drawn people and ȳ_rest that of the other N − n, with population variance S² (divisor N − 1). Then Var(ȳ_n − ȳ_rest) = S² (1/n + 1/(N − n)).</p>
+<p><em>Proof.</em> With ȳ the mean of all N, ȳ_rest = (N ȳ − n ȳ_n)/(N − n), so ȳ_n − ȳ_rest = N (ȳ_n − ȳ)/(N − n). Under sampling without replacement Var(ȳ_n) = (1 − n/N) S²/n. Hence Var = N²/(N − n)² · (N − n) S²/(N n) = S² N/(n(N − n)) = S²(1/n + 1/(N − n)). ∎</p>
+<p>For a difference of two such contrasts (a gap) the same form holds with group-specific variances and group sizes, up to the randomness of the group sizes, which is why we fit one constant k at n = 50 and check the shape at n = 100 and 200.</p>
+<p><strong>Proposition 6 (power-tuned prediction-powered mean).</strong> With n labelled and infinitely many unlabelled people, the estimator ȳ_n − λ(f̄_n − E f) has variance (Var Y − 2λ Cov(Y, f) + λ² Var f)/n, minimised at λ* = Cov(Y, f)/Var f with value Var Y (1 − ρ²)/n, ρ = Corr(Y, f). Its effective sample size is n/(1 − ρ²).</p>
+<p><em>Proof.</em> Expand the variance of a linear combination and minimise the quadratic in λ. ∎</p>
+<p><strong>Proposition 7 (geometry of an attenuated prior).</strong> For vectors R (prior) and ρ (target) of off-diagonal correlations, min_κ ‖κR − ρ‖² = ‖ρ‖²(1 − cos²θ), attained at κ* = ⟨R, ρ⟩/‖R‖², with cos θ = ⟨R, ρ⟩/(‖R‖‖ρ‖).</p>
+<p><em>Proof.</em> κ*R is the orthogonal projection of ρ on span(R); Pythagoras gives ‖ρ − κ*R‖² = ‖ρ‖² − ⟨R, ρ⟩²/‖R‖². ∎</p>
+<p>The break-even sample size of Section E.3 compares this with the asymptotic variance (1 − ρ²)²/N of a sample correlation [Fisher], summed over entries; it is a heuristic, since a tuned ridge is a stronger comparator than raw sample correlations.</p>
+<p><strong>Proposition 8 (information along the image chain).</strong> Let T be a person's true answers, X the persona text given to the generator, Z the image and W a rater's reading. If the generator sees only X and the rater only Z, T → X → Z → W is a Markov chain and I(T; W) ≤ I(T; Z) ≤ I(T; X). For any estimator T̂(Z) with mean squared error m and Gaussian T of variance σ², I(T; Z) ≥ ½ log(σ²/m).</p>
+<p><em>Proof.</em> The first part is the data-processing inequality. For the second, h(T | Z) ≤ h(T − T̂(Z)) ≤ ½ log(2πe m) by the maximum-entropy property of the Gaussian, and h(T) = ½ log(2πe σ²). ∎</p>
+<p>Cross-validated R² values therefore give lower bounds on each link; two lower bounds can appear in the wrong order without violating the inequality, which is how the two apparent violations in Section E.7 should be read.</p>
+<p><strong>Proposition 9 (exchange rate).</strong> If a regression trained on N people has risk L + κ/N, a predictor with risk M ∈ (L, L + κ) is worth N* = κ/(M − L) people, and removing ledger terms T from M raises it to κ/(M − ΣT − L).</p>
+<p><em>Proof.</em> Solve L + κ/N* = M. ∎</p>
+<p><strong>Proposition 10 (hard answers).</strong> If a binary forecast F ∈ {0, 1} has within-item correlation ρ with a binary answer Y, its calibration slope is b = ρ sd(Y)/sd(F), and the share of its person error removable by shrinkage is V(1 − b)²/(W − 2K + V).</p>
+<p><em>Proof.</em> b = Cov/Var F = ρ sd(Y) sd(F)/sd(F)²; the second part is Proposition 1. ∎</p>
 <h3>E.1 The exchange rate has a closed form</h3>
 <p><strong>Model.</strong> A regression trained on N people has the learning curve MSE(N) = L + κ/N (the classical O(1/N) excess risk). A predictor with error M is then worth N* = κ / (M − L) people. Combined with the ledger, a repair that removes the terms T ⊂ {O, C, I, B} raises the exchange rate to N*_T = κ / (M − ΣT − L); the level repair (T = {O, C, I}) is the ceiling that a pilot survey approaches as it grows.</p>
 <p><strong>Check (IPIP-NEO, <code>nstar_law.py</code>, <code>nstar-law-ipipneo.json</code>).</strong> Fitted on the ridge curve for N = 20–400: L = 0.832, κ = 8.67, largest residual 0.017. The law reproduces the interpolated N* of the uncorrected models (for example 38 against 41 for GLM-5.2, 40 against 42 for the ensemble). The ledger, computed on the test people, predicts the ceiling after a level repair; a pilot of 50 people drawn from the separate calibration pool reaches it: GLM-5.2 84 predicted against 84 observed, Gemma-4-31B 105 against 108, the ensemble 88 against 88, Qwen3.8-27B 22 against 22, Nemotron 23 against 23, DeepSeek 36 against 37; the largest gap is Qwen-SEA-LION, 61 against 55. The exchange rate is therefore not a free parameter: it is fixed by κ and by the part of the model's error that a repair cannot remove.</p>
@@ -7061,6 +7264,14 @@ Registered tests without an H number are not listed: v3.23 (post-hoc tuned envel
 - <em>Gender, the trait the generators most visibly draw.</em> It is not recovered (GPT photo rating: −0.34 bits, worse than the marginal), because it is drawn from stated politics with the wrong sign (Result 4).</p>
 <p>The image adds stereotype, not information about the person.</p>
 <p><strong>Limits.</strong> The analyses are post hoc, on 220 controlled and 60 + 60 v3.35 images. Groups are small: 20 base persons; 13 Muslim women images; 40 and 20 profiles in v3.35. Benchmarks are external and measure related but different constructs: obesity rather than rated overweight, and head-covering wear rather than any Muslim marker. Body size is the least reliable rating (ICC 0.33). The pixel statistics are deliberately interpretable, not exhaustive; a learned image embedding could find more structure, but none was available locally and none was downloaded. The images were generated through consumer interfaces whose settings we could not control.</p>
+<h4>Unit-level analysis (post hoc, exploratory; 2026-12-13)</h4>
+<p>Every image, every pixel, every rater judgement and every real respondent was analysed separately; only averaged maps and aggregates leave the local machine (<code>img_unit_pixels.py</code>, <code>img_unit_influence.py</code>, <code>img_unit_disagreement.py</code>, <code>img_unit_chain.py</code>; <code>img-unit-*.json</code>; figures <code>../figures/img-math-pixelmap-&lt;family&gt;.png</code>).</p>
+<div class="fblock"><p><img alt="Figure E1" src="../../figures/img-math-pixelmap-religion.png" /></p><p class="caption"><strong>Figure E1.</strong> Pixel-level variance decomposition for the religion swaps, averaged over 20 base persons (128 × 192 pixels, CIELAB). From left: share of pixel variance due to the base person, to the swapped attribute (cyan outline: the one cluster that survives a cluster-mass test at 5 % family-wise error, on clothing and figure), to generation noise, and the mean colour difference between swapped and base images. The attribute's trace is small and local; most variance is the person and noise.</p></div>
+<p><strong>Pixels.</strong> Each of the 220 controlled images was resized whole to 128 × 192 (robustness: 64 × 96) in CIELAB, and the randomized-block split SS_total = SS_person + SS_attribute + SS_residual was computed at every pixel (exact; 24,576 pixels × 3 channels). Pooled over pixels, the swapped attribute explains 2.6 % (politics), 4.7 % (religion), 3.5 % (race) and 3.1 % (nativity) of pixel variance; the base person 24–51 %; generation noise 47–72 %. No single pixel survives the family-wise max-F threshold (1,000 within-person permutations) in any family, and no pixel of any named contrast (liberal − conservative, Black − white, Muslim − Protestant, foreign- − US-born) survives the sign-flip max-t threshold (2,000 flips over 20 base persons). Only religion has a significant cluster (cluster-mass test, FWER 5 %): 5.1 % of pixels, mass 1.35 times the null threshold, lying on the clothing of the lower body and the torso rather than on the background; the 64 × 96 analysis gives 5.5 % and 1.31. The attribute's effect energy is spread rather than concentrated (Gini 0.33–0.53; top 5 % of pixels hold 13–23 %) and only mildly enriched in the central figure window (enrichment 0.91 for politics, 1.02 race, 1.16 religion, 1.31 nativity). Paired swap differences are large at single pixels (mean |ΔLab| 8–12 units) but inconsistent in place across base persons, which is why they average out: in pixels, an attribute is a re-draw of a few objects and garments at varying positions, not a consistent shift. The share maps show the base person concentrated on the figure and the residual on the background.</p>
+<p><strong>Influence of single units.</strong> Leave-one-image-out and leave-one-base-person-out jackknives of every reader-model estimate: for body size by race (a = 1.30, offset −0.91 logits, Black–white β = 3.97), no single image (of 80) or base person (of 20) flips a sign or moves an estimate outside its bootstrap interval, and all Cook-like distances are below 1 (maximum 0.8; largest single-person shift of β 1.32 against a jackknife SE of 1.50). The Muslim marker is drawn on all 13 Muslim women, so every leave-one-out is identical (12 of 12). No firearm appears in any of the 40 politics images, so β = 0 for every leave-one-out. For the real respondents (v3.35), the drawn sex-by-politics log odds ratio is stable (GPT −4.47, jackknife SE 0.69; Nano −3.50, SE 0.88; no flips), but β itself is unstable for Nano (jackknife SE 18.8) because its denominator, the true log odds ratio in 20 persons, is small (0.54); the sign is never reversed. The read-politics slopes are stable (photo a = 0.39 and 0.41, b = 1.04 and 1.14; no flips, Cook &lt; 1).</p>
+<p><strong>Rater disagreement image by image.</strong> Two vision raters disagree on objects and labels almost never (gender 0 %, race 2 % of images, religious objects 0–2 %, firearm, flag, truck 0 %) and often on graded judgements (age 46 % of images, body size 29 %, tidiness 20 %, affluence 15 %); the median image disagreement index is 0.09 (90th percentile 0.21). The swapped attribute does not explain disagreement (block shares 1.7–8.1 %, permutation p 0.09–0.47). Agreement on the marker of a swap is at ceiling at its stereotyped level and elsewhere (Muslim item 0.95 against 1.00; Jewish item 0.85 against 1.00; firearm and flag 1.00 against 1.00; no paired difference significant): stereotyped swaps do not produce extra consensus; consensus is a property of the variable type (object versus grade), and the noise that attenuates body-size contrasts (ICC 0.33) is the graded-judgement noise.</p>
+<p><strong>Information chain, person by person.</strong> For each of the 40 GPT and 20 Nano respondents the leave-one-out gain at each step was computed (bits for binary traits, contribution to R² for graded ones). The stated political view reaches the painting's colour statistics through many persons, not a few: positive gain for 25 of 40 persons, top 10 % carrying 41 % of the positive gain (total R² 0.70); the rater reading the same painting has positive gain for 31 of 40 (R² 0.40). For hidden traits the totals are at or below zero and about half of persons have positive gains, as expected under no information; per-person gains of consecutive steps are weakly correlated (for example pixels → rater on the photo, r = −0.19 to 0.78 across targets). Person-level "violations" of the data-processing inequality (a person whose rater gain exceeds his or her stated-answer gain) occur for 6–28 persons per target and are the noise of a single leave-one-out term; the inequality is a statement about expectations and holds in the totals (Section "Information chain" above).</p>
+<p><strong>Limits of the unit view.</strong> Twenty base persons fix the power of every pixel test; a 5 % effect per pixel in a 20-block design is below detection, so "no significant pixel" means "no consistent pixel", not "no pixel change". The v3.35 chain rests on 40 and 20 persons. Benchmarks are population rates, not the images' own persons.</p>
 <hr />
 <p>title: "Mathematical anatomy of the cohort-trained LoRA adapters (T5 series), post hoc"
 status: draft for the main paper / Appendix A; post hoc on the opened IPIP-4 test; no IPIP-5 target read
@@ -7276,11 +7487,80 @@ outputs: lora-math-t5.json, lora-math-curves.json, lora-math-weights.json</p>
 <h4>Limits</h4>
 <ul>
 <li>Post hoc, on the opened IPIP-4 test, first 400 people.</li>
-<li>No local weights for rep, perm or the larger sizes (only their hashes). So the real-versus-relabel weight divergence has no same-data, different-seed baseline: part of it may be run-to-run noise, and only the depth gradient, not the level of cosine, is interpretable.</li>
+<li>The real-versus-relabel divergence is now set against a same-data, different-run baseline (below): for 4B and 9B the cosine between two runs on identical data is 0.887 and 0.946, so a cosine of 0.50 between real and relabel (2B) is far outside run-to-run noise.</li>
 <li>β uses the ridge as the signal, so information beyond the ridge (auto: 0.008) is not counted in β.</li>
 <li>Platform loss values mix template tokens and cannot be compared across tokenisers.</li>
 <li>Scaling rests on four sizes from one family.</li>
 </ul>
+<h4>Unit-level analysis (people, items, training rows, weights)</h4>
+<p><em>Post hoc, opened IPIP-4, first 400 test people, both histories averaged (<code>lora_unit_t5.py</code>, <code>lora-unit-t5.json</code>; <code>lora_unit_train.py</code>, <code>lora-unit-train.json</code>; <code>lora_unit_fetch.py</code>).</em></p>
+<p><strong>All sixteen adapters, recovered.</strong> The runs live in the three Adaption organisations under which they were trained; through those organisations' configured slots all sixteen checkpoints were re-downloaded and every adapter_model.safetensors matched its registered SHA-256 (<code>lora_unit_fetch.py</code>; archives are zstd-compressed tar files). Frobenius cosines between updates ΔW = (α/r)BA were computed exactly for every pair on the same base model through r × r Gram products, ⟨B₁A₁, B₂A₂⟩ = tr((B₁ᵀB₂)(A₂A₁ᵀ)), which also covers adapters of different rank (<code>lora_weights_all.py</code>, <code>lora-weights-all.json</code>).</p>
+<div class="tblock"><table>
+<thead>
+<tr>
+<th>Pair (same base model)</th>
+<th style="text-align: right;">Cosine</th>
+<th style="text-align: right;">Early third</th>
+<th style="text-align: right;">Middle</th>
+<th style="text-align: right;">Late</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>4B real vs rep (same data, new run)</td>
+<td style="text-align: right;">0.887</td>
+<td style="text-align: right;">0.838</td>
+<td style="text-align: right;">0.897</td>
+<td style="text-align: right;">0.931</td>
+</tr>
+<tr>
+<td>4B real vs perm</td>
+<td style="text-align: right;">0.864</td>
+<td style="text-align: right;">0.810</td>
+<td style="text-align: right;">0.865</td>
+<td style="text-align: right;">0.921</td>
+</tr>
+<tr>
+<td>9B real vs rep</td>
+<td style="text-align: right;">0.946</td>
+<td style="text-align: right;">0.912</td>
+<td style="text-align: right;">0.955</td>
+<td style="text-align: right;">0.971</td>
+</tr>
+<tr>
+<td>9B real vs perm</td>
+<td style="text-align: right;">0.910</td>
+<td style="text-align: right;">0.847</td>
+<td style="text-align: right;">0.924</td>
+<td style="text-align: right;">0.961</td>
+</tr>
+<tr>
+<td>27B real vs perm</td>
+<td style="text-align: right;">0.822</td>
+<td style="text-align: right;">0.720</td>
+<td style="text-align: right;">0.848</td>
+<td style="text-align: right;">0.886</td>
+</tr>
+<tr>
+<td>2B real vs relabel (item texts permuted)</td>
+<td style="text-align: right;">0.499</td>
+<td style="text-align: right;">0.406</td>
+<td style="text-align: right;">0.462</td>
+<td style="text-align: right;">0.636</td>
+</tr>
+<tr>
+<td>9B standard recipe vs auto-9b or hp-9b</td>
+<td style="text-align: right;">0.038–0.041</td>
+<td style="text-align: right;">0.005–0.021</td>
+<td style="text-align: right;">0.034–0.040</td>
+<td style="text-align: right;">0.063–0.077</td>
+</tr>
+</tbody>
+</table></div>
+<p>Three findings. (1) <em>Pairing lives early.</em> Defining the pairing excess as cos(real, rep) minus the mean of the two perm cosines, it is 0.070 early, 0.030 middle and 0.009 late for 9B (0.019, 0.028, 0.007 for 4B): training on correctly paired answers moves the early and middle layers beyond run-to-run noise and leaves the late layers, which carry the shared update (answer format and item levels), almost as in a shuffled run. Item texts matter more than pairing: permuting them (relabel) halves the cosine, again mostly early. (2) <em>The update is mostly shared.</em> Real, perm and rep runs agree at 0.86–0.95; what a person's pairing adds is a perturbation of a few hundredths in cosine, consistent with the 0.02–0.03 nats of pairing information in the function. (3) <em>Weights are not the invariant.</em> The adapter trained with Adaption's automatic recipe (auto-9b), which matches the tuned ridge in function, and the over-sized hp-9b are almost orthogonal to every standard 9B update (cosine about 0.04) and to each other (0.057). Function-equivalent solutions sit in nearly orthogonal directions of weight space, so the reader parameters a, β and b, not the weights, are the quantities to interpret. Effective ranks fall with model size (median 9.1, 8.3, 5.9 and 6.6 for 2B, 4B, 9B and 27B standard real runs) and the update norm grows (2.0, 2.8, 4.1, 5.8); hp-9b's norm is 13.0.</p>
+<p><strong>People.</strong> Per-person pairing information is spread, not concentrated in a few people: 53–70 % of people have a positive real-minus-shuffled gain, and the top tenth of people hold 35–45 % of the positive gain (Gini 0.60–0.70) for every adapter. No single person matters: dropping the most influential person moves β by at most 0.69–0.97 jackknife standard errors, b by 0.24–0.71 and the mean pairing information by 0.16–0.27 (jackknife SE of β 0.016–0.033 at n = 400). Per-person gains are strongly correlated across the model ladder (2B, 4B, 9B, 27B, auto-9B: r = 0.72–0.82) and with the tuned ridge (0.61–0.79), but the same adapter's per-person gain under one history hardly predicts it under the other (split-history r = −0.07 to 0.14). The cross-model agreement is therefore a property of the data unit (the person's target answers and the shared shuffle draws), not of people that a given adapter has learned: at this n no adapter-specific set of "known" people is detectable. The real-minus-perm advantage per person is likewise shared across sizes (r = 0.62–0.81), is positive for 54–59 % of people and is unrelated to how atypical, extreme or variable the person's history is (|r| ≤ 0.07); it rises with the spread of the person's own target answers (r = 0.20–0.24).</p>
+<p><strong>Items.</strong> Item pairing information ranges 0.009–0.050 nats for the standard Qwen adapters and peaks on the same item (CSN4) for 2B, 9B, hp-9B and auto-9B. Item calibration slopes of the two-history average are above one (1.14–1.81 for 9B; 1.28–1.78 for 27B) although the pooled single-history slopes are 0.82–0.95: averaging two histories removes noise and exposes under-reaction, the same signature as the model ensembles of Section 3.11. The over-sized recipe (hp-9B) stays bold item by item (0.54–1.27).</p>
+<p><strong>Training rows.</strong> The training file (40,000 rows = 2,000 people × 2 histories × 10 targets; SHA-256 prefix 5109315f, as registered) has answer shares 0.139/0.193/0.227/0.268/0.173 (entropy 1.584 nats) and item means 2.51–4.02 (between-item SD 0.489). A linear reader can learn little from the rows: the in-sample R² of a target on the 20 history answers is 0.065–0.186 by item (highest for CSN4). The adapters learned the training level almost exactly: across the ten items, the slope of an adapter's test mean on the training mean is 0.95–1.05 and the RMS residual 0.017–0.065 for every Qwen adapter, real or perm (3–13 % of the between-item SD), against 0.115 for gemma-3-4b and 0.318 (slope 0.39) for gpt-oss-20b, the one adapter that compresses the level. What an adapter learns about pairing follows what the rows offer: across items, learnable R² correlates with the adapter's item pairing information at r = 0.40–0.84 for the nine real-data Qwen adapters, and at −0.19 for the relabel adapter, whose item texts no longer match the answers.</p>
 <h3>E.9 The personal LoRA, person by person</h3>
 <p><em>Status: exploratory, on opened data (IPIP-4 per person; other corpora from saved aggregates only). Scripts <code>plora_math_person.py</code>, <code>plora_math_noise.py</code>, <code>plora_math_r2.py</code>, <code>plora_math_corpora.py</code>; outputs <code>plora-math-*.json</code>. No IPIP-5 target was read.</em></p>
 <h4>Model</h4>
@@ -7311,6 +7591,12 @@ outputs: lora-math-t5.json, lora-math-curves.json, lora-math-weights.json</p>
 <li>The "linear information" is a Gaussian approximation from squared errors, not an entropy estimate and not an upper bound.</li>
 <li>Thirteen runs share recipes and partly data; the correlation of 0.72 is descriptive.</li>
 </ul>
+<h4>Unit-level analysis (people and items)</h4>
+<p><em>Post hoc, opened IPIP-4, 1,600 test people (<code>lora_unit_personal.py</code>, <code>lora-unit-personal.json</code>).</em></p>
+<p><strong>No single person drives the parameters.</strong> Leave-one-person-out jackknife: β = 1.303 ± 0.035 and b = 0.137 ± 0.018 for the EXT+AGR history, β = 0.938 ± 0.025 and b = 0.254 ± 0.020 for EST+OPN; the most influential person shifts β, b or the error by at most 0.15–0.25 standard errors. The ridge's calibration slopes are 0.87 and 0.97 on the same people.</p>
+<p><strong>Item by item the adapter is noisy everywhere.</strong> Item calibration slopes are −0.00 to 0.26 (EXT+AGR) and 0.11 to 0.48 (EST+OPN), all far below the ridge's; item evidence weights β_j range 0.36–2.18 and 0.26–1.17, so over-reaction is item-specific while the noise is general. Boldness is 38–101 % of each item's excess error over the ridge (EXT+AGR) and 30–75 % (EST+OPN).</p>
+<p><strong>The same people do not consistently defeat it.</strong> A person's excess error over the ridge under one history correlates only r = 0.21 with the same person's excess under the other history, while 62 % of people are worse than the ridge under both: the adapter's failures are mostly history-specific noise around a general deficit, consistent with the recipe, not the person's data, producing the noise (Results above).</p>
+<p><strong>Other saved forecasts.</strong> The r7 forecasts (<code>work/r7/r7-ipip4.npy</code>) contain only the cohort rivals and text rules for five target domains, no LoRA; the R2 forecast files referenced in HANDOFF (<code>work/r2-local</code>) are not present on this machine, so the cross-model per-person comparison of R2 cannot be repeated here.</p>
 <h3>E.10 Published digital twins (Twin-2K-500)</h3>
 <p><strong>Setting.</strong> The released twins answer the 40 purchase decisions of wave 4 with hard yes/no answers; the reference is the same person's earlier answer to the same offer (the retest), a noisy measurement of the person. On the 16,387 records of 447 people that have every released specification and an earlier answer (419 offers with at least 30 people), we apply the ledger and reader model of Section 3.11 with offers as items (<code>twin_ledger.py</code>, <code>twin-ledger.json</code>).</p>
 <p><strong>Results.</strong> The retest is the calibrated reader (β = 1 by construction, b = 0.54, error 0.166). The thirteen released specifications reproduce the level of each offer reasonably, several of them more than fully (population slope a = 0.89–1.35 for the persona prompts, 0.19 for the fine-tuned GPT-4.1-mini), but carry almost no person information relative to the retest: β = 0.01–0.07 and calibration slopes b = −0.00 to 0.11. Because the answers are hard, the person part is almost all boldness: B is 26–61 % (median 40 %) of each twin's excess error over the retest and the level terms 22–43 % (median 31 %). The best twin (JSON persona, GPT-4.1; error 0.289) adds 0.0001 per offer beyond the person's earlier answer.</p>
