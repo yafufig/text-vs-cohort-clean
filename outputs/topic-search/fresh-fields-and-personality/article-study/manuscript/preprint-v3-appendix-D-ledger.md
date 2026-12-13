@@ -101,11 +101,11 @@ Exploratory amendments v3.35, v3.40 and v3.50 (image audits, Appendix B.0c–B.0
 
 | Hypotheses | Tree and node | What they test |
 |---|---|---|
-| H1–H16, H16-G, H19–H22, H35–H40 | item level × person leaf (personality) | respondent accuracy; level share; whether telling or reasoning fixes level |
-| H24–H27 | item × item structure (personality) | correlation prior from the model |
-| H28–H29, H41–H48, H52–H55 | person leaf and group nodes (opinions) | respondent accuracy against the full-cohort regression; marginals |
+| H1–H16, H16-G, H19–H25, H35, H36 | item level × person leaf (personality) | respondent accuracy; level share; whether telling the averages or reasoning fixes level; other traits |
+| H26, H27 | item × item structure (personality) | correlation prior from the model |
+| H28, H29, H32, H34, H40–H48, H52–H55 | person leaf and group nodes (opinions) | respondent accuracy against the full-cohort regression; marginals; accuracy for a group (women) |
 | H30, H56–H59 | person × item structure (opinions) | correlation prior on opinions |
-| H31–H34 | group nodes (stereotype swaps) | how forecasts move when one persona attribute is swapped |
+| H31, H33, H33r, H33p, H37–H39 | group nodes (stereotype gap, group swaps) | how far forecasts for a group, or their change when one attribute is swapped, exaggerate the observed difference |
 | H49–H51 | person tree, priced in people | forecast exchange rates |
 | H60–H62 | root, group, cell and leaf | task-dependent exchange rate |
 | H63–H66, H69, H70 | root level correction | level correction at small N |
