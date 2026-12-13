@@ -68,10 +68,10 @@ Every numbered hypothesis registered from plan v2 to amendment v3.52. H44–H47 
 | H56 | v3.47 | LLM correlation prior beats P4-CV at N = 50 on six GSS abortion items | GSS 2024, 630 (plan stated 651; see 5.30); sealed | yes, before any pair judgement | **refuted**: +0.031 [+0.023, +0.038] | 5.30 |
 | H58 | v3.49 | LLM correlation prior beats P4-CV at N = 50 on five GSS gender-role items (standard wording, mixed coding) | GSS 2024, 940; sealed | yes, before any pair judgement | **refuted**: +0.038 [+0.027, +0.049] | 5.32 |
 | H59 | v3.49 | LLM prior beats the data-only Ledoit–Wolf prior at N = 50 | same | yes | **refuted**: +0.036 [+0.026, +0.047] | 5.32 |
-| H60 | v3.51 | Partisan-gap N\* exceeds individual N\* for ≥ 7 of 9 open models | GSS 2024, 12 unread items, 800; sealed | yes, before any model call | **confirmed**: 9 of 9 (gap 102 to ≈ 1,400; individual 22 to 154) | main 3.7 |
+| H60 | v3.51 | Partisan-gap N\* exceeds individual N\* for ≥ 7 of 9 open models | GSS 2024, 12 items never used as targets (3 read as inputs in v3.34), 800; sealed | yes, before any model call | **confirmed**: 9 of 9 (gap 102 to ≈ 1,400; individual 22 to 154) | main 3.7 |
 | H61 | v3.51 | Marginal N\* below individual N\* for ≥ 7 of 9 open models | same | yes | **confirmed**: 9 of 9 (marginal ≤ 36) | main 3.7 |
 | H62 | v3.51 | Rankings by individual and partisan-gap N\* disagree (Spearman < 0.5) | same | yes | **refuted**: 0.73 | main 3.7 |
-| H63 | v3.52 | Level-corrected individual N\* exceeds partisan-gap N\* (best rival) for ≥ 7 of 9 | GSS 2024, 12 further unread items, 800; sealed | yes, before any model call | **confirmed**: 9 of 9 | main 3.7 |
+| H63 | v3.52 | Level-corrected individual N\* exceeds partisan-gap N\* (best rival) for ≥ 7 of 9 | GSS 2024, 12 further items never used as targets (1 read as input in v3.34), 800; sealed | yes, before any model call | **confirmed**: 9 of 9 | main 3.7 |
 | H64 | v3.52 | Level-corrected individual N\* ≥ 100 for ≥ 7 of 9 | same | yes | **confirmed**: 9 of 9 (148–611) | main 3.7 |
 | H65 | v3.52 | The level correction at least doubles individual N\* for ≥ 7 of 9 | same | yes | **confirmed**: 7 of 9 | main 3.7 |
 | H66 | v3.52 | At N = 100 the level-corrected model beats the regression on the same people (95 % CI < 0) for ≥ 7 of 9 | same | yes | **confirmed**: 7 of 9 (−0.005 to −0.022) | main 3.7 |
