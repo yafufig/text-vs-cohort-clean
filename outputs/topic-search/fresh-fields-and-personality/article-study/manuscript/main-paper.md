@@ -27,13 +27,35 @@ We ask a narrow question under strict conditions: with the same input, does a la
 
 **Sealing.** Access to sealed data is split in code. A history loader returns only the input columns. The target loader raises an error until a predictions manifest has been committed that lists every approach in the plan, each with the SHA-256 digest of its forecasts or marked "not tested" with a dated reason. Every hypothesis, decision rule and forecast of the outcome was committed before the data it governs were read; later changes are separate amendments, each labelled with what had been seen when it was written. The plans, manifests, code and history are public at https://github.com/yafufig/adaption, and the plans, manifests, code and aggregate results were deposited with an external timestamp on Zenodo on 10 December 2026 (https://doi.org/10.5281/zenodo.25036400); amendments v3.35–v3.49 were added as version 3.0 on 12 December 2026 (https://doi.org/10.5281/zenodo.25110112). The seal is procedural: the archives are public, and the models may have seen them in pre-training.
 
+**Framework: two trees.** Every forecast concerns a person and an item, and both sit in a tree. The person tree runs from the population through coarse groups (party, demographic group) and persona cells to the individual; the item tree runs from the survey through blocks or Big Five domains and facets to the single item. A model's error decomposes into node effects on both trees, and three properties of the model become separate quantities: its *level* (the average answer at a node), its *structure* (how its forecasts covary across nodes: between items, between groups, between a person's history and a new item), and its *matching and scale* at the leaves (within a stratum, the matching gain G = 2 E[Cov(Y, P | S)] against the forecast spread V; individual forecasts beat the stratum mean only when G exceeds V). Every experiment below probes one node of one tree, and the sections are tagged accordingly. Exchange rates N\* are this framework's currency: a model can be worth many people at one node and few at another.
+
 **Rival hierarchy.** *P1*, the cohort item mean, ignores the person. *P4*, a ridge regression on the 20 standardised answers with penalty α = 30 fixed in the plan without tuning, was the registered benchmark of the first verdicts. *P4-CV* is the same ridge with the penalty chosen by five-fold cross-validation inside whichever cohort it is fitted on; with 2,000 people it selects α = 300. It was registered as a qualifier and is the rival of all later tests. For the GSS the rival is a per-item multinomial logistic regression on the one-hot persona with the penalty chosen by cohort cross-validation. For Twin-2K-500 the rivals are the population mean, the person's own earlier answer, a regression toward the mean (a + b · earlier answer) and a ridge on all earlier answers. After the main tests we added stronger cohort rivals post hoc: a proportional-odds ordinal model, factor analysis, probabilistic PCA and gradient-boosted trees (Section 5).
 
 **Metrics.** On personality items the error is the mean squared error (MSE) over ten items and two histories, with the person as the unit; on the GSS it is the Brier score over the response options. Differences are approach minus rival, so a positive value means the language model is less accurate. Intervals are 95% paired bootstrap intervals over people (10,000 draws), joint with cohort subsamples where these are drawn (200 per size). A hypothesis is confirmed when its interval bound clears the registered threshold; refutation requires the bound and a one-sided Holm-corrected p-value [@holm1979simple]. The *worth in people* N\* of an approach is the smallest cohort size on the registered grid at which the better of P1 and P4, trained on 200 random subsamples of that size, matches the approach's MSE. N\*₀ applies to approaches that use no cohort answers; N\*_trained applies to models trained on the 2,000-person cohort and is bounded above by it. On the opinion surveys, N\* is interpolated on a log scale from the mean loss of single regressions fitted on cohort subsamples (each fit scored separately, then averaged; Section 3.6). *Level* is the part of the loss that disappears when an approach's item means are replaced by the cohort's.
 
 ## 3 Language models as respondents
 
+### 3.0 Overview: where the error sits, across all sealed opinion blocks (post hoc)
+
+Re-analysing the stored sealed forecasts of all seven opinion blocks with one decomposition (`tree_decomp.py`, `tree-decomp-*.json`, `tree-decomp-summary.json`) gives a common picture before the block-by-block results. For each model we fixed its level per item by an oracle shift to the observed answer distribution, measured its partisan-gap error against the zero-gap marginals (structure skill = 1 − gap error / gap error of the marginals), and computed G − V within party × ideology cells.
+
+**Table 0.** Two-tree decomposition by block (nine or four open-weight models; COH = persona regression on the full cohort).
+
+| Block (items) | Share of each model's deficit to COH removed by fixing the item level: median [range] | Partisan structure skill: models / COH | G − V: models / COH |
+|---|---|---|---|
+| GSS opinions v3.33 (6) | 0.51 [0.38, 0.74] | 0.20–0.67 / 0.82 | −0.002–0.001 / 0.014 |
+| GSS spending v3.44 (9) | 0.73 [0.56, 0.86] | 0.28–0.58 / 0.76 | −0.005–0.004 / 0.014 |
+| GSS items v3.46 (13) | 0.57 [0.46, 0.74] | 0.41–0.65 / 0.62 | 0.009–0.013 / 0.032 |
+| GSS items v3.51 (12) | 0.76 [0.54, 0.80] | 0.21–0.60 / 0.70 | 0.007–0.016 / 0.029 |
+| GSS items v3.52 (12) | 0.56 [0.40, 0.73] | 0.18–0.53 / 0.79 | −0.006–0.006 / 0.014 |
+| ANES v3.41 (7) | 0.62 [0.55, 0.74] | 0.64–0.81 / 0.81 | −0.016–0.002 / 0.007 |
+| ANES v3.53 (12) | (no COH) | 0.33–0.63 / – | −0.003–0.008 / – |
+
+Three regularities. Level: fixing the level item by item removes 38 to 86 per cent of every model's deficit to the full-cohort regression, the same order as the 44 to 73 per cent found for personality items (Section 3.1) and the reason the level corrections of Sections 3.7–3.8 work; and on the item tree the level error is specific to each item (Section 3.9). Structure: the models recover much but not all of the partisan structure, reaching the regression in only two model-block pairs. Matching: within cells, every model's gain over the cell mean is below the regression's. The models' knowledge of people is therefore mostly structural, their main error is the level of each item, and what they know about the individual within a cell is weaker than what a regression learns from the cohort.
+
 ### 3.1 Personality items
+
+*Tree node: item level (person leaf), personality.*
 
 Four hosted open-weight models (Qwen3.5-397B, DeepSeek-V4-Flash, GLM-5.2, Gemma-4-31B) received the 20 answers as text and returned a probability for each rating of each target item; the forecast is the mean of that distribution. In a second arm, the same models also saw 50 complete cohort rows in the prompt. Pooled readers from 2B to 27B parameters were fine-tuned with LoRA on the 2,000 cohort members.
 
@@ -55,6 +77,8 @@ Two later registered tests on new sealed reserve people closed the obvious escap
 
 ### 3.2 Published digital twins (Twin-2K-500)
 
+*Tree node: person leaf beyond the offer (item node).*
+
 The registered re-analysis covers wave-4 answers on 78 numeric columns from 54 questions, with rivals cross-fitted over five folds of people that never use a person's own wave-4 answer. Our accuracy for the text-persona GPT-4.1-mini twin, 0.710, is close to the published 0.717. In the registered comparison, the regression toward the mean and the ridge on all earlier answers were ahead of all 13 specifications on both absolute and squared error. Because a twin gives one concrete answer, an internal review asked for rivals that also give one allowed answer; Table 2 reports that comparison (post hoc), with each specification scored on all of its people (999 to 2,056).
 
 **Table 2.** Twin-2K-500 by block. Binary: share of exact matches (higher is better). Ordinal and continuous: mean absolute error on a 0–1 scale (lower is better). Range over the 13 twin specifications.
@@ -70,6 +94,8 @@ Copying the earlier answer and the rounded regression toward the mean beat all 1
 **How much of a twin's accuracy is about the person? (exploratory)** The 40 purchase decisions of Twin-2K-500 let us separate knowing the offer from knowing the buyer: every person saw 40 products at randomly drawn prices, 440 distinct offers in all, so many people saw the same offer. Within strata S of the squared error, MSE = M + V<sub>y</sub> + V<sub>p</sub> − G, where M is the error in stratum means, V<sub>y</sub> and V<sub>p</sub> the spread of answers and predictions within strata, and G = 2 E[Cov(Y, P | S)]; shuffling predictions among people in the same stratum keeps M, V<sub>y</sub> and V<sub>p</sub> and removes G in expectation, so G is exactly the accuracy that comes from matching a prediction to its person (`twin_g.py`, `twin-g-results.json`; all 82,320 records, post hoc). With only the question slot fixed, the GPT-4.1 JSON twin gains 20.7 points from matching; with the offer fixed, 1.1 points. Across the 13 released specifications the gain given the offer ranged from 0.4 to 2.2 points, and in every one it was smaller than V<sub>p</sub>, so replacing each twin's answers by its mean answer for the offer would have had lower squared error. The person's own earlier answer, which the twins did not see, gains 19.2 points given the offer, more than its V<sub>p</sub>. The two GPT-4.1 twins also rank differently on the two criteria: the JSON twin is more accurate (+1.72 points [+1.29, +2.12], 81,240 shared records, person-cluster bootstrap) but gains less from matching (−1.03 [−1.36, −0.69]). Matching adds little beyond the offer, in line with the "insufficient individuation" that Peng et al. report across 19 pre-registered studies with Twin-2K-500 participants [@peng2025funhouse]. Two limits: without a same-input yardstick (a persona regression scored the same way) this does not show that a regression would match persons better; and because twins give hard answers, V<sub>p</sub> > G partly reflects scoring hard answers by squared error.
 
 ### 3.3 Opinions in the General Social Survey
+
+*Tree node: person leaf and group nodes, opinions.*
 
 The silicon-sample literature concerns opinions. We used the persona of that literature, 14 attributes including age, sex, race, religion, political views and party identification [cf. @argyle2023silicon]. The four models forecast six opinions, each with three options: the death penalty for murder, a police permit for guns, and spending on science, childcare, Social Security and highways. All 3,236 model answers were valid.
 
@@ -89,6 +115,8 @@ H28 was confirmed for all four models. A single cohort model fitted on 50 people
 
 ### 3.4 ANES 2024 (v3.41)
 
+*Tree node: person leaf and group nodes, a second survey.*
+
 ANES is the data of the original silicon-sample study [@argyle2023silicon] and had not been opened in this project. We split the fresh 2024 cross-section that answered every item (1,769 people) into a sealed test of 800 and a cohort of 969. The persona has 12 pre-election attributes (demographics, religion, party identification, ideology, attention to politics); the targets are the presidential vote and six opinions (death penalty, abortion, guns, immigration, health-care spending, size of government). All nine open-weight models answered all 800 people. GPT-6.2 answered the first 200 through the ChatGPT website, one temporary chat and one attempt per person (193 valid).
 
 **Table 4.** ANES 2024, Brier score over seven targets (lower is better). COH 0.457 (969 people), a single COH fitted on 50 people 0.535 (mean over the 200 registered subsamples; 0.493 in an earlier version, which scored their averaged prediction), cohort marginals 0.596. Differences above zero mean the model is less accurate.
@@ -107,6 +135,8 @@ The regression beat each registered open-weight model (H41, 4 of 4) and the nine
 
 ### 3.5 The exchange rate across surveys
 
+*Tree node: the whole person tree, priced in people.*
+
 The worth-in-people scale puts the three surveys on one axis (Figure 2). For each model, N\* is the number of surveyed people a regression on the same persona needs to reach the model's accuracy, interpolated on a log scale from regressions fitted to subsamples of the cohort. On personality items the prompted models were worth 10–20 people (registered, Section 3.1). On GSS 2024 opinions three models were worth 26 to 73 people and GLM-5.2 about 201 (137–350). On ANES 2024 the open-weight models were worth from 47 to 404 people (GLM-5.2, 95 % interval 308–562), their nine-model ensemble 299 (221–414), and GPT-6.2 about 538 (392–780; all 800 people, v3.42a); the regression curve flattens above about 400 people, so large values are imprecise. The GSS (Section 3.3) and ANES values were computed after the registered runs and are descriptive; the v3.44 row is a registered forecast test.
 
 ![Exchange rate by survey](../figures/fig-exchange-rate.png)
@@ -122,6 +152,8 @@ Where do the models lose? On ANES the open models' loss is concentrated on items
 **Neither averaging nor reasoning closed the respondent gap.** On the last 317 sealed reserve people (v3.38), the mean of nine hosted models was behind the tuned ridge (+0.099 [+0.060, +0.138]; H35 refuted) and behind the item means, though better than its best member. Three models that reasoned at high effort (up to 32,000 tokens) were all behind the ridge (+0.163 to +0.321; H36 refuted), and reasoning was level with no reasoning for two of them and worse for Qwen3.5-397B (+0.121 [+0.036, +0.209]).
 
 ### 3.6 Erratum: score each regression, not their average
+
+*Tree node: the rival's curve (measurement).*
 
 An AI-assisted audit of our public materials found that our opinion curves (GSS v3.33, v3.44 and ANES) did not measure what they were meant to. For each cohort size N, the code fitted the regression on many random N-person subsamples, averaged their predicted probabilities and scored the average. That average is a bagged ensemble: at N = 50, the 200 GSS subsamples together contain 4,190 of the 4,755 cohort people. For per-person predictions p<sub>s</sub> (s = 1, …, S), their mean p̄ and outcome y, the Brier loss obeys
 
@@ -148,6 +180,8 @@ We replayed every affected loop with its original seed, subsamples and fallbacks
 The error and the weak rival of Section 4 point in opposite directions. An under-regularised regression made a language model look better than it was; scoring an ensemble of regressions as if it were one made the models look worse. Both are mistakes in the baseline, not in the model, and both survived our registration because the registered code itself contained them. We therefore recommend that exchange rates be computed with a tested implementation that scores one fit at a time, such as `nstar.py`.
 
 ### 3.7 A model has no single exchange rate
+
+*Tree node: root, group, cell and leaf of the person tree; level correction at the root.*
 
 N\* depends on what the synthetic answers are used for. We re-scored each fit of the corrected curves on three further tasks (post hoc; `task_nstar.py`, `task-nstar-*.json`): the answer distribution in the whole test sample (*marginal*: total variation distance, averaged over items), the Democrat-minus-Republican difference in answer distributions (*gap*), and the distributions within party × ideology cells (*cells*, size-weighted).
 
@@ -219,6 +253,8 @@ The level-corrected exchange rate exceeded the gap rate for all nine models (H63
 
 ### 3.8 Against survey estimators (post hoc)
 
+*Tree node: root and group nodes, in survey-estimation terms.*
+
 A survey researcher does not need per-person forecasts; she needs estimates of answer distributions in the population and in subgroups. We therefore compared the sealed forecasts of v3.51, v3.52 and v3.53 with standard estimators in the setting of prediction-powered inference: the 800 test people were split at random into n respondents (answers and forecasts) and the rest (forecasts only), and each method estimated the rest's answer distribution, overall, among Democrats, among Republicans and for the Democrat-minus-Republican gap (`survey_methods.py`, `survey-methods-*.json`; 200 splits per n; error in percentage points, averaged over items and options). The estimators were the respondents' mean, the model's mean alone, PPI and power-tuned PPI++ [@angelopoulos2023ppi], a multilevel-style regression on the nine party × ideology cells with poststratification (MRP), and the level correction of this paper (the model's subgroup mean plus one rectifier estimated on all n respondents, so that structure comes from the model and level from the people).
 
 **Table 4f.** Error (percentage points) for the nine-model ensemble; n respondents. Respondents' mean / PPI++ / MRP / level correction.
@@ -235,11 +271,15 @@ Three findings. First, for overall answer distributions the model adds little ev
 
 ### 3.9 Does a correction transfer along the item tree? A sealed test on the Big Five (v3.54)
 
+*Tree node: domain, facet and item nodes of the item tree.*
+
 The level correction of Sections 3.7–3.8 needs the answers of some people to the very item being corrected. If a model's level errors were organised by facet and domain, a correction learned on some items would carry to unseen items of the same facet, through a multilevel (empirical-Bayes) combination of global, domain and facet offsets. We registered this test on Johnson's IPIP-NEO (120-item subset of the 300-item file: five domains, 30 facets, four items per facet) before any target was read. For each facet, two items were shown to the model as the person's history and two were targets; 800 sealed test people and 400 calibration people; the nine models through Adaption (10,800 calls; Gemma-4-26B failed the validity gate with 15 % invalid answers and is not tested). Each target's correction was learned on the other targets only, from N calibration people (`ipipneo_v354.py`, `ipipneo-v354-results.json`).
 
 The transfer failed. With N = 100, using the other item of the same facet made forecasts worse than using the global offset for all eight tested models, by 0.08 to 0.16 in mean squared error (H71 refuted), and the multilevel combination, which leaned on the facet, was worse than the best single correction and than no correction for most models (H72 refuted). The global offset alone improved most single models (for example Gemma-4-31B from 1.114 to 1.035, Nemotron from 1.516 to 1.368). A model's level errors on personality items are therefore specific to each item, the lowest node of the item tree, not shared within facets or domains; only the overall level transfers. For unseen items the models were nonetheless far better than the psychometric alternative: the corrected nine-model ensemble beat the person's own facet score, calibrated on the same people, by −0.144 [−0.161, −0.128] (H73 confirmed), and even the uncorrected ensemble (1.050) was well ahead of it (1.300). The models know which statements go together and how a person who answered the history would answer a new statement; what they get wrong is the level of each statement, and that has to be learned item by item.
 
 ## 4 A replicated win against a weak rival
+
+*Tree node: the rival's curve (measurement).*
 
 H16, registered before the sealed sample was opened, asked whether a prompted model recalibrated on a very small cohort (N ≤ 20) beats the cohort; it ended with insufficient precision. After unsealing, one row of the descriptive table stood out: Gemma-4-31B, its forecasts linearly recalibrated on N cohort members with a shrunken slope, was more accurate than the better of the item mean and the frozen ridge fitted on as many people, at N = 50 to 200. Since the row was found after the targets had been read, we registered one test, H16-G, on the first 800 reserve people, with N = 100 as the primary size and the envelope min(P1, P4) as the rival. It was confirmed: −0.0186 [−0.0319, −0.0039]. A second registered test transported it to 100NP, a different questionnaire with retest targets on 245 people, already open but untouched by this method. It was confirmed again: −0.0338 [−0.0487, −0.0100].
 
@@ -266,6 +306,8 @@ Replication did not catch the error. The hypothesis was registered, the people w
 **It was not one case (post hoc).** Recomputing every registered small-cohort comparison against both the frozen and the tuned ridge (full preprint, Section 5.28) flips three of six verdicts, always in the language model's favour under the frozen penalty: H16-G, its 100NP replication and the stacking test H21. These three are not independent — they share the recalibrated Gemma forecasts — so this is one weak-rival effect seen three times, not three effects. The three prior tests (H26, H27, H30) keep their verdicts, but against the frozen ridge the prior's gain would have looked two to four times larger.
 
 ## 5 Language models as structure priors
+
+*Tree node: item × item structure (personality) and person × item structure (opinions).*
 
 The respondent failure concerns the person, not the questionnaire. In exploratory work the four hosted models judged how each of the 1,225 pairs of IPIP items correlates in the population, and their judgments agreed well with human data; recovering item correlations from text has been shown before [@hommel2025surveybot]. Using language models to elicit priors for statistical models has also been proposed [@choi2022lmpriors; @requeima2024llmprocesses; @selby2025experts; @capstick2024autoelicit]. We test that role against a tuned regression on sealed survey data.
 
@@ -301,6 +343,9 @@ H26 was confirmed: at N = 50 the prior was ahead of the tuned ridge on the same 
 **Conclusion.** Language models know the structure of opinion better than its level: in a sealed test their worth for the partisan gap exceeded their worth for individuals for every model, but once their average answers were reset to those of the surveyed people at hand they were worth 150 to 600 respondents for individuals too, and with 100 surveyed people they beat a regression fitted on the same people for 7 of 9 models (sealed); against a rival family that includes a party-by-ideology regression, the corrected ensemble and the two best models still added 200 to 300 respondents to a sample of 100, the other models little. As respondents, every open-weight model we ran lost to a regression on the same input, on personality items and on opinions, and every released digital twin was less accurate than the person's own earlier answer; without a cohort the prompted models were worth about 10 to 20 surveyed people. The frontier model shows where the bar is moving: on ANES, GPT-6.2 came within ±0.02 of a regression trained on 969 respondents in an amended analysis (the registered verdict was "not tested") and was worth about 540 of them, about 1.3 times the best open model, and about 260 respondents on GSS spending items. The regression is therefore not a fixed verdict against language models but the bar any such claim should clear, and the worth-in-people scale says how close a model comes. As priors on a questionnaire's structure, they made 50 respondents worth about 100 on personality items, but not in any of three sealed tests on opinions. The one apparent win of a language model over a cohort survived registration, sealing and replication, and failed against a tuned baseline; in the other direction, an averaging error in our own baseline understated the models' worth, by up to tenfold, until an AI-assisted audit found it. A language-model claim about survey respondents should first beat the regression.
 
 ## Appendix pointers
+
+**How the appendices fit the two trees.** Appendix A (personal LoRA adapters and adapter identity) asks whether a model can learn the person leaf from that person's own history; it cannot beat the shared model. Appendix B (renderers, glyphs, charts, procedural scenes and JEPA-style encoders) studies the channel between the forecast and its reader: a transformation of the input cannot add information about the leaf, and it can lose level information. The image audits (B.0c–B.0d, Table B7c) are the person tree in another output channel: generators draw group markers (religion, ethnicity, party) at exaggerated rates, a level error at group nodes. Appendix C (the Adaption explanation dataset) shows the same level problem in text: a rewritten explanation silently changed the stated numbers until the numeric gate forced the level to be kept. The ledger (Appendix D) tags every hypothesis with its node.
+
 
 The full preprint contains material not repeated here:
 

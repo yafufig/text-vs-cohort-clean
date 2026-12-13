@@ -96,3 +96,19 @@ Registered tests without an H number are not listed: v3.23 (post-hoc tuned envel
 Exploratory amendments v3.35, v3.40 and v3.50 (image audits, Appendix B.0c–B.0d) are not listed either.
 
 **Working runs not used in any conclusion.** Before the registered protocol was frozen (2026-12-04), development runs were made on open data: adapter rounds r2–r7, development checks on HEXACO and the 100NP sample, a second-wave check, sensitivity sweeps, a probe of Qwen-2.5 and two dry runs of the IPIP-5 protocol on IPIP-4 (versions 0612b and v3.14). Their outputs remain in the repository under `adapter-identity-*` (for example `adapter-identity-r6-ipip4.json`, `adapter-identity-sensitivity-ipip.json`, `adapter-identity-wave2-hexaco.json`). They shaped the protocol in Section 3, which is why every later confirmatory test used data that these runs had not touched; no number from them is reported as evidence.
+
+**Node map.** Every hypothesis tests one node of the person tree or the item tree (main paper, Section 2).
+
+| Hypotheses | Tree and node | What they test |
+|---|---|---|
+| H1–H16, H16-G, H19–H22, H35–H40 | item level × person leaf (personality) | respondent accuracy; level share; whether telling or reasoning fixes level |
+| H24–H27 | item × item structure (personality) | correlation prior from the model |
+| H28–H29, H41–H48, H52–H55 | person leaf and group nodes (opinions) | respondent accuracy against the full-cohort regression; marginals |
+| H30, H56–H59 | person × item structure (opinions) | correlation prior on opinions |
+| H31–H34 | group nodes (stereotype swaps) | how forecasts move when one persona attribute is swapped |
+| H49–H51 | person tree, priced in people | forecast exchange rates |
+| H60–H62 | root, group, cell and leaf | task-dependent exchange rate |
+| H63–H66, H69, H70 | root level correction | level correction at small N |
+| H67, H68 | leaf below cells (scale) | shrinkage of person-level deviations |
+| H71–H73 | domain, facet and item nodes | transfer of corrections along the item tree |
+
