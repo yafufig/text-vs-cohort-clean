@@ -947,3 +947,42 @@ Plan `text-vs-cohort-plan-v3.51.md`, registered after the exploratory re-scoring
 
 Plan `text-vs-cohort-plan-v3.52.md` and code `gss_v352.py`, both committed before any model call; manifest committed before any 2024 answer to the twelve items was read as a target (helpnot, whose 2024 answers had been read as inputs in v3.34, coneduc, contv, pornlaw, sexeduc, racdif1–4, spkmslm, natcity, natenrgy) was read. 800 sealed people (`default_rng(5353)`); nine models; 192 calls that failed with connection or rate-limit errors were repeated before the manifest; 7,199 of 7,200 answers valid. The registered analysis is the level correction of Section 3.7 of the main paper (level from the same N cohort people), the gap rival is the better of the logit and the raw Democrat-minus-Republican difference, and H66 is a paired person-bootstrap test at N = 100 (40 subsamples). Results are in Table 4e of the main paper and `gss-v352-results.json`. **H63 is confirmed** (9 of 9), **H64 is confirmed** (9 of 9; 148–611), **H65 is confirmed** (7 of 9) and **H66 is confirmed** (7 of 9; Qwen3.5-397B and Gemma-4-26B level).
 
+### 5.36 A sealed test of halfway shrinkage and level correction in ANES (v3.53, registered)
+
+Plan `text-vs-cohort-plan-v3.53.md` and code `anes_v353.py`, both committed before any model call; manifest committed before any answer to the twelve items was read. Items: six seven-point self-placements (V241239 services and spending, V241242 defence spending, V241245 government or private health insurance, V241252 guaranteed jobs, V241255 aid to Black people, V241258 environment or business) and six federal-spending summaries (V241263x Social Security, V241266x public schools, V241269x border security, V241272x crime, V241275x welfare, V241281x aid to the poor). The 800 sealed test people and 969 cohort people of v3.41; nine open-weight models through Adaption (7,200 calls; invalid answers 28 for GLM-5.3-Flash, 10 for Nemotron-SEA-LION, 1 for Gemma-4-26B, within the gate). Cells: party (1–3, 4, 5–7) × ideology (1–3, 4 or "haven't thought", 5–7); anchor = the model's mean forecast over all 800 test people in the cell; shrunk forecast = anchor + 1/2 (forecast − anchor). Level correction and rivals at N = 100 as in v3.52, with the best rival chosen on the test answers (which favours the rival). Per-person Brier score, 10,000 person bootstraps (`anes-v353-results.json`).
+
+**Table 43.** v3.53: Brier differences (negative favours the left-hand forecast), 95 % intervals.
+
+| Model | Shrunk − original | Shrunk − cell mean | Level-corrected − logit (N = 100) | Level-corrected − best rival (N = 100) |
+|---|---:|---:|---:|---:|
+| GLM-5.2 | −0.006 [−0.009, −0.004] | −0.008 [−0.011, −0.006] | −0.022 [−0.028, −0.016] | −0.010 [−0.015, −0.004] |
+| Gemma-4-31B | −0.001 [−0.003, +0.001] | −0.008 [−0.010, −0.006] | −0.018 [−0.023, −0.013] | −0.006 [−0.010, −0.001] |
+| DeepSeek-V4-Flash | −0.000 [−0.002, +0.001] | −0.005 [−0.007, −0.004] | −0.016 [−0.020, −0.012] | −0.004 [−0.008, −0.000] |
+| GLM-5.3-Flash | −0.002 [−0.004, +0.000] | −0.006 [−0.007, −0.004] | −0.016 [−0.020, −0.013] | −0.004 [−0.008, −0.000] |
+| Qwen-SEA-LION-v5-397B | −0.002 [−0.004, −0.000] | −0.007 [−0.009, −0.005] | −0.013 [−0.018, −0.009] | −0.001 [−0.006, +0.003] |
+| Qwen3.5-397B | −0.005 [−0.007, −0.002] | −0.007 [−0.010, −0.005] | −0.011 [−0.016, −0.005] | +0.002 [−0.004, +0.007] |
+| Qwen3.8-27B | −0.005 [−0.006, −0.003] | −0.002 [−0.004, −0.000] | −0.002 [−0.006, +0.001] | +0.010 [+0.006, +0.014] |
+| Gemma-4-26B | −0.007 [−0.009, −0.005] | −0.005 [−0.007, −0.002] | +0.001 [−0.006, +0.007] | +0.013 [+0.007, +0.018] |
+| Nemotron-SEA-LION-v4.8 | −0.005 [−0.007, −0.004] | −0.002 [−0.004, +0.000] | +0.002 [−0.002, +0.006] | +0.014 [+0.010, +0.018] |
+| nine-model ensemble | +0.003 [+0.002, +0.005] | −0.008 [−0.009, −0.006] | −0.023 [−0.027, −0.019] | −0.011 [−0.015, −0.007] |
+
+**H67 is refuted** (shrunk below original with the interval below zero for 6 of 9; point estimates 9 of 9), **H68 is confirmed** (8 of 9), **H69 is refuted** (6 of 9) and **H70 is confirmed** (ensemble against the best rival). The three models that failed H69 have the highest Brier scores of the nine. Shrinkage hurts the ensemble, whose averaging already removes much of the spread.
+
+### 5.37 Post hoc analyses after the reviews of 12–13 December 2026
+
+The following analyses were made after independent and AI-assisted reviews, on data already opened, and are labelled post hoc in the main paper (Section 3.7), which reports their numbers. They are listed here so that the full version is complete.
+
+- **Task-dependent exchange rate** on the three opened surveys (`task_nstar.py`, `task-nstar-*.json`): individual, marginal, partisan-gap and cell N\*.
+- **Re-analysis of v3.51** (`v351_reanalysis.py`, `v351-reanalysis.json`): level-corrected individual N\* and a task-appropriate gap rival.
+- **Level correction on the opened surveys** (`level_opened.py`, `level-opened-*.json`): ANES, GSS spending (v3.44) and GSS opinions (v3.33).
+- **Added worth against a rival family** (`v352_added_worth.py`, `v352-added-worth.json`): persona logit, party × ideology logit and the N people's marginals.
+- **Inductive level correction** (`gss_v352_cal.py`, `v352-inductive-level.json`): three models queried on 400 further cohort people, offset estimated on N of them (1,200 Adaption calls).
+- **Sensitivity without the four items read as inputs in v3.34** (`sens_items.py`, `sens-items-*.json`); H61 was not re-checked.
+- **Within-cell matching gain G** with 3 × 3 cells (`g_and_sensitivity.py`) and with exact party and ideology codes, and **scale shrinkage** with a transfer test between v3.51 and v3.52 (`scale_shrink2.py`, `scale-shrink2-*.json`). An earlier script, `scale_shrink.py`, read v3.52 data for both blocks through a shared module and is superseded (erratum in deposit version 3.7).
+- **Twin-2K-500 purchase decomposition** (`twin_g.py`, `twin-g-results.json`).
+- **Corrected image contrasts** (`genimage_contrast_fix.py`; Appendix B, Table B7c).
+
+### 5.38 What this paper does not include
+
+A separate, earlier experiment on choosing textual evidence by Big Five groups, including pilots on 208 authors and on the Brockbank corpus, was removed from the repository before commit `4f436ef` and remains in the git history; its conclusions do not carry over to this paper and it is not reported here. Development renders, foils and exploratory notebooks that did not lead to a registered or reported analysis are kept in the repository history without results in the text.
+
