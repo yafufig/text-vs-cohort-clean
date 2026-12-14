@@ -1069,3 +1069,23 @@ Plans `text-vs-cohort-plan-v3.58.md` (committed before any model call) and `text
 | Qwen-SEA-LION-397B | 0.68 [0.49, 0.90] | 0.49 [0.21, 0.75] | 0.81 | 0.75 | 0.76 | 0.182 / 0.265 |
 
 H89–H94 confirmed as registered; after an adversarial review the exponent law is withdrawn as an identity and H93–H94 are assessed as weak (main paper Section 3.14). The law's advantage over the constant is large for four models and negligible for GLM-5.2 and Gemma-4-31B (0.160 against 0.161, 0.165 against 0.166); it loses for DeepSeek and Gemma-4-26B. The nine-model average had γ = 1.03 on these items.
+
+### 5.44 A sealed test of hierarchical miscalibration and two-level recalibration (v3.59, registered)
+
+Plan `text-vs-cohort-plan-v3.59.md` and code `gss_v359.py` were committed before any model call; the manifest `gss2024-v359-manifest.json` before any answer to the twelve items (nathealy, natracey, natcityy, marhisp, marwht, workblks, workwhts, relpersn, sprtprsn, fear, parsol, goodlife) was read; one run wrote `gss-v359-results.json`. Test: all 149 GSS 2024 respondents never used in an earlier block plus 651 others; pilot pool 400; 10,800 calls; every model passed the gate with no invalid answer.
+
+| Model | b_G | b_I [95 %] | b_I − b_G [95 %] | b_I (149 never used) | Two-level minus level-only | Two-level minus one-factor |
+|---|---:|---|---|---:|---|---|
+| Qwen3.5-397B | 0.70 | 0.71 [0.43, 0.86] | [−0.23, 0.29] | 0.69 | +0.0013 [−0.0006, +0.0031] | +0.0003 [+0.0000, +0.0005] |
+| DeepSeek-V4-Flash | 2.77 | 1.01 [0.30, 1.51] | [−2.82, −0.31] | 0.68 | −0.0004 [−0.0006, −0.0001] | +0.0004 [+0.0001, +0.0008] |
+| GLM-5.2 | 0.88 | 0.71 [0.48, 0.84] | [−0.39, 0.19] | 0.65 | +0.0008 [−0.0011, +0.0027] | +0.0004 [+0.0003, +0.0005] |
+| Gemma-4-31B | 0.80 | 0.67 [0.31, 0.86] | [−0.52, 0.23] | 0.59 | +0.0003 [−0.0014, +0.0019] | +0.0003 [+0.0002, +0.0004] |
+| Qwen3.8-27B | 0.89 | 0.70 [0.34, 0.90] | [−0.46, 0.13] | 0.68 | +0.0011 [−0.0002, +0.0024] | +0.0003 [+0.0002, +0.0004] |
+| GLM-5.3-Flash | 1.49 | 0.93 [0.44, 1.18] | [−1.14, 0.23] | 0.98 | +0.0013 [+0.0008, +0.0019] | +0.0005 [−0.0000, +0.0010] |
+| Gemma-4-26B | 0.67 | 0.54 [0.27, 0.76] | [−0.39, 0.15] | 0.47 | −0.0012 [−0.0041, +0.0017] | +0.0005 [+0.0003, +0.0008] |
+| Nemotron-SEA-LION-120B | 1.02 | 0.59 [0.24, 0.80] | [−0.85, 0.10] | 0.60 | −0.0009 [−0.0033, +0.0015] | +0.0004 [+0.0002, +0.0007] |
+| Qwen-SEA-LION-397B | 0.80 | 0.73 [0.41, 0.89] | [−0.34, 0.23] | 0.70 | +0.0015 [−0.0001, +0.0030] | +0.0004 [+0.0004, +0.0005] |
+| Ensemble (9) | 1.06 | 1.04 [0.81, 1.20] | [−0.28, 0.41] | 0.97 | +0.0011 [+0.0009, +0.0014] | +0.0003 [+0.0001, +0.0005] |
+| COH | 0.98 | 0.96 [0.79, 1.07] | [−0.24, 0.19] | 0.88 | — | — |
+
+Rivals on the same 50 pilot people (means over 40 draws): persona logit 0.683, political ridge 0.687; two-level-repaired ensemble 0.641; full-cohort regression 0.601. H95, H97 and H99 confirmed; H96, H98 and H100 refuted. Personalisation helped in every pilot draw for every model, and the pilot predicted it in 62–97 % of draws, so H97 tested only the side of the threshold above one half.
