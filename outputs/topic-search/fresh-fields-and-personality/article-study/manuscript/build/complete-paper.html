@@ -215,6 +215,7 @@ li { margin: .15em 0; }
 </table></div>
 <div class="tblock"><p class="caption"><strong>Table 3.</strong> Person-level agreement on v3.55 (<code>procrustes-persons-v355.json</code>).</p>
 <p>Two findings follow. First, the models read the same people in almost the same way—more alike than any of them is to the best persona regression fitted on real answers (0.77 against 0.63), and three times as alike as any of them is to the answers (about 0.25). They share a reading of persons that is only partly in the data: a common prior about what people like this say. Second, that reading is not merely misrouted: rotating a model's deviations onto the answers adds only 0.02–0.10 to its agreement (most for the weakest model, Qwen3.8-27B, 0.18 to 0.28), so the missing agreement is missing information, not information attached to the wrong options. On the three GSS items answered jointly by the same people in v3.58, a model's English and Spanish readings agreed at 0.42–0.91 (0.46–0.92 after rotation).</p>
+<p><strong>Three classical links (v3.55, post hoc; <code>classic_links.py</code>).</strong> <em>Ensembles.</em> By the ambiguity decomposition, the error of an equal-weight ensemble equals the models' mean error minus their diversity, exactly (Krogh &amp; Vedelsby 1995). The nine models' diversity was 0.023 of a mean Brier of 0.737 (3 %): 13 % of the item-level error and 2 % of the person-level error, which is why averaging helps the spread of individuals but barely moves the shared level errors. <em>Monoculture.</em> The models fail on the same people: the per-person Brier scores of two models correlated at a median of 0.77, against 0.60 between a model and the cohort regression, and 1.6 % of respondents were in the worst decile of all nine models at once, where independent errors would put almost none. Shared readings thus produce the outcome homogenisation that algorithmic monoculture predicts (Kleinberg &amp; Raghavan 2021; Bommasani et al. 2022), beyond what person difficulty alone explains. <em>Dimension.</em> The models' person readings had an effective dimension (participation ratio) of 1.6–2.3, but so had the cohort regression (2.2), against 23 for the answers: a persona of eleven attributes supports only a few axes of individual difference for any reader, so this is a property of persona-based prediction, not of language models.</p>
 <p>Read together with Section 5, this gives the hierarchical miscalibration a source: language models converge on a shared, partly data-free picture of individuals, and they spread that picture further than their accuracy supports. The convergence of errors and readings is a hypothesis-level finding here: it was observed after the data were opened, the agreement with one-hot answers is bounded well below one, and we have not tested whether it rises with model scale in a registered design.</p>
 <h2>9 What did not hold</h2>
 <table>
@@ -7138,6 +7139,7 @@ Large shrinkage of real differences: Black vs white on the death penalty (−0.1
 <p class="ref" id="ref-biesanz2010social">Biesanz, J. C. (2010). The Social Accuracy Model of Interpersonal Perception: Assessing Individual Differences in Perceptive and Expressive Accuracy. <i>Multivariate Behavioral Research</i>, <i>45</i>(5), 853–885. <a href="https://doi.org/10.1080/00273171.2010.519262">https://doi.org/10.1080/00273171.2010.519262</a></p>
 <p class="ref" id="ref-bisbee2024synthetic">Bisbee, J., Clinton, J. D., Dorff, C., Kenkel, B., &amp; Larson, J. M. (2024). Synthetic Replacements for Human Survey Data? The Perils of Large Language Models. <i>Political Analysis</i>, <i>32</i>(4), 401–416. <a href="https://doi.org/10.1017/pan.2024.5">https://doi.org/10.1017/pan.2024.5</a></p>
 <p class="ref" id="ref-boelaert2025machinebias">Boelaert, J., Coavoux, S., Ollion, É., Petev, I., &amp; Präg, P. (2025). Machine Bias. How Do Generative Language Models Answer Opinion Polls?. <i>Sociological Methods &amp; Research</i>, <i>54</i>(3), 1156–1196. <a href="https://doi.org/10.1177/00491241251330582">https://doi.org/10.1177/00491241251330582</a></p>
+<p class="ref" id="ref-bommasani2022picking">Bommasani, R., Creel, K. A., Kumar, A., Jurafsky, D., &amp; Liang, P. (2022). Picking on the Same Person: Does Algorithmic Monoculture lead to Outcome Homogenization?. In <i>Advances in Neural Information Processing Systems</i>.</p>
 <p class="ref" id="ref-capstick2024autoelicit">Capstick, A., Krishnan, R. G., &amp; Barnaghi, P. (2024). <i>AutoElicit: Using Large Language Models for Expert Prior Elicitation in Predictive Modelling</i>. arXiv:2411.17284.</p>
 <p class="ref" id="ref-cheng2026platoskey">Cheng, V., Liu, J., Yau, M., &amp; Ré, C. (2026). <i>Plato&#x27;s Key</i>. Hazy Research blog, Stanford University. <a href="https://hazyresearch.stanford.edu/blog/2026-11-25-platos-key">https://hazyresearch.stanford.edu/blog/2026-11-25-platos-key</a></p>
 <p class="ref" id="ref-choi2022lmpriors">Choi, K., Cundy, C., Srivastava, S., &amp; Ermon, S. (2022). <i>LMPriors: Pre-Trained Language Models as Task-Specific Priors</i>. arXiv:2210.12530.</p>
@@ -7173,8 +7175,10 @@ Large shrinkage of real differences: Black vs white on the death penalty (−0.1
 <p class="ref" id="ref-kahneman1973prediction">Kahneman, D., &amp; Tversky, A. (1973). On the psychology of prediction. <i>Psychological Review</i>, <i>80</i>(4), 237–251. <a href="https://doi.org/10.1037/h0034747">https://doi.org/10.1037/h0034747</a></p>
 <p class="ref" id="ref-katahira2020commentary">Katahira, K., Kunisato, Y., Yamashita, Y., &amp; Suzuki, S. (2020). Commentary: A robust data-driven approach identifies four personality types across four large data sets. <i>Frontiers in Big Data</i>, <i>3</i>, 8. <a href="https://doi.org/10.3389/fdata.2020.00008">https://doi.org/10.3389/fdata.2020.00008</a></p>
 <p class="ref" id="ref-kim2026augmented">Kim, J., &amp; Lee, B. (2026). AI-Augmented Surveys: Leveraging Large Language Models and Surveys for Opinion Prediction. <i>Sociological Methodology</i>. <a href="https://doi.org/10.1177/00811750261506352">https://doi.org/10.1177/00811750261506352</a></p>
+<p class="ref" id="ref-kleinberg2021monoculture">Kleinberg, J., &amp; Raghavan, M. (2021). Algorithmic monoculture and social welfare. <i>Proceedings of the National Academy of Sciences</i>, <i>118</i>(22). <a href="https://doi.org/10.1073/pnas.2018340118">https://doi.org/10.1073/pnas.2018340118</a></p>
 <p class="ref" id="ref-koepke2026platocave">Koepke, A. S., Zverev, D., Ginosar, S., &amp; Efros, A. A. (2026). <i>Back into Plato&#x27;s Cave: Examining Cross-modal Representational Convergence at Scale</i>. arXiv:2604.18572. <a href="https://arxiv.org/abs/2604.18572v3">https://arxiv.org/abs/2604.18572v3</a></p>
 <p class="ref" id="ref-kornblith2019cka">Kornblith, S., Norouzi, M., Lee, H., &amp; Hinton, G. (2019). Similarity of Neural Network Representations Revisited. In <i>Proceedings of the 36th International Conference on Machine Learning</i> (Vol. 97, pp. 3519–3529).</p>
+<p class="ref" id="ref-krogh1995ensembles">Krogh, A., &amp; Vedelsby, J. (1995). Neural Network Ensembles, Cross Validation, and Active Learning. In <i>Advances in Neural Information Processing Systems 7</i> (pp. 231–238).</p>
 <p class="ref" id="ref-krsteski2026rectification">Krsteski, S., Russo, G., Chang, S., West, R., &amp; Gligorić, K. (2026). Valid Survey Simulations with Limited Human Data: The Roles of Prompting, Fine-Tuning, and Rectification. In <i>Proceedings of the Annual Meeting of the Association for Computational Linguistics (ACL)</i>.</p>
 <p class="ref" id="ref-lecun2022path">LeCun, Y. (2022). <i>A Path Towards Autonomous Machine Intelligence</i>. Position paper, OpenReview. <a href="https://openreview.net/forum?id=BZ5a1r-kVsf">https://openreview.net/forum?id=BZ5a1r-kVsf</a></p>
 <p class="ref" id="ref-leger2026audit">Leger, P., Olivares, A., Martín, D. S., &amp; Jaque-Silva, D. (2026). <i>Auditing the Validity of LLM-Generated Survey Responses: An Exploratory Evaluation of Nonresponse, Respondent Linkage, and Calibration</i>. arXiv:2612.09959. <a href="https://arxiv.org/abs/2612.09959">https://arxiv.org/abs/2612.09959</a></p>
@@ -9844,7 +9848,7 @@ outputs: lora-math-t5.json, lora-math-curves.json, lora-math-weights.json</p>
 </table></div>
 <p><strong>Orthogonal Procrustes.</strong> For centred matrices X (model) and Y (target) with people as rows and item-options as columns, the orthogonal R minimising ‖X R − Y‖_F is U Vᵀ from the singular value decomposition XᵀY = U Σ Vᵀ (Schönemann 1966). Because a rotation can fit noise in 69 dimensions, R was estimated on a random half of the people and agreement (correlation of the vectorised X R and Y) measured on the other half, 50 splits; a block-diagonal variant rotates only within each item's options. Results for ANES v3.55 are in Part I, Table 3; per model (identity, block rotation, full rotation): Qwen3.5-397B 0.248, 0.291, 0.296; DeepSeek-V4-Flash 0.254, 0.278, 0.285; GLM-5.2 0.275, 0.290, 0.304; Gemma-4-31B 0.256, 0.289, 0.304; Qwen3.8-27B 0.184, 0.263, 0.281; GLM-5.3-Flash 0.253, 0.276, 0.293; Gemma-4-26B 0.240, 0.270, 0.281; Nemotron-SEA-LION-120B 0.227, 0.260, 0.271; Qwen-SEA-LION-397B 0.251, 0.291, 0.299. The full-cohort regression: 0.327 as given, 0.311 rotated (rotation overfits slightly), so the rotation gains of the models are not an artefact of extra freedom alone. GSS v3.58 English–Spanish agreement of the same model (three jointly answered items, 524 people): 0.42–0.91 as given, 0.46–0.92 rotated (<code>procrustes-persons-v358.json</code>).</p>
 <h2>Appendix F Complete inventory of results and code</h2>
-<p>Generated by <code>make_inventory.py</code> from the files themselves: 301 result files and 177 scripts. Individual survey responses, images and model weights are not in the repository; every aggregate result and every script is listed here with the part of the paper it belongs to.</p>
+<p>Generated by <code>make_inventory.py</code> from the files themselves: 302 result files and 178 scripts. Individual survey responses, images and model weights are not in the repository; every aggregate result and every script is listed here with the part of the paper it belongs to.</p>
 <h3>F.1 Result files</h3>
 <div class="tblock long"><table>
 <thead>
@@ -10263,6 +10267,12 @@ outputs: lora-math-t5.json, lora-math-curves.json, lora-math-weights.json</p>
 <td style="text-align: right;">386466</td>
 <td>synthetic (E1 generator) + exploratory on opened IPIP-4 (records 10800-14399); IPIP-5 not read</td>
 <td>Part III Section 5 (IPIP sealed tests)</td>
+</tr>
+<tr>
+<td><code>classic-links-v355.json</code></td>
+<td style="text-align: right;">1201</td>
+<td>keys: ambiguity, homogenisation, participation_ratio</td>
+<td>Part II 3.3, 3.7, 3.13–3.14 (GSS 2024)</td>
 </tr>
 <tr>
 <td><code>direct-english-scores.json</code></td>
@@ -11884,6 +11894,12 @@ outputs: lora-math-t5.json, lora-math-curves.json, lora-math-weights.json</p>
 <td style="text-align: right;">76493</td>
 <td>Plan amendment v3.4 (draft): operating characteristics of two instrument fixes, before any IPIP-5 forecast. Defect 1 (H3): the registered S1</td>
 <td>Part III Section 5 (IPIP sealed tests)</td>
+</tr>
+<tr>
+<td><code>classic_links.py</code></td>
+<td style="text-align: right;">4242</td>
+<td>Post hoc (2026-12-14), ANES v3.55 (sealed forecasts, opened answers): three classical links. (1) Ambiguity decomposition (Krogh and Vedelsby</td>
+<td>Part III (see the file's note)</td>
 </tr>
 <tr>
 <td><code>dispersion_blocks.py</code></td>
