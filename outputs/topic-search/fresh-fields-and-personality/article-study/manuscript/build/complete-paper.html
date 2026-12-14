@@ -46,7 +46,7 @@ li { margin: .15em 0; }
 .placeholder { color: #8a1c1c; }
 </style></head><body><div class="titleblock"><h1>Knowing More, Predicting Worse: Hierarchical Miscalibration of Language Models as Survey Respondents (complete version)</h1><p class="author">Dmitrii Iarochkin, Aleksandr Mamleev, Matvei Sokolov, Egor Yurov</p><p class="status">Preprint — 2026-12-14</p></div>
 <h2>Abstract</h2>
-<p>Language models are increasingly asked to stand in for survey respondents. We ask what such a reader of people gets wrong, using an exact decomposition of forecast error over the person tree (population, group, individual) and a programme of tests whose targets stayed sealed until every forecast was committed: personality items, the 2024 General Social Survey, the 2024 American National Election Studies and the IPIP-NEO item tree, nine open-weight models, about 50,000 sealed model calls in the last five tests alone, and a ledger of 99 registered hypotheses of which 51 were confirmed and 25 refuted. Two errors recur. First, the models carry little information about the level of each item, and their level errors are shared: across models they form a nearly rank-one matrix (first component 75–78 %), they are the same errors when the questions are asked in Spanish (correlation 0.79–0.99 on unread items), and they do not transfer through facets of the Big Five, so a per-item offset learned from answers repairs them far better than any curve across items. Second, the models know something about individuals but use it at the wrong scale. Splitting each forecast into a group part (party by ideology) and a within-group part, the within-group calibration slope was below one in all 80 model-blocks we could decompose (median 0.54, against 0.93 between groups), and below 0.5 in 35 of them: there the model's personalisation is worse than its own group average although it carries real information about the person (post hoc; a reader gains from personalising only if that slope exceeds one half). Pooled person-level slopes, the quantity our registered tests used, mix the two levels and were below one for 8 of 9 models in sealed English and Spanish tests that resampled items as well as people. A full-cohort regression on the same persona beat every model, but structure and level can be separated: an ensemble whose item levels are reset by a 50-person pilot beat a regression fitted on the same pilot (sealed, −0.034 [−0.038, −0.029] Brier; −0.012 against a stronger two-scale political ridge added after review), and once levels were reset the models were worth more respondents for individuals than for subgroup gaps. The same decomposition, applied post hoc to adapters trained through Adaption, a personal LoRA, published digital twins and generated images, shows where the two errors arise: training on cohort answers learns the item levels, training on one person's history produces the most over-dispersed reader, and image generators amplify group contrasts instead. We also report what did not survive review or sealed tests, including three mathematical readings of our own.</p>
+<p>Language models are increasingly asked to stand in for survey respondents. We ask what such a reader of people gets wrong, using an exact decomposition of forecast error over the person tree (population, group, individual) and a programme of tests whose targets stayed sealed until every forecast was committed: personality items, the 2024 General Social Survey, the 2024 American National Election Studies and the IPIP-NEO item tree, nine open-weight models, about 50,000 sealed model calls in the last five tests alone, and a ledger of 99 registered hypotheses of which 51 were confirmed and 25 refuted. Two errors recur. First, the models carry little information about the level of each item, and their level errors are shared: across models they form a nearly rank-one matrix (first component 75–78 %), they are the same errors when the questions are asked in Spanish (correlation 0.79–0.99 on unread items), and they do not transfer through facets of the Big Five, so a per-item offset learned from answers repairs them far better than any curve across items. Second, the models know something about individuals but use it at the wrong scale. Splitting each forecast into a group part (party by ideology) and a within-group part, the within-group calibration slope was below one in all 80 model-blocks we could decompose (median 0.54, against 0.93 between groups), and below 0.5 in 35 of them: there the model's personalisation is worse than its own group average although it carries real information about the person (post hoc; a reader gains from personalising only if that slope exceeds one half). Pooled person-level slopes, the quantity our registered tests used, mix the two levels and were below one for 8 of 9 models in sealed English and Spanish tests that resampled items as well as people. A full-cohort regression on the same persona beat every model, but structure and level can be separated: an ensemble whose item levels are reset by a 50-person pilot beat a regression fitted on the same pilot (sealed, −0.034 [−0.038, −0.029] Brier; −0.012 against a stronger two-scale political ridge added after review), and once levels were reset the models were worth more respondents for individuals than for subgroup gaps. In the spirit of the Platonic Representation Hypothesis, the nine models also converge on how they read the same people: measured by orthogonal Procrustes alignment, their person-level forecasts agree with each other at 0.77 (0.85 after rotation), more than with the best persona regression (0.63) and three times more than with the people's answers (about 0.25), so the over-spread is a shared, partly data-free picture of individuals (post hoc). The same decomposition, applied post hoc to adapters trained through Adaption, a personal LoRA, published digital twins and generated images, shows where the two errors arise: training on cohort answers learns the item levels, training on one person's history produces the most over-dispersed reader, and image generators amplify group contrasts instead. We also report what did not survive review or sealed tests, including three mathematical readings of our own.</p>
 <p><strong>How this document is organised.</strong> Part I (this part) states the common theme and the main numbers. Part II reproduces every experiment of the main text in full, and Part III the full preprint with every confirmatory result, the ledger of all 99 registered hypotheses and all appendices, so that no experiment or number of the project is left out.</p>
 <h2>1 Introduction</h2>
 <p>A language model given a persona and a questionnaire returns a distribution over answers. Studies that use such "silicon samples" (Argyle et al. 2023) ask whether the distributions match real people; critics show that they often do not (Bisbee et al. 2024; Santurkar et al. 2023; Dominguez-Olmedo et al. 2024), and that the item mean of real respondents can beat released model predictions (Ahn et al. 2026). Between "the models are good" and "the models are bad" lies a more useful question: which part of a forecast is wrong, and what repairs it?</p>
@@ -178,7 +178,45 @@ li { margin: .15em 0; }
 </table>
 <p><strong>Table 2.</strong> The two errors outside prompted text. All post hoc, on opened data.</p>
 <p>Training on cohort answers repairs the item level that prompting misses; training on a single person's history is the extreme of over-dispersion. Inside the 2B adapter, merging its update only into the first third of the layers restored 81 % [48, 102] of its person signal and all of its level repair on 80 people, and an adapter trained on shuffled answers behaved alike (71 %), so the early layers mostly read trait level; an adapter trained on permuted item texts had no localised update (Appendix E.8). Image generators fail differently: attributes leave 2.6–4.7 % of pixel variance but nearly all the variance of the few objects that mark them, and group contrasts are amplified rather than damped (Appendix E.7).</p>
-<h2>8 What did not hold</h2>
+<h2>8 Shared readings: a Platonic convergence on persons and on errors (post hoc)</h2>
+<p>The Platonic Representation Hypothesis holds that models trained on different data by different laboratories converge on a shared statistical model of reality (Huh et al. 2024). Our earlier item-kernel analysis found such convergence for the structure of a questionnaire: the models' judged item correlations lie close to the kernel of human answers (Part III, Sections 1–2 and 4, E11; H26, H27). The present data allow two further tests, of errors and of persons.</p>
+<p><strong>Convergence on errors.</strong> The models' item-level errors share one dominant component (75–78 % of the model × item-option error matrix on the v3.58 items) and remain correlated after removing each model's own linear fit (0.60–0.61), in English and in Spanish (Section 4). Models from nine developers thus share not only what they know about a population but how they misstate it. This convergence does not grow with scale: within families, the residual errors of the four larger models agreed more weakly than those of the four smaller ones on three of four sealed blocks (0.53 against 0.61 and 0.59 against 0.68 on v3.58 in English and Spanish, 0.47 against 0.52 on v3.56) and more strongly on one (0.79 against 0.48 on v3.55) (<code>platonic_errors.py</code>).</p>
+<p><strong>Convergence on persons, measured by orthogonal Procrustes.</strong> For each model we formed the matrix of its person-level forecast deviations (people × item-options) and compared it with the same matrix of the people's answers, with each other model's, and with the full-cohort regression's, as they stand and after the best orthogonal rotation R = argmin ‖X R − Y‖, fitted on one half of the people and evaluated on the other (50 splits; <code>procrustes_persons.py</code>). On the twelve sealed ANES items of v3.55 (754 people answering all items, 69 answer options):</p>
+<table>
+<thead>
+<tr>
+<th>Agreement of person-level deviations</th>
+<th style="text-align: right;">As given</th>
+<th style="text-align: right;">After cross-validated Procrustes rotation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Model with the people's answers (nine models)</td>
+<td style="text-align: right;">0.18–0.28</td>
+<td style="text-align: right;">0.27–0.30</td>
+</tr>
+<tr>
+<td>Full-cohort regression with the people's answers</td>
+<td style="text-align: right;">0.33</td>
+<td style="text-align: right;">0.31</td>
+</tr>
+<tr>
+<td>Model with the full-cohort regression (median)</td>
+<td style="text-align: right;">0.63</td>
+<td style="text-align: right;">—</td>
+</tr>
+<tr>
+<td><strong>Model with model (median of 36 pairs)</strong></td>
+<td style="text-align: right;"><strong>0.77</strong></td>
+<td style="text-align: right;"><strong>0.85</strong></td>
+</tr>
+</tbody>
+</table></div>
+<div class="tblock"><p class="caption"><strong>Table 3.</strong> Person-level agreement on v3.55 (<code>procrustes-persons-v355.json</code>).</p>
+<p>Two findings follow. First, the models read the same people in almost the same way—more alike than any of them is to the best persona regression fitted on real answers (0.77 against 0.63), and three times as alike as any of them is to the answers (about 0.25). They share a reading of persons that is only partly in the data: a common prior about what people like this say. Second, that reading is not merely misrouted: rotating a model's deviations onto the answers adds only 0.02–0.10 to its agreement (most for the weakest model, Qwen3.8-27B, 0.18 to 0.28), so the missing agreement is missing information, not information attached to the wrong options. On the three GSS items answered jointly by the same people in v3.58, a model's English and Spanish readings agreed at 0.42–0.91 (0.46–0.92 after rotation).</p>
+<p>Read together with Section 5, this gives the hierarchical miscalibration a source: language models converge on a shared, partly data-free picture of individuals, and they spread that picture further than their accuracy supports. The convergence of errors and readings is a hypothesis-level finding here: it was observed after the data were opened, the agreement with one-hot answers is bounded well below one, and we have not tested whether it rises with model scale in a registered design.</p>
+<h2>9 What did not hold</h2>
 <table>
 <thead>
 <tr>
@@ -233,8 +271,8 @@ li { margin: .15em 0; }
 </tr>
 </tbody>
 </table>
-<p><strong>Table 3.</strong> Claims we tested or proposed and did not keep. AI-assisted adversarial reviews (<code>review-math-adversarial.md</code>, <code>review-exponent-law.md</code>) found the two mathematical errors.</p>
-<h2>9 Related work, limitations and conclusion</h2>
+<p><strong>Table 4.</strong> Claims we tested or proposed and did not keep. AI-assisted adversarial reviews (<code>review-math-adversarial.md</code>, <code>review-exponent-law.md</code>) found the two mathematical errors.</p>
+<h2>10 Related work, limitations and conclusion</h2>
 <p><strong>Related work.</strong> We extend comparisons of language-model respondents with real ones (Argyle et al. 2023; Bisbee et al. 2024; Santurkar et al. 2023; Dominguez-Olmedo et al. 2024; Ahn et al. 2026; Toubia et al. 2025) by making a tuned regression on identical input the registered rival and by decomposing the gap by level. Bisbee et al. report too little variance in synthetic samples; our over-dispersion concerns a different quantity, the spread of person-level forecasts relative to their accuracy, which can be too large even when the overall spread is too small. The ledger is a hierarchical version of the Murphy and Mincer–Zarnowitz decompositions (Murphy 1973; Murphy &amp; Winkler 1987); non-regressive prediction (Kahneman &amp; Tversky 1973), estimation shrinkage (Copas 1983) and linear pooling (Ranjan &amp; Gneiting 2010) supply the interpretations. Our estimator results connect to prediction-powered inference (Angelopoulos et al. 2023) and to work on how many respondents a model is worth (Huang et al. 2025; Krsteski et al. 2026).</p>
 <p><strong>Limitations.</strong> Open-weight models only, through one provider; two survey programmes, one personality archive and two languages, with respondents interviewed in English; a persona of 11–14 attributes. The other-channel results are post hoc and small (20 base persons for images, 80 people for the layer ablation, one adapter size). Over-dispersion is measured within coarse cells and is partly shared with any estimated predictor. The models' item levels may reflect training data from earlier survey years; we could not separate this from other item-specific error.</p>
 <p><strong>Conclusion.</strong> A language model asked to answer as a person is wrong about items in the same way as other models and in every language we tried, and it separates individuals more than its knowledge allows. Both errors are measurable with one exact ledger, and both have cheap repairs: a small pilot fixes the level, an ensemble or shrinkage fixes the spread. Used this way, models add respondents to small surveys; used alone, they do not replace them.</p>
@@ -7162,6 +7200,7 @@ Large shrinkage of real differences: Black vs white on the death penalty (−0.1
 <p class="ref" id="ref-requeima2024llmprocesses">Requeima, J., Bronskill, J., Choi, D., Turner, R. E., &amp; Duvenaud, D. (2024). LLM Processes: Numerical Predictive Distributions Conditioned on Natural Language. In <i>Advances in Neural Information Processing Systems 37 (NeurIPS 2024)</i>.</p>
 <p class="ref" id="ref-rosenbusch2020semantic">Rosenbusch, H., Wanders, F., &amp; Pit, I. L. (2020). The Semantic Scale Network: An online tool to detect semantic overlap of psychological scales and prevent scale redundancies. <i>Psychological Methods</i>, <i>25</i>(3), 380–392. <a href="https://doi.org/10.1037/met0000244">https://doi.org/10.1037/met0000244</a></p>
 <p class="ref" id="ref-santurkar2023opinions">Santurkar, S., Durmus, E., Ladhak, F., Lee, C., Liang, P., &amp; Hashimoto, T. (2023). Whose Opinions Do Language Models Reflect?. In <i>Proceedings of the 40th International Conference on Machine Learning</i> (Vol. 202, pp. 29971–30004). PMLR. <a href="https://proceedings.mlr.press/v202/santurkar23a.html">https://proceedings.mlr.press/v202/santurkar23a.html</a></p>
+<p class="ref" id="ref-schonemann1966procrustes">Schönemann, P. H. (1966). A Generalized Solution of the Orthogonal Procrustes Problem. <i>Psychometrika</i>, <i>31</i>(1), 1–10. <a href="https://doi.org/10.1007/BF02289451">https://doi.org/10.1007/BF02289451</a></p>
 <p class="ref" id="ref-selby2025experts">Selby, D., Spriestersbach, K., Iwashita, Y., Saad, M., Bappert, D., Warrier, A., Mukherjee, S., Kise, K., &amp; Vollmer, S. (2025). Had enough of experts? Quantitative knowledge retrieval from large language models. <i>Stat</i>, <i>14</i>, e70054. <a href="https://doi.org/10.1002/sta4.70054">https://doi.org/10.1002/sta4.70054</a></p>
 <p class="ref" id="ref-sharma2019deepinsight">Sharma, A., Vans, E., Shigemizu, D., Boroevich, K. A., &amp; Tsunoda, T. (2019). DeepInsight: A methodology to transform a non-image data to an image for convolution neural network architecture. <i>Scientific Reports</i>, <i>9</i>, 11399. <a href="https://doi.org/10.1038/s41598-019-47765-6">https://doi.org/10.1038/s41598-019-47765-6</a></p>
 <p class="ref" id="ref-suh2026graph">Suh, J., Moon, S., &amp; Chang, S. (2026). Graph-Based Alternatives to LLMs for Human Simulation. In <i>Proceedings of the 64th Annual Meeting of the Association for Computational Linguistics (Volume 1: Long Papers)</i> (pp. 46479–46506). Association for Computational Linguistics. <a href="https://doi.org/10.18653/v1/2026.acl-long.2157">https://doi.org/10.18653/v1/2026.acl-long.2157</a></p>
@@ -9764,9 +9803,48 @@ outputs: lora-math-t5.json, lora-math-curves.json, lora-math-weights.json</p>
 </tr>
 </tbody>
 </table></div>
-<p><strong>Table E11.</strong> Purchase share by product, sorted by the human share. Records: all 2,058 people for the best twin; the retest column uses the 447 people with an earlier answer to the offer.</p>
+<div class="tblock"><p class="caption"><strong>Table E11.</strong> Purchase share by product, sorted by the human share. Records: all 2,058 people for the best twin; the retest column uses the 447 people with an earlier answer to the offer.</p>
+<h3>E.12 Convergence of errors and of person readings (post hoc)</h3>
+<p><strong>Errors by scale.</strong> Residual item-option level errors (each model's linear fit on the observed shares removed); mean pairwise correlation within the larger model of each family (Qwen3.5-397B, GLM-5.2, Qwen-SEA-LION-397B, Gemma-4-31B), within the smaller (Qwen3.8-27B, GLM-5.3-Flash, Nemotron-SEA-LION-120B, Gemma-4-26B), and across (<code>platonic_errors.py</code>, <code>platonic-errors.json</code>):</p>
+<table>
+<thead>
+<tr>
+<th>Block</th>
+<th style="text-align: right;">Larger</th>
+<th style="text-align: right;">Smaller</th>
+<th style="text-align: right;">Across</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>GSS v3.58, English</td>
+<td style="text-align: right;">0.53</td>
+<td style="text-align: right;">0.61</td>
+<td style="text-align: right;">0.53</td>
+</tr>
+<tr>
+<td>GSS v3.58, Spanish</td>
+<td style="text-align: right;">0.59</td>
+<td style="text-align: right;">0.68</td>
+<td style="text-align: right;">0.54</td>
+</tr>
+<tr>
+<td>GSS v3.56</td>
+<td style="text-align: right;">0.47</td>
+<td style="text-align: right;">0.52</td>
+<td style="text-align: right;">0.39</td>
+</tr>
+<tr>
+<td>ANES v3.55</td>
+<td style="text-align: right;">0.79</td>
+<td style="text-align: right;">0.48</td>
+<td style="text-align: right;">0.65</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Orthogonal Procrustes.</strong> For centred matrices X (model) and Y (target) with people as rows and item-options as columns, the orthogonal R minimising ‖X R − Y‖_F is U Vᵀ from the singular value decomposition XᵀY = U Σ Vᵀ (Schönemann 1966). Because a rotation can fit noise in 69 dimensions, R was estimated on a random half of the people and agreement (correlation of the vectorised X R and Y) measured on the other half, 50 splits; a block-diagonal variant rotates only within each item's options. Results for ANES v3.55 are in Part I, Table 3; per model (identity, block rotation, full rotation): Qwen3.5-397B 0.248, 0.291, 0.296; DeepSeek-V4-Flash 0.254, 0.278, 0.285; GLM-5.2 0.275, 0.290, 0.304; Gemma-4-31B 0.256, 0.289, 0.304; Qwen3.8-27B 0.184, 0.263, 0.281; GLM-5.3-Flash 0.253, 0.276, 0.293; Gemma-4-26B 0.240, 0.270, 0.281; Nemotron-SEA-LION-120B 0.227, 0.260, 0.271; Qwen-SEA-LION-397B 0.251, 0.291, 0.299. The full-cohort regression: 0.327 as given, 0.311 rotated (rotation overfits slightly), so the rotation gains of the models are not an artefact of extra freedom alone. GSS v3.58 English–Spanish agreement of the same model (three jointly answered items, 524 people): 0.42–0.91 as given, 0.46–0.92 rotated (<code>procrustes-persons-v358.json</code>).</p>
 <h2>Appendix F Complete inventory of results and code</h2>
-<p>Generated by <code>make_inventory.py</code> from the files themselves: 298 result files and 175 scripts. Individual survey responses, images and model weights are not in the repository; every aggregate result and every script is listed here with the part of the paper it belongs to.</p>
+<p>Generated by <code>make_inventory.py</code> from the files themselves: 301 result files and 177 scripts. Individual survey responses, images and model weights are not in the repository; every aggregate result and every script is listed here with the part of the paper it belongs to.</p>
 <h3>F.1 Result files</h3>
 <div class="tblock long"><table>
 <thead>
@@ -10949,6 +11027,12 @@ outputs: lora-math-t5.json, lora-math-curves.json, lora-math-weights.json</p>
 <td>Part II 3.9 (IPIP-NEO)</td>
 </tr>
 <tr>
+<td><code>platonic-errors.json</code></td>
+<td style="text-align: right;">426</td>
+<td>keys: v358en, v358es, v356, v355</td>
+<td>Part III (see the file's note)</td>
+</tr>
+<tr>
 <td><code>plora-math-corpora.json</code></td>
 <td style="text-align: right;">6204</td>
 <td>keys: runs, law_noise_cost_rel_eq_k_dCE, memorised_over_linear_info_median</td>
@@ -10989,6 +11073,18 @@ outputs: lora-math-t5.json, lora-math-curves.json, lora-math-weights.json</p>
 <td style="text-align: right;">1250</td>
 <td>Post hoc (2026-12-13): geometry of an elicited correlation prior. Treat the off-diagonal correlations as vectors: rho (cohort truth) and R (</td>
 <td>Part II 5, Appendix E.3 (structure priors)</td>
+</tr>
+<tr>
+<td><code>procrustes-persons-v355.json</code></td>
+<td style="text-align: right;">2241</td>
+<td>keys: n, models, model_model, COH, model_COH_identity_median</td>
+<td>Part II 3.3, 3.7, 3.13–3.14 (GSS 2024)</td>
+</tr>
+<tr>
+<td><code>procrustes-persons-v358.json</code></td>
+<td style="text-align: right;">2376</td>
+<td>keys: n, models, model_model</td>
+<td>Part II 3.3, 3.7, 3.13–3.14 (GSS 2024)</td>
 </tr>
 <tr>
 <td><code>reserve2-level.json</code></td>
@@ -12288,6 +12384,12 @@ outputs: lora-math-t5.json, lora-math-curves.json, lora-math-weights.json</p>
 <td>Part II 3.6–3.8, Appendix E.1–E.2 (exchange rates, estimators)</td>
 </tr>
 <tr>
+<td><code>platonic_errors.py</code></td>
+<td style="text-align: right;">3517</td>
+<td>Post hoc (2026-12-14): do level errors converge with scale, as the Platonic Representation Hypothesis would suggest for representations? For</td>
+<td>Part III (see the file's note)</td>
+</tr>
+<tr>
 <td><code>plora_math_corpora.py</code></td>
 <td style="text-align: right;">3892</td>
 <td>Post hoc (2026-12-13): personal LoRA across corpora and base models, from saved aggregates only (no per-person forecasts exist locally excep</td>
@@ -12340,6 +12442,12 @@ outputs: lora-math-t5.json, lora-math-curves.json, lora-math-weights.json</p>
 <td style="text-align: right;">2365</td>
 <td>Post hoc (2026-12-13): geometry of an elicited correlation prior. Treat the off-diagonal correlations as vectors: rho (cohort truth) and R (</td>
 <td>Part II 5, Appendix E.3 (structure priors)</td>
+</tr>
+<tr>
+<td><code>procrustes_persons.py</code></td>
+<td style="text-align: right;">4706</td>
+<td>Post hoc (2026-12-14): orthogonal Procrustes on person representations, v3.58 (sealed forecasts, opened answers). For each model, X = people</td>
+<td>Part III (see the file's note)</td>
 </tr>
 <tr>
 <td><code>r5_scheduler.py</code></td>

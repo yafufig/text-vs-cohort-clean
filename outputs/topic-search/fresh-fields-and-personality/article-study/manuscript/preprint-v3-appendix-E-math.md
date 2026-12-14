@@ -477,3 +477,16 @@ Every one of the 40 products, pooled over its price offers (no person-level data
 | ARM & HAMMER Pure Baking Soda, For Baking, Cleaning & Deodor | 2058 | 0.84 | 0.96 | 0.98 | 0.82 |
 
 **Table E11.** Purchase share by product, sorted by the human share. Records: all 2,058 people for the best twin; the retest column uses the 447 people with an earlier answer to the offer.
+
+### E.12 Convergence of errors and of person readings (post hoc)
+
+**Errors by scale.** Residual item-option level errors (each model's linear fit on the observed shares removed); mean pairwise correlation within the larger model of each family (Qwen3.5-397B, GLM-5.2, Qwen-SEA-LION-397B, Gemma-4-31B), within the smaller (Qwen3.8-27B, GLM-5.3-Flash, Nemotron-SEA-LION-120B, Gemma-4-26B), and across (`platonic_errors.py`, `platonic-errors.json`):
+
+| Block | Larger | Smaller | Across |
+|---|---:|---:|---:|
+| GSS v3.58, English | 0.53 | 0.61 | 0.53 |
+| GSS v3.58, Spanish | 0.59 | 0.68 | 0.54 |
+| GSS v3.56 | 0.47 | 0.52 | 0.39 |
+| ANES v3.55 | 0.79 | 0.48 | 0.65 |
+
+**Orthogonal Procrustes.** For centred matrices X (model) and Y (target) with people as rows and item-options as columns, the orthogonal R minimising ‖X R − Y‖_F is U Vᵀ from the singular value decomposition XᵀY = U Σ Vᵀ [@schonemann1966procrustes]. Because a rotation can fit noise in 69 dimensions, R was estimated on a random half of the people and agreement (correlation of the vectorised X R and Y) measured on the other half, 50 splits; a block-diagonal variant rotates only within each item's options. Results for ANES v3.55 are in Part I, Table 3; per model (identity, block rotation, full rotation): Qwen3.5-397B 0.248, 0.291, 0.296; DeepSeek-V4-Flash 0.254, 0.278, 0.285; GLM-5.2 0.275, 0.290, 0.304; Gemma-4-31B 0.256, 0.289, 0.304; Qwen3.8-27B 0.184, 0.263, 0.281; GLM-5.3-Flash 0.253, 0.276, 0.293; Gemma-4-26B 0.240, 0.270, 0.281; Nemotron-SEA-LION-120B 0.227, 0.260, 0.271; Qwen-SEA-LION-397B 0.251, 0.291, 0.299. The full-cohort regression: 0.327 as given, 0.311 rotated (rotation overfits slightly), so the rotation gains of the models are not an artefact of extra freedom alone. GSS v3.58 English–Spanish agreement of the same model (three jointly answered items, 524 people): 0.42–0.91 as given, 0.46–0.92 rotated (`procrustes-persons-v358.json`).
