@@ -80,6 +80,12 @@ An adversarial review showed that the constancy of γ is weak in our data and th
 
 *Proof.* With separate factors the minimal error is W − K_G²/V_G − K_I²/V_I; with one, W − (K_G + K_I)²/(V_G + V_I). Their difference equals V_G V_I (b_G − b_I)²/(V_G + V_I) by direct expansion. ∎
 
+**Proposition 15 (how much personalisation to keep).** With F_t as in Proposition 13 and F = F_1, R(F) − R(F_t) = V_I (1 − t)(1 + t − 2 b_I). Hence for 0 < t < 1, F_t beats both F and C iff 2 b_I − 1 < t < 2 b_I. For a family of readers with slopes b_1, …, b_M in (0, 1), a common t beating every F_m and every C_m exists iff max_m b_m − min_m b_m < 1/2.
+
+*Proof.* R(C) − R(F_t) = V_I t(2 b_I − t) by Proposition 13, so R(F) − R(F_t) = V_I [t(2 b_I − t) − (2 b_I − 1)] = V_I (1 − t)(1 + t − 2 b_I). Both differences are positive for 0 < t < 1 iff t < 2 b_I and t > 2 b_I − 1. The windows (2 b_m − 1, 2 b_m) ∩ (0, 1) intersect iff 2 b_max − 1 < 2 b_min. ∎
+
+Proposition 15 was proposed in an AI-assisted review of version 4.2 (the fourth) and checked here; on the 99 opened model-blocks the window contained t = 0.6 for 91, and that weight was fixed before the sealed test v3.61.
+
 These are identities for unconstrained squared-error optimisation with population moments; for probability forecasts, rescaling must respect the simplex, and the factors must be estimated on data separate from the evaluation. Propositions 12–14 were proposed in an AI-assisted review of version 4.0 and checked here.
 
 ### E.1 The exchange rate has a closed form
