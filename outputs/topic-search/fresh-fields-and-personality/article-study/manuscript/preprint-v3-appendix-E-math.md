@@ -62,6 +62,12 @@ For discrete targets and leave-one-out estimates the Gaussian bound is only appr
 
 *Proof.* b = Cov/Var F = ρ sd(Y) sd(F)/sd(F)²; the second part is Proposition 1. ∎
 
+**Proposition 11 (simulator and predictor).** Let m(x) = E[Y | x] and let a reader output F with E[F | x, Y] = E[F | x] (it does not see the answer). (a) If F is an independent draw from the conditional distribution of Y given x, then Cov(F, Y) = Var m and Var F = Var Y, so b = Cov(F, Y)/Var F = Var m / Var Y = corr(F, Y). (b) If F = m(x), then Cov(F, Y) = Var m = Var F, so b = 1 and corr(F, Y) = sd m / sd Y. (c) If F = m + s·ε with ε independent of x and Y, Var ε = Var(Y) and 0 ≤ s, the reader moves continuously from (b) to beyond (a); the parametrisation sd F / sd Y = ρ^γ with ρ = corr(F, Y) gives b = ρ^(1 − γ), with γ = 1 at (b) and γ = 0 at (a). The same holds for each level of the hierarchical ledger, because the level increments of F and Y are projections that preserve these covariances.
+
+*Proof.* (a) Given x, F and Y are independent with the same conditional distribution, so Cov(F, Y) = Cov(E[F | x], E[Y | x]) = Var m, and Var F = Var Y by identical marginals. (b) Cov(m, Y) = Cov(m, m + (Y − m)) = Var m since Y − m is uncorrelated with any function of x. (c) b = Cov(F, Y)/Var F and ρ = Cov(F, Y)/(sd F sd Y), hence b = ρ sd Y / sd F; substituting sd F / sd Y = ρ^γ gives b = ρ^(1 − γ). ∎
+
+The exponent γ is a description, not a mechanism; its content is empirical: that one γ per reader fits all items and both lower levels, and that it is stable when frozen and applied to new items (Section 3.14).
+
 ### E.1 The exchange rate has a closed form
 
 **Model.** A regression trained on N people has the learning curve MSE(N) = L + κ/N (the classical O(1/N) excess risk). A predictor with error M is then worth N\* = κ / (M − L) people. Combined with the ledger, a repair that removes the terms T ⊂ {O, C, I, B} raises the exchange rate to N\*_T = κ / (M − ΣT − L); the level repair (T = {O, C, I}) is the ceiling that a pilot survey approaches as it grows.

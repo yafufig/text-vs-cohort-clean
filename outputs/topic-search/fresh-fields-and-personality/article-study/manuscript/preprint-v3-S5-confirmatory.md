@@ -1051,3 +1051,21 @@ Plan `text-vs-cohort-plan-v3.57.md` and code `gss_v357.py` were committed before
 | Qwen-SEA-LION-397B | 0.65 [0.46, 0.85] | 0.66 | 0.14 / 0.24 | 0.661 / 0.647 | 0.97 |
 
 H87 and H88 confirmed. In Spanish the models carried even less information about the item levels (lower a_fwd for eight of nine) and most were slightly less accurate; the over-dispersion and the identity of the item errors did not depend on the language.
+
+### 5.43 Independent language transfer and the exponent law (v3.58, v3.58b, registered)
+
+Plans `text-vs-cohort-plan-v3.58.md` (committed before any model call) and `text-vs-cohort-plan-v3.58b.md` with `v358b-frozen-gamma.json` (committed before the v3.58 manifest; γ per model frozen from the opened blocks); manifest `gss2024-v358-manifest.json` before any answer was read; single runs wrote `gss-v358-results.json` and `gss-v358b-results.json`. Items: immjobs, adoptus, colrac, suicide2, suicide4, polmurdr, teensex, natspacy, natfarey, nateducy, natarmsy, marasian (GSS 2024, never named in the project's code); 800 new people (`default_rng(5858)`); nine models asked in English and Spanish (14,400 calls; all passed the gate in both languages).
+
+| Model | b English [95 %] | b Spanish [95 %] | Level-error correlation EN–ES | γ frozen | γ on v3.58 | Law MSE / constant MSE |
+|---|---|---|---:|---:|---:|---|
+| Qwen3.5-397B | 0.59 [0.38, 0.81] | 0.48 [0.25, 0.68] | 0.79 | 0.66 | 0.73 | 0.197 / 0.220 |
+| DeepSeek-V4-Flash | 0.88 [0.46, 1.26] | 0.96 [0.60, 1.30] | 0.89 | 0.93 | 0.91 | 0.632 / 0.527 |
+| GLM-5.2 | 0.67 [0.42, 0.88] | 0.63 [0.40, 0.86] | 0.81 | 0.76 | 0.79 | 0.160 / 0.161 |
+| Gemma-4-31B | 0.69 [0.51, 0.87] | 0.67 [0.49, 0.86] | 0.99 | 0.76 | 0.81 | 0.165 / 0.166 |
+| Qwen3.8-27B | 0.67 [0.53, 0.86] | 0.66 [0.46, 0.87] | 0.97 | 0.73 | 0.70 | 0.285 / 0.422 |
+| GLM-5.3-Flash | 0.68 [0.39, 0.99] | 0.69 [0.43, 0.95] | 0.91 | 0.88 | 0.85 | 0.273 / 0.312 |
+| Gemma-4-26B | 0.58 [0.45, 0.74] | 0.51 [0.28, 0.68] | 0.95 | 0.65 | 0.81 | 0.465 / 0.425 |
+| Nemotron-SEA-LION-120B | 0.45 [0.21, 0.68] | 0.35 [0.06, 0.61] | 0.98 | 0.71 | 0.78 | 1.382 / 1.571 |
+| Qwen-SEA-LION-397B | 0.68 [0.49, 0.90] | 0.49 [0.21, 0.75] | 0.81 | 0.75 | 0.76 | 0.182 / 0.265 |
+
+H89–H94 confirmed. The law's advantage over the constant is large for four models and negligible for GLM-5.2 and Gemma-4-31B (0.160 against 0.161, 0.165 against 0.166); it loses for DeepSeek and Gemma-4-26B. The nine-model average had γ = 1.03 on these items.
