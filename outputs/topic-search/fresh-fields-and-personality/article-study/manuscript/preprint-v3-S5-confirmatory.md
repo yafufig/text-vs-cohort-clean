@@ -1054,7 +1054,7 @@ H87 and H88 confirmed. In Spanish the models carried even less information about
 
 ### 5.43 Independent language transfer and the exponent law (v3.58, v3.58b, registered)
 
-Plans `text-vs-cohort-plan-v3.58.md` (committed before any model call) and `text-vs-cohort-plan-v3.58b.md` with `v358b-frozen-gamma.json` (committed before the v3.58 manifest; γ per model frozen from the opened blocks); manifest `gss2024-v358-manifest.json` before any answer was read; single runs wrote `gss-v358-results.json` and `gss-v358b-results.json`. Items: immjobs, adoptus, colrac, suicide2, suicide4, polmurdr, teensex, natspacy, natfarey, nateducy, natarmsy, marasian (GSS 2024, never named in the project's code); 800 new people (`default_rng(5858)`); nine models asked in English and Spanish (14,400 calls; all passed the gate in both languages).
+Plans `text-vs-cohort-plan-v3.58.md` (committed before any model call) and `text-vs-cohort-plan-v3.58b.md` with `v358b-frozen-gamma.json` (committed before the v3.58 manifest; γ per model frozen from the opened blocks); manifest `gss2024-v358-manifest.json` before any answer was read; single runs wrote `gss-v358-results.json` and `gss-v358b-results.json`. Items: immjobs, adoptus, colrac, suicide2, suicide4, polmurdr, teensex, natspacy, natfarey, nateducy, natarmsy, marasian (GSS 2024, never named in the project's code); 800 people (`default_rng(5858)`; a fresh random draw, 572 of whom had answered other items in earlier blocks); nine models asked in English and Spanish (14,400 calls; all passed the gate in both languages).
 
 | Model | b English [95 %] | b Spanish [95 %] | Level-error correlation EN–ES | γ frozen | γ on v3.58 | Law MSE / constant MSE |
 |---|---|---|---:|---:|---:|---|

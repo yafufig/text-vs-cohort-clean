@@ -68,6 +68,20 @@ For discrete targets and leave-one-out estimates the Gaussian bound is only appr
 
 An adversarial review showed that the constancy of γ is weak in our data and that the models' person-level spread (13–19 % of the answers') is far from a sampler's; Section 3.14 therefore withdraws the exponent law.
 
+**Proposition 12 (pooled slope as a mixture).** Let the person-level deviations of forecast and answer split into group parts (cell mean minus item mean) and within-group parts, F = F_G + F_I and Y = Y_G + Y_I, with every group part orthogonal to every within-group part (as for cell means and deviations from them, person-weighted). With V_l = Var F_l, K_l = Cov(F_l, Y_l) and b_l = K_l / V_l, the pooled slope is b = (V_G b_G + V_I b_I) / (V_G + V_I).
+
+*Proof.* Cov(F, Y) = K_G + K_I and Var F = V_G + V_I because the cross terms vanish by orthogonality; substitute K_l = b_l V_l. ∎
+
+**Proposition 13 (when personalisation pays).** Let C = F_root + F_G be a reader's group forecast and F_t = C + t F_I. Then R(C) − R(F_t) = V_I t (2 b_I − t), with R the expected squared error. Hence: the reader has within-group information iff b_I > 0 (some t > 0 helps); its personalised forecast as given (t = 1) beats its own group forecast iff b_I > 1/2; the best scale is t = b_I, with gain V_I b_I².
+
+*Proof.* R(C) − R(F_t) = 2t Cov(F_I, Y − C) − t² V_I, and Cov(F_I, Y − C) = Cov(F_I, Y_I) = b_I V_I because F_I is orthogonal to the root and group parts of Y and of C. ∎
+
+**Proposition 14 (cost of one calibration factor for two levels).** Rescaling both parts by one factor λ instead of separate factors λ_G, λ_I raises the minimal squared error by V_G V_I (b_G − b_I)² / (V_G + V_I).
+
+*Proof.* With separate factors the minimal error is W − K_G²/V_G − K_I²/V_I; with one, W − (K_G + K_I)²/(V_G + V_I). Their difference equals V_G V_I (b_G − b_I)²/(V_G + V_I) by direct expansion. ∎
+
+These are identities for unconstrained squared-error optimisation with population moments; for probability forecasts, rescaling must respect the simplex, and the factors must be estimated on data separate from the evaluation. Propositions 12–14 were proposed in an AI-assisted review of version 4.0 and checked here.
+
 ### E.1 The exchange rate has a closed form
 
 **Model.** A regression trained on N people has the learning curve MSE(N) = L + κ/N (the classical O(1/N) excess risk). A predictor with error M is then worth N\* = κ / (M − L) people. Combined with the ledger, a repair that removes the terms T ⊂ {O, C, I, B} raises the exchange rate to N\*_T = κ / (M − ΣT − L); the level repair (T = {O, C, I}) is the ceiling that a pilot survey approaches as it grows.

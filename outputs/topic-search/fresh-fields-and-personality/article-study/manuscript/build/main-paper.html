@@ -1055,7 +1055,7 @@ li { margin: .15em 0; }
 <p><em>Tree node: every node, every channel.</em></p>
 <p><strong>The hierarchical ledger.</strong> Split each answer and forecast along the person tree into Doob-martingale increments: population (item mean), group (party × ideology cell mean minus item mean) and person (deviation from the cell mean). The increments are orthogonal across levels, so the squared error is a sum over levels of W_l(1 − ρ_l²) + V_l(1 − b_l)², with ρ_l the correlation and b_l the calibration slope at level l (<code>unify_levels.py</code>, <code>unify-levels-*.json</code>). At the person level single models had b 0.26–0.95 with ρ ≈ 0.07–0.17; at the group level their b ranged from 0.75 to 3.6 (DeepSeek-V4-Flash above 1.9 in four blocks). Group-level calibration is partly an artefact: averaging within cells removes the noise in a reader's person-level deviations, so even a reader that sampled answers would look calibrated at the group level when cells are large (Appendix E.0, Proposition 11).</p>
 <p><strong>An identity, not a law.</strong> In an earlier version of this section we read the person-level pattern as a law b = ρ^(1 − γ), with one constant γ per reader between a "simulator" (b = ρ) and a "predictor" (b = 1). An AI-assisted adversarial review (<code>review-exponent-law.md</code>) showed that this is an identity: b = ρ · sd(Y)/sd(F) always holds, so γ defined by sd(F)/sd(Y) = ρ^γ makes the formula true by construction, and its only empirical content would be that γ is constant across items and levels. That content is weak: the fit explained 10–38 % of the variance of log b for single models (negative for DeepSeek, about zero for the ensembles), sampling error in ρ̂ and b̂ alone pushes them together, frozen and refitted γ correlated 0.77 across models (0.54 without DeepSeek), and the full-cohort regression, a deterministic predictor, shows the same pattern (γ = 0.83) because of estimation noise (Copas 1983). Nor are the models simulators: the spread of their person-level forecasts is only 13–19 % of the spread of the answers, about twice what a calibrated predictor with their correlation would use and far below a sampler. We withdraw the law and the simulator reading; the person-level over-dispersion they were meant to explain stands, and is in the tradition of non-regressive prediction (Kahneman &amp; Tversky 1973).</p>
-<p><strong>The sealed test.</strong> We had registered the law and replications of Section 3.13 before reading twelve further GSS 2024 items never used (immigrants and jobs, immigrant culture, a racist teaching in college, the right to die after bankruptcy or when tired of living, police striking a murder suspect, teenage sex, four spending items, a relative marrying an Asian American), asked of 800 new people in English and in Spanish (14,400 calls; plans <code>text-vs-cohort-plan-v3.58.md</code>, <code>-v3.58b.md</code>; results <code>gss-v358-results.json</code>, <code>gss-v358b-results.json</code>).</p>
+<p><strong>The sealed test.</strong> We had registered the law and replications of Section 3.13 before reading twelve further GSS 2024 items never used (immigrants and jobs, immigrant culture, a racist teaching in college, the right to die after bankruptcy or when tired of living, police striking a murder suspect, teenage sex, four spending items, a relative marrying an Asian American), asked of 800 people in English and in Spanish (a fresh random draw; 572 of them had answered other items in earlier blocks; 14,400 calls; plans <code>text-vs-cohort-plan-v3.58.md</code>, <code>-v3.58b.md</code>; results <code>gss-v358-results.json</code>, <code>gss-v358b-results.json</code>).</p>
 <table>
 <thead>
 <tr>
@@ -1068,12 +1068,12 @@ li { margin: .15em 0; }
 <tr>
 <td>H89 over-dispersion about persons, English (two-way bootstrap)</td>
 <td><strong>confirmed</strong>, 8 of 9</td>
-<td>replicates H81 on new items and people</td>
+<td>replicates H81 on new items; the slope is pooled over group and within-group parts (Part I, Section 5)</td>
 </tr>
 <tr>
 <td>H90 the same in Spanish, on unread items</td>
 <td><strong>confirmed</strong>, 8 of 9</td>
-<td>independent language transfer</td>
+<td>language transfer on unread items (people partly reused)</td>
 </tr>
 <tr>
 <td>H91 item-level errors carry across languages</td>
@@ -1098,7 +1098,7 @@ li { margin: .15em 0; }
 </tbody>
 </table></div>
 <div class="tblock"><p class="caption"><strong>Table 10.</strong> v3.58 and v3.58b, single sealed runs; verdicts as registered.</p>
-<p>What v3.58 adds is independent: on new items and new people, single models over-spread individuals in English and in Spanish, and their item-level errors are the same errors in both languages and shared across models.</p>
+<p>What v3.58 adds: on unread items, single models over-spread individuals in English and in Spanish, and their item-level errors are the same errors in both languages and shared across models.</p>
 <h3>3.15 Further regularities (post hoc)</h3>
 <p><em>Tree node: models and items.</em></p>
 <p><strong>An answer-free signal of over-dispersion.</strong> The mean normalised entropy of a model's per-person forecasts, which needs no answers, ranked the nine models' frozen γ (defined above as a re-expression of the spread of their forecasts) with a positive Spearman correlation in all nine sealed blocks we checked (0.23–0.93, median 0.67; 0.93 on both the v3.56 and the English v3.58 items), a sign pattern that would arise by chance with probability about 0.002 (<code>entropy_gamma.py</code>, <code>entropy-gamma.json</code>). The association is partly mechanical, since sharper forecasts have larger spread and γ is a function of that spread; what it shows is that the ordering of models by over-dispersion is visible in their outputs before any respondent is surveyed.</p>

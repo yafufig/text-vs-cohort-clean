@@ -100,7 +100,7 @@ Every numbered hypothesis registered from plan v2 to amendment v3.54. H44–H47 
 | H87 | v3.57 | Spanish prompts: b's two-way upper bound < 1 for ≥ T − 2 models | v3.56 people and items; targets opened by v3.56 | yes, before any Spanish forecast | **confirmed**: 7 of 9 | main 3.13 |
 | H88 | v3.57 | Spanish–English correlation of item-level errors > 0.5 for ≥ T − 2 models | same | yes | **confirmed**: 9 of 9 (0.58–0.98) | main 3.13 |
 
-| H89 | v3.58 | English: b's two-way upper bound < 1 for ≥ T − 2 models | GSS 2024, 12 unread items, 800 new people; sealed | yes, before any model call | **confirmed**: 8 of 9 | main 3.14 |
+| H89 | v3.58 | English: b's two-way upper bound < 1 for ≥ T − 2 models | GSS 2024, 12 unread items, 800 people (572 seen in earlier blocks on other items); sealed | yes, before any model call | **confirmed**: 8 of 9 | main 3.14 |
 | H90 | v3.58 | Spanish: same | same | yes | **confirmed**: 8 of 9 | main 3.14 |
 | H91 | v3.58 | English–Spanish correlation of item-level errors > 0.5 for ≥ T − 2 models | same | yes | **confirmed**: 9 of 9 (0.79–0.99) | main 3.14 |
 | H92 | v3.58 | Median residual cross-model correlation of level errors > 0.5 | same | yes | **confirmed**: 0.60 | main 3.14 |
@@ -118,7 +118,7 @@ Open-data follow-up (not counted): **H57** (v3.48, prior beats P4-CV at N = 50 o
 Counts (99 rows). 51 confirmed (H89, H90, H91, H92, H93, H94, H87, H88, H81, H85, H86, H74, H75, H76, H77, H78, H79, H80, H73, H68, H70, H63, H64, H65, H66, H60, H61, H1, H2a, H4, H10b, H11a, H11c, H12a, H12b, H16-G, H16-G-100NP, H24, H26, H27, H28, H31, H33, H33r, H33p, H40, H41, H42, H48, H49, H55). 25 refuted (H82, H83, H84, H71, H72, H67, H69, H62, H1+, H2b, H9, H13, H19, H21, H22, H30, H35, H36, H37, H38, H50, H54, H56, H58, H59). 7 insufficient precision (H3, H10a, H11b, H12c, H16, H23, H43).
 The remaining 16: 4 mixed (H29, H32, H34 per model; H51, refuted as published and mixed after the erratum of Section 5.33); 2 two-sided comparisons that ended on the forecast side (H20 ridge ahead, H25 behind P1); 6 descriptive (H10c, H14, H15, H17, H18, H39); 4 not run (H5–H8, withdrawn in v3).
 Sealed: 65 of the 81 hypotheses that were run used sealed targets (IPIP-5 test 20, IPIP-5 reserve 11, GSS 2024 24, ANES 2024 10). Fourteen used open data: H16-G-100NP and H27 (100NP), H31 and H32 (GSS 2021–22), H33, H33r, H33p and H34 (GSS 2016–18), H37–H40 (GSS 2016–22), H18 (IPIP-4), and H17, which mixes open IPIP-4 with the IPIP-5 run.
-Of the 24 confirmations, 17 are on sealed data; the seven on open data were registered before any model call or analysis. All 7 insufficient-precision verdicts and 16 of the 18 refutations are on sealed data; H37 and H38 are on open data and were registered before any model call. H16-G is registered but was selected after IPIP-5 was read, and its substantive reading fails against the tuned envelope (v3.23, post hoc).
+(Superseded.) An earlier version of this paragraph described the ledger at 60 tests run (24 confirmations, 18 refutations); the current counts are those given above. Note also that H81, H89 and H90 use the pooled person-level slope, which mixes group and within-group parts (Part I, Section 5).
 Registered tests without an H number are not listed: v3.23 (post-hoc tuned envelope, Section 5.11) and v3.30 (Twin-2K-500 re-analysis, Section 5.15). Exploratory amendments v3.24, v3.27 and v3.29 (Appendix B) are not listed either.
 
 Exploratory amendments v3.35, v3.40 and v3.50 (image audits, Appendix B.0c–B.0d) are not listed either.

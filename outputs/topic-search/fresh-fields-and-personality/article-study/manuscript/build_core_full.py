@@ -3,7 +3,7 @@
 import sys
 import build_preprint as b
 H = b.HERE
-b.TITLE = "Shared Item Errors and Over-Confident Individuals: Sealed Tests of Language Models as Survey Respondents (complete version)"
+b.TITLE = "Knowing More, Predicting Worse: Hierarchical Miscalibration of Language Models as Survey Respondents (complete version)"
 b.STATUS = "Preprint — 2026-12-14"
 b.STEM = "complete-paper"
 b.PARTS = [("file", H / "core-paper.md"), ("file", H / "core-part2.md"), ("file", H / "core-part3-header.md"), ("file", H / "preprint-v3-S1-S2.md"),

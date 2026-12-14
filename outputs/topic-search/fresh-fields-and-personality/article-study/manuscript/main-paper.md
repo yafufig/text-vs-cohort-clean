@@ -396,12 +396,12 @@ Three did not survive. On these items the models knew almost nothing about the l
 
 **An identity, not a law.** In an earlier version of this section we read the person-level pattern as a law b = ρ^(1 − γ), with one constant γ per reader between a "simulator" (b = ρ) and a "predictor" (b = 1). An AI-assisted adversarial review (`review-exponent-law.md`) showed that this is an identity: b = ρ · sd(Y)/sd(F) always holds, so γ defined by sd(F)/sd(Y) = ρ^γ makes the formula true by construction, and its only empirical content would be that γ is constant across items and levels. That content is weak: the fit explained 10–38 % of the variance of log b for single models (negative for DeepSeek, about zero for the ensembles), sampling error in ρ̂ and b̂ alone pushes them together, frozen and refitted γ correlated 0.77 across models (0.54 without DeepSeek), and the full-cohort regression, a deterministic predictor, shows the same pattern (γ = 0.83) because of estimation noise [@copas1983regression]. Nor are the models simulators: the spread of their person-level forecasts is only 13–19 % of the spread of the answers, about twice what a calibrated predictor with their correlation would use and far below a sampler. We withdraw the law and the simulator reading; the person-level over-dispersion they were meant to explain stands, and is in the tradition of non-regressive prediction [@kahneman1973prediction].
 
-**The sealed test.** We had registered the law and replications of Section 3.13 before reading twelve further GSS 2024 items never used (immigrants and jobs, immigrant culture, a racist teaching in college, the right to die after bankruptcy or when tired of living, police striking a murder suspect, teenage sex, four spending items, a relative marrying an Asian American), asked of 800 new people in English and in Spanish (14,400 calls; plans `text-vs-cohort-plan-v3.58.md`, `-v3.58b.md`; results `gss-v358-results.json`, `gss-v358b-results.json`).
+**The sealed test.** We had registered the law and replications of Section 3.13 before reading twelve further GSS 2024 items never used (immigrants and jobs, immigrant culture, a racist teaching in college, the right to die after bankruptcy or when tired of living, police striking a murder suspect, teenage sex, four spending items, a relative marrying an Asian American), asked of 800 people in English and in Spanish (a fresh random draw; 572 of them had answered other items in earlier blocks; 14,400 calls; plans `text-vs-cohort-plan-v3.58.md`, `-v3.58b.md`; results `gss-v358-results.json`, `gss-v358b-results.json`).
 
 | Hypothesis | Result | Post hoc assessment |
 |---|---|---|
-| H89 over-dispersion about persons, English (two-way bootstrap) | **confirmed**, 8 of 9 | replicates H81 on new items and people |
-| H90 the same in Spanish, on unread items | **confirmed**, 8 of 9 | independent language transfer |
+| H89 over-dispersion about persons, English (two-way bootstrap) | **confirmed**, 8 of 9 | replicates H81 on new items; the slope is pooled over group and within-group parts (Part I, Section 5) |
+| H90 the same in Spanish, on unread items | **confirmed**, 8 of 9 | language transfer on unread items (people partly reused) |
 | H91 item-level errors carry across languages | **confirmed**, 9 of 9 (0.79–0.99) | independent language transfer |
 | H92 shared item errors beyond a common slope | **confirmed**, 0.60 | replicates H86 |
 | H93 the frozen law predicts b better than a frozen constant | **confirmed**, 7 of 9 (two ties) | weak: against per-level constants, one shared γ, an additive-noise predictor or a free line it would have won for only 3–6 of 9 |
@@ -409,7 +409,7 @@ Three did not survive. On these items the models knew almost nothing about the l
 
 **Table 10.** v3.58 and v3.58b, single sealed runs; verdicts as registered.
 
-What v3.58 adds is independent: on new items and new people, single models over-spread individuals in English and in Spanish, and their item-level errors are the same errors in both languages and shared across models.
+What v3.58 adds: on unread items, single models over-spread individuals in English and in Spanish, and their item-level errors are the same errors in both languages and shared across models.
 
 ### 3.15 Further regularities (post hoc)
 
