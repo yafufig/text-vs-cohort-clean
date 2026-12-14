@@ -107,6 +107,8 @@ Every numbered hypothesis registered from plan v2 to amendment v3.54. H44–H47 
 | H93 | v3.58b | Frozen exponent law b = ρ^(1−γ) beats a frozen constant for ≥ T − 2 models | same; registered before the v3.58 manifest | yes | **confirmed**: 7 of 9 | main 3.14 |
 | H94 | v3.58b | γ of the nine-model average exceeds the median single-model γ | same | yes | **confirmed**: 1.03 vs 0.79 | main 3.14 |
 
+Post hoc note on H93–H94 (after the adversarial review of the exponent law): the verdicts stand as registered, but b = ρ^(1−γ) is an identity once γ is defined by the spread ratio; H93 beat only a weak constant and H94 is nearly guaranteed by the linear-pool effect (main paper Section 3.14, Table 10).
+
 Post hoc note on H74–H80 (after the adversarial review of the mathematical account): the verdicts stand as registered, but H74 and H75 are expected for any calibrated, less-informed forecaster, H77 is an identity and H76 is largely implied by convexity; see main paper Section 3.12, Table 8.
 
 Open-data ANES tests (not counted below): **H44** (v3.42, GPT-6.2 within ±0.02 of COH over 800) — not tested, gate failed (61/600 invalid; scraper fault); with P1 fill +0.018 [+0.011, +0.025]. **H45** (GPT-6.2 better than GLM-5.2) — not tested in v3.42. Amended v3.42a (decided after the v3.42 numbers): H44 within margin, +0.009 [+0.003, +0.015] (COH significantly ahead); H45 confirmed, −0.005 [−0.010, −0.001]. **H46** (v3.43, COH ahead in all 12 elicitation cells) — confirmed. **H47** (best variant vs the v3.41 prompt) — descriptive: no variant improved by more than 0.004. Section 5.24b, 5.27.

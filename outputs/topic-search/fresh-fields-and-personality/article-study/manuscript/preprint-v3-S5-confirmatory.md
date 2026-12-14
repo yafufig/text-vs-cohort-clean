@@ -1068,4 +1068,4 @@ Plans `text-vs-cohort-plan-v3.58.md` (committed before any model call) and `text
 | Nemotron-SEA-LION-120B | 0.45 [0.21, 0.68] | 0.35 [0.06, 0.61] | 0.98 | 0.71 | 0.78 | 1.382 / 1.571 |
 | Qwen-SEA-LION-397B | 0.68 [0.49, 0.90] | 0.49 [0.21, 0.75] | 0.81 | 0.75 | 0.76 | 0.182 / 0.265 |
 
-H89–H94 confirmed. The law's advantage over the constant is large for four models and negligible for GLM-5.2 and Gemma-4-31B (0.160 against 0.161, 0.165 against 0.166); it loses for DeepSeek and Gemma-4-26B. The nine-model average had γ = 1.03 on these items.
+H89–H94 confirmed as registered; after an adversarial review the exponent law is withdrawn as an identity and H93–H94 are assessed as weak (main paper Section 3.14). The law's advantage over the constant is large for four models and negligible for GLM-5.2 and Gemma-4-31B (0.160 against 0.161, 0.165 against 0.166); it loses for DeepSeek and Gemma-4-26B. The nine-model average had γ = 1.03 on these items.
