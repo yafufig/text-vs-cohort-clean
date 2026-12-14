@@ -1089,3 +1089,24 @@ Plan `text-vs-cohort-plan-v3.59.md` and code `gss_v359.py` were committed before
 | COH | 0.98 | 0.96 [0.79, 1.07] | [−0.24, 0.19] | 0.88 | — | — |
 
 Rivals on the same 50 pilot people (means over 40 draws): persona logit 0.683, political ridge 0.687; two-level-repaired ensemble 0.641; full-cohort regression 0.601. H95, H97 and H99 confirmed; H96, H98 and H100 refuted. Personalisation helped in every pilot draw for every model, and the pilot predicted it in 62–97 % of draws, so H97 tested only the side of the threshold above one half.
+
+### 5.45 A sealed test of shared readings, monoculture and the lens model (v3.60, v3.60b, registered)
+
+Plan `text-vs-cohort-plan-v3.60.md` and code `anes_v360.py` were committed before any model call; the amendment `text-vs-cohort-plan-v3.60b.md` with `anes_v360b.py` before the manifest; the manifest `anes2024-v360-manifest.json` before any answer to the twelve ANES items (V241230, V241231, V241232, V241233, V241235, V241291, V241314, V241315, V241335, V241345, V241303, V241324) was read; single runs wrote `anes-v360-results.json` and `anes-v360b-results.json`. 800 test and 969 cohort people as v3.41; 7,200 calls; every model passed the gate with no invalid answer.
+
+Agreement of person-level deviations (people answering all twelve items): model–model median 0.73, model–COH 0.61, model–answers 0.24, COH–answers 0.33. Per-person Brier correlation: model–model 0.70, model–COH 0.61. Within-group slopes b_I [95 %]: Qwen3.5-397B 0.44 [0.27, 0.61], DeepSeek-V4-Flash 0.49 [0.30, 0.70], GLM-5.2 0.52 [0.30, 0.72], Gemma-4-31B 0.74 [0.53, 0.97], Qwen3.8-27B 0.47 [0.28, 0.71], GLM-5.3-Flash 0.53 [0.29, 0.82], Gemma-4-26B 0.37 [0.19, 0.63], Nemotron-SEA-LION-120B 0.39 [0.22, 0.59], Qwen-SEA-LION-397B 0.55 [0.37, 0.76]; COH 0.70.
+
+| Model | R_e (cohort) | R_s | G | C | Judge, held-out | Linear model of judge, held-out |
+|---|---:|---:|---:|---:|---:|---:|
+| Qwen3.5-397B | 0.255 | 0.851 | 0.471 | 0.009 | 0.212 | 0.228 |
+| DeepSeek-V4-Flash | 0.255 | 0.690 | 0.390 | 0.011 | 0.148 | 0.172 |
+| GLM-5.2 | 0.255 | 0.842 | 0.443 | 0.016 | 0.206 | 0.215 |
+| Gemma-4-31B | 0.255 | 0.785 | 0.516 | 0.031 | 0.219 | 0.230 |
+| Qwen3.8-27B | 0.255 | 0.722 | 0.371 | 0.016 | 0.150 | 0.165 |
+| GLM-5.3-Flash | 0.255 | 0.739 | 0.458 | 0.009 | 0.180 | 0.211 |
+| Gemma-4-26B | 0.255 | 0.811 | 0.458 | 0.015 | 0.190 | 0.206 |
+| Nemotron-SEA-LION-120B | 0.256 | 0.770 | 0.374 | 0.003 | 0.149 | 0.174 |
+| Qwen-SEA-LION-397B | 0.255 | 0.874 | 0.473 | 0.017 | 0.223 | 0.232 |
+| Ensemble (9) | 0.255 | 0.939 | 0.508 | 0.033 | 0.243 | 0.239 |
+
+H101–H105, H107 and H108 confirmed; H106 refuted. The ensemble, which is already nearly linear in the cues (R_s 0.94), is not improved by its linear model.

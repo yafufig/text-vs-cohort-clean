@@ -114,6 +114,15 @@ Every numbered hypothesis registered from plan v2 to amendment v3.54. H44–H47 
 | H99 | v3.59 | Two-level-repaired ensemble beats the better of persona logit and political ridge on the same 50 people | same | yes | **confirmed**: −0.042 [−0.047, −0.037] | Part I 6 |
 | H100 | v3.59 | Two-level recalibration beats one-factor recalibration for ≥ T − 2 models | same | yes | **refuted**: 0 of 9 | Part I 5 |
 
+| H101 | v3.60 | Median model–model person-level agreement exceeds median model–COH agreement | ANES 2024, 12 unread items, 800; sealed | yes, before any model call | **confirmed**: 0.73 vs 0.61 | Part I 8 |
+| H102 | v3.60 | Median model–model agreement exceeds median model–answers agreement by ≥ 0.3 | same | yes | **confirmed**: 0.73 vs 0.24 | Part I 8 |
+| H103 | v3.60 | Median model–model correlation of per-person Brier exceeds model–COH | same | yes | **confirmed**: 0.70 vs 0.61 | Part I 8 |
+| H104 | v3.60 | Cross-validated Procrustes gain < 0.10 for ≥ T − 2 models | same | yes | **confirmed**: 9 of 9 | Part I 8 |
+| H105 | v3.60 | Within-group b_I upper bound < 1 for ≥ T − 2 models | same | yes | **confirmed**: 9 of 9 | Part I 5, 8 |
+| H106 | v3.60 | At least one model with b_I upper bound < 1/2 | same | yes | **refuted**: 0 of 9 (5 point estimates below 1/2) | Part I 8 |
+| H107 | v3.60b | Lens model: abs(C) < 0.05 for ≥ T − 2 models (environment fitted on the cohort) | same; registered before the v3.60 manifest | yes | **confirmed**: 9 of 9 | Part I 8 |
+| H108 | v3.60b | The cross-validated linear model of the judge beats the judge for ≥ T − 2 models | same | yes | **confirmed**: 9 of 9 | Part I 8 |
+
 Post hoc note on H93–H94 (after the adversarial review of the exponent law): the verdicts stand as registered, but b = ρ^(1−γ) is an identity once γ is defined by the spread ratio; H93 beat only a weak constant and H94 is nearly guaranteed by the linear-pool effect (main paper Section 3.14, Table 10).
 
 Post hoc note on H74–H80 (after the adversarial review of the mathematical account): the verdicts stand as registered, but H74 and H75 are expected for any calibrated, less-informed forecaster, H77 is an identity and H76 is largely implied by convexity; see main paper Section 3.12, Table 8.
@@ -122,9 +131,9 @@ Open-data ANES tests (not counted below): **H44** (v3.42, GPT-6.2 within ±0.02 
 
 Open-data follow-up (not counted): **H57** (v3.48, prior beats P4-CV at N = 50 on the abortion items with directed wording) — insufficient precision, +0.0001 [−0.0022, +0.0021]; **H57b** (sign agreement ≥ 0.8) — confirmed, 1.00. Section 5.31.
 
-Counts (105 rows). 54 confirmed (H95, H97, H99, H89, H90, H91, H92, H93, H94, H87, H88, H81, H85, H86, H74, H75, H76, H77, H78, H79, H80, H73, H68, H70, H63, H64, H65, H66, H60, H61, H1, H2a, H4, H10b, H11a, H11c, H12a, H12b, H16-G, H16-G-100NP, H24, H26, H27, H28, H31, H33, H33r, H33p, H40, H41, H42, H48, H49, H55). 28 refuted (H96, H98, H100, H82, H83, H84, H71, H72, H67, H69, H62, H1+, H2b, H9, H13, H19, H21, H22, H30, H35, H36, H37, H38, H50, H54, H56, H58, H59). 7 insufficient precision (H3, H10a, H11b, H12c, H16, H23, H43).
+Counts (113 rows). 61 confirmed (H101, H102, H103, H104, H105, H107, H108, H95, H97, H99, H89, H90, H91, H92, H93, H94, H87, H88, H81, H85, H86, H74, H75, H76, H77, H78, H79, H80, H73, H68, H70, H63, H64, H65, H66, H60, H61, H1, H2a, H4, H10b, H11a, H11c, H12a, H12b, H16-G, H16-G-100NP, H24, H26, H27, H28, H31, H33, H33r, H33p, H40, H41, H42, H48, H49, H55). 29 refuted (H106, H96, H98, H100, H82, H83, H84, H71, H72, H67, H69, H62, H1+, H2b, H9, H13, H19, H21, H22, H30, H35, H36, H37, H38, H50, H54, H56, H58, H59). 7 insufficient precision (H3, H10a, H11b, H12c, H16, H23, H43).
 The remaining 16: 4 mixed (H29, H32, H34 per model; H51, refuted as published and mixed after the erratum of Section 5.33); 2 two-sided comparisons that ended on the forecast side (H20 ridge ahead, H25 behind P1); 6 descriptive (H10c, H14, H15, H17, H18, H39); 4 not run (H5–H8, withdrawn in v3).
-Sealed: 71 of the 87 hypotheses that were run used sealed targets (IPIP-5 test 20, IPIP-5 reserve 11, GSS 2024 30, ANES 2024 10). Fourteen used open data: H16-G-100NP and H27 (100NP), H31 and H32 (GSS 2021–22), H33, H33r, H33p and H34 (GSS 2016–18), H37–H40 (GSS 2016–22), H18 (IPIP-4), and H17, which mixes open IPIP-4 with the IPIP-5 run.
+Sealed: 79 of the 95 hypotheses that were run used sealed targets (IPIP-5 test 20, IPIP-5 reserve 11, GSS 2024 30, ANES 2024 18). Fourteen used open data: H16-G-100NP and H27 (100NP), H31 and H32 (GSS 2021–22), H33, H33r, H33p and H34 (GSS 2016–18), H37–H40 (GSS 2016–22), H18 (IPIP-4), and H17, which mixes open IPIP-4 with the IPIP-5 run.
 (Superseded.) An earlier version of this paragraph described the ledger at 60 tests run (24 confirmations, 18 refutations); the current counts are those given above. Note also that H81, H89 and H90 use the pooled person-level slope, which mixes group and within-group parts (Part I, Section 5).
 Registered tests without an H number are not listed: v3.23 (post-hoc tuned envelope, Section 5.11) and v3.30 (Twin-2K-500 re-analysis, Section 5.15). Exploratory amendments v3.24, v3.27 and v3.29 (Appendix B) are not listed either.
 
