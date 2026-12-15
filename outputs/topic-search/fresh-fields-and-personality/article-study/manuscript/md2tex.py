@@ -71,7 +71,7 @@ tex = r"""\documentclass[11pt]{article}
 \setlength{\parskip}{4pt}\setlength{\parindent}{0pt}
 \title{""" + TITLE + r"""}
 \author{""" + AUTHORS + r"""}
-\date{Preprint, 14 December 2026}
+\date{Preprint, 15 December 2026}
 \begin{document}
 \maketitle
 """ + body + r"""
