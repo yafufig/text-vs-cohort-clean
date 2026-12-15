@@ -1110,3 +1110,36 @@ Agreement of person-level deviations (people answering all twelve items): model�
 | Ensemble (9) | 0.255 | 0.939 | 0.508 | 0.033 | 0.243 | 0.239 |
 
 H101–H105, H107 and H108 confirmed; H106 refuted. The ensemble, which is already nearly linear in the cues (R_s 0.94), is not improved by its linear model.
+
+
+### 5.46 A fixed personalisation weight and difficulty-adjusted monoculture (v3.61, registered)
+
+Plan `text-vs-cohort-plan-v3.61.md` and code `anes_v361.py`, `jepa_text.py` were committed before any model call; the manifest `anes2024-v361-manifest.json` (forecasts and the embedding-regression readers' embeddings) before any answer to the twelve ANES items (V241322x, V241350x, V241353x, V241389x, V241392x, V241395x, V241400x, V241403x, V241406x, V241409x, V241412x, V241338x) was read; one run wrote `anes-v361-results.json`. 800 test and 969 cohort people as v3.41; 7,200 calls. Gemma-4-26B (44 invalid answers) and Nemotron-SEA-LION-120B (45) failed the 5 % gate, so T = 7. The weight t = 0.6 was fixed from the 99 opened model-blocks (Proposition 15's window held for 91).
+
+| Model | Brier F | Brier B (group) | Brier F_0.6 | F_0.6 − F [95 %] | F_0.6 − B [95 %] | b_I |
+|---|---:|---:|---:|---:|---:|---:|
+| Qwen3.5-397B | 0.8169 | 0.8144 | 0.8115 | -0.0055 [-0.0097, -0.0022] | -0.0029 [-0.0075, +0.0026] | 0.43 |
+| DeepSeek-V4-Flash | 0.8025 | 0.8018 | 0.7989 | -0.0035 [-0.0063, -0.0010] | -0.0029 [-0.0064, +0.0005] | 0.48 |
+| GLM-5.2 | 0.7807 | 0.7853 | 0.7771 | -0.0036 [-0.0063, -0.0010] | -0.0083 [-0.0123, -0.0040] | 0.60 |
+| Gemma-4-31B | 0.8078 | 0.8126 | 0.8061 | -0.0018 [-0.0039, +0.0003] | -0.0065 [-0.0096, -0.0034] | 0.65 |
+| Qwen3.8-27B | 0.8458 | 0.8420 | 0.8399 | -0.0059 [-0.0084, -0.0035] | -0.0021 [-0.0054, +0.0010] | 0.39 |
+| GLM-5.3-Flash | 0.7877 | 0.7937 | 0.7871 | -0.0006 [-0.0027, +0.0014] | -0.0066 [-0.0097, -0.0036] | 0.74 |
+| Qwen-SEA-LION-397B | 0.8035 | 0.8031 | 0.8001 | -0.0034 [-0.0060, -0.0008] | -0.0030 [-0.0067, +0.0007] | 0.48 |
+
+COH Brier 0.6849, cohort shares 0.7692; b_I of COH 0.79. Difficulty-adjusted monoculture (per-person Brier): partial correlation given the shares' loss 0.79 model–model against 0.64 model–COH; excess loss 0.84 against 0.48; raw 0.80 against 0.63. The embedding-regression readers (a frozen encoder of the persona text, a ridge map to the embedding of the chosen option fitted on the cohort, softmax over options; bge-small and Qwen3.5-2B) did not beat the cohort shares (Brier 0.7752 and 0.8432; H114 refuted); their within-group slopes of 2.1 and 24.9 reflect forecasts that barely vary across people, so H115 and H116 are met only degenerately and carry no information. These readers are latent regressions, not JEPAs in the sense of Section 8.
+
+H109, H111, H112, H113 confirmed; H110, H114 refuted; H115–H116 uninformative.
+
+### 5.47 Do caption-trained text JEPAs read people like the models or like the answers? (v3.61c, registered; failed for the good-view arm)
+
+Plan `text-vs-cohort-plan-v3.61c.md` (with addenda v3.61d) was committed before the v3.61 manifest. Three BERT-S encoders were trained by us with the authors' code (`galilai-group/prh-proof`, commit 5f66089) on Flickr30k captions only, identical except for the objective: a good-view JEPA (another caption of the same image as the view), a bad-view JEPA (spans of one caption) and next-token prediction; batch 128 (the 24 GB GPU could not hold 256), 200 epochs, lr 5e-4. Persona texts (91–117 tokens) were embedded locally line by line (each line under the 64-token window) and averaged. Mutual 10-NN alignment over the 765 people answering all twelve items (chance 0.013):
+
+| Reader | with answers | with COH | with the LLM consensus |
+|---|---:|---:|---:|
+| J-good | 0.012 | 0.012 | 0.012 |
+| J-bad | 0.025 | 0.110 | 0.058 |
+| NTP | 0.024 | 0.161 | 0.085 |
+| bge | 0.027 | 0.134 | 0.081 |
+| qwen2b | 0.021 | 0.163 | 0.083 |
+
+The good-view encoder had collapsed: its output varied across inputs by 5 × 10⁻⁶ of its norm, on persona texts and on Flickr captions alike, so it sits at chance everywhere. H117 and H118 are therefore refuted as registered but test nothing about good views; H119 is met only because the collapsed reader scores zero on both contrasts; H120 holds: every working text reader, including encoders that never saw a survey, places people far closer to the language models' consensus and to the persona regression than to their own answers. Amendment v3.61e retrains the three arms with the authors' anti-collapse recipe (lr 1e-4, gradient clipping 1.0) under a collapse gate fixed in advance.
