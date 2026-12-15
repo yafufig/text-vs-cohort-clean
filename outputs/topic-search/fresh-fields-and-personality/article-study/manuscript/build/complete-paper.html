@@ -46,7 +46,7 @@ li { margin: .15em 0; }
 .placeholder { color: #8a1c1c; }
 </style></head><body><div class="titleblock"><h1>Knowing More, Predicting Worse: Hierarchical Miscalibration of Language Models as Survey Respondents (complete version)</h1><p class="author">Dmitrii Iarochkin, Aleksandr Mamleev, Matvei Sokolov, Egor Yurov</p><p class="status">Preprint — 2026-12-14</p></div>
 <h2>Abstract</h2>
-<p>Language models are increasingly asked to stand in for survey respondents. We ask what such a reader of people gets wrong, using an exact decomposition of forecast error over the person tree (population, group, individual) and a programme of tests whose targets stayed sealed until every forecast was committed: personality items, the 2024 General Social Survey, the 2024 American National Election Studies and the IPIP-NEO item tree, nine open-weight models, about 50,000 sealed model calls in the last five tests alone, and a ledger of 125 registered hypotheses of which 66 were confirmed and 33 refuted. Two errors recur. First, the models carry little information about the level of each item, and their level errors are shared: across models they form a nearly rank-one matrix (first component 75–78 %), they are the same errors when the questions are asked in Spanish (correlation 0.79–0.99 on unread items), and they do not transfer through facets of the Big Five, so a per-item offset learned from answers repairs them far better than any curve across items. Second, the models know something about individuals but use it at the wrong scale. Splitting each forecast into a group part (party by ideology) and a within-group part, the within-group calibration slope was below one in all 80 model-blocks we could decompose (median 0.54, against 0.93 between groups), and below 0.5 in 35 of them: there the model's personalisation is worse than its own group average although it carries real information about the person (post hoc; a reader gains from personalising only if that slope exceeds one half). Pooled person-level slopes, the quantity our earlier registered tests used, mix the two levels and were below one for 8 of 9 models in sealed English and Spanish tests that resampled items as well as people. A sealed test registered for the decomposition (v3.59, twelve unread items) confirmed within-group over-dispersion for 7 of 9 models, but on those items no model fell below the one-half threshold, and recalibrating the group and within-group parts separately did not beat resetting the level (refuted). A full-cohort regression on the same persona beat every model, but structure and level can be separated: an ensemble whose item levels are reset by a 50-person pilot beat a regression fitted on the same pilot (sealed, −0.034 [−0.038, −0.029] Brier, and −0.013 [−0.016, −0.009] against a political ridge added after review; and, registered against both a persona regression and a political ridge on new items, −0.042 [−0.047, −0.037]), and once levels were reset the models were worth more respondents for individuals than for subgroup gaps. In the spirit of the Platonic Representation Hypothesis, the nine models also converge on how they read the same people: in a sealed test their person-level forecasts agreed with each other at 0.73, more than with the best persona regression (0.61) and three times more than with the people's answers (0.24), they shared errors on the same people beyond what a person's difficulty explains (post hoc), and, as Goldberg found for clinicians, a linear model of each model's use of the persona beat the model itself on held-out people. The same decomposition, applied post hoc to adapters trained through Adaption, a personal LoRA, published digital twins and generated images, shows where the two errors arise: training on cohort answers learns the item levels, training on one person's history produces the most over-dispersed reader, and image generators amplify group contrasts instead. We also report what did not survive review or sealed tests, including three mathematical readings of our own.</p>
+<p>Language models are increasingly asked to stand in for survey respondents. We ask what such a reader of people gets wrong, using an exact decomposition of forecast error over the person tree (population, group, individual) and a programme of tests whose targets stayed sealed until every forecast was committed: personality items, the 2024 General Social Survey, the 2024 American National Election Studies and the IPIP-NEO item tree, nine open-weight models, about 50,000 sealed model calls in the last five tests alone, and a ledger of 129 registered hypotheses of which 69 were confirmed and 34 refuted. Two errors recur. First, the models carry little information about the level of each item, and their level errors are shared: across models they form a nearly rank-one matrix (first component 75–78 %), they are the same errors when the questions are asked in Spanish (correlation 0.79–0.99 on unread items), and they do not transfer through facets of the Big Five, so a per-item offset learned from answers repairs them far better than any curve across items. Second, the models know something about individuals but use it at the wrong scale. Splitting each forecast into a group part (party by ideology) and a within-group part, the within-group calibration slope was below one in all 80 model-blocks we could decompose (median 0.54, against 0.93 between groups), and below 0.5 in 35 of them: there the model's personalisation is worse than its own group average although it carries real information about the person (post hoc; a reader gains from personalising only if that slope exceeds one half). Pooled person-level slopes, the quantity our earlier registered tests used, mix the two levels and were below one for 8 of 9 models in sealed English and Spanish tests that resampled items as well as people. A sealed test registered for the decomposition (v3.59, twelve unread items) confirmed within-group over-dispersion for 7 of 9 models, but on those items no model fell below the one-half threshold, and recalibrating the group and within-group parts separately did not beat resetting the level (refuted). A full-cohort regression on the same persona beat every model, but structure and level can be separated: an ensemble whose item levels are reset by a 50-person pilot beat a regression fitted on the same pilot (sealed, −0.034 [−0.038, −0.029] Brier, and −0.013 [−0.016, −0.009] against a political ridge added after review; and, registered against both a persona regression and a political ridge on new items, −0.042 [−0.047, −0.037]), and once levels were reset the models were worth more respondents for individuals than for subgroup gaps. In the spirit of the Platonic Representation Hypothesis, the nine models also converge on how they read the same people: in a sealed test their person-level forecasts agreed with each other at 0.73, more than with the best persona regression (0.61) and three times more than with the people's answers (0.24), they shared errors on the same people beyond what a person's difficulty explains (post hoc), and, as Goldberg found for clinicians, a linear model of each model's use of the persona beat the model itself on held-out people. The same decomposition, applied post hoc to adapters trained through Adaption, a personal LoRA, published digital twins and generated images, shows where the two errors arise: training on cohort answers learns the item levels, training on one person's history produces the most over-dispersed reader, and image generators amplify group contrasts instead. We also report what did not survive review or sealed tests, including three mathematical readings of our own.</p>
 <p><strong>How this document is organised.</strong> Part I (this part) states the common theme and the main numbers. Part II reproduces every experiment of the main text in full, and Part III the full preprint with every confirmatory result, the ledger of all 99 registered hypotheses and all appendices, so that no experiment or number of the project is left out.</p>
 <h2>1 Introduction</h2>
 <p>A language model given a persona and a questionnaire returns a distribution over answers. Studies that use such "silicon samples" (Argyle et al. 2023) ask whether the distributions match real people; critics show that they often do not (Bisbee et al. 2024; Santurkar et al. 2023; Dominguez-Olmedo et al. 2024), and that the item mean of real respondents can beat released model predictions (Ahn et al. 2026). Between "the models are good" and "the models are bad" lies a more useful question: which part of a forecast is wrong, and what repairs it?</p>
@@ -149,6 +149,13 @@ li { margin: .15em 0; }
 <td>JEPA vs next-token readers of persona texts</td>
 <td>H120 confirmed; H117, H118 refuted and H119 degenerate (good-view encoder collapsed)</td>
 </tr>
+<tr>
+<td>v3.61e</td>
+<td>same; encoders retrained with the authors' anti-collapse recipe</td>
+<td style="text-align: right;">—</td>
+<td>same</td>
+<td>H122–H124 confirmed; H121 not</td>
+</tr>
 </tbody>
 </table></div>
 <div class="tblock"><p class="caption"><strong>Table 1.</strong> The sealed tests behind the main claims (full list in Appendix D).</p>
@@ -244,7 +251,7 @@ li { margin: .15em 0; }
 <div class="tblock"><p class="caption"><strong>Table 3.</strong> Person-level agreement on v3.55 (<code>procrustes-persons-v355.json</code>).</p>
 <p>Two findings follow. First, the models read the same people in almost the same way—more alike than any of them is to the best persona regression fitted on real answers (0.77 against 0.63), and three times as alike as any of them is to the answers (about 0.25). They share a reading of persons that is only partly in the data: a common prior about what people like this say. Second, that reading is not merely misrouted: rotating a model's deviations onto the answers adds only 0.02–0.10 to its agreement (most for the weakest model, Qwen3.8-27B, 0.18 to 0.28), so little of the missing agreement is information attached to the wrong options; a rotation cannot detect information the deviations carry in other, nonlinear forms. On the three GSS items answered jointly by the same people in v3.58, a model's English and Spanish readings agreed at 0.42–0.91 (0.46–0.92 after rotation).</p>
 <p><strong>Three classical links (v3.55, post hoc; <code>classic_links.py</code>).</strong> <em>Ensembles.</em> By the ambiguity decomposition, the error of an equal-weight ensemble equals the models' mean error minus their diversity, exactly (Krogh &amp; Vedelsby 1995). The nine models' diversity was 0.023 of a mean Brier of 0.737 (3 %): 13 % of the item-level error and 2 % of the person-level error, which is why averaging helps the spread of individuals but barely moves the shared level errors. <em>Monoculture.</em> The models fail on the same people: the per-person Brier scores of two models correlated at a median of 0.77, against 0.60 between a model and the cohort regression, and 1.6 % of respondents were in the worst decile of all nine models at once, where independent errors would put almost none. Shared readings thus produce the outcome homogenisation that algorithmic monoculture predicts (Kleinberg &amp; Raghavan 2021; Bommasani et al. 2022), beyond what person difficulty alone explains. <em>Dimension.</em> The models' person readings had an effective dimension (participation ratio) of 1.6–2.3, but so had the cohort regression (2.2), against 23 for the answers: a persona of eleven attributes supports only a few axes of individual difference for any reader, so this is a property of persona-based prediction, not of language models.</p>
-<p><strong>Does a JEPA read people differently? (v3.61c, registered; v3.61e pending).</strong> Balestriero and LeCun prove that JEPAs trained on good views, two observations of one state of the world, converge to one representation up to a rotation, and read next-token prediction as a JEPA with bad views (Balestriero &amp; LeCun 2026b; but see Li 2026). Our language models converge on people without converging on the people's answers, which is what a shared but biased representation would look like. We trained three small text encoders with the authors' code on Flickr30k captions, identical except for the objective (good-view JEPA, bad-view JEPA, next-token prediction), and embedded the persona texts. The good-view encoder collapsed to a constant output, so the registered contrasts (H117–H119) tested nothing about good views; a retraining with the authors' anti-collapse recipe is registered (v3.61e). One registered result stands (H120): every working text reader, including encoders that never saw a survey, placed people far nearer to the language models' consensus (mutual 10-NN 0.06–0.09) and to the persona regression (0.11–0.16) than to their own answers (0.02–0.03, chance 0.013). On persona texts the shared reading is a property of the text, not of the training objective, a caution for alignment metrics computed on shared inputs.</p>
+<p><strong>Does a JEPA read people differently? (v3.61c, v3.61e, registered).</strong> Balestriero and LeCun prove that JEPAs trained on good views, two observations of one state of the world, converge to one representation up to a rotation, and read next-token prediction as a JEPA with bad views (Balestriero &amp; LeCun 2026b; but see Li 2026). Our language models converge on people without converging on the people's answers, which is what a shared but biased representation would look like. We trained three small text encoders with the authors' code on Flickr30k captions, identical except for the objective (good-view JEPA, bad-view JEPA, next-token prediction), and embedded the persona texts. In the first run the good-view encoder collapsed to a constant output (v3.61c); retrained with the authors' anti-collapse recipe and a collapse gate fixed in advance, all three passed (v3.61e). Good views moved the reading of people away from the language models' consensus (mutual 10-NN 0.065 against 0.082 for the next-token twin; contrast with the answers +0.019 [0.011, 0.025], H123) and slightly toward the answers relative to bad views (+0.005 [0.001, 0.009], H122), but not relative to next-token prediction (+0.002 [-0.001, 0.006], H121 not confirmed). The direction is the theorem's; the size is small. What dominates is the registered H120/H124: every text reader, including encoders that never saw a survey, placed people far nearer to the language models' consensus (0.05–0.08) and to the persona regression (0.11–0.16) than to their own answers (0.020–0.027, chance 0.013). On persona texts the shared reading is a property of the text; good views dilute it without correcting it, a caution for alignment metrics computed on shared inputs.</p>
 <p><strong>A psychological reading: the lens model (v3.55, post hoc; <code>lens_model.py</code>).</strong> Psychology has studied human judges of other people for seventy years, and two of its classical results describe the models closely. In Brunswik's lens model, a judge's accuracy decomposes into the predictability of the target from the cues (R_e), the consistency with which the judge uses the cues (R_s), the match between the judge's and the environment's cue weights (G), and valid knowledge beyond the linear use of cues (C) (Tucker 1964). With the persona attributes as cues, averaged over item-options: R_e = 0.42 (fitted on the same people, so optimistic), R_s = 0.80–0.89 for single models and 0.95 for the ensemble, G = 0.46–0.56, and C between −0.001 and 0.021. The models are consistent judges with half-right cue weights, and what they add beyond a linear function of the persona is uncorrelated with what the persona leaves unexplained in the answers (C ≈ 0). This rules out only knowledge that is linear in the residual: a residual can still carry signal through its square or interactions (the fourth review gives a construction). The stronger statement rests on Goldberg's test: that residual, 10–20 % of their forecast variance and the over-spread of Section 5, does more harm than good on average, because, as Goldberg found for clinicians (Goldberg 1970), the linear model of each judge was more accurate than the judge for all nine models (0.22–0.26 against 0.20–0.25). And the pattern of Table 3, judges agreeing with each other far more than with the people judged, is the consensus-without-accuracy that shared stereotypes produce in interpersonal perception (Kenny &amp; Albright 1987).</p>
 <p>Read together with Section 5, this gives the hierarchical miscalibration a source: language models converge on a shared, partly data-free picture of individuals, and they spread that picture further than their accuracy supports. <strong>The sealed test (v3.60, v3.60b).</strong> We registered these readings before reading twelve further ANES items (trust in the courts, big interests, government waste, corruption, whether elections make government listen, the national economy, accurate vote counting, trust in election officials and in the news media, the Manhattan verdict on Donald Trump, the importance of abortion, and a free press), asked of the 800 ANES test people (7,200 calls; plans <code>text-vs-cohort-plan-v3.60.md</code>, <code>-v3.60b.md</code>). Every prediction but one held. The models agreed with each other at 0.73, more than with the cohort regression (0.61, H101) and by far more than with the answers (0.24, H102; the regression itself reached 0.33). Their per-person errors correlated at 0.70 between models against 0.61 with the regression (H103), but this registered criterion is not specific: forecasters that ignore the persona altogether, cohort answer shares from resampled 100-person samples, reach 0.95 with each other on the same people, because a person's loss is driven mostly by how unusual the answers are (the fourth review's point, which we reproduced; <code>mono_specificity.py</code>). Adjusted for that difficulty the models still shared errors: partial correlation given the loss of the cohort shares 0.60 between models against 0.41 with the regression, and excess loss over those shares 0.67 against 0.42 (post hoc). Registered for the next twelve items (v3.61), the adjusted sharing held and was larger: partial correlation 0.79 between models against 0.64 with the regression (H112), excess loss 0.84 against 0.48 (H113). H101–H103 also describe a shared signal, not a miscalibration: the review constructs a world in which every forecaster is calibrated to its own signal and all six numbers are reproduced. The miscalibration rests on the within-group slopes (H105) and on Goldberg's test (H108). A Procrustes rotation added less than 0.10 agreement with the answers for all nine models (H104). Within groups, b_I's upper bound was below one for all nine (H105), but for none below one half (H106 refuted), although five of nine point estimates were below one half (0.37–0.49), so harmful personalisation is plausible but not established. In the lens model with the environment fitted on the cohort, |C| was below 0.05 for all nine models (0.003–0.031, H107), and the linear model of each judge, fitted on half of the people, beat the judge on the other half for all nine (H108; 0.165–0.232 against 0.148–0.223). The convergence of errors with model scale remains untested in a registered design.</p>
 <h2>9 What did not hold</h2>
@@ -7472,6 +7479,52 @@ Large shrinkage of real differences: Black vs white on the death penalty (−0.1
 </tbody>
 </table></div>
 <p>The good-view encoder had collapsed: its output varied across inputs by 5 × 10⁻⁶ of its norm, on persona texts and on Flickr captions alike, so it sits at chance everywhere. H117 and H118 are therefore refuted as registered but test nothing about good views; H119 is met only because the collapsed reader scores zero on both contrasts; H120 holds: every working text reader, including encoders that never saw a survey, places people far closer to the language models' consensus and to the persona regression than to their own answers. Amendment v3.61e retrains the three arms with the authors' anti-collapse recipe (lr 1e-4, gradient clipping 1.0) under a collapse gate fixed in advance.</p>
+<h3>5.48 The JEPA test with non-collapsed encoders (v3.61e, registered)</h3>
+<p>Plan <code>text-vs-cohort-plan-v3.61e.md</code> was committed before retraining. The three arms were retrained identically with <code>--lr 1e-4 --clip 1.0</code> (batch 128, 200 epochs, seed 0) on two RTX 4090 servers; all passed the collapse gate fixed in advance (relative spread of 500 Flickr validation-caption embeddings 0.86, 0.84 and 0.97, threshold 0.001). Persona texts were embedded locally line by line; one run wrote <code>anes-v361e-results.json</code>. Mutual 10-NN (765 people, chance 0.013):</p>
+<div class="tblock"><table>
+<thead>
+<tr>
+<th>Reader</th>
+<th style="text-align: right;">with answers</th>
+<th style="text-align: right;">with COH</th>
+<th style="text-align: right;">with the LLM consensus</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>J-good</td>
+<td style="text-align: right;">0.025</td>
+<td style="text-align: right;">0.121</td>
+<td style="text-align: right;">0.065</td>
+</tr>
+<tr>
+<td>J-bad</td>
+<td style="text-align: right;">0.020</td>
+<td style="text-align: right;">0.107</td>
+<td style="text-align: right;">0.050</td>
+</tr>
+<tr>
+<td>NTP</td>
+<td style="text-align: right;">0.024</td>
+<td style="text-align: right;">0.162</td>
+<td style="text-align: right;">0.082</td>
+</tr>
+<tr>
+<td>bge</td>
+<td style="text-align: right;">0.027</td>
+<td style="text-align: right;">0.134</td>
+<td style="text-align: right;">0.081</td>
+</tr>
+<tr>
+<td>qwen2b</td>
+<td style="text-align: right;">0.021</td>
+<td style="text-align: right;">0.163</td>
+<td style="text-align: right;">0.083</td>
+</tr>
+</tbody>
+</table></div>
+<p>H121 (good views vs next-token, alignment with answers) +0.0017 [-0.0010, 0.0062], not confirmed; H122 (good vs bad views) +0.0055 [0.0011, 0.0085], confirmed; H123 (shift from the consensus toward the answers, good views vs next-token) +0.0186 [0.0113, 0.0248], confirmed, mostly through lower alignment with the consensus; H124 confirmed for all five readers. Reader–reader alignment: J-good with J-bad 0.33, with next-token 0.30, with bge 0.22, with Qwen-2B 0.17.</p>
+<p><strong>Exploratory checks that did not survive (2026-12-15).</strong> (i) An effective number of independent forecasters from per-person excess Brier (1.47 for nine models on v3.60, 1.20 for seven on v3.61; <code>eff_n.py</code>) is an algebraic restatement of the error correlations of H112–H113 and depends on the difficulty adjustment (1.4–1.8; 1.2–1.5); an adversarial review found it a near-tautology and the "one regression equals eight models" reading invalid. (ii) On the three ANES blocks the models' level errors pointed toward Republican answers because Democrats were predicted as less Democratic than they were (<code>partisan_lean*.py</code>); a prediction stated before running the GSS blocks (|eD| &gt; |eR| for most models) failed (2 of 9 and 1 of 9; there Republicans were moderated), so the asymmetry is a property of the item sets, and what remains is the known damping of group contrasts.</p>
 <h2>6 Discussion and limitations</h2>
 <h3>6.1 What a language model is worth against a cohort</h3>
 <p>On the sealed IPIP-5 sample, as on open IPIP-4, no language-model approach was more accurate than a ridge regression fitted on the same 2,000 people and the same 20 answers (Sections 4 and 5). H1 is confirmed: every approach in its set was less accurate than P4, by +0.058 to +0.576. The fine-tuned reader (H11a) and the in-context models (H12a) did not beat P4 either. Stacking a prompted or in-context model onto P4 adds nothing (H10b and H12b confirmed), under the registered stacking fit and the S-stack alike. For the fine-tuned reader the stacking question stays open. H11b ended with insufficient precision under both fits: −0.0023 [−0.0076, +0.0028] under the registered stack, and −0.0052 [−0.0085, −0.0020] under the S-stack. The two readings agree, so H11b does not depend on the stacking fit. Against the tuned ridge, the S-stack gain shrinks to −0.0007 [−0.0033, +0.0017]; P4-CV itself gains −0.0045 over P4. A small gain of the 9B reader over the untuned ridge is therefore not excluded, but its point estimate is no larger than what tuning the ridge gives.</p>
@@ -9195,13 +9248,17 @@ Large shrinkage of real differences: Black vs white on the death penalty (−0.1
 | H118 | v3.61c | Good-view JEPA aligns with the answers more than the bad-view JEPA | same | yes | <strong>refuted</strong> as run; same caveat | Part I 8 |
 | H119 | v3.61c | Good views shift alignment from the LLM consensus toward the answers relative to next-token | same | yes | met only degenerately (collapsed reader) | Part I 8 |
 | H120 | v3.61c | Every text reader aligns with the LLM consensus more than with the answers | same | yes | <strong>confirmed</strong> (working readers 0.06–0.09 vs 0.02–0.03) | Part I 8 |</p>
+<p>| H121 | v3.61e | Retrained good-view JEPA aligns with the answers more than its next-token twin | as v3.61c; lr 1e-4, clip 1.0, collapse gate passed by all three | yes, before retraining | <strong>refuted</strong>: +0.002 [-0.001, 0.006] | Part I 8 |
+| H122 | v3.61e | Good-view JEPA aligns with the answers more than the bad-view JEPA | same | yes | <strong>confirmed</strong>: +0.005 [0.001, 0.009] | Part I 8 |
+| H123 | v3.61e | Good views shift alignment from the LLM consensus toward the answers relative to next-token | same | yes | <strong>confirmed</strong>: +0.019 [0.011, 0.025] | Part I 8 |
+| H124 | v3.61e | Every text reader aligns with the LLM consensus more than with the answers | same | yes | <strong>confirmed</strong> | Part I 8 |</p>
 <p>Post hoc note on H93–H94 (after the adversarial review of the exponent law): the verdicts stand as registered, but b = ρ^(1−γ) is an identity once γ is defined by the spread ratio; H93 beat only a weak constant and H94 is nearly guaranteed by the linear-pool effect (main paper Section 3.14, Table 10).</p>
 <p>Post hoc note on H74–H80 (after the adversarial review of the mathematical account): the verdicts stand as registered, but H74 and H75 are expected for any calibrated, less-informed forecaster, H77 is an identity and H76 is largely implied by convexity; see main paper Section 3.12, Table 8.</p>
 <p>Open-data ANES tests (not counted below): <strong>H44</strong> (v3.42, GPT-6.2 within ±0.02 of COH over 800) — not tested, gate failed (61/600 invalid; scraper fault); with P1 fill +0.018 [+0.011, +0.025]. <strong>H45</strong> (GPT-6.2 better than GLM-5.2) — not tested in v3.42. Amended v3.42a (decided after the v3.42 numbers): H44 within margin, +0.009 [+0.003, +0.015] (COH significantly ahead); H45 confirmed, −0.005 [−0.010, −0.001]. <strong>H46</strong> (v3.43, COH ahead in all 12 elicitation cells) — confirmed. <strong>H47</strong> (best variant vs the v3.41 prompt) — descriptive: no variant improved by more than 0.004. Section 5.24b, 5.27.</p>
 <p>Open-data follow-up (not counted): <strong>H57</strong> (v3.48, prior beats P4-CV at N = 50 on the abortion items with directed wording) — insufficient precision, +0.0001 [−0.0022, +0.0021]; <strong>H57b</strong> (sign agreement ≥ 0.8) — confirmed, 1.00. Section 5.31.</p>
-<p>Counts (125 rows). 66 confirmed (H120, H109, H111, H112, H113, H101, H102, H103, H104, H105, H107, H108, H95, H97, H99, H89, H90, H91, H92, H93, H94, H87, H88, H81, H85, H86, H74, H75, H76, H77, H78, H79, H80, H73, H68, H70, H63, H64, H65, H66, H60, H61, H1, H2a, H4, H10b, H11a, H11c, H12a, H12b, H16-G, H16-G-100NP, H24, H26, H27, H28, H31, H33, H33r, H33p, H40, H41, H42, H48, H49, H55). 33 refuted (H117, H118, H110, H114, H106, H96, H98, H100, H82, H83, H84, H71, H72, H67, H69, H62, H1+, H2b, H9, H13, H19, H21, H22, H30, H35, H36, H37, H38, H50, H54, H56, H58, H59). 7 insufficient precision (H3, H10a, H11b, H12c, H16, H23, H43).
+<p>Counts (129 rows). 69 confirmed (H122, H123, H124, H120, H109, H111, H112, H113, H101, H102, H103, H104, H105, H107, H108, H95, H97, H99, H89, H90, H91, H92, H93, H94, H87, H88, H81, H85, H86, H74, H75, H76, H77, H78, H79, H80, H73, H68, H70, H63, H64, H65, H66, H60, H61, H1, H2a, H4, H10b, H11a, H11c, H12a, H12b, H16-G, H16-G-100NP, H24, H26, H27, H28, H31, H33, H33r, H33p, H40, H41, H42, H48, H49, H55). 34 refuted (H121, H117, H118, H110, H114, H106, H96, H98, H100, H82, H83, H84, H71, H72, H67, H69, H62, H1+, H2b, H9, H13, H19, H21, H22, H30, H35, H36, H37, H38, H50, H54, H56, H58, H59). 7 insufficient precision (H3, H10a, H11b, H12c, H16, H23, H43).
 The remaining 16: 4 mixed (H29, H32, H34 per model; H51, refuted as published and mixed after the erratum of Section 5.33); 2 two-sided comparisons that ended on the forecast side (H20 ridge ahead, H25 behind P1); 6 descriptive (H10c, H14, H15, H17, H18, H39); 4 not run (H5–H8, withdrawn in v3).
-Sealed: 91 of the 107 hypotheses that were run used sealed targets (IPIP-5 test 20, IPIP-5 reserve 11, GSS 2024 30, ANES 2024 30). H115, H116 and H119 are counted as neither confirmed nor refuted. Fourteen used open data: H16-G-100NP and H27 (100NP), H31 and H32 (GSS 2021–22), H33, H33r, H33p and H34 (GSS 2016–18), H37–H40 (GSS 2016–22), H18 (IPIP-4), and H17, which mixes open IPIP-4 with the IPIP-5 run.
+Sealed: 95 of the 111 hypotheses that were run used sealed targets (IPIP-5 test 20, IPIP-5 reserve 11, GSS 2024 30, ANES 2024 34). H115, H116 and H119 are counted as neither confirmed nor refuted. Fourteen used open data: H16-G-100NP and H27 (100NP), H31 and H32 (GSS 2021–22), H33, H33r, H33p and H34 (GSS 2016–18), H37–H40 (GSS 2016–22), H18 (IPIP-4), and H17, which mixes open IPIP-4 with the IPIP-5 run.
 (Superseded.) An earlier version of this paragraph described the ledger at 60 tests run (24 confirmations, 18 refutations); the current counts are those given above. Note also that H81, H89 and H90 use the pooled person-level slope, which mixes group and within-group parts (Part I, Section 5).
 Registered tests without an H number are not listed: v3.23 (post-hoc tuned envelope, Section 5.11) and v3.30 (Twin-2K-500 re-analysis, Section 5.15). Exploratory amendments v3.24, v3.27 and v3.29 (Appendix B) are not listed either.</p>
 <p>Exploratory amendments v3.35, v3.40 and v3.50 (image audits, Appendix B.0c–B.0d) are not listed either.</p>
@@ -10285,7 +10342,7 @@ outputs: lora-math-t5.json, lora-math-curves.json, lora-math-weights.json</p>
 </table></div>
 <p><strong>Orthogonal Procrustes.</strong> For centred matrices X (model) and Y (target) with people as rows and item-options as columns, the orthogonal R minimising ‖X R − Y‖_F is U Vᵀ from the singular value decomposition XᵀY = U Σ Vᵀ (Schönemann 1966). Because a rotation can fit noise in 69 dimensions, R was estimated on a random half of the people and agreement (correlation of the vectorised X R and Y) measured on the other half, 50 splits; a block-diagonal variant rotates only within each item's options. Results for ANES v3.55 are in Part I, Table 3; per model (identity, block rotation, full rotation): Qwen3.5-397B 0.248, 0.291, 0.296; DeepSeek-V4-Flash 0.254, 0.278, 0.285; GLM-5.2 0.275, 0.290, 0.304; Gemma-4-31B 0.256, 0.289, 0.304; Qwen3.8-27B 0.184, 0.263, 0.281; GLM-5.3-Flash 0.253, 0.276, 0.293; Gemma-4-26B 0.240, 0.270, 0.281; Nemotron-SEA-LION-120B 0.227, 0.260, 0.271; Qwen-SEA-LION-397B 0.251, 0.291, 0.299. The full-cohort regression: 0.327 as given, 0.311 rotated (rotation overfits slightly), so the rotation gains of the models are not an artefact of extra freedom alone. GSS v3.58 English–Spanish agreement of the same model (three jointly answered items, 524 people): 0.42–0.91 as given, 0.46–0.92 rotated (<code>procrustes-persons-v358.json</code>).</p>
 <h2>Appendix F Complete inventory of results and code</h2>
-<p>Generated by <code>make_inventory.py</code> from the files themselves: 313 result files and 187 scripts. Individual survey responses, images and model weights are not in the repository; every aggregate result and every script is listed here with the part of the paper it belongs to.</p>
+<p>Generated by <code>make_inventory.py</code> from the files themselves: 327 result files and 192 scripts. Individual survey responses, images and model weights are not in the repository; every aggregate result and every script is listed here with the part of the paper it belongs to.</p>
 <h3>F.1 Result files</h3>
 <div class="tblock long"><table>
 <thead>
@@ -10640,6 +10697,12 @@ outputs: lora-math-t5.json, lora-math-curves.json, lora-math-weights.json</p>
 <td>Part II 3.4, 3.7, 3.12 (ANES 2024)</td>
 </tr>
 <tr>
+<td><code>anes-v361e-results.json</code></td>
+<td style="text-align: right;">2649</td>
+<td>v3.61e</td>
+<td>Part II 3.4, 3.7, 3.12 (ANES 2024)</td>
+</tr>
+<tr>
 <td><code>anes-worth.json</code></td>
 <td style="text-align: right;">1534</td>
 <td>post hoc, descriptive</td>
@@ -10824,6 +10887,18 @@ outputs: lora-math-t5.json, lora-math-curves.json, lora-math-weights.json</p>
 <td style="text-align: right;">895860</td>
 <td>input/ideas/text-vs-cohort-plan-v3.15.md (E11f); data as v3.9/v3.13 (E11e)</td>
 <td>Appendix B and E.7 (images, renderers)</td>
+</tr>
+<tr>
+<td><code>eff-n-v360.json</code></td>
+<td style="text-align: right;">1670</td>
+<td>keys: T, neff_all_llm, neff_llm_plus_coh, brier_mean_single_llm, brier_avg_llm, brier_COH</td>
+<td>Part III (see the file's note)</td>
+</tr>
+<tr>
+<td><code>eff-n-v361.json</code></td>
+<td style="text-align: right;">1353</td>
+<td>keys: T, neff_all_llm, neff_llm_plus_coh, brier_mean_single_llm, brier_avg_llm, brier_COH</td>
+<td>Part III (see the file's note)</td>
 </tr>
 <tr>
 <td><code>entropy-gamma.json</code></td>
@@ -11532,6 +11607,72 @@ outputs: lora-math-t5.json, lora-math-curves.json, lora-math-weights.json</p>
 <td style="text-align: right;">2764</td>
 <td>keys: L, kappa, max_fit_error, models</td>
 <td>Part II 3.9 (IPIP-NEO)</td>
+</tr>
+<tr>
+<td><code>partisan-lean-v355.json</code></td>
+<td style="text-align: right;">969</td>
+<td>keys: n_item_options, qwen3.5-397b, deepseek-v4-flash, glm-5.2, gemma-4-31b-it, qwen3.8-27b</td>
+<td>Part II 3.3, 3.7, 3.13–3.14 (GSS 2024)</td>
+</tr>
+<tr>
+<td><code>partisan-lean-v356.json</code></td>
+<td style="text-align: right;">1628</td>
+<td>keys: shares, qwen3.5-397b, deepseek-v4-flash, glm-5.2, gemma-4-31b-it, qwen3.8-27b</td>
+<td>Part II 3.3, 3.7, 3.13–3.14 (GSS 2024)</td>
+</tr>
+<tr>
+<td><code>partisan-lean-v359.json</code></td>
+<td style="text-align: right;">1629</td>
+<td>keys: shares, qwen3.5-397b, deepseek-v4-flash, glm-5.2, gemma-4-31b-it, qwen3.8-27b</td>
+<td>Part III (see the file's note)</td>
+</tr>
+<tr>
+<td><code>partisan-lean-v360.json</code></td>
+<td style="text-align: right;">970</td>
+<td>keys: n_item_options, qwen3.5-397b, deepseek-v4-flash, glm-5.2, gemma-4-31b-it, qwen3.8-27b</td>
+<td>Part III (see the file's note)</td>
+</tr>
+<tr>
+<td><code>partisan-lean-v361.json</code></td>
+<td style="text-align: right;">750</td>
+<td>keys: n_item_options, qwen3.5-397b, deepseek-v4-flash, glm-5.2, gemma-4-31b-it, qwen3.8-27b</td>
+<td>Part III (see the file's note)</td>
+</tr>
+<tr>
+<td><code>partisan-lean2-v355.json</code></td>
+<td style="text-align: right;">1787</td>
+<td>keys: corr_d_u, qwen3.5-397b, deepseek-v4-flash, glm-5.2, gemma-4-31b-it, qwen3.8-27b</td>
+<td>Part II 3.3, 3.7, 3.13–3.14 (GSS 2024)</td>
+</tr>
+<tr>
+<td><code>partisan-lean2-v360.json</code></td>
+<td style="text-align: right;">1801</td>
+<td>keys: corr_d_u, qwen3.5-397b, deepseek-v4-flash, glm-5.2, gemma-4-31b-it, qwen3.8-27b</td>
+<td>Part III (see the file's note)</td>
+</tr>
+<tr>
+<td><code>partisan-lean2-v361.json</code></td>
+<td style="text-align: right;">1396</td>
+<td>keys: corr_d_u, qwen3.5-397b, deepseek-v4-flash, glm-5.2, gemma-4-31b-it, qwen3.8-27b</td>
+<td>Part III (see the file's note)</td>
+</tr>
+<tr>
+<td><code>partisan-lean3-v355.json</code></td>
+<td style="text-align: right;">1954</td>
+<td>keys: shares, qwen3.5-397b, deepseek-v4-flash, glm-5.2, gemma-4-31b-it, qwen3.8-27b</td>
+<td>Part II 3.3, 3.7, 3.13–3.14 (GSS 2024)</td>
+</tr>
+<tr>
+<td><code>partisan-lean3-v360.json</code></td>
+<td style="text-align: right;">1936</td>
+<td>keys: shares, qwen3.5-397b, deepseek-v4-flash, glm-5.2, gemma-4-31b-it, qwen3.8-27b</td>
+<td>Part III (see the file's note)</td>
+</tr>
+<tr>
+<td><code>partisan-lean3-v361.json</code></td>
+<td style="text-align: right;">1520</td>
+<td>keys: shares, qwen3.5-397b, deepseek-v4-flash, glm-5.2, gemma-4-31b-it, qwen3.8-27b</td>
+<td>Part III (see the file's note)</td>
 </tr>
 <tr>
 <td><code>pilot-worth-ipipneo.json</code></td>
@@ -12465,6 +12606,12 @@ outputs: lora-math-t5.json, lora-math-curves.json, lora-math-weights.json</p>
 <td>Appendix B and E.7 (images, renderers)</td>
 </tr>
 <tr>
+<td><code>eff_n.py</code></td>
+<td style="text-align: right;">2842</td>
+<td>Post hoc (2026-12-15, candidate, unreviewed): effective number of independent forecasters among the language models. Per person, excess Brie</td>
+<td>Part III (see the file's note)</td>
+</tr>
+<tr>
 <td><code>entropy_gamma.py</code></td>
 <td style="text-align: right;">1684</td>
 <td>Post hoc (2026-12-14): an answer-free diagnostic. Per block, each model's mean normalised forecast entropy (needs no answers) against its ga</td>
@@ -12949,6 +13096,30 @@ outputs: lora-math-t5.json, lora-math-curves.json, lora-math-weights.json</p>
 <td style="text-align: right;">1890</td>
 <td>Post hoc (2026-12-13): a closed-form exchange rate. The ridge learning curve on IPIP-NEO (pilot-worth-ipipneo.json, N = 10..400) is fitted b</td>
 <td>Part II 3.6–3.8, Appendix E.1–E.2 (exchange rates, estimators)</td>
+</tr>
+<tr>
+<td><code>partisan_lean.py</code></td>
+<td style="text-align: right;">2153</td>
+<td>Exploratory (2026-12-15, candidate): direction of persona-conditioned level errors. Per item-option: e = mean forecast - mean answer over th</td>
+<td>Part III (see the file's note)</td>
+</tr>
+<tr>
+<td><code>partisan_lean2.py</code></td>
+<td style="text-align: right;">2338</td>
+<td>Rival check for partisan_lean.py: level errors may only reflect shrinkage toward uniform (e = -lam (mu_Y - 1/K)). Per model: regress e on [m</td>
+<td>Part III (see the file's note)</td>
+</tr>
+<tr>
+<td><code>partisan_lean3.py</code></td>
+<td style="text-align: right;">2192</td>
+<td>Rival 2: symmetric damping of the D-R contrast plus a Democratic majority would produce an aggregate rightward level error. Per model and it</td>
+<td>Part III (see the file's note)</td>
+</tr>
+<tr>
+<td><code>partisan_lean_gss.py</code></td>
+<td style="text-align: right;">2060</td>
+<td>Pre-stated replication (2026-12-15, before running): on GSS blocks, eD &lt; 0 on most items and /eD/ &gt; /eR/ for most models. Same statistic as</td>
+<td>Part II 3.3, 3.7, 3.13–3.14 (GSS 2024)</td>
 </tr>
 <tr>
 <td><code>pilot_worth.py</code></td>

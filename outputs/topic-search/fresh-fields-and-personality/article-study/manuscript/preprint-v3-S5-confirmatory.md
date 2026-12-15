@@ -1143,3 +1143,20 @@ Plan `text-vs-cohort-plan-v3.61c.md` (with addenda v3.61d) was committed before 
 | qwen2b | 0.021 | 0.163 | 0.083 |
 
 The good-view encoder had collapsed: its output varied across inputs by 5 × 10⁻⁶ of its norm, on persona texts and on Flickr captions alike, so it sits at chance everywhere. H117 and H118 are therefore refuted as registered but test nothing about good views; H119 is met only because the collapsed reader scores zero on both contrasts; H120 holds: every working text reader, including encoders that never saw a survey, places people far closer to the language models' consensus and to the persona regression than to their own answers. Amendment v3.61e retrains the three arms with the authors' anti-collapse recipe (lr 1e-4, gradient clipping 1.0) under a collapse gate fixed in advance.
+
+
+### 5.48 The JEPA test with non-collapsed encoders (v3.61e, registered)
+
+Plan `text-vs-cohort-plan-v3.61e.md` was committed before retraining. The three arms were retrained identically with `--lr 1e-4 --clip 1.0` (batch 128, 200 epochs, seed 0) on two RTX 4090 servers; all passed the collapse gate fixed in advance (relative spread of 500 Flickr validation-caption embeddings 0.86, 0.84 and 0.97, threshold 0.001). Persona texts were embedded locally line by line; one run wrote `anes-v361e-results.json`. Mutual 10-NN (765 people, chance 0.013):
+
+| Reader | with answers | with COH | with the LLM consensus |
+|---|---:|---:|---:|
+| J-good | 0.025 | 0.121 | 0.065 |
+| J-bad | 0.020 | 0.107 | 0.050 |
+| NTP | 0.024 | 0.162 | 0.082 |
+| bge | 0.027 | 0.134 | 0.081 |
+| qwen2b | 0.021 | 0.163 | 0.083 |
+
+H121 (good views vs next-token, alignment with answers) +0.0017 [-0.0010, 0.0062], not confirmed; H122 (good vs bad views) +0.0055 [0.0011, 0.0085], confirmed; H123 (shift from the consensus toward the answers, good views vs next-token) +0.0186 [0.0113, 0.0248], confirmed, mostly through lower alignment with the consensus; H124 confirmed for all five readers. Reader–reader alignment: J-good with J-bad 0.33, with next-token 0.30, with bge 0.22, with Qwen-2B 0.17.
+
+**Exploratory checks that did not survive (2026-12-15).** (i) An effective number of independent forecasters from per-person excess Brier (1.47 for nine models on v3.60, 1.20 for seven on v3.61; `eff_n.py`) is an algebraic restatement of the error correlations of H112–H113 and depends on the difficulty adjustment (1.4–1.8; 1.2–1.5); an adversarial review found it a near-tautology and the "one regression equals eight models" reading invalid. (ii) On the three ANES blocks the models' level errors pointed toward Republican answers because Democrats were predicted as less Democratic than they were (`partisan_lean*.py`); a prediction stated before running the GSS blocks (|eD| > |eR| for most models) failed (2 of 9 and 1 of 9; there Republicans were moderated), so the asymmetry is a property of the item sets, and what remains is the known damping of group contrasts.
