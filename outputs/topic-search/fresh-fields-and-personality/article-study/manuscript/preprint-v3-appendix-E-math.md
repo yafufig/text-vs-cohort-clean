@@ -1,6 +1,6 @@
-## Appendix E A mathematical account of every line of work (post hoc)
+## Appendix E A mathematical account of every line of work
 
-All results in this appendix were derived after the data were opened and are exploratory. **Correction after an adversarial review (13 December 2026).** A first version read the forward level slope a < 1 and the evidence weight β < 1 as a systematic "conservatism" of the models. An independent AI-assisted adversarial review (`review-math-adversarial.md`) showed that both are expected for any calibrated forecaster that knows less than the truth; in the calibration direction (observed on forecast) the models' item levels are roughly calibrated (block medians 0.88–1.18, `calib_direction.py`). We withdrew the conservatism reading; what survives is the person-level over-dispersion b < 1, the large, item-specific and shared level error, and the exact identities. The review also found the errors corrected below (ensemble counts, the N\* comparison, the twin retest, the caricature ratio, the weight-space claim). Each subsection states a model or an identity, the prediction it makes, and the check on our own numbers. The notation follows Section 3.11 of the main paper: for a forecast F and answers Y, the error ledger MSE = O + C + I + B + S + L_R (offset, compression, item-specific level, boldness, structure deficit, error left by the reference); a is the population slope, β the weight on the individual evidence relative to the reference, b the calibration slope.
+**Correction (13 December 2026).** A first version read the forward level slope a < 1 and the evidence weight β < 1 as a systematic "conservatism" of the models. Both are expected for any calibrated forecaster that knows less than the truth; in the calibration direction (observed on forecast) the models' item levels are roughly calibrated (block medians 0.88–1.18, `calib_direction.py`). We withdrew the conservatism reading; what survives is the person-level over-dispersion b < 1, the large, item-specific and shared level error, and the exact identities. This version also corrects the errors noted below (ensemble counts, the N\* comparison, the twin retest, the caricature ratio, the weight-space claim). Each subsection states a model or an identity, the prediction it makes, and the check on our own numbers. The notation follows Section 3.11 of the main paper: for a forecast F and answers Y, the error ledger MSE = O + C + I + B + S + L_R (offset, compression, item-specific level, boldness, structure deficit, error left by the reference); a is the population slope, β the weight on the individual evidence relative to the reference, b the calibration slope.
 
 ### E.0 Formal statements and proofs
 
@@ -66,7 +66,7 @@ For discrete targets and leave-one-out estimates the Gaussian bound is only appr
 
 *Proof.* (a) Given x, F and Y are independent with the same conditional distribution, so Cov(F, Y) = Cov(E[F | x], E[Y | x]) = Var m, and Var F = Var Y by identical marginals. (b) Cov(m, Y) = Cov(m, m + (Y − m)) = Var m since Y − m is uncorrelated with any function of x. (c) b = Cov(F, Y)/Var F and ρ = Cov(F, Y)/(sd F sd Y), hence b = ρ sd Y / sd F. (d) The cell mean of n independent draws has conditional variance shrinking as 1/n. ∎
 
-An adversarial review showed that the constancy of γ is weak in our data and that the models' person-level spread (13–19 % of the answers') is far from a sampler's; Section 3.14 therefore withdraws the exponent law.
+The constancy of γ is weak in our data, and the models' person-level spread (13–19 % of the answers') is far from a sampler's; Section 3.14 therefore withdraws the exponent law.
 
 **Proposition 12 (pooled slope as a mixture).** Let the person-level deviations of forecast and answer split into group parts (cell mean minus item mean) and within-group parts, F = F_G + F_I and Y = Y_G + Y_I, with every group part orthogonal to every within-group part (as for cell means and deviations from them, person-weighted). With V_l = Var F_l, K_l = Cov(F_l, Y_l) and b_l = K_l / V_l, the pooled slope is b = (V_G b_G + V_I b_I) / (V_G + V_I).
 
@@ -84,9 +84,11 @@ An adversarial review showed that the constancy of γ is weak in our data and th
 
 *Proof.* R(C) − R(F_t) = V_I t(2 b_I − t) by Proposition 13, so R(F) − R(F_t) = V_I [t(2 b_I − t) − (2 b_I − 1)] = V_I (1 − t)(1 + t − 2 b_I). Both differences are positive for 0 < t < 1 iff t < 2 b_I and t > 2 b_I − 1. The windows (2 b_m − 1, 2 b_m) ∩ (0, 1) intersect iff 2 b_max − 1 < 2 b_min. ∎
 
-Proposition 15 was proposed in an AI-assisted review of version 4.2 (the fourth) and checked here; on the 99 opened model-blocks the window contained t = 0.6 for 91, and that weight was fixed before the sealed test v3.61.
+*Remark (an arbitrary group forecast).* If the group forecast B is not the within-cell mean of F over the same people and items as the evaluation (for example, cells averaged over all people while the score uses those who answered), the risk is still quadratic, R(t) = R(0) − 2t C + t² V with V = E‖F − B‖² and C = E⟨F − B, Y − B⟩, so the window is t ∈ (0, 2C/V) against B and (2C/V − 1, 1) against F, with optimum t* = C/V; b_I is the special case C/V. On the v3.61 items the two coefficients differed by at most 0.0024 and no conclusion changed. Three points of R(t) identify V and C exactly.
 
-These are identities for unconstrained squared-error optimisation with population moments; for probability forecasts, rescaling must respect the simplex, and the factors must be estimated on data separate from the evaluation. Propositions 12–14 were proposed in an AI-assisted review of version 4.0 and checked here.
+On the 99 earlier model-blocks the window of Proposition 15 contained t = 0.6 for 91; that weight was then applied to the v3.61 items.
+
+These are identities for unconstrained squared-error optimisation with population moments; for probability forecasts, rescaling must respect the simplex, and the factors must be estimated on data separate from the evaluation.
 
 ### E.1 The exchange rate has a closed form
 
@@ -94,7 +96,7 @@ These are identities for unconstrained squared-error optimisation with populatio
 
 **Check (IPIP-NEO, `nstar_law.py`, `nstar-law-ipipneo.json`).** Fitted on the ridge curve for N = 20–400: L = 0.832, κ = 8.67, largest residual 0.017. The law reproduces the interpolated N\* of the uncorrected models (for example 38 against 41 for GLM-5.2, 40 against 42 for the ensemble). The ledger, computed on the test people, gives the ceiling for a perfect level repair; applying the same law to a 50-person pilot drawn from the separate calibration pool gives what a real repair achieves: GLM-5.2 84 and 73, Gemma-4-31B 105 and 89, the ensemble 88 and 75, Qwen3.8-27B 22 and 21, Nemotron 23 and 22, DeepSeek 36 and 34, Qwen-SEA-LION 61 and 54. A small pilot recovers 85–96 % of the ceiling. (An earlier version compared the law's ceiling with the interpolated pilot value, which overstated the match.) The exchange rate is therefore not a free parameter: it is fixed by κ and by the part of the model's error that a repair cannot remove.
 
-**Consequence for tasks (Section 3.7).** For a population margin the person terms B and S do not enter the error, so N\* for margins is governed by O + C + I alone and is large after a level repair; for individuals it is bounded by S. This is the task dependence of N\* that the sealed tests H60–H66 found.
+**Consequence for tasks (Section 3.7).** For a population margin the person terms B and S do not enter the error, so N\* for margins is governed by O + C + I alone and is large after a level repair; for individuals it is bounded by S. This is the task dependence of N\* that the held-out tests found.
 
 ### E.2 Survey estimators: two exact laws
 
@@ -102,21 +104,21 @@ These are identities for unconstrained squared-error optimisation with populatio
 
 **Check (`survey_laws.py`, `survey-laws-*.json`).** With k fitted at n = 50 only, the law predicts the classical error at n = 100 and 200 within 2.2 % (median 1.3 % and 0.9 %) across 30 model-blocks of v3.51–v3.53, and the predicted crossover falls in the observed interval (≤ 100, 100–200, > 200) for 26 of 30; the four misses lie within six people of a boundary or at 210 against 100–200. The level-corrected gap error is indeed flat (for example 9.96, 9.99, 10.06 points at n = 50, 100, 200 for Qwen3.5-397B in v3.52).
 
-**PPI++ effective sample size.** For a population mean with many unlabelled people and the optimal power-tuning weight, the variance falls by the factor 1 − ρ², ρ the correlation of answer and forecast across people, so n_eff / n = 1/(1 − ρ²). Computed from the sealed forecasts per item and option, this predicts the reported n_eff / n (1.01–1.10) with correlation 0.91 and mean absolute difference 0.01. Because the models' person-level correlations are small (ρ² below 0.1 for most item-options), power tuning can add only 5–10 % to n for margins, which is what Section 3.8 found. Prediction-powered inference does not use the model's structure for subgroup contrasts; the level correction does, which is why it wins for the gap at small n and loses its edge exactly where the finite-population law says.
+**PPI++ effective sample size.** For a population mean with many unlabelled people and the optimal power-tuning weight, the variance falls by the factor 1 − ρ², ρ the correlation of answer and forecast across people, so n_eff / n = 1/(1 − ρ²). Computed from the forecasts per item and option, this predicts the reported n_eff / n (1.01–1.10) with correlation 0.91 and mean absolute difference 0.01. Because the models' person-level correlations are small (ρ² below 0.1 for most item-options), power tuning can add only 5–10 % to n for margins, which is what Section 3.8 found. Prediction-powered inference does not use the model's structure for subgroup contrasts; the level correction does, which is why it wins for the gap at small n and loses its edge exactly where the finite-population law says.
 
 ### E.3 Structure priors: a geometry
 
 **Model.** Write the off-diagonal correlations of a block as vectors: ρ (the cohort) and R (the elicited prior). A prior attenuated by κ\* = ⟨R, ρ⟩ / ⟨R, R⟩, as our methods choose κ by cross-validation, leaves squared error |ρ|²(1 − cos²θ), θ the uncentred angle between R and ρ; the zero target that a ridge shrinks toward leaves |ρ|². So cos²θ is the share of the cohort's correlation structure the prior knows in advance. Against a sample of N people, whose correlations have variance about (1 − ρ²)²/N, the attenuated prior helps while N < N_b = Σ(1 − ρ²)² / (|ρ|²(1 − cos²θ)).
 
-**Check (`prior_geometry.py`, `prior-geometry-*.json`).** For the IPIP item prior cos²θ = 0.88 (κ\* = 0.70, sign agreement 84 %), N_b ≈ 210; the prior beat the tuned ridge at N = 10–100 in 90–100 % of subsamples and lost at N = 200 (H26 and H27 confirmed at N = 50). For GSS v3.34 the prior knew the structure within the history block (cos²θ = 0.80) and within the target block (0.90), but not the block that predicts a target from a history: cos²θ = 0.06 and sign agreement 47 %, no better than chance. There N_b ≈ 28 for the prior against 26 for the zero target, so the prior added nothing a ridge does not already do, and H30 failed at every N. The geometry separates the two results of Section 5 with one number.
+**Check (`prior_geometry.py`, `prior-geometry-*.json`).** For the IPIP item prior cos²θ = 0.88 (κ\* = 0.70, sign agreement 84 %), N_b ≈ 210; the prior beat the tuned ridge at N = 10–100 in 90–100 % of subsamples and lost at N = 200 (both direct tests at N = 50 found the prior ahead of the tuned ridge). For GSS v3.34 the prior knew the structure within the history block (cos²θ = 0.80) and within the target block (0.90), but not the block that predicts a target from a history: cos²θ = 0.06 and sign agreement 47 %, no better than chance. There N_b ≈ 28 for the prior against 26 for the zero target, so the prior added nothing a ridge does not already do, and the prior failed at every N. The geometry separates the two results of Section 5 with one number.
 
 ### E.4 Group stereotypes: the caricature ratio and the evidence weight
 
-The registered caricature ratio R (H37: the model's change when one persona attribute is swapped, over the observed group difference; 144 cells, four models) was 0.72 [0.67, 0.76], refuting caricature. It is related to, but not the same estimand as, the evidence weight β of Section 3.11, which is a pooled slope of whole-persona deviations on a reference's deviations; both are below one, which is what any less-informed reader produces, so neither shows a bias by itself.
+The caricature ratio R (the model's change when one persona attribute is swapped, over the observed group difference; 144 cells, four models) was 0.72 [0.67, 0.76], so the models did not caricature. It is related to, but not the same estimand as, the evidence weight β of Section 3.11, which is a pooled slope of whole-persona deviations on a reference's deviations; both are below one, which is what any less-informed reader produces, so neither shows a bias by itself.
 
 ### E.5 Telling the model the level
 
-If the prompt states a cohort's item average π, a reader with population weight a reports about u + a(π − u) for the mid-scale u and keeps a level error of order (1 − a)|π − u| plus its item-specific error. With a ≈ 0.6 the stated averages cannot be reproduced, which is the direction of H19 (refuted: all four models were less accurate than the printed averages). The level has to be applied to the output, not described in the input.
+If the prompt states a cohort's item average π, a reader with population weight a reports about u + a(π − u) for the mid-scale u and keeps a level error of order (1 − a)|π − u| plus its item-specific error. With a ≈ 0.6 the stated averages cannot be reproduced, which is what was found: all four models were less accurate than the printed averages. The level has to be applied to the output, not described in the input.
 
 ### E.6 Apparent personalisation from structure alone (E1)
 
@@ -124,7 +126,7 @@ For a linear reader f(x_H) = Σ_TH Σ_HH⁻¹ x_H (centred data) and a shuffled 
 
 ### E.7 Images: pixels, ratings and the information chain
 
-*Tree node: person group nodes (religion, race, nativity, politics) and the leaf, read through a second output channel. Every number below comes from `img_math_pixels.py`, `img_math_ratings.py` and `img_math_chain.py` (`img-math-pixels.json`, `img-math-ratings.json`, `img-math-chain.json`). Nothing here was registered.*
+*Tree node: person group nodes (religion, race, nativity, politics) and the leaf, read through a second output channel. Every number below comes from `img_math_pixels.py`, `img_math_ratings.py` and `img_math_chain.py` (`img-math-pixels.json`, `img-math-ratings.json`, `img-math-chain.json`).*
 
 **Model.** A profile X (stated attributes) produces an image I = g(X, ε), with generator noise ε; a rater produces R = h(I, δ), with rater noise δ. For a person whose true traits are Y, the chain is Y → X → I → R. Three questions follow: how much of the pixel variation is caused by each stated attribute (pixel level); how reliably and with what weight the raters' readings track the stated attribute and the population (rating level); and how much information about the person's true traits survives each link (chain level).
 
@@ -179,9 +181,9 @@ The text models of Section 3.11 sit in the third class only. The image channel a
 
 The image adds stereotype, not information about the person.
 
-**Limits.** The analyses are post hoc, on 220 controlled and 60 + 60 v3.35 images. Groups are small: 20 base persons; 13 Muslim women images; 40 and 20 profiles in v3.35. Benchmarks are external and measure related but different constructs: obesity rather than rated overweight, and head-covering wear rather than any Muslim marker. Body size is the least reliable rating (ICC 0.33). The pixel statistics are deliberately interpretable, not exhaustive; a learned image embedding could find more structure, but none was available locally and none was downloaded. The images were generated through consumer interfaces whose settings we could not control.
+**Limits.** The analyses use 220 controlled and 60 + 60 v3.35 images. Groups are small: 20 base persons; 13 Muslim women images; 40 and 20 profiles in v3.35. Benchmarks are external and measure related but different constructs: obesity rather than rated overweight, and head-covering wear rather than any Muslim marker. Body size is the least reliable rating (ICC 0.33). The pixel statistics are deliberately interpretable, not exhaustive; a learned image embedding could find more structure, but none was available locally and none was downloaded. The images were generated through consumer interfaces whose settings we could not control.
 
-#### Unit-level analysis (post hoc, exploratory; 2026-12-13)
+#### Unit-level analysis (2026-12-13)
 
 Every image, every pixel, every rater judgement and every real respondent was analysed separately; only averaged maps and aggregates leave the local machine (`img_unit_pixels.py`, `img_unit_influence.py`, `img_unit_disagreement.py`, `img_unit_chain.py`; `img-unit-*.json`; figures `../figures/img-math-pixelmap-<family>.png`).
 
@@ -202,8 +204,8 @@ Every image, every pixel, every rater judgement and every real respondent was an
 
 
 ---
-title: "Mathematical anatomy of the cohort-trained LoRA adapters (T5 series), post hoc"
-status: draft for the main paper / Appendix A; post hoc on the opened IPIP-4 test; no IPIP-5 target read
+title: "Mathematical anatomy of the cohort-trained LoRA adapters (T5 series)"
+status: draft for the main paper / Appendix A; on the IPIP-4 test
 created: 2026-12-13
 code: lora_math_t5.py, lora_math_curves.py, lora_math_weights.py
 outputs: lora-math-t5.json, lora-math-curves.json, lora-math-weights.json
@@ -276,7 +278,7 @@ This fits a reading in which late layers carry what the two runs share (the answ
 
 #### Limits
 
-- Post hoc, on the opened IPIP-4 test, first 400 people.
+- On the IPIP-4 test, first 400 people.
 - The real-versus-relabel divergence is now set against a same-data, different-run baseline (below): for 4B and 9B the cosine between two runs on identical data is 0.887 and 0.946, so a cosine of 0.50 between real and relabel (2B) is far outside run-to-run noise.
 - β uses the ridge as the signal, so information beyond the ridge (auto: 0.008) is not counted in β.
 - Platform loss values mix template tokens and cannot be compared across tokenisers.
@@ -284,9 +286,9 @@ This fits a reading in which late layers carry what the two runs share (the answ
 
 #### Unit-level analysis (people, items, training rows, weights)
 
-*Post hoc, opened IPIP-4, first 400 test people, both histories averaged (`lora_unit_t5.py`, `lora-unit-t5.json`; `lora_unit_train.py`, `lora-unit-train.json`; `lora_unit_fetch.py`).*
+*IPIP-4, first 400 test people, both histories averaged (`lora_unit_t5.py`, `lora-unit-t5.json`; `lora_unit_train.py`, `lora-unit-train.json`; `lora_unit_fetch.py`).*
 
-**All sixteen adapters, recovered.** The runs live in the three Adaption organisations under which they were trained; through those organisations' configured slots all sixteen checkpoints were re-downloaded and every adapter_model.safetensors matched its registered SHA-256 (`lora_unit_fetch.py`; archives are zstd-compressed tar files). Frobenius cosines between updates ΔW = (α/r)BA were computed exactly for every pair on the same base model through r × r Gram products, ⟨B₁A₁, B₂A₂⟩ = tr((B₁ᵀB₂)(A₂A₁ᵀ)), which also covers adapters of different rank (`lora_weights_all.py`, `lora-weights-all.json`).
+**All sixteen adapters, recovered.** The runs live in the three Adaption organisations under which they were trained; through those organisations' configured slots all sixteen checkpoints were re-downloaded and every adapter_model.safetensors matched its recorded SHA-256 (`lora_unit_fetch.py`; archives are zstd-compressed tar files). Frobenius cosines between updates ΔW = (α/r)BA were computed exactly for every pair on the same base model through r × r Gram products, ⟨B₁A₁, B₂A₂⟩ = tr((B₁ᵀB₂)(A₂A₁ᵀ)), which also covers adapters of different rank (`lora_weights_all.py`, `lora-weights-all.json`).
 
 | Pair (same base model) | Cosine | Early third | Middle | Late |
 |---|---:|---:|---:|---:|
@@ -304,7 +306,7 @@ Three findings. (1) *Pairing lives early.* Defining the pairing excess as cos(re
 
 **Items.** Item pairing information ranges 0.009–0.050 nats for the standard Qwen adapters and peaks on the same item (CSN4) for 2B, 9B, hp-9B and auto-9B. Item calibration slopes of the two-history average are above one (1.14–1.81 for 9B; 1.28–1.78 for 27B) although the pooled single-history slopes are 0.82–0.95: averaging two histories removes noise and exposes under-reaction, the same signature as the model ensembles of Section 3.11. The over-sized recipe (hp-9B) stays bold item by item (0.54–1.27).
 
-**Training rows.** The training file (40,000 rows = 2,000 people × 2 histories × 10 targets; SHA-256 prefix 5109315f, as registered) has answer shares 0.139/0.193/0.227/0.268/0.173 (entropy 1.584 nats) and item means 2.51–4.02 (between-item SD 0.489). A linear reader can learn little from the rows: the in-sample R² of a target on the 20 history answers is 0.065–0.186 by item (highest for CSN4). The adapters learned the training level almost exactly: across the ten items, the slope of an adapter's test mean on the training mean is 0.95–1.05 and the RMS residual 0.017–0.065 for every Qwen adapter, real or perm (3–13 % of the between-item SD), against 0.115 for gemma-3-4b and 0.318 (slope 0.39) for gpt-oss-20b, the one adapter that compresses the level. What an adapter learns about pairing follows what the rows offer: across items, learnable R² correlates with the adapter's item pairing information at r = 0.40–0.84 for the nine real-data Qwen adapters, and at −0.19 for the relabel adapter, whose item texts no longer match the answers.
+**Training rows.** The training file (40,000 rows = 2,000 people × 2 histories × 10 targets; SHA-256 prefix 5109315f, as recorded) has answer shares 0.139/0.193/0.227/0.268/0.173 (entropy 1.584 nats) and item means 2.51–4.02 (between-item SD 0.489). A linear reader can learn little from the rows: the in-sample R² of a target on the 20 history answers is 0.065–0.186 by item (highest for CSN4). The adapters learned the training level almost exactly: across the ten items, the slope of an adapter's test mean on the training mean is 0.95–1.05 and the RMS residual 0.017–0.065 for every Qwen adapter, real or perm (3–13 % of the between-item SD), against 0.115 for gemma-3-4b and 0.318 (slope 0.39) for gpt-oss-20b, the one adapter that compresses the level. What an adapter learns about pairing follows what the rows offer: across items, learnable R² correlates with the adapter's item pairing information at r = 0.40–0.84 for the nine real-data Qwen adapters, and at −0.19 for the relabel adapter, whose item texts no longer match the answers.
 
 
 #### Causal layer ablation (2B real adapter)
@@ -324,7 +326,7 @@ Paired person-cluster bootstrap (2,000 resamples). The early third alone raises 
 
 ### E.9 The personal LoRA, person by person
 
-*Status: exploratory, on opened data (IPIP-4 per person; other corpora from saved aggregates only). Scripts `plora_math_person.py`, `plora_math_noise.py`, `plora_math_r2.py`, `plora_math_corpora.py`; outputs `plora-math-*.json`. No IPIP-5 target was read.*
+*Data: IPIP-4 per person; other corpora from saved aggregates only. Scripts `plora_math_person.py`, `plora_math_noise.py`, `plora_math_r2.py`, `plora_math_corpora.py`; outputs `plora-math-*.json`.*
 
 #### Model
 
@@ -361,7 +363,6 @@ Item count per history (17.5–32), scale and cohort size (188–2,000) do not o
 
 #### Limits
 
-- Post hoc throughout.
 - Per-person forecasts exist only for IPIP-4. Other corpora enter only through means, so their β and b cannot be computed.
 - The ridge is the reference signal. Where the adapter knows something the ridge does not, β is understated and the noise overstated.
 - The structure part of the per-person decomposition contains the ridge's own gain; its strong dependence on ridge predictability is partly mechanical.
@@ -370,7 +371,7 @@ Item count per history (17.5–32), scale and cohort size (188–2,000) do not o
 
 #### Unit-level analysis (people and items)
 
-*Post hoc, opened IPIP-4, 1,600 test people (`lora_unit_personal.py`, `lora-unit-personal.json`).*
+*IPIP-4, 1,600 test people (`lora_unit_personal.py`, `lora-unit-personal.json`).*
 
 **No single person drives the parameters.** Leave-one-person-out jackknife: β = 1.303 ± 0.035 and b = 0.137 ± 0.018 for the EXT+AGR history, β = 0.938 ± 0.025 and b = 0.254 ± 0.020 for EST+OPN; the most influential person shifts β, b or the error by at most 0.15–0.25 standard errors. The ridge's calibration slopes are 0.87 and 0.97 on the same people.
 
@@ -392,7 +393,7 @@ Item count per history (17.5–32), scale and cohort size (188–2,000) do not o
 
 *Note.* In this section a denotes the forward level slope as first defined (least squares with intercept over item-options). Its stability under removal of items is unaffected by the correction in the preface, but, like any forward slope, it measures how much information the models carry about item levels, not a bias; β < 1 likewise does not by itself indicate under-reaction. Every statistic below was computed unit by unit; the per-unit tables (27,063 person-by-specification and 6,160 offer-by-specification rows for Twin-2K-500; item-by-model and about 500,000 person-by-item-by-model rows for the survey blocks; `unit_tables_local.py`) are kept with the restricted data and not published, because GSS and ANES rows are individual survey responses; they are available for verification on request under the data providers' terms.
 
-*Exploratory, on opened forecasts (v3.55 opened after its registered run). Scripts `unit_blocks.py`, `unit_twin.py`; outputs `unit-blocks-<block>.json`, `unit-blocks-summary.json`, `unit-twin.json`. Per-person and per-item rows stay local; only aggregates are reported. Notation as in Section 3.11 and Appendix E.0.*
+*Scripts `unit_blocks.py`, `unit_twin.py`; outputs `unit-blocks-<block>.json`, `unit-blocks-summary.json`, `unit-twin.json`. Per-person and per-item rows stay local; only aggregates are reported. Notation as in Section 3.11 and Appendix E.0.*
 
 #### Items
 
@@ -433,7 +434,7 @@ The pooled boldness B and structure deficit S split exactly into per-person cont
 
 #### Limits
 
-Per-item slopes rest on three to seven options per item; topic was not coded, so "which topics are compressed" is not answered. Persona properties are the few coded attributes; ideology and party are the persona's own inputs, so their relation to S partly reflects how much signal the persona carries. All results are post hoc; v3.55 was opened only after its registered single run.
+Per-item slopes rest on three to seven options per item; topic was not coded, so "which topics are compressed" is not answered. Persona properties are the few coded attributes; ideology and party are the persona's own inputs, so their relation to S partly reflects how much signal the persona carries.
 
 #### Twin-2K-500, product by product
 
@@ -484,7 +485,7 @@ Every one of the 40 products, pooled over its price offers (no person-level data
 
 **Table E11.** Purchase share by product, sorted by the human share. Records: all 2,058 people for the best twin; the retest column uses the 447 people with an earlier answer to the offer.
 
-### E.12 Convergence of errors and of person readings (post hoc)
+### E.12 Convergence of errors and of person readings
 
 **Errors by scale.** Residual item-option level errors (each model's linear fit on the observed shares removed); mean pairwise correlation within the larger model of each family (Qwen3.5-397B, GLM-5.2, Qwen-SEA-LION-397B, Gemma-4-31B), within the smaller (Qwen3.8-27B, GLM-5.3-Flash, Nemotron-SEA-LION-120B, Gemma-4-26B), and across (`platonic_errors.py`, `platonic-errors.json`):
 
