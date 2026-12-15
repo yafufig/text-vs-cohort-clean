@@ -4,7 +4,7 @@ Usage: python md2tex.py  -> latex/core-paper.tex, latex/core-paper.pdf"""
 import re, shutil, subprocess
 from pathlib import Path
 HERE = Path(__file__).parent; OUT = HERE / "latex"; OUT.mkdir(exist_ok=True)
-TITLE = "Knowing More, Predicting Worse: Hierarchical Miscalibration of Language Models as Survey Respondents"
+TITLE = "Knowing More, Predicting Worse: The Limits of Hierarchical Calibration in Language Models as Survey Respondents"
 AUTHORS = "Dmitrii Iarochkin \\and Aleksandr Mamleev \\and Matvei Sokolov \\and Egor Yurov"
 MATH = {"ρ": r"\rho", "β": r"\beta", "γ": r"\gamma", "λ": r"\lambda", "κ": r"\kappa", "θ": r"\theta", "Σ": r"\Sigma", "σ": r"\sigma", "ε": r"\varepsilon",
         "η": r"\eta", "μ": r"\mu", "≤": r"\le", "≥": r"\ge", "≠": r"\ne", "≈": r"\approx", "×": r"\times", "−": "-", "²": "^2", "√": r"\surd", "‖": r"\|",
